@@ -1,35 +1,53 @@
 ---
+import '../style.css';
+
 export interface Props {
-	title: string;
+	title?: string;
 }
 
 const { title } = Astro.props;
+
+let pageTitle = title;
+if (pageTitle) {
+	pageTitle += ' | Codename';
+} else {
+	pageTitle = 'Codename';
+}
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="text-gray-900 bg-gray-100">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		<title>{pageTitle}</title>
 	</head>
-	<body>
+	<body class="flex flex-col min-h-screen">
+		<header class="bg-purple-900 text-white">
+			<nav class="centered-content flex items-center">
+				<a href="/" class="no-underline p-4 font-bold">Codename</a>
+				<div class="flex-auto"></div>
+				<a
+					href="https://codeberg.org/codename/"
+					class="no-underline p-3 bg-white/90 my-2 text-purple-900 rounded hover:bg-white">Shape me on Codeberg</a
+				>
+			</nav>
+		</header>
 		<slot />
+		<footer class="border-t border-gray-200 text-sm text-gray-700">
+			<div class="max-w-6xl mx-auto px-4 sm:px-6 flex py-4">
+				<p class="flex-auto">
+					© 2022 Codename authors, content available under <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+						>CC BY-SA 4.0</a
+					>, unless stated otherwise.
+				</p>
+				<p class="flex-shrink-0 pl-4">
+					<a href="#">Imprint</a> ·
+					<a href="#">Privacy Policy</a>
+				</p>
+			</div>
+		</footer>
 	</body>
 </html>
-<style is:global>
-	:root {
-		--accent: 124, 58, 237;
-		--accent-gradient: linear-gradient(45deg, rgb(var(--accent)), #da62c4 30%, white 60%);
-	}
-	html {
-		font-family: system-ui, sans-serif;
-		background-color: #F6F6F6;
-	}
-	code {
-		font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
-			Bitstream Vera Sans Mono, Courier New, monospace;
-	}
-</style>
