@@ -4,5 +4,14 @@ import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
-	integrations: [tailwind()],
+	// site: 'https://oliverpool.srht.site', //TODO: Needed for sitemap and canonical URLs final build,
+	base: '/',
+	trailingSlash: 'always',
+	integrations: [
+		tailwind({
+			config: {
+				applyBaseStyles: false,
+			},
+		}),
+	],
 });
