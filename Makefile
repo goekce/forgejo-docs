@@ -7,6 +7,9 @@ dev:
 build:
 	npm run build
 
+prod-preview: build
+	php -S localhost:8090 -t dist
+
 publish: build
 	# This is called by a publish.sh script which contains the following line:
 	# SRHT_SITE=username.srht.site SRHT_TOKEN=s3cr3t make publish
