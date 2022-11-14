@@ -44,6 +44,10 @@ The styling is achieved using [Tailwind CSS](https://tailwindcss.com/). Custom c
 
 The standard layout is implemented in `src/layouts/Layout.astro` (see neighbour files for other layouts).
 
+## Continuous deployment
+
+The `main` branch triggers a Woodpecker build (see `.woodpecker.yml`), which pushes the "compiled" files to https://codeberg.org/codename/pages, which is accessible via https://codename.codeberg.page/.
+
 ## Want to learn more?
 
 Feel free to check [the documentation of Astro](https://docs.astro.build).
