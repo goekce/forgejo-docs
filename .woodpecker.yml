@@ -1,6 +1,6 @@
 pipeline:
   publish:
-    image: docker:git
+    image: node:19
     commands:
       - make build
       - git clone -b pages https://release-team:$RELEASETEAMTOKEN@codeberg.org/codename/website /tmp/pages
