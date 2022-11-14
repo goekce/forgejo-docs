@@ -7,8 +7,8 @@ dev:
 build:
 	npm run build
 
-prod-preview: build
-	node scripts/static-serve.js
+prod-preview:
+	npm run preview
 
 publish: build
 	# This is called by a publish.sh script which contains the following line:
