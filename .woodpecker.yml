@@ -8,7 +8,7 @@ pipeline:
       - cd dist
       - git config user.email "contact@codename.org" ; git config user.name "Release Team"
       - git add .
-      - git commit -m 'publish' -a
+      - git diff-index --quiet HEAD || git commit -m 'publish' -a
       - git push
     secrets: [ releaseteamtoken ]
     when:
