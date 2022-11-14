@@ -1,6 +1,16 @@
 ---
 import Layout from '@layouts/Layout.astro';
 
+interface Props {
+	frontmatter: {
+		title?: string;
+	};
+	headings: {
+		depth: number;
+		text: string;
+		slug: string;
+	}[];
+}
 const { frontmatter, headings } = Astro.props;
 let title = frontmatter.title;
 

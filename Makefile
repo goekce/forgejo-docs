@@ -8,7 +8,7 @@ build:
 	npm run build
 
 prod-preview: build
-	php -S localhost:8090 -t dist
+	node scripts/static-serve.js
 
 publish: build
 	# This is called by a publish.sh script which contains the following line:
