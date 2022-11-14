@@ -4,7 +4,11 @@ install:
 dev:
 	npm run dev
 
-build:
+node_modules:
+	# For use by the CI
+	npm ci
+
+build: node_modules
 	npm run build
 
 prod-preview:

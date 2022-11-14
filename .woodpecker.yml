@@ -2,9 +2,10 @@ pipeline:
   publish:
     image: docker:git
     commands:
+      - make build
       - git clone -b pages https://release-team:$RELEASETEAMTOKEN@codeberg.org/codename/website /tmp/pages
-      - cp index.html /tmp/pages
-      - cd /tmp/pages
+      - mv /tmp/pages/.git dist
+      - cd dist
       - git config user.email "contact@codename.org" ; git config user.name "Release Team"
       - git add .
       - git commit -m 'publish' -a
