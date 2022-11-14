@@ -18,3 +18,7 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# srht.site build files
+publish.sh
+public.tar.gz
