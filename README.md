@@ -38,6 +38,12 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`    | Run CLI commands like `astro add`, `astro preview` |
 | `npm run astro --help` | Get help using the Astro CLI                       |
 
+## Styling
+
+The styling is achieved using [Tailwind CSS](https://tailwindcss.com/). Custom classes can be added to `src/style.css`.
+
+The standard layout is implemented in `src/layouts/Layout.astro` (see neighbour files for other layouts).
+
 ## Want to learn more?
 
 Feel free to check [the documentation of Astro](https://docs.astro.build).
