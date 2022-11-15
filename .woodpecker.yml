@@ -12,4 +12,5 @@ pipeline:
       - git push
     secrets: [ releaseteamtoken ]
     when:
+      event: [push, tag, deployment]
       branch: main
