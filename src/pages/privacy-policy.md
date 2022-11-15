@@ -20,7 +20,7 @@ This website does not use cookies, hidden pixels or any other trackers. We certa
 
 #### Other Third Parties
 
-The website source is hosted on [Codeberg e.V.](https://join.codeberg.org/) under a minimum-collection policy. All site data is subjected to the [Codeberg Terms of Use](https://codeberg.org/codeberg/org/src/branch/master/TermsOfUse.md). Please read the [Codeberg Privacy Policy](https://codeberg.org/codeberg/org/src/branch/master/PrivacyPolicy.md).
+The website source is hosted on [Codeberg e.V.](https://join.codeberg.org/) under a minimum-collection policy. All site data is subjected to the [Codeberg Terms of Use](https://codeberg.org/Codeberg/org/src/branch/main/TermsOfUse.md). Please read the [Codeberg Privacy Policy](https://codeberg.org/codeberg/org/src/branch/main/PrivacyPolicy.md).
 
 #### Links to Third Party Websites
 
