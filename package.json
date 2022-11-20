@@ -1,5 +1,5 @@
 {
-  "name": "@codename/website",
+  "name": "@forgejo/website",
   "type": "module",
   "version": "0.0.1",
   "private": true,

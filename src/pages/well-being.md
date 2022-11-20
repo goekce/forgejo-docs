@@ -4,11 +4,11 @@ layout: '@layouts/Markdown.astro'
 
 # Well Being and Moderation teams
 
-Temporary Well Being and Moderation teams [were appointed 10 November 2022](https://codeberg.org/codename/meta/issues/13).
+Temporary Well Being and Moderation teams [were appointed 10 November 2022](https://codeberg.org/forgejo/meta/issues/13).
 
 The moderation team will rely on this [Code of Conduct](/code-of-conduct/) when diplomacy fails.
 
-## [Well Being team](https://codeberg.org/org/codename/teams/well-being)
+## [Well Being team](https://codeberg.org/org/forgejo/teams/well-being)
 
 Its goal is to defuse tensions.
 
@@ -17,7 +17,7 @@ It has no power whatsover. The members are approved by the organization and trus
 - Read all communications to detect tensions between people before they escalate.
 - Do their best to defuse tensions.
 
-## [Moderation team](https://codeberg.org/org/codename/teams/moderation)
+## [Moderation team](https://codeberg.org/org/forgejo/teams/moderation)
 
 Its goal is to enforce the [Code of Conduct](/code-of-conduct/) when diplomacy fails.
 

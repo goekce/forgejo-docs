@@ -1,4 +1,4 @@
-# Website for Codename
+# Website for Forgejo
 
 The website is build with [Astro](https://astro.build).
 
@@ -46,7 +46,7 @@ The standard layout is implemented in `src/layouts/Layout.astro` (see neighbour 
 
 ## Continuous deployment
 
-The `main` branch triggers a Woodpecker build (see `.woodpecker.yml`), which pushes the "compiled" files to https://codeberg.org/codename/pages, which is accessible via https://codename.codeberg.page/.
+The `main` branch triggers a Woodpecker build (see `.woodpecker.yml`), which pushes the "compiled" files to https://codeberg.org/forgejo/pages, which is accessible via https://forgejo.codeberg.page/.
 
 ## Want to learn more?
 
