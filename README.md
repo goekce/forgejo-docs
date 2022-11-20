@@ -48,6 +48,8 @@ The standard layout is implemented in `src/layouts/Layout.astro` (see neighbour 
 
 The `main` branch triggers a Woodpecker build (see `.woodpecker.yml`), which pushes the "compiled" files to https://codeberg.org/forgejo/pages, which is accessible via https://forgejo.codeberg.page/.
 
+The shared user https://codeberg.org/forgejo-website with email website@forgejo.org has write permissions to https://codeberg.org/forgejo/pages and the CI relies an application token from this user to push the pages.
+
 ## Want to learn more?
 
 Feel free to check [the documentation of Astro](https://docs.astro.build).

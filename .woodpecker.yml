@@ -3,7 +3,7 @@ pipeline:
     image: node:19
     commands:
       - make build
-      - git clone https://release-team:$RELEASETEAMTOKEN@codeberg.org/forgejo/pages /tmp/pages
+      - git clone https://release-team:$WEBSITETOKEN@codeberg.org/forgejo/pages /tmp/pages
       - git -C /tmp/pages switch -C $CI_COMMIT_BRANCH
       - mv /tmp/pages/.git dist
       - cd dist
@@ -11,6 +11,6 @@ pipeline:
       - git add .
       - git diff-index --quiet HEAD || git commit -m 'publish' -a
       - git push --force origin $CI_COMMIT_BRANCH
-    secrets: [ releaseteamtoken ]
+    secrets: [ websitetoken ]
     when:
       event: [push, tag, deployment]
