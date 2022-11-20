@@ -4,13 +4,13 @@ pipeline:
     commands:
       - make build
       - git clone https://release-team:$RELEASETEAMTOKEN@codeberg.org/forgejo/pages /tmp/pages
+      - git -C /tmp/pages switch -c $CI_COMMIT_BRANCH
       - mv /tmp/pages/.git dist
       - cd dist
-      - git config user.email "contact@forgejo.org" ; git config user.name "Release Team"
+      - git config user.email "release@forgejo.org" ; git config user.name "Release Team"
       - git add .
       - git diff-index --quiet HEAD || git commit -m 'publish' -a
-      - git push
+      - git push --force origin $CI_COMMIT_BRANCH
     secrets: [ releaseteamtoken ]
     when:
       event: [push, tag, deployment]
-      branch: main
