@@ -1,0 +1,15 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Contact: mailto:security@forgejo.com
+Expires: 2023-12-31T23:59:59.000Z
+Encryption: https://keys.openpgp.org/vks/v1/by-fingerprint/1B638BDF10969D627926B8D9F585D0F99E1FB56F
+Preferred-Languages: en
+Canonical: https://forgejo.org/.well-known/security.txt
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYIAB0WIQQbY4vfEJadYnkmuNn1hdD5nh+1bwUCY3x77wAKCRD1hdD5nh+1
+b5nOAP9C1E3UOvyybjeXj5RbhmS9o6oSzKnEGlVDIz+3LZrQNwEAx6/vjUU0vsDQ
+SM9TY2xwEM0bsLpuK4HG/cVKQ0YrPw8=
+=mHwV
+-----END PGP SIGNATURE-----
