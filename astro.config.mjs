@@ -1,11 +1,19 @@
 import { defineConfig } from 'astro/config';
-
 import tailwind from '@astrojs/tailwind';
+
+import mdPrefixWithBase from './src/md-prefix-with-base';
+
+const base = '/';
+
+const remarkPlugins = [];
+if (base != '/') {
+	remarkPlugins.push([mdPrefixWithBase, base]);
+}
 
 // https://astro.build/config
 export default defineConfig({
-	// site: 'https://oliverpool.srht.site', //TODO: Needed for sitemap and canonical URLs final build,
-	base: '/',
+	site: 'https://forgejo.codeberg.page', // TODO: update with correct URL on prod (needed for for sitemap and canonical URLs final build)
+	base,
 	trailingSlash: 'always',
 	integrations: [
 		tailwind({
@@ -14,4 +22,8 @@ export default defineConfig({
 			},
 		}),
 	],
+	markdown: {
+		extendDefaultPlugins: true,
+		remarkPlugins,
+	},
 });

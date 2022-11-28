@@ -13,6 +13,8 @@ if (pageTitle) {
 } else {
 	pageTitle = 'Forgejo';
 }
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <!DOCTYPE html>
@@ -27,7 +29,7 @@ if (pageTitle) {
 	<body class="flex flex-col min-h-screen">
 		<header class="bg-purple-900 text-white">
 			<nav class="centered-content flex items-center">
-				<a href="/" class="no-underline p-4 font-bold text-xl">🔨 Forgejo</a>
+				<a href={base} class="no-underline p-4 font-bold text-xl">🔨 Forgejo</a>
 				<div class="flex-auto"></div>
 				<a
 					href="https://codeberg.org/forgejo/"
@@ -44,10 +46,10 @@ if (pageTitle) {
 					>, unless stated otherwise.
 				</p>
 				<p class="flex-shrink-0 pl-4">
-					<a href="/about/">About</a> ·
-					<a href="/well-being/">Well being</a> ·
-					<a href="/imprint/">Imprint</a> ·
-					<a href="/privacy-policy/">Privacy Policy</a>
+					<a href={base + 'about/'}>About</a> ·
+					<a href={base + 'well-being/'}>Well being</a> ·
+					<a href={base + 'imprint/'}>Imprint</a> ·
+					<a href={base + 'privacy-policy/'}>Privacy Policy</a>
 				</p>
 			</div>
 		</footer>

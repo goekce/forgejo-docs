@@ -2,10 +2,7 @@ pipeline:
   publish:
     image: node:19
     commands:
-      # this is really weird but using ':' directly in the line below triggers a
-      # failed to parse pipeline: yaml: did not find expected comment or line break
-      - colon=':'
-      - sed -i -e "s|base$$colon '/'|base$$colon '/@$CI_COMMIT_BRANCH/'|" astro.config.mjs
+      - sed -i -e "s|base = '/'|base = '/@$CI_COMMIT_BRANCH/'|" astro.config.mjs
       - make build
       - git clone https://release-team:$WEBSITETOKEN@codeberg.org/forgejo/pages /tmp/pages
       - git -C /tmp/pages switch -C $CI_COMMIT_BRANCH
