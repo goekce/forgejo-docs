@@ -1,0 +1,19 @@
+---
+layout: '@layouts/Markdown.astro'
+---
+
+## Copyright
+
+The copyright of the software and content in Forgejo is held by their respective authors and subjected to a [Developer Certificate of Origin](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/DCO.md).
+
+## Intellectual Property
+
+[Did You Say “Intellectual Property”? It's a Seductive Mirage](https://www.gnu.org/philosophy/not-ipr.html)
+
+## Limitation of Liability
+
+In no event unless required by applicable law or agreed to in writing will any member of the Forgejo community, or any other party who modifies the service as permitted by Gna!, be liable to you for damages, including any general, special, incidental or consequential damages arising out of the use or inability to use the service (including but not limited to loss of data or data being rendered inaccurate or losses sustained by you or third parties or a failure of the service to operate with any other service), even if such member or other party has been advised of the possibility of such damages.
+
+## Interpretation of the Warranty and Liability disclaimers
+
+If the disclaimer of warranty and limitation of liability provided above cannot be given local legal effect according to their terms, reviewing courts shall apply local law that most closely approximates an absolute waiver of all civil liability in connection with the service.

@@ -14,17 +14,10 @@ Forgejo is designed to allow software forges to communicate with one another so 
 
 ## Who is behind Forgejo?
 
-The Forgejo domains (forgejo.org, forgejo.com, etc.) are under the stewardship of [Codeberg e.V.](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F), a democratic non-profit organization dedicated to [hosting Free Software projects](https://codeberg.org/).
+The Forgejo domains (forgejo.org, forgejo.com, etc.) are under the custody of [Codeberg e.V.](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F), a democratic non-profit organization dedicated to [hosting Free Software projects](https://codeberg.org/).
 
-The people working on Forgejo are members of a [self-governed community](https://codeberg.org/forgejo/meta) upholding core values:
-
-* Free Software
-* Federation
-* Transparency
-* Diversity
-* Democracy
-* Privacy
+The people working on Forgejo are members of a [self-governed community](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/GOVERNANCE.md).
 
 ## How is it different from Gitea?
 
-Forgejo is a "soft" fork of Gitea with a focus on scaling, federation and privacy.
+Gitea is [a project of the for profit company Gitea Ltd](https://codeberg.org/SocialCoding/gitea-open-letter). Forgejo is a [community led](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/GOVERNANCE.md) soft fork of Gitea with [additional features](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#feature-branches).
