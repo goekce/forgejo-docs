@@ -10,9 +10,9 @@ This website does not track information about its visitors. We do however host t
 
 #### Your contributions
 
-For all data you contribute (for example code, page content, people profile), you have full responsibility and control to add, modify and create this data. If some of your data cannot be modified by you, this is considered a technical bug that needs urgent fixing. Please report all issues to the Forgejo [Issue Tracker](https://codeberg.org/forgejo/meta/issues).
+For all data you contribute to Forgejo (for example code, page content, people profile), you have full responsibility and control to add, modify and create this data. If some of your data cannot be modified by you, this is considered a technical bug that needs urgent fixing. Please report all issues to the Forgejo [Issue Tracker](https://codeberg.org/forgejo/meta/issues).
 
-Contributions are subjected to a [Developer Certificate of Origin](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/DCO.md).
+Contributions are subject to a [Developer Certificate of Origin](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/DCO.md).
 
 #### Cookies and Ads
 
@@ -20,7 +20,7 @@ This website does not use cookies, hidden pixels or any other trackers. We certa
 
 #### Other Third Parties
 
-The website source is hosted on [Codeberg e.V.](https://join.codeberg.org/) under a minimum-collection policy. All site data is subjected to the [Codeberg Terms of Use](https://codeberg.org/Codeberg/org/src/branch/main/TermsOfUse.md). Please read the [Codeberg Privacy Policy](https://codeberg.org/codeberg/org/src/branch/main/PrivacyPolicy.md).
+The [website source](https://codeberg.org/forgejo/website) is hosted on [Codeberg](https://codeberg.org/) under a minimum-collection policy. All site data is subjected to the [Codeberg Terms of Use](https://codeberg.org/Codeberg/org/src/branch/main/TermsOfUse.md). Please read the [Codeberg Privacy Policy](https://codeberg.org/codeberg/org/src/branch/main/PrivacyPolicy.md).
 
 #### Links to Third Party Websites
 
