@@ -50,6 +50,12 @@ The `main` branch triggers a Woodpecker build (see `.woodpecker.yml`), which pus
 
 The shared user https://codeberg.org/forgejo-website with email website@forgejo.org has write permissions to https://codeberg.org/forgejo/pages and the CI relies an application token from this user to push the pages.
 
+## Hosting
+
+url: https://uberspace.de/
+user: forgejo
+password is shared by Forgejo secret keepers
+
 ## Want to learn more?
 
 Feel free to check [the documentation of Astro](https://docs.astro.build).
