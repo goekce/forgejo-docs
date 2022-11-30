@@ -1,8 +1,8 @@
 pipeline:
-  publish:
+  preview:
     image: node:19
     commands:
-      - sed -i -e "s|base = '/'|base = '/@$CI_COMMIT_BRANCH/'|" astro.config.mjs
+      - sed -i.orig -e "s|base = '/'|base = '/@$CI_COMMIT_BRANCH/'|" astro.config.mjs
       - make build
       - git clone https://release-team:$WEBSITETOKEN@codeberg.org/forgejo/pages /tmp/pages
       - git -C /tmp/pages switch -C $CI_COMMIT_BRANCH
@@ -15,3 +15,15 @@ pipeline:
     secrets: [ websitetoken ]
     when:
       event: [push, tag, deployment]
+
+  publish:
+    image: node:19
+    commands:
+      - mv astro.config.mjs.orig astro.config.mjs
+      - make build
+      - apt-get update && apt-get install -y --quiet sshpass rsync
+      - rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/
+    secrets: [ sshpass ]
+    when:
+      event: [push]
+      branch: main

@@ -46,7 +46,12 @@ The standard layout is implemented in `src/layouts/Layout.astro` (see neighbour 
 
 ## Continuous deployment
 
-The `main` branch triggers a Woodpecker build (see `.woodpecker.yml`), which pushes the "compiled" files to https://codeberg.org/forgejo/pages, which is accessible via https://forgejo.codeberg.page/.
+The `main` branch triggers a Woodpecker build (see `.woodpecker.yml`), which pushes the "compiled" files to https://forgejo.org.
+
+In addition, each branch is pushed to https://codeberg.org/forgejo/pages, which is accessible for preview via:
+
+* https://forgejo.codeberg.page/ for the `main` branch
+* https://forgejo.codeberg.page/@foobar for the `foobar` branch
 
 The shared user https://codeberg.org/forgejo-website with email website@forgejo.org has write permissions to https://codeberg.org/forgejo/pages and the CI relies an application token from this user to push the pages.
 
@@ -55,6 +60,20 @@ The shared user https://codeberg.org/forgejo-website with email website@forgejo.
 * url: https://uberspace.de/
 * user: forgejo
 * password is shared by Forgejo secret keepers
+
+### DNS
+
+* Get IPv4/IPv6 at https://dashboard.uberspace.de/dashboard/datasheet
+* Set forgejo.org & www.forgejo.org A & AAAA records at https://www.ovh.com/manager/#/web/zone/forgejo.org
+* ssh forgejo@atria.uberspace.de # as per https://manual.uberspace.de/web-domains/#setup
+  * uberspace web domain add forgejo.org
+  * uberspace web domain add www.forgejo.org
+
+### CI
+
+* Set SSH password at 
+* Add secret **sshpass** to https://ci.codeberg.org/forgejo/website/settings#secrets
+* The [publish Woodpecker CI pipeline](.woodpecker.yml) builds and rsync to the host
 
 ## Want to learn more?
 
