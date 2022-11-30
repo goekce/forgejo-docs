@@ -52,9 +52,9 @@ The shared user https://codeberg.org/forgejo-website with email website@forgejo.
 
 ## Hosting
 
-url: https://uberspace.de/
-user: forgejo
-password is shared by Forgejo secret keepers
+* url: https://uberspace.de/
+* user: forgejo
+* password is shared by Forgejo secret keepers
 
 ## Want to learn more?
 
