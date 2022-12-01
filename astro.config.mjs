@@ -1,29 +1,58 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 import { defineConfig } from 'astro/config';
+
 import tailwind from '@astrojs/tailwind';
+import sitemap from '@astrojs/sitemap';
+import image from '@astrojs/image';
+import mdx from '@astrojs/mdx';
+import partytown from '@astrojs/partytown';
 
-import mdPrefixWithBase from './src/md-prefix-with-base';
+import { remarkReadingTime } from './src/utils/frontmatter.mjs';
+import { SITE } from './src/config.mjs';
 
-const base = '/';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const remarkPlugins = [];
-if (base != '/') {
-	remarkPlugins.push([mdPrefixWithBase, base]);
-}
+const whenExternalScripts = (items = []) =>
+	SITE.googleAnalyticsId ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
 
-// https://astro.build/config
 export default defineConfig({
-	site: 'https://forgejo.codeberg.page', // TODO: update with correct URL on prod (needed for for sitemap and canonical URLs final build)
-	base,
-	trailingSlash: 'always',
+	site: SITE.origin,
+	base: SITE.basePathname,
+	trailingSlash: SITE.trailingSlash ? 'always' : 'never',
+
+	output: 'static',
+
 	integrations: [
 		tailwind({
 			config: {
 				applyBaseStyles: false,
 			},
 		}),
+		sitemap(),
+		image({
+			serviceEntryPoint: '@astrojs/image/sharp',
+		}),
+		mdx(),
+
+		...whenExternalScripts(() =>
+			partytown({
+				config: { forward: ['dataLayer.push'] },
+			})
+		),
 	],
+
 	markdown: {
+		remarkPlugins: [remarkReadingTime],
 		extendDefaultPlugins: true,
-		remarkPlugins,
+	},
+
+	vite: {
+		resolve: {
+			alias: {
+				'~': path.resolve(__dirname, './src'),
+			},
+		},
 	},
 });
