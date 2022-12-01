@@ -1,5 +1,6 @@
 ---
-layout: '@layouts/Markdown.astro'
+publishDate: 'Aug 08 2022'
+title: 'Legal'
 ---
 
 ## Copyright
