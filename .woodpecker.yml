@@ -4,7 +4,7 @@ pipeline:
     commands:
       - colon=':'
       - sed -i.orig -e "s|basePathname$$colon '/'|basePathname$$colon '/@$CI_COMMIT_BRANCH/'|" src/config.mjs
-      - make build
+      - npm install && npm run build
       - git clone https://release-team:$WEBSITETOKEN@codeberg.org/forgejo/pages /tmp/pages
       - git -C /tmp/pages switch -C $CI_COMMIT_BRANCH
       - mv /tmp/pages/.git dist
@@ -21,7 +21,7 @@ pipeline:
     image: node:19
     commands:
       - mv src/config.mjs.orig src/config.mjs
-      - make build
+      - npm install && npm run build
       - apt-get update && apt-get install -y --quiet sshpass rsync
       - rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/
     secrets: [ sshpass ]
