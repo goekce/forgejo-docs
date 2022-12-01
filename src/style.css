@@ -7,6 +7,9 @@
 	.centered-content {
 		@apply max-w-6xl mx-auto px-4 sm:px-6;
 	}
+	.button {
+		@apply no-underline py-3 px-5 bg-white/90 text-purple-900 rounded hover:bg-white;
+	}
 }
 
 @layer base {
