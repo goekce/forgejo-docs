@@ -2,7 +2,8 @@ pipeline:
   preview:
     image: node:19
     commands:
-      - sed -i.orig -e "s|base = '/'|base = '/@$CI_COMMIT_BRANCH/'|" astro.config.mjs
+      - colon=':'
+      - sed -i.orig -e "s|basePathname$$colon '/'|basePathname$$colon '/@$CI_COMMIT_BRANCH/'|" src/config.mjs
       - make build
       - git clone https://release-team:$WEBSITETOKEN@codeberg.org/forgejo/pages /tmp/pages
       - git -C /tmp/pages switch -C $CI_COMMIT_BRANCH
@@ -19,7 +20,7 @@ pipeline:
   publish:
     image: node:19
     commands:
-      - mv astro.config.mjs.orig astro.config.mjs
+      - mv src/config.mjs.orig src/config.mjs
       - make build
       - apt-get update && apt-get install -y --quiet sshpass rsync
       - rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/

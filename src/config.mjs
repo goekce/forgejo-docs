@@ -1,7 +1,7 @@
 export const SITE = {
-	name: 'AstroWind',
+	name: 'Forgejo',
 
-	origin: 'https://astrowind.vercel.app',
+	origin: 'https://forgejo.org',
 	basePathname: '/',
 	trailingSlash: false,
 
