@@ -1,5 +1,6 @@
 ---
 import Layout from '@layouts/Layout.astro';
+import type { MarkdownInstance } from 'astro';
 export async function getStaticPaths({}) {
 	const allPosts = await Astro.glob('../*.md');
 
@@ -11,7 +12,7 @@ export async function getStaticPaths({}) {
 }
 
 const { tag } = Astro.params;
-const { posts } = Astro.props;
+const posts: MarkdownInstance<Record<string, any>>[] = Astro.props.posts;
 const filteredPosts = posts.filter((post) => post.frontmatter.tags.includes(tag));
 
 function formatDate(s: string) {
