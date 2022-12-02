@@ -28,27 +28,25 @@ import DownloadSimple from '~icons/ph/download-simple';
 				of Gitea with a focus on scaling, federation and privacy.
 			</p>
 
-			<h2 class="text-2xl py-4">Why fork Gitea?</h2>
+			<h2 class="text-2xl pb-10">Get Forgejo</h2>
 			<p>
-				In October 2022 the domains and trademark of Gitea were transferred to a for-profit company without knowledge or
-				approval of the community. Despite <a href="https://gitea-open-letter.coding.social/">writing an open letter</a
-				>, the takeover was later confirmed. The goal of Forgejo is to continue developping the code with a healthy
-				democratic governance.
-			</p>
-			<h2 class="text-2xl py-4">Are migrations between Gitea and Forgejo possible?</h2>
-			<p>
-				Yes, because for now Forgejo is a "soft fork". This means that all commits made on <a
-					href="https://github.com/go-gitea/gitea/">Gitea</a
-				> are also present in Forgejo. Some additionnal modifications are made, to improve scaling, federation and privacy.
-			</p>
-			<h2 class="text-2xl py-4">Where does the name comes from?</h2>
-			<p>Forgejo (pronounced /ˈfor.d͡ʒe.jo/) is inspired by forĝejo, the Esperanto word for forge.</p>
-			<h2 class="text-2xl py-4">Using Free Software to develop Free Software</h2>
-			<p>
-				Forgejo developpement happens on <a href="https://codeberg.org">Codeberg</a>, which is running Gitea (waiting
-				for the first stable release of Forgejo) and <a href="https://woodpecker-ci.org/">Woodpecker</a> (for continuous
-				integration). By "dogfooding" our code, we aim at being close to our user and serve them better.
-			</p>
+				Binary for amd64 or <a href="https://codeberg.org/forgejo/forgejo/releases">other architectures</a>.
+			</p><ul>
+				<li>
+					wget -O forgejo-1.18.0-rc0 https://codeberg.org/attachments/071b3f92-0b6b-45a3-aa3a-6c11ae7fc91e && chmod +x
+					forgejo-1.18.0-rc0
+				</li>
+				<li>gpg --keyserver keys.openpgp.org --recv EB114F5E6C0DC2BCDD183550A4B61A2DC5923710</li>
+				<li>wget -O forgejo-1.18.0-rc0.asc https://codeberg.org/attachments/06e0720d-4357-4516-9484-2d7c36673870</li>
+				<li>gpg --verify forgejo-1.18.0-rc0.asc forgejo-1.18.0-rc0</li>
+			</ul>
+			<p></p>
+			<a href="https://codeberg.org/forgejo/-/packages/container/forgejo/versions">Container image</a>.
+			<ul>
+				<li>docker pull codeberg.org/forgejo/forgejo:1.18.0-rc0</li>
+			</ul>
+
+
 			<h2 class="text-2xl py-4">Get involved</h2>
 			<p>
 				Forgejo consists of motivated people, and we are looking forward to <a

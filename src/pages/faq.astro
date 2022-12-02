@@ -1,0 +1,31 @@
+---
+import Layout from '@layouts/Layout.astro';
+---
+
+<Layout title="FAQ">
+	<main class="flex-auto">
+		<section class="centered-content py-10 text-lg">
+			<h2 class="text-2xl py-4">Why fork Gitea?</h2>
+			<p>
+				In October 2022 the domains and trademark of Gitea were transferred to a for-profit company without knowledge or
+				approval of the community. Despite <a href="https://gitea-open-letter.coding.social/">writing an open letter</a
+				>, the takeover was later confirmed. The goal of Forgejo is to continue developping the code with a healthy
+				democratic governance.
+			</p>
+			<h2 class="text-2xl py-4">Are migrations between Gitea and Forgejo possible?</h2>
+			<p>
+				Yes, because for now Forgejo is a "soft fork". This means that all commits made on <a
+					href="https://github.com/go-gitea/gitea/">Gitea</a
+				> are also present in Forgejo. Some additionnal modifications are made, to improve scaling, federation and privacy.
+			</p>
+			<h2 class="text-2xl py-4">Where does the name comes from?</h2>
+			<p>Forgejo (pronounced /ˈfor.d͡ʒe.jo/) is inspired by forĝejo, the Esperanto word for forge.</p>
+			<h2 class="text-2xl py-4">Using Free Software to develop Free Software</h2>
+			<p>
+				Forgejo developpement happens on <a href="https://codeberg.org">Codeberg</a>, which is running Gitea (waiting
+				for the first stable release of Forgejo) and <a href="https://woodpecker-ci.org/">Woodpecker</a> (for continuous
+				integration). By "dogfooding" our code, we aim at being close to our user and serve them better.
+			</p>
+		</section>
+	</main>
+</Layout>
