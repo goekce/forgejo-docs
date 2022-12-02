@@ -1,19 +1,28 @@
 ---
 import Layout from '@layouts/Layout.astro';
+import FeedLink from '@components/FeedLink.astro';
+
 import type { MarkdownInstance } from 'astro';
+
 export async function getStaticPaths({}) {
 	const allPosts = await Astro.glob('../*.md');
 
-	return [
-		{ params: { tag: 'blog' }, props: { posts: allPosts } },
-		{ params: { tag: 'release' }, props: { posts: allPosts } },
-		{ params: { tag: 'update' }, props: { posts: allPosts } },
-	];
+	const reduced = allPosts.reduce((acc, post) => {
+		post.frontmatter.tags.forEach((tag: string) => {
+			const arr = acc.get(tag) || [];
+			arr.push(post);
+			acc.set(tag, arr);
+		});
+		return acc;
+	}, new Map<string, MarkdownInstance<Record<string, any>>[]>());
+
+	return Array.from(reduced, (item) => {
+		return { params: { tag: item[0] }, props: { posts: item[1] } };
+	});
 }
 
 const { tag } = Astro.params;
 const posts: MarkdownInstance<Record<string, any>>[] = Astro.props.posts;
-const filteredPosts = posts.filter((post) => post.frontmatter.tags.includes(tag));
 
 function formatDate(s: string) {
 	const d = new Date(s);
@@ -24,11 +33,11 @@ function formatDate(s: string) {
 <Layout title="News">
 	<main class="flex-auto">
 		<section class="centered-content py-12">
-			<h1 class="text-5xl font-bold">News tagged {tag}</h1>
+			<h1 class="text-5xl font-bold">News tagged {tag} <FeedLink href={'../' + tag + '.xml'} /></h1>
 			<a href="../../" class="no-underline hover:underline">← all News</a>
 			<ul class="pt-10">
 				{
-					filteredPosts.map((post) => (
+					posts.map((post) => (
 						<li class="py-2">
 							<a href={post.url} class="text-2xl">
 								{post.frontmatter.title}
