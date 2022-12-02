@@ -33,8 +33,8 @@ function formatDate(s: string) {
 <Layout title="News">
 	<main class="flex-auto">
 		<section class="centered-content py-12">
-			<h1 class="text-5xl font-bold">News tagged {tag} <FeedLink href={'../' + tag + '.xml'} /></h1>
-			<a href="../../" class="no-underline hover:underline">← all News</a>
+			<h1 class="text-6xl font-extrabold">News tagged {tag} <FeedLink href={'../' + tag + '.xml'} /></h1>
+			<a href="../../" class="hover-underline">← all news</a>
 			<ul class="pt-10">
 				{
 					posts.map((post) => (
@@ -48,7 +48,7 @@ function formatDate(s: string) {
 								{post.frontmatter.tags.map((tag: string) => (
 									<a
 										href={'../../tagged/' + tag + '/'}
-										class="no-underline hover:underline border inline-block border-slate-500 bg-slate-200 rounded-lg px-2 text-sm ml-2"
+										class="hover-underline border inline-block border-slate-500 bg-slate-200 rounded-lg px-2 text-sm ml-2"
 									>
 										{tag}
 									</a>

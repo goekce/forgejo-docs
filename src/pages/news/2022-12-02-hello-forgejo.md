@@ -1,5 +1,5 @@
 ---
-layout: '@layouts/Markdown.astro'
+layout: '@layouts/News.astro'
 title: Hello forgejo 1.18
 pubDate: 2022-12-02
 tags: ['release']

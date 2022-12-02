@@ -1,5 +1,5 @@
 ---
-layout: '@layouts/Markdown.astro'
+layout: '@layouts/News.astro'
 title: Hello world
 pubDate: 2022-12-01
 tags: ['blog', 'update']
