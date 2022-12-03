@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import Icons from 'unplugin-icons/vite';
 import tailwind from '@astrojs/tailwind';
 
 import mdPrefixWithBase from './src/md-prefix-with-base';
@@ -25,5 +26,12 @@ export default defineConfig({
 	markdown: {
 		extendDefaultPlugins: true,
 		remarkPlugins,
+	},
+	vite: {
+		plugins: [
+			Icons({
+				compiler: 'astro',
+			}),
+		],
 	},
 });

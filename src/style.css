@@ -7,6 +7,15 @@
 	.centered-content {
 		@apply max-w-6xl mx-auto px-4 sm:px-6;
 	}
+	.button {
+		@apply no-underline py-3 px-5 bg-white/90 text-purple-900 rounded-lg hover:bg-white;
+	}
+	.button-outline {
+		@apply no-underline py-3 px-5 border border-white/90 text-white rounded-lg hover:bg-white/20;
+	}
+	.hover-underline {
+		@apply no-underline hover:underline;
+	}
 }
 
 @layer base {
