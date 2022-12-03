@@ -1,6 +1,6 @@
 ---
 layout: '@layouts/Markdown.astro'
-title: Download forgejo
+title: Download Forgejo
 ---
 
 ## Binary for amd64 or [other architectures](https://codeberg.org/forgejo/forgejo/releases).
