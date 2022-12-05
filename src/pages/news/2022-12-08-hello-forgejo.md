@@ -32,6 +32,6 @@ Our vision offers our community a very exciting path forward. For our developmen
 
 ### Join our adventure
 
-Help make coding social. Join us in our quest, be part of our adventure. Forgejo is not just a code forge. We go beyond coding. We forge Free Software!
+Help make coding social. Join us in our quest, be part of our adventure. Forgejo is not just a code forge. We go beyond coding. **Together we forge Free Software!**
 
 _Stay tuned to our blog. The coming period we will provide you with many updates about our project organization._
