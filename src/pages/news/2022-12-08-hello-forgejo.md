@@ -24,7 +24,7 @@ Forgejo's code base is of course hosted on Codeberg, and by using Woodpecker CI 
 
 ### We will help liberate software development
 
-Our second objective relates to the product that we deliver. Free Software projects are in general heavily focused on coding. But development of quality software has many other areas that need due attention. For the long-term sustainability of any Free Software project many aspects must be taken into account. Successful software products involve the collaboration between many people with different skill sets.
+Our second objective relates to the product that we deliver. Free Software projects are in general heavily focused on coding. But development of quality software also involves work in many other areas. For the long-term sustainability of any Free Software project many aspects must be taken into account. Successful software products involve the collaboration between many people with different skill sets.
 
 Forgejo has a vision to make software development accessible to everyone. Bring true inclusion and diversity to a field traditionally dominated by technical-skilled people, and where many of the tools used are proprietary services with companies dictating who has access, and who does not.
 
