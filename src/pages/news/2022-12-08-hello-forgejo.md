@@ -7,7 +7,7 @@ tags: ['blog']
 
 After many days of hard work and preparation by a team of former Gitea maintainers and enthusiasts from the FOSS community we are proud to announce that the Forgejo project is now live.
 
-Forgejo (/ˈfor.d͡ʒe.jo/ inspired by forĝejo – the Esperanto word for forge) is a community-driven Free Software project that develops a code forge platform similar to Github, and that is a drop-in replacement for Gitea. We started Forgejo in reaction to Gitea Ltd taking over from the community as a for-profit company without consulting the community, and after an [Open Letter](https://gitea-open-letter.coding.social/) to the Gitea project owners remained unanswered.
+Forgejo (/ˈfor.d͡ʒe.jo/ inspired by forĝejo – the Esperanto word for forge) is a community-driven Free Software project that develops a code forge platform similar to Github, and that is a drop-in replacement for Gitea. We started Forgejo in reaction to control of Gitea being taken away from the community by the newly-formed for-profit company Gitea Ltd without prior community consultation, and after an [Open Letter](https://gitea-open-letter.coding.social/) to the Gitea project owners remained unanswered.
 
 The Forgejo project has two major objectives that drive our development and road map:
 
