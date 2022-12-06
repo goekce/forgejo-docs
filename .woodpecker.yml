@@ -4,7 +4,7 @@ pipeline:
     pull: true
     commands:
       - colon=':'
-      - sed -i.orig -e "s|origin$$colon '.*|origin$$colon 'https:$$colon//forgejo.codeberg.page',|" -e "s|basePathname$$colon '/'|basePathname$$colon '/@$CI_COMMIT_BRANCH/'|" src/config.mjs
+      - sed -i.orig -e "s|origin$$colon '.*|origin$$colon 'https$$colon//forgejo.codeberg.page',|" -e "s|basePathname$$colon '/'|basePathname$$colon '/@$CI_COMMIT_BRANCH/'|" src/config.mjs
       - cat src/config.mjs
       - npm install
       - npm run build
