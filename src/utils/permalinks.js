@@ -1,4 +1,4 @@
-import slugify from 'limax';
+import slugify from 'slug';
 
 import { SITE, BLOG } from '~/config.mjs';
 
