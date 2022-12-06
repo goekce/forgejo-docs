@@ -1,6 +1,7 @@
 pipeline:
   preview:
     image: node:19
+    pull: true
     commands:
       - colon=':'
       - sed -i.orig -e "s|origin$$colon '.*|origin$$colon 'https:$$colon//forgejo.codeberg.page',|" -e "s|basePathname$$colon '/'|basePathname$$colon '/@$CI_COMMIT_BRANCH/'|" src/config.mjs
