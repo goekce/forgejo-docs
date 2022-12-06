@@ -1,6 +1,6 @@
 ---
 title: Beyond coding. We forge.
-publishDate: 2022-12-08
+publishDate: 2022-12-15
 tags: ['blog']
 ---
 
