@@ -1,6 +1,8 @@
 ---
 import { Icon } from 'astro-icon';
 import { Picture } from '@astrojs/image/components'
+
+import { getPermalink } from '~/utils/permalinks';
 ---
 
 <section>
@@ -8,30 +10,29 @@ import { Picture } from '@astrojs/image/components'
 		<div class="py-12 md:py-20">
 			<div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
 				<h1 class="text-5xl md:text-[3.50rem] font-bold leading-tighter tracking-tighter mb-4 font-heading">
-					Your website with
-					<span>Astro</span> +
-					<span
-						class="sm:whitespace-nowrap"
-						>Tailwind CSS</span
-					>
+					Forgejo
 				</h1>
+				<h2 class="text-3xl mb-8">
+					Beyond coding. We forge.
+				</h2>
 				<div class="max-w-3xl mx-auto">
-					<p class="text-xl text-gray-600 mb-8 dark:text-slate-400">
-						<span class="font-semibold underline decoration-wavy decoration-1 decoration-primary-600 underline-offset-2">AstroWind</span> is a production ready template to start your new website using <em>Astro</em> + <em>Tailwind CSS</em>. It has been
-						designed following Best Practices, SEO, Accessibility, <span class="inline sm:hidden">...</span><span
-							class="hidden sm:inline"
-							>Dark Mode, Great Page Speed, image optimization, sitemap generation and more.</span
-						>
+					<p class="text-l text-gray-600 mb-4 dark:text-slate-400">
+						<span class="font-semibold">Forgejo</span>
+						is a self-hosted lightweight software forge.<br />
+						Easy to install and low maintenance, it just does the job.
+					</p>
+					<p class="text-l text-gray-600 mb-8 dark:text-slate-400">
+						Brought to you by an inclusive community under the umbrella of
+						<a href="https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F">Codeberg e.V.</a>,
+						a democratic non-profit organization, Forgejo can be trusted to be exclusively Free Software.
+						It is a "soft" fork of Gitea with a focus on scaling, federation and privacy.
 					</p>
 					<div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4">
 						<div class="flex w-full sm:w-auto">
-							<a
-								class="btn btn-primary sm:mb-0 w-full"
-								href="https://github.com/onwidget/astrowind"
-								target="_blank"
-								rel="noopener"
+							<a class="btn btn-primary sm:mb-0 w-full"
+								href={getPermalink('download', 'page')}
 							>
-								<Icon name="tabler:download" class="w-5 h-5 mr-1 -ml-1.5" /> Get template
+								<Icon name="tabler:download" class="w-5 h-5 mr-1 -ml-1.5" /> Get Forgejo
 							</a>
 						</div>
 						<div class="flex w-full sm:w-auto">
