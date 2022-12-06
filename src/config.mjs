@@ -5,11 +5,11 @@ export const SITE = {
 	basePathname: '/',
 	trailingSlash: false,
 
-	title: 'AstroWind — Your website with Astro + Tailwind CSS',
-	description: '🚀 AstroWind is a free and ready to start template to make your website using Astro and Tailwind CSS.',
+	title: 'Forgejo – Beyond coding. We forge.',
+	description: 'Forgejo is a self-hosted lightweight software forge. Easy to install and low maintenance, it just does the job.',
 
 	googleAnalyticsId: false, // or "G-XXXXXXXXXX",
-	googleSiteVerificationId: 'orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M',
+	googleSiteVerificationId: false, // 'orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M',
 };
 
 export const BLOG = {
@@ -18,7 +18,7 @@ export const BLOG = {
 
 	blog: {
 		disabled: false,
-		pathname: 'blog', // blog main path, you can change this to "articles" (/articles)
+		pathname: 'news', // blog main path, you can change this to "articles" (/articles)
 	},
 
 	post: {
