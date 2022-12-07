@@ -10,12 +10,12 @@ const image = await findImage(post.image);
 ---
 
 <article class="mb-6 transition">
-	<div class="relative h-0 pb-[56.25%] lg:h-64 overflow-hidden bg-zinc-400 dark:bg-zinc-700 rounded shadow-lg mb-6">
+	<div class="relative h-0 pb-[56.25%] lg:h-64 overflow-hidden bg-steel-400 dark:bg-steel-700 rounded shadow-lg mb-6">
 		{
 			image && (
 				<Picture
 					src={image}
-					class="object-cover w-full lg:h-64 rounded shadow-lg bg-zinc-400 dark:bg-zinc-700"
+					class="object-cover w-full lg:h-64 rounded shadow-lg bg-steel-400 dark:bg-steel-700"
 					widths={[400, 900]}
 					sizes="(max-width: 900px) 400px, 900px"
 					alt={post.title}
