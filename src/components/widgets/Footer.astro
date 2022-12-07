@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon';
-import { getHomePermalink, getRelativeLink } from '~/utils/permalinks';
+import { getHomePermalink, getPermalink, getRelativeLink } from '~/utils/permalinks';
 
 const links = [
 	{
@@ -50,11 +50,11 @@ const links = [
 ];
 
 const social = [
-	{ label: 'Twitter', icon: 'tabler:brand-twitter', href: '#' },
-	{ label: 'Instagram', icon: 'tabler:brand-instagram', href: '#' },
-	{ label: 'Facebook', icon: 'tabler:brand-facebook', href: '#' },
+	{ label: 'Keyoxide', icon: 'ic:round-verified', href: 'https://keyoxide.org/contact@forgejo.org' },
+	{ label: 'Matrix space', icon: 'simple-icons:matrix', href: 'https://matrix.to/#/#forgejo:matrix.org' },
+	{ label: 'Fediverse', icon: 'simple-icons:mastodon', href: 'https://floss.social/@forgejo' },
 	{ label: 'RSS', icon: 'tabler:rss', href: getRelativeLink('/rss.xml') },
-	{ label: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/onwidget/astrowind' },
+	{ label: 'Codeberg', icon: 'tabler:git-merge', href: 'https://codeberg.org/forgejo/forgejo' },
 ];
 ---
 
@@ -63,16 +63,16 @@ const social = [
 		<div class="grid grid-cols-12 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12">
 			<div class="col-span-12 lg:col-span-4">
 				<div class="mb-2">
-					<a class="inline-block font-bold text-xl" href={getHomePermalink()}>AstroWind</a>
+					<a class="inline-block font-bold text-xl" href={getHomePermalink()}>Forgejo</a>
 				</div>
 				<div class="text-sm text-zinc-600">
 					<a
 						class="text-zinc-600 hover:text-zinc-700 dark:text-zinc-400 hover:underline transition duration-150 ease-in-out"
-						href="#">Terms</a
+						href={getPermalink('imprint', 'page')}>Imprint</a
 					> ·
 					<a
 						class="text-zinc-600 hover:text-zinc-700 dark:text-zinc-400 hover:underline transition duration-150 ease-in-out"
-						href="#">Privacy Policy</a
+						href={getPermalink('privacy-policy', 'page')}>Privacy Policy</a
 					>
 				</div>
 			</div>
@@ -107,6 +107,7 @@ const social = [
 								class="text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
 								aria-label={label}
 								href={href}
+								rel="me"
 							>
 								<Icon name={icon} class="w-5 h-5" />
 							</a>
@@ -115,13 +116,13 @@ const social = [
 				}
 			</ul>
 
-			<div class="text-sm text-zinc-700 mr-4 dark:text-zinc-400">
-				<span
-					class="w-5 h-5 md:w-6 md:h-6 md:-mt-0.5 bg-cover mr-1.5 float-left rounded-sm bg-[url(https://onwidget.com/favicon/favicon-32x32.png)]"
-				>
-				</span>
-				Made by <a class="text-blue-600 hover:underline dark:text-zinc-200" href="https://onwidget.com/"> onWidget</a> ·
-				All rights reserved.
+			<div class="text-xs text-zinc-700 mr-4 dark:text-zinc-400">
+				Copyright © {new Date().getFullYear()} Forgejo authors. Content available under
+				<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>,
+				unless stated otherwise.<br />
+				<a href="https://www.peppercarrot.com/en/viewer/comissions-src__2022-11-27_Forgejo_by-David-Revoy.html">
+					Mascot by David Revoy.
+				</a>
 			</div>
 		</div>
 	</div>
