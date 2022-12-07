@@ -8,6 +8,7 @@ module.exports = {
 			colors: {
 				primary: colors.orange,
 				secondary: colors.yellow,
+				steel: '#171e26',
 			},
 			fontFamily: {
 				sans: ["'InterVariable'", ...defaultTheme.fontFamily.sans],
