@@ -6,7 +6,7 @@ pipeline:
       - colon=':'
       - sed -i.orig -e "s|origin$$colon '.*|origin$$colon 'https$$colon//forgejo.codeberg.page',|" -e "s|basePathname$$colon '/'|basePathname$$colon '/@$CI_COMMIT_BRANCH//'|" src/config.mjs
       - cat src/config.mjs
-      - npm install
+      - npm install || cat /root/.npm/_logs/*.log
       - npm run build
       - git clone https://release-team:$WEBSITETOKEN@codeberg.org/forgejo/pages /tmp/pages
       - git -C /tmp/pages switch -C $CI_COMMIT_BRANCH
