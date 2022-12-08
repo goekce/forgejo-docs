@@ -7,9 +7,6 @@ export const SITE = {
 
 	title: 'Forgejo – Beyond coding. We forge.',
 	description: 'Forgejo is a self-hosted lightweight software forge. Easy to install and low maintenance, it just does the job.',
-
-	googleAnalyticsId: false, // or "G-XXXXXXXXXX",
-	googleSiteVerificationId: false, // 'orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M',
 };
 
 export const BLOG = {
