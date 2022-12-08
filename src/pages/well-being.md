@@ -1,4 +1,5 @@
 ---
+layout: '~/layouts/PageLayout.astro'
 publishDate: 'Aug 08 2022'
 title: 'Code of Conduct and Well Being team'
 ---
