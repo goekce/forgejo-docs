@@ -1,4 +1,12 @@
 pipeline:
+  deps:
+    image: node:19
+    commands:
+      - corepack enable
+      - pnpm install --frozen-lockfile
+    when:
+      event: [push, tag, deployment]
+
   preview:
     image: node:19
     pull: true
@@ -6,8 +14,8 @@ pipeline:
       - colon=':'
       - sed -i.orig -e "s|origin$$colon '.*|origin$$colon 'https$$colon//forgejo.codeberg.page',|" -e "s|basePathname$$colon '/'|basePathname$$colon '/@$CI_COMMIT_BRANCH//'|" src/config.mjs
       - cat src/config.mjs
-      - npm install || cat /root/.npm/_logs/*.log
-      - npm run build
+      - corepack enable
+      - pnpm run build
       - git clone https://release-team:$WEBSITETOKEN@codeberg.org/forgejo/pages /tmp/pages
       - git -C /tmp/pages switch -C $CI_COMMIT_BRANCH
       - mv /tmp/pages/.git dist
@@ -24,7 +32,8 @@ pipeline:
     image: node:19
     commands:
       - mv src/config.mjs.orig src/config.mjs
-      - npm install && npm run build
+      - corepack enable
+      - pnpm run build
       - apt-get update && apt-get install -y --quiet sshpass rsync
       - rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/
     secrets: [ sshpass ]
