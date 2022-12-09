@@ -1,50 +1,32 @@
 ---
 import { Icon } from 'astro-icon';
-import { getHomePermalink, getPermalink, getRelativeLink } from '~/utils/permalinks';
+import { getBlogPermalink, getHomePermalink, getPermalink, getRelativeLink } from '~/utils/permalinks';
 
 const links = [
 	{
-		title: 'Product',
+		title: 'Forgejo',
 		items: [
-			{ title: 'Features', href: '#' },
-			{ title: 'Security', href: '#' },
-			{ title: 'Team', href: '#' },
-			{ title: 'Enterprise', href: '#' },
-			{ title: 'Customer stories', href: '#' },
-			{ title: 'Pricing', href: '#' },
-			{ title: 'Resources', href: '#' },
+			{ title: 'About', href: getPermalink('about', 'page') },
+			{ title: 'FAQ', href: getPermalink('faq', 'page') },
+			{ title: 'News', href: getBlogPermalink() },
+			{ title: 'RSS feed', href: getRelativeLink('/rss.xml') },
 		],
 	},
 	{
-		title: 'Platform',
+		title: 'Legal',
 		items: [
-			{ title: 'Developer API', href: '#' },
-			{ title: 'Partners', href: '#' },
-			{ title: 'Atom', href: '#' },
-			{ title: 'Electron', href: '#' },
-			{ title: 'AstroWind Desktop', href: '#' },
+			{ title: 'Imprint', href: getPermalink('imprint', 'page') },
+			{ title: 'Privacy Policy', href: getPermalink('privacy-policy', 'page') },
+			{ title: 'Code of Conduct', href: getPermalink('code-of-conduct', 'page') },
 		],
 	},
 	{
-		title: 'Support',
+		title: 'Community',
 		items: [
-			{ title: 'Docs', href: '#' },
-			{ title: 'Community Forum', href: '#' },
-			{ title: 'Professional Services', href: '#' },
-			{ title: 'Skills', href: '#' },
-			{ title: 'Status', href: '#' },
-		],
-	},
-	{
-		title: 'Company',
-		items: [
-			{ title: 'About', href: '#' },
-			{ title: 'Blog', href: '#' },
-			{ title: 'Careers', href: '#' },
-			{ title: 'Press', href: '#' },
-			{ title: 'Inclusion', href: '#' },
-			{ title: 'Social Impact', href: '#' },
-			{ title: 'Shop', href: '#' },
+			{ title: 'Forge', href: 'https://codeberg.org/forgejo/forgejo' },
+			{ title: 'Fediverse', href: 'https://floss.social/@forgejo' },
+			{ title: 'Matrix space', href: 'https://matrix.to/#/#forgejo:matrix.org' },
+			{ title: 'Identity proofs', href: 'https://keyoxide.org/contact@forgejo.org' },
 		],
 	},
 ];
@@ -61,7 +43,7 @@ const social = [
 <footer class="border-t border-gray-200 dark:border-slate-800">
 	<div class="max-w-6xl mx-auto px-4 sm:px-6">
 		<div class="grid grid-cols-12 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12">
-			<div class="col-span-12 lg:col-span-4">
+			<div class="col-span-12 lg:col-span-6">
 				<div class="mb-2">
 					<a class="inline-block font-bold text-xl" href={getHomePermalink()}>Forgejo</a>
 				</div>
