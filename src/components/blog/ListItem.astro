@@ -11,8 +11,8 @@ const { post } = Astro.props;
 const image = await findImage(post.image);
 ---
 
-<article class={`max-w-md mx-auto md:max-w-none grid gap-6 md:gap-8 ${image ? 'md:grid-cols-2' : ''}`}>
-	{
+<article class="max-w-md mx-auto md:max-w-none grid blog-list-item">
+	<!-- {
 		image && (
 			<a class="relative block group" href={getPermalink(post.slug, 'post')}>
 				<div class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-80 lg:pb-[56.25%] overflow-hidden bg-steel-400 dark:bg-steel-700 rounded shadow-lg">
@@ -29,31 +29,32 @@ const image = await findImage(post.image);
 				</div>
 			</a>
 		)
-	}
-	<div>
-		<header>
-			<h2 class="text-xl sm:text-2xl font-bold leading-snug mb-2 font-heading">
+	} -->
+		<header class="[grid-area:title]">
+			<h2 class="text-xl font-bold leading-8 mb-2 font-heading">
 				<a
-					class="hover:text-primary-600 underline underline-offset-4 decoration-1 decoration-dotted transition ease-in duration-200"
+					class="hover:text-primary-600 transition ease-in duration-200"
 					href={getPermalink(post.slug, 'post')}
 				>
 					{post.title}
 				</a>
 			</h2>
 		</header>
-		<p class="text-md sm:text-lg flex-grow">
+		<div class="[grid-area:line]">
+			<div class="w-2.5 h-2.5 mt-3 mx-auto rounded-full border-steel-300 dark:border-steel-500 border-2"></div>
+			<div class="w-px h-full mx-auto bg-steel-300 dark:bg-steel-700"></div>
+		</div>
+		<p class="[grid-area:content] pb-8 text-sm">
 			{post.excerpt || post.description}
 		</p>
-		<footer class="mt-4">
-			<div>
+		<footer class="[grid-area:meta] text-sm text-right">
+			<div class="leading-8">
 				<span class="text-zinc-500 dark:text-zinc-400">
-					<time datetime={post.publishDate}>{getFormattedDate(post.publishDate)}</time> ~
-					{Math.ceil(post.readingTime)} min read
+					<time datetime={post.publishDate}>{getFormattedDate(post.publishDate)}</time>
 				</span>
 			</div>
-			<div class="mt-4">
+			<div class="">
 				<PostTags tags={post.tags} />
 			</div>
 		</footer>
-	</div>
 </article>

@@ -35,3 +35,12 @@
 [data-aw-toggle-menu].expanded g > path:last-child {
 	@apply rotate-45 translate-y-[-8px] translate-x-[14px];
 }
+
+.blog-list-item {
+	grid-template-columns: repeat(9, 1fr);
+	/* grid-auto-rows: minmax(100px, auto); */
+	grid-template-areas:
+		"meta meta line title   title   title   title   title   title"
+		"meta meta line content content content content content content";
+	@apply gap-0;
+}

@@ -1,7 +1,8 @@
 ---
 title: Beyond coding. We forge.
 publishDate: 2022-12-15
-tags: ['blog']
+tags: ['news']
+excerpt: After many days of hard work and preparation, we are proud to announce that the Forgejo project is now live.
 ---
 
 After many days of hard work and preparation by a team of former Gitea maintainers and enthusiasts from the FOSS community, we are proud to announce that the Forgejo project is now live.
