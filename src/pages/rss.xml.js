@@ -5,25 +5,20 @@ import { fetchPosts } from '~/utils/posts';
 import { getPermalink } from '~/utils/permalinks';
 
 export const get = async () => {
-	if (BLOG.disabled) {
-		return new Response(null, {
-			status: 404,
-			statusText: 'Not found',
-		});
-	}
-
 	const posts = await fetchPosts();
 
 	return rss({
-		title: `${SITE.name}’s Blog`,
+		title: `Forgejo News`,
 		description: SITE.description,
 		site: import.meta.env.SITE,
 
 		items: posts.map((post) => ({
 			link: getPermalink(post.slug, 'post'),
 			title: post.title,
-			description: post.description,
-			publishDate: post.publishDate,
+			description: post.description || post.excerpt,
+			pubDate: post.publishDate,
 		})),
+
+		stylesheet: import.meta.env.BASE_URL + 'pretty-feed-v3.xsl',
 	});
 };
