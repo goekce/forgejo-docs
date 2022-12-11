@@ -1,0 +1,35 @@
+---
+import { SITE, BLOG } from '~/config.mjs';
+
+import Layout from '~/layouts/BlogLayout.astro';
+import BlogList from '~/components/blog/List.astro';
+import Pagination from '~/components/atoms/Pagination.astro';
+import Item from '~/components/blog/ReleaseItem.astro';
+
+import { fetchReleases } from '~/utils/releases';
+import { getCanonical, getPermalink, BLOG_BASE } from '~/utils/permalinks';
+
+const meta = {
+	title: `Releases — ${SITE.name}`,
+	description: SITE.description,
+	canonical: getCanonical(getPermalink(BLOG?.blog?.pathname)),
+	ogType: 'blog',
+};
+
+const releases = await fetchReleases();
+---
+
+<Layout {meta}>
+	<Fragment slot="title">
+		Forgejo Releases
+	</Fragment>
+	<ul>
+		{
+			releases.map((release) => (
+				<li class="mb-2.5">
+					<Item release={release} />
+				</li>
+			))
+		}
+	</ul>
+</Layout>
