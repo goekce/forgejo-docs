@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon';
 import { marked } from 'marked';
 
 import { Picture } from '@astrojs/image/components';
@@ -38,14 +39,22 @@ const image = await findImage(release.image);
 			<summary class="font-bold">Release Notes</summary>
 			<div class="prose dark:prose-invert prose-sm mt-3 mx-4" set:html={marked.parse(release.body)} />
 		</details>} -->
-		{release.body &&
-			<div class="prose dark:prose-invert prose-sm mt-2 mb-4 leading-tight" set:html={marked.parse(release.body)} />
-		}
+		{release.body && (
+			<div class="prose prose-steel dark:prose-invert prose-sm mt-2 mb-4 leading-tight" set:html={marked.parse(release.body)} />
+		)}
+		<Icon name="tabler:download" class="w-4 h-4 mr-1 -mt-1 inline-block" />
 		<a
-			class="text-primary-600 hover:text-primary-400 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"
+			class="text-primary-700 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"
 			href={release.html_url}
 		>
 			Download on Codeberg →
+		</a><br />
+		<Icon name="octicon:container-24" class="w-4 h-4 mr-1 -mt-1 inline-block" />
+		<a
+			class="text-primary-700 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"
+			href={`https://codeberg.org/forgejo/-/packages/container/forgejo/${release.tag_name.replace(/^v/, '')}`}
+		>
+			Get container image →
 		</a>
 	</div>
 	<div class="[grid-area:line]">
