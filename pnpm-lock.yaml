@@ -16,6 +16,7 @@ specifiers:
   eslint: ^8.28.0
   eslint-plugin-astro: ^0.21.0
   eslint-plugin-jsx-a11y: ^6.6.1
+  marked: ^4.2.4
   mdast-util-to-string: ^3.1.0
   prettier: ^2.8.0
   prettier-plugin-astro: ^0.7.0
@@ -41,6 +42,7 @@ devDependencies:
   eslint: 8.29.0
   eslint-plugin-astro: 0.21.0_eslint@8.29.0
   eslint-plugin-jsx-a11y: 6.6.1_eslint@8.29.0
+  marked: 4.2.4
   mdast-util-to-string: 3.1.0
   prettier: 2.8.0
   prettier-plugin-astro: 0.7.0
@@ -3399,6 +3401,12 @@ packages:
 
   /markdown-table/3.0.3:
     resolution: {integrity: sha512-Z1NL3Tb1M9wH4XESsCDEksWoKTdlUafKc4pt0GRwjUyXaCFZ+dc3g2erqB6zm3szA2IUSi7VnPI+o/9jnxh9hw==}
+    dev: true
+
+  /marked/4.2.4:
+    resolution: {integrity: sha512-Wcc9ikX7Q5E4BYDPvh1C6QNSxrjC9tBgz+A/vAhp59KXUgachw++uMvMKiSW8oA85nopmPZcEvBoex/YLMsiyA==}
+    engines: {node: '>= 12'}
+    hasBin: true
     dev: true
 
   /matcher/3.0.0:
