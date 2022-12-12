@@ -7,3 +7,8 @@ export const fetchReleases = async () => {
 	}
 	return _releases;
 };
+
+export const getLatestRelease = async () => {
+	const releases = await fetchReleases();
+	return releases[0];
+}
