@@ -2,7 +2,7 @@
 import { marked } from 'marked';
 
 import { Picture } from '@astrojs/image/components';
-import PostTags from '~/components/atoms/Tags.astro';
+import ReleaseStatus from '~/components/atoms/ReleaseStatus.astro';
 
 import { getPermalink } from '~/utils/permalinks';
 import { findImage } from '~/utils/images';
@@ -11,20 +11,13 @@ import { getFormattedDate } from '~/utils/utils';
 const { release } = Astro.props;
 
 const image = await findImage(release.image);
-
-const tags = [];
-if (release.prerelease) {
-	tags.push('pre-release');
-} else {
-	tags.push('stable');
-}
 ---
 
 <article class="max-w-xl mx-auto md:max-w-none grid blog-list-item md:blog-list-item-wide">
 	<header class="[grid-area:title]">
 		<h2 class="text-xl font-bold leading-8 md:mb-1 font-heading underline underline-offset-4 decoration-steel-100 dark:decoration-steel-600 decoration-1">
 			<a
-				class="text-primary-600 hover:text-primary-400 dark:text-primary-400 dark:hover:text-primary-600 hover:decoration-current transition ease-in duration-200"
+				class="hover:text-primary-400 dark:text-steel-200 dark:hover:text-primary-600 hover:decoration-current transition ease-in duration-200"
 				href={release.html_url}
 			>
 				{release.name}
@@ -38,7 +31,7 @@ if (release.prerelease) {
 		>
 			{getFormattedDate(release.published_at)}
 		</time>
-		<PostTags tags={tags} class="inline md:block text-sm ml-2" />
+		<ReleaseStatus release={release} class="inline md:block text-sm ml-2" />
 	</footer>
 	<div class="[grid-area:content] pb-10">
 		<!-- {release.body && <details class="mb-1 open:bg-white dark:open:bg-steel-900 open:ring-1 open:ring-black/5 dark:open:ring-white/10 p-3 -mx-3 open:mb-3 open:shadow-lg rounded-lg">
