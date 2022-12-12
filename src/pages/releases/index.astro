@@ -2,18 +2,18 @@
 import { SITE, BLOG } from '~/config.mjs';
 
 import Layout from '~/layouts/BlogLayout.astro';
-import BlogList from '~/components/blog/List.astro';
 import Pagination from '~/components/atoms/Pagination.astro';
 import Item from '~/components/blog/ReleaseItem.astro';
 
 import { fetchReleases } from '~/utils/releases';
-import { getCanonical, getPermalink, BLOG_BASE } from '~/utils/permalinks';
+import { getCanonical, getPermalink } from '~/utils/permalinks';
 
 const meta = {
 	title: `Releases — ${SITE.name}`,
 	description: SITE.description,
-	canonical: getCanonical(getPermalink(BLOG?.blog?.pathname)),
+	canonical: getCanonical(getPermalink('releases')),
 	ogType: 'blog',
+	additionalLinkTags: [{rel:'alternate', type:'application/rss+xml', href:'./rss.xml'}]
 };
 
 const releases = await fetchReleases();

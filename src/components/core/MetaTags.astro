@@ -26,6 +26,8 @@ const {
 
 	ogTitle = title,
 	ogType = 'website',
+
+	additionalLinkTags = [],
 } = Astro.props;
 
 const image =
@@ -65,6 +67,7 @@ const image =
 		// site: '@site',
 		cardType: image ? 'summary_large_image' : undefined,
 	}}
+	additionalLinkTags={additionalLinkTags}
 />
 
 <Fonts />

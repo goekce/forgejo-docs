@@ -6,7 +6,7 @@ import BlogList from '~/components/blog/List.astro';
 import Pagination from '~/components/atoms/Pagination.astro';
 
 import { fetchPosts } from '~/utils/posts';
-import { getCanonical, getPermalink, BLOG_BASE } from '~/utils/permalinks';
+import { getCanonical, getPermalink, BLOG_BASE, getRelativeLink } from '~/utils/permalinks';
 
 export async function getStaticPaths({ paginate }) {
 	if (BLOG?.disabled || BLOG?.blog?.disabled) return [];
@@ -28,6 +28,7 @@ const meta = {
 	canonical: getCanonical(getPermalink(BLOG?.blog?.pathname)),
 	ogType: 'blog',
 	noindex: currentPage > 1,
+	additionalLinkTags: [{rel:'alternate', type:'application/rss+xml', href:getRelativeLink('rss.xml')}]
 };
 ---
 
