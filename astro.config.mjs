@@ -8,7 +8,6 @@ import sitemap from '@astrojs/sitemap';
 import image from '@astrojs/image';
 import mdx from '@astrojs/mdx';
 
-import { remarkReadingTime } from './src/utils/frontmatter.mjs';
 import { SITE } from './src/config.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,7 +33,6 @@ export default defineConfig({
 	],
 
 	markdown: {
-		remarkPlugins: [remarkReadingTime],
 		extendDefaultPlugins: true,
 	},
 

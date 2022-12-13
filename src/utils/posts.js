@@ -22,7 +22,6 @@ const getNormalizedPost = async (post) => {
 		authors: frontmatter.authors,
 		category: frontmatter.category,
 		tags: frontmatter.tags,
-		readingTime: frontmatter.readingTime,
 	};
 };
 
