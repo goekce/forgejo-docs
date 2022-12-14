@@ -38,7 +38,7 @@ const items = [
 		{
 			title: 'Beyond coding, we forge ahead',
 			description:
-				'An exciting adventure awaits. We will innovate the Software Forge and enable collaborative software development facilitated by decentralized platforms.',
+				'An exciting future awaits. We will innovate the Software Forge and enable <strong>collaborative</strong> software development facilitated by <strong>decentralized</strong> platforms.',
 			icon: 'ic:round-bolt',
 		},
 	],
@@ -48,13 +48,21 @@ const items = [
 <section class="scroll-mt-16 dark:bg-steel-700" id="features">
 	<div class="px-4 py-16 mx-auto max-w-6xl lg:px-8 lg:py-20">
 		<div class="mb-10 md:mx-auto sm:text-center md:mb-12 max-w-3xl">
-			<p class="text-base mb-4 text-primary-600 dark:text-steel-200 font-semibold tracking-wide uppercase">
+			<!-- <p class="text-base mb-4 text-primary-600 dark:text-steel-200 font-semibold tracking-wide uppercase">
 				Highlights
-			</p>
-			<h2 class="text-4xl md:text-5xl leading-tighter tracking-tighter mb-6 font-heading text-steel-600 dark:text-primary-300 ">
-				Forge your software with Forgejo
+			</p> -->
+			<h2 class="
+				text-4xl md:text-5xl leading-tighter tracking-tighter font-heading
+				pb-6
+				bg-gradient-to-r from-amber-500 to-red-600 bg-clip-text text-transparent
+				font-bold
+			">
+				Forge great software with Forgejo
 			</h2>
-			<p class="max-w-3xl mx-auto sm:text-center text-xl text-steel-600 dark:text-steel-100">
+			<p class="
+				max-w-3xl mx-auto sm:text-center text-xl text-steel-600 dark:text-steel-100
+				py-3 my-3 border-y border-steel-100 dark:border-steel-600
+			">
 				Take back control of your software development process, self-host your projects and get everyone involved in delivering quality software on the same page.
 			</p>
 		</div>
@@ -68,8 +76,11 @@ const items = [
 										{icon && <Icon name={icon} class="w-10 h-10 text-primary-600 dark:text-primary-500" />}
 								</div>
 								<div>
-									<h3 class="leading-10 text-xl font-bold text-steel-600 dark:text-primary-300">{title}</h3>
-									<p class="text-steel-600 dark:text-steel-100" set:html={description}></p>
+									<h3 class="
+										leading-10 text-xl font-bold text-steel-600 dark:text-white
+										underline decoration-1 decoration-steel-100 dark:decoration-steel-600 underline-offset-[0.5rem]
+									">{title}</h3>
+									<p class="text-steel-600 dark:text-steel-200" set:html={description}></p>
 								</div>
 							</div>
 						))}
