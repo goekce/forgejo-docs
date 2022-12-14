@@ -5,7 +5,7 @@ title: 'Forgejo FAQ'
 ---
 
 ## Where does the name come from?
-Forgejo (pronounced /forˈd͡ʒe.jo/) is inspired by <i lang="eo">forĝejo</i>, the Esperanto word for forge.
+Forgejo (<a href="/static/forgejo.mp4">pronounced /forˈd͡ʒe.jo/</a>) is inspired by <i lang="eo">forĝejo</i>, the Esperanto word for forge.
 
 ## Why fork Gitea?
 In October 2022 the domains and trademark of Gitea were transferred to a for-profit company without knowledge or approval of the community. Despite [writing an open letter](https://gitea-open-letter.coding.social/), the takeover was later confirmed. The goal of Forgejo is to continue developing the code with a healthy democratic governance.
