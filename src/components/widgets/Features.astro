@@ -4,30 +4,42 @@ import { Icon } from 'astro-icon';
 const items = [
 	[
 		{
-			title: 'Easy to install',
+			title: 'Intuitive software project management',
 			description:
-				'Simply run the binary for your platform or ship it with Docker.',
-			icon: 'tabler:brand-tailwind',
+				'<strong>Ease of use</strong> is important to get things done efficiently. Forgejo’s user experience is designed for <strong>collaboration</strong> and <strong>productivity</strong>.',
+				icon: 'ic:round-checklist',
 		},
 		{
-			title: 'Cross-platform',
+			title: 'Self-hosted alternative To GitHub',
 			description:
-				'Forgejo runs anywhere Go can compile for: Windows, macOS, Linux, ARM, etc. Choose the one you love!',
-			icon: 'tabler:components',
+				'<strong>Liberate your software</strong> from proprietary shackles. Forgejo offers a familiar environment to GitHub users, allowing smooth transition to a <strong>platform you own</strong>.',
+			icon: 'octicon:git-branch',
 		},
 		{
-			title: 'Lightweight',
+			title: 'Easy to install and maintain',
 			description:
-				'Forgejo has low minimal requirements and can run on an inexpensive Raspberry Pi. Save your machine energy!',
-			icon: 'tabler:list-check',
+				'Hosting your own software forge does not require expert skills. With Forgejo you can control your server with <strong>minimal effort</strong>.',
+			icon: 'ic:round-rocket-launch',
 		},
 	],
 	[
 		{
-			title: 'Free Software',
+			title: 'Lightweight and performant',
 			description:
-				'Go get codeberg.org/forgejo! Join us by contributing to make this project even better. Don\'t be shy to be a contributor!',
-			icon: 'tabler:rocket',
+				'With a <strong>rich feature set</strong>, Forgejo still has a <strong>low server profile</strong> and remains <strong>responsive under high loads</strong>. Forgejo performs well at scale.',
+			icon: 'mdi:feather',
+		},
+		{
+			title: 'Guaranteed 100% Free Software',
+			description:
+				'Forgejo will always be <strong>Free and Open Source Software</strong>. Furthermore we exclusively use Free Software for our own project development.',
+			icon: 'raphael:opensource',
+		},
+		{
+			title: 'Beyond coding, we forge ahead',
+			description:
+				'An exciting adventure awaits. We will innovate the Software Forge and enable collaborative software development facilitated by decentralized platforms.',
+			icon: 'ic:round-bolt',
 		},
 	],
 ];
@@ -36,29 +48,28 @@ const items = [
 <section class="scroll-mt-16 dark:bg-steel-700" id="features">
 	<div class="px-4 py-16 mx-auto max-w-6xl lg:px-8 lg:py-20">
 		<div class="mb-10 md:mx-auto sm:text-center md:mb-12 max-w-3xl">
-			<p class="text-base text-primary-600 dark:text-primary-200 font-semibold tracking-wide uppercase">Features</p>
-			<h2 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter mb-4 font-heading">
-				What you get with <span class="whitespace-nowrap">AstroWind</span>
+			<p class="text-base mb-4 text-primary-600 dark:text-steel-200 font-semibold tracking-wide uppercase">
+				Highlights
+			</p>
+			<h2 class="text-4xl md:text-5xl leading-tighter tracking-tighter mb-6 font-heading text-steel-600 dark:text-primary-300 ">
+				Forge your software with Forgejo
 			</h2>
-			<p class="max-w-3xl mx-auto sm:text-center text-xl text-zinc-600 dark:text-zinc-400">
-				Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque rem aperiam, eaque ipsa
-				quae.
+			<p class="max-w-3xl mx-auto sm:text-center text-xl text-steel-600 dark:text-steel-100">
+				Take back control of your software development process, self-host your projects and get everyone involved in delivering quality software on the same page.
 			</p>
 		</div>
-		<div class="grid mx-auto space-y-6 md:grid-cols-2 md:space-y-0">
+		<div class="grid mx-auto space-y-6 md:grid-cols-2 md:space-y-0 justify-center">
 			{
 				items.map((subitems) => (
 					<div class="space-y-8 sm:px-8">
 						{subitems.map(({ title, description, icon }) => (
 							<div class="flex flex-row max-w-md">
-								<div class="mb-4 mr-4">
-									<div class="flex items-center justify-center w-12 h-12 rounded-full bg-primary-500 dark:bg-primary-700">
-										{icon && <Icon name={icon} class="w-6 h-6 text-white icon-light" />}
-									</div>
+								<div class="mb-4 mr-5">
+										{icon && <Icon name={icon} class="w-10 h-10 text-primary-600 dark:text-primary-500" />}
 								</div>
 								<div>
-									<h3 class="mb-3 text-xl font-bold">{title}</h3>
-									<p class="text-zinc-600 dark:text-zinc-400">{description}</p>
+									<h3 class="leading-10 text-xl font-bold text-steel-600 dark:text-primary-300">{title}</h3>
+									<p class="text-steel-600 dark:text-steel-100" set:html={description}></p>
 								</div>
 							</div>
 						))}
