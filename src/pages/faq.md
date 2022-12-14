@@ -41,7 +41,7 @@ Forgejo is a collective of individuals who [define their own governance](https:/
 Yes. The [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) applies to all spaces that are under the responsibility of the Forgejo project. The [Well Being and Moderation](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/COC.md) teams are available to avoid tension and resolve conflicts.
 
 ## Is Forgejo licensed under AGPL?
-No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is the same as the the license of Gitea. It was suggested to change the license to AGPL in order to prevent a takeover from a for-profit company. It was however decided that the best way to prevent such a takeover was to have the Forgejo domains and trademarks gin the custody of the Codeberg e.V. non-profit.
+No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is the same as the the license of Gitea. It was suggested to change the license to AGPL in order to prevent a takeover from a for-profit company. It was however decided that the best way to prevent such a takeover was to have the Forgejo domains and trademarks in the custody of the Codeberg e.V. non-profit.
 
 ## How are security vulnerabilities handled?
 Security issues are managed by [a team](https://forgejo.codeberg.page/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
