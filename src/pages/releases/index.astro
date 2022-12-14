@@ -1,4 +1,6 @@
 ---
+import { Icon } from 'astro-icon';
+
 import { SITE, BLOG } from '~/config.mjs';
 
 import Layout from '~/layouts/BlogLayout.astro';
@@ -6,7 +8,7 @@ import Pagination from '~/components/atoms/Pagination.astro';
 import Item from '~/components/blog/ReleaseItem.astro';
 
 import { fetchReleases } from '~/utils/releases';
-import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { getCanonical, getPermalink, getRelativeLink } from '~/utils/permalinks';
 
 const meta = {
 	title: `Releases — ${SITE.name}`,
@@ -22,6 +24,13 @@ const releases = await fetchReleases();
 <Layout {meta}>
 	<Fragment slot="title">
 		Forgejo Releases
+		<a
+			class="text-zinc-500 dark:text-zinc-400 hover:bg-primary-100 dark:hover:bg-steel-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+			aria-label="RSS Feed"
+			href={getRelativeLink('releases/rss.xml')}
+		>
+			<Icon name="tabler:rss" class="w-8 h-8" />
+		</a>
 	</Fragment>
 	<ul>
 		{
