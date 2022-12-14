@@ -20,7 +20,7 @@ No. Forgejo is a soft fork of Gitea, in a way that is similar to [LineageOS](htt
 Yes, because for now Forgejo is a "soft fork". This means that all commits made on [Gitea](https://github.com/go-gitea/gitea/) are also present in Forgejo. Some additional modifications are made, to improve scaling, federation and privacy.
 
 ## Using Free Software to develop Free Software
-Forgejo development happens on [Codeberg](https://codeberg.org), which is running Gitea (waiting for the first stable release of Forgejo) and [Woodpecker](https://woodpecker-ci.org/) (for continuous integration). By "dogfooding" our code, we aim at being close to our user and serve them better.
+Forgejo development happens on [Codeberg](https://codeberg.org), which is running Gitea (waiting for the first stable release of Forgejo) and [Woodpecker](https://woodpecker-ci.org/) (for continuous integration). By "dogfooding" our code, we aim at being close to our users and serve them better.
 
 ## Who owns the Forgejo domains and trademarks?
 The Forgejo domains are in the custody of [Codeberg e.V.](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F) a non-profit based in Germany and dedicated to [hosting Free Software projects](https://codeberg.org/) since 2019. It is ultimately in control of Forgejo and [its bylaws](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md) guarantee it will keep further the interest of the general public. No trademark was registered at this point in time.
@@ -35,13 +35,13 @@ There is just one item on the roadmap: forge federation. [User research](https:/
 [Codeberg.org](https://codeberg.org) will use Forgejo starting with version 1.18.0 to host over 50,000 projects and 40,000 users. Various organizations and individuals will also upgrade from Gitea [to Forgejo](/download/) simply by changing the URL from which they download releases.
 
 ## What is the governance of Forgejo?
-Forgejo is a collective of individuals who collectively and incrementally [define their own governance](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/GOVERNANCE.md). The first meeting happened [on October 24th, 2022](https://codeberg.org/forgejo/meta/issues/19#issuecomment-694460) and everyone is welcome to participate. Codeberg e.V. does not run the day to day operations of Forgejo nor does it require the members of the project to follow its governance. It is solely responsible for ensuring the domains and trademarks are ultimately used to further the interest of the general public in accordance to its bylaws.
+Forgejo is a collective of individuals who [define their own governance](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/GOVERNANCE.md). The first meeting happened [on October 24th, 2022](https://codeberg.org/forgejo/meta/issues/19#issuecomment-694460) and everyone is [welcome to participate](https://codeberg.org/forgejo/meta/issues/19). Codeberg e.V. does not run the day to day operations of Forgejo nor does it require the members of the project to follow its governance. It is solely responsible for ensuring the domains and trademarks are ultimately used to further the interest of the general public in accordance to its bylaws.
 
 ## Does Forgejo have a Code of Conduct?
 Yes. The [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) applies to all spaces that are under the responsibility of the Forgejo project. The [Well Being and Moderation](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/COC.md) teams are available to avoid tension and resolve conflicts.
 
 ## Is Forgejo licensed under AGPL?
-No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is the same as the the license of Gitea. It was suggested to change the license to AGPL in order to prevent a takeover from a for-profit company. It was however decided that the best way to prevent such a takeover was to ask that the Forgejo domains and trademarks are in the custody of the Codeberg e.V. non-profit.
+No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is the same as the the license of Gitea. It was suggested to change the license to AGPL in order to prevent a takeover from a for-profit company. It was however decided that the best way to prevent such a takeover was to have the Forgejo domains and trademarks gin the custody of the Codeberg e.V. non-profit.
 
 ## How are security vulnerabilities handled?
 Security issues are managed by [a team](https://forgejo.codeberg.page/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
