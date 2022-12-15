@@ -65,6 +65,19 @@ gpg --verify forgejo-{latest_v}.asc forgejo-{latest_v}
 docker pull codeberg.org/forgejo/forgejo:{latest_v}
 </pre>
 
+			<h2>Upgrade from Gitea</h2>
+			<p>
+				Forgejo is a fully-compatible drop-in replacement for Gitea.
+			</p>
+			<p>
+				When migrating from Gitea to the Forgejo release with the same release number (eg from Gitea v1.18 to Forgejo v1.18),
+				all that is necessary is to replace the Gitea binary with the Forgejo binary (or change the container image).
+			</p>
+			<p>
+				When upgrading to Forgejo from an older version of Gitea, please follow
+				<a href="https://docs.gitea.io/en-us/upgrade-from-gitea/">the upgrade instructions in the Gitea documentation</a>.
+			</p>
+
 			<h2>Documentation</h2>
 			<p>
 				The Forgejo documentation is not yet available.<br />
