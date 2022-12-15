@@ -22,14 +22,15 @@ import { getPermalink, getRelativeLink } from '~/utils/permalinks';
 				<div style="grid-area: 1/2/5/3;">
 					<Picture
 						src={import('~/assets/images/mascot-dark.png')}
-						class="h-auto w-auto md:w-[120%] md:max-w-none mx-auto relative -mt-10 -z-10"
-						widths={[400, 768, 1480]}
-						sizes="(max-width: 767px) 400px, (max-width: 1479px) 768px, 1480px"
+						class="h-auto w-auto md:max-w-[125%] md:max-h-[calc(100%+20em)] mx-auto relative -mt-10 -z-10"
+						widths={[407, 814, 1273]}
+						sizes="(max-width: 767px) 407px, (max-width: 1479px) 814px, 1629px"
 						alt=""
-						aspectRatio={1236/1024}
+						aspectRatio={1629/1273}
 						loading="eager"
-						width={1236}
-						height={1024}
+						width={1629}
+						height={1273}
+						formats={["png","webp"]}
 					/>
 				</div>
 				<div class="text-justify md:text-left">
