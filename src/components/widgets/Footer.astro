@@ -7,6 +7,7 @@ const links = [
 		title: 'Forgejo',
 		items: [
 			{ title: 'FAQ', href: getPermalink('faq', 'page') },
+			{ title: 'Releases', href: getPermalink('releases', 'page') },
 			{ title: 'News', href: getBlogPermalink() },
 			{ title: 'RSS feed', href: getRelativeLink('/rss.xml') },
 		],
@@ -44,15 +45,15 @@ const social = [
 		<div class="grid grid-cols-12 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12">
 			<div class="col-span-12 lg:col-span-6">
 				<div class="mb-2">
-					<a class="inline-block font-bold text-xl" href={getHomePermalink()}>Forgejo</a>
+					<a class="inline-block font-bold text-xl text-zinc-100" href={getHomePermalink()}>Forgejo</a>
 				</div>
-				<div class="text-sm text-zinc-600">
+				<div class="text-sm text-zinc-600 dark:text-zinc-400">
 					<a
-						class="text-zinc-600 hover:text-zinc-700 dark:text-zinc-400 hover:underline transition duration-150 ease-in-out"
+						class="text-zinc-600 dark:text-zinc-300 hover:text-primary-600 dark:hover:text-primary-400 hover:underline decoration-steel-200 dark:decoration-steel-500 hover:decoration-current transition duration-150 ease-in-out"
 						href={getPermalink('imprint', 'page')}>Imprint</a
 					> ·
 					<a
-						class="text-zinc-600 hover:text-zinc-700 dark:text-zinc-400 hover:underline transition duration-150 ease-in-out"
+						class="text-zinc-600 dark:text-zinc-300 hover:text-primary-600 dark:hover:text-primary-400 hover:underline decoration-steel-200 dark:decoration-steel-500 hover:decoration-current transition duration-150 ease-in-out"
 						href={getPermalink('privacy-policy', 'page')}>Privacy Policy</a
 					>
 				</div>
@@ -60,13 +61,18 @@ const social = [
 			{
 				links.map(({ title, items }) => (
 					<div class="col-span-6 md:col-span-3 lg:col-span-2">
-						<div class="text-zinc-800 dark:text-zinc-300 font-medium mb-2">{title}</div>
+						<div class="text-zinc-800 dark:text-zinc-100 font-medium mb-2">{title}</div>
 						{items && Array.isArray(items) && items.length > 0 && (
 							<ul class="text-sm">
 								{items.map(({ title, href }) => (
 									<li class="mb-2">
 										<a
-											class="text-zinc-600 hover:text-zinc-700 hover:underline dark:text-zinc-400 transition duration-150 ease-in-out"
+											class="
+												text-zinc-600 hover:text-primary-600 hover:underline
+												dark:text-zinc-300 dark:hover:text-primary-400
+												underline-offset-4 decoration-steel-200 dark:decoration-steel-600 hover:decoration-current
+												transition duration-150 ease-in-out
+											"
 											href={href}
 										>
 											{title}
@@ -101,16 +107,16 @@ const social = [
 				Copyright © {new Date().getFullYear()} Forgejo authors. Content available under
 				<a
 					href="https://creativecommons.org/licenses/by-sa/4.0/"
-					class="hover:text-primary-500 underline decoration-steel-200 dark:decoration-steel-500"
+					class="hover:text-primary-600 dark:hover:text-primary-400 underline decoration-steel-200 dark:decoration-steel-500 hover:decoration-current transition duration-150 ease-in-out"
 				>CC BY-SA 4.0</a>,
 				unless stated otherwise.<br />
 				<a
 					href="https://www.peppercarrot.com/en/viewer/comissions-src__2022-11-27_Forgejo_by-David-Revoy.html"
-					class="hover:text-primary-500 underline decoration-steel-200 decoration-steel-500"
+					class="hover:text-primary-600 dark:hover:text-primary-400 underline decoration-steel-200 dark:decoration-steel-500 hover:decoration-current transition duration-150 ease-in-out"
 				>Forgejo mascot by David Revoy</a>,
 				<a
 					href="https://creativecommons.org/licenses/by/4.0/"
-					class="hover:text-primary-500 underline decoration-steel-200 decoration-steel-500"
+					class="hover:text-primary-600 dark:hover:text-primary-400 underline decoration-steel-200 dark:decoration-steel-500 hover:decoration-current transition duration-150 ease-in-out"
 				>CC BY 4.0</a>.
 			</div>
 		</div>
