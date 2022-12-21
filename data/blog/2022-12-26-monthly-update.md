@@ -9,13 +9,13 @@ The Forgejo monthly reports are meant to provide a high level update of what hap
 
 ### Bootstrap
 
-After [Gitea Ltd confirmed the takeover of the Gitea project](https://gitea-open-letter.coding.social/) on 30 October 2022, a group of people proposed that Codeberg e.V. to become the custodian of a fork of Gitea. It was [accepted 16 November 2022](https://codeberg.org/forgejo/meta/issues/3#issuecomment-688648):
+After [Gitea Ltd confirmed the takeover of the Gitea project](https://gitea-open-letter.coding.social/#gitea-ltd-confirms-its-takeover-of-the-gitea-project) on 30 October 2022, a group of people proposed that [Codeberg e.V.](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F) should become the custodian of a fork of Gitea. The proposal was [accepted 16 November 2022](https://codeberg.org/forgejo/meta/issues/3#issuecomment-688648):
 
 * Codeberg e.V. is in control of the domains and the trademarks (if any)
 * Forgejo contributors are self-governed group of people (a "gremium" in the Codeberg e.V. parlance)
 * The Codeberg e.V. general assembly reviews if Forgejo is aligned with its mission on a yearly basis, based on the monthly reports Forgejo publishes
 
-The essential conditions for a fork to succeed were met and Forgejo could be bootstrapped in a sustainable way:
+The essential conditions for a fork to succeed were met and Forgejo was able to be bootstraped in a sustainable way:
 
 * A well known and trusted organization agreed to support and use Forgejo
 * A group of people with the right skills and stamina committed to provide a long term effort
@@ -25,7 +25,7 @@ It took another month for the bootstrap to complete and Forgejo was [announced 1
 
 ### Development and Distribution
 
-From a technical point of view, Forgejo is a [drop in replacement of Gitea](https://forgejo.org/download/): it can be used without any modification by replacing the Gitea binary (or container image).
+From a technical point of view, Forgejo is a [drop in replacement for Gitea](https://forgejo.org/download/): it can be used without any modification by simply replacing the Gitea binary (or container image).
 
 The first technical work that was done was to replace the Drone release pipeline used by Gitea with a pipeline based on [Woodpecker CI](https://woodpecker-ci.org/). It produced a release candidate [for Forgejo 1.18.0-rc1-1](https://forgejo.org/releases/) and is ready for the 1.18 release that will include:
 
@@ -35,6 +35,14 @@ The first technical work that was done was to replace the Drone release pipeline
 It will include some [Forgejo branding changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#branding) and default settings to [enhance privacy](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#privacy). And more importantly it provides a non technical feature: trust in a sustainable non profit community to further the interest of the general public.
 
 The forge federation features is a focus of Forgejo. Although it is not ready to be released with version 1.18, active development started to [support ActivityPub and F3](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#federation-https-codeberg-org-forgejo-forgejo-issues-labels-79349).
+
+### User Centric Roadmap
+
+Within a few days dozens of [ideas for improving Forgejos](https://codeberg.org/forgejo/forgejo/issues?labels=78139) were submitted. They are the raw material from which a roadmap should emerge. It is not for GitHub or GitLab to unilaterally decide how software should be forged and what tools Free Software contributors need. It must be whatever the community collectively decides.
+
+How can Forgejo go from an unsorted pile of ideas to a sensible roadmap? How can Forgejo have dreams that are big enough to inspire contributors and realistic enough to be implemented instead of lingering forever? The route Forgejo takes to solve that equation is a mix combining the [long term vision of Social Coding](https://coding.social/) and a method called "[User Research](https://jdittrich.github.io/userNeedResearchBook/)". The outcome of which should be a roadmap that is driven by the needs of the users, the interest of the general public, rather than what paying customers are most interested in in the short term or whatever is most profitable to shareholders at a given point in time.
+
+A [repository was created](https://codeberg.org/forgejo/user-research) to bootstrap that effort. It requires a kind of skill that is rare but Forgejo is in a lucky position and [benefits from mentoring](https://codeberg.org/forgejo/meta/issues/20) and [past examples related to forge federation](https://lab.forgefriends.org/fedeproxy/ux/-/wikis/2021-06-user-research-report). Some Forgejo contributors also intend to participate in the [OSD devroom](https://discourse.opensourcedesign.net/t/fosdem-2023/3093) early 2023 during [FOSDEM](https://fosdem.org/2023/).
 
 ### Governance
 
@@ -83,11 +91,11 @@ After Gitea Ltd. published their second blog post and re-affirmed their control 
 
 A number of options were [drafted and discussed](https://codeberg.org/forgejo/meta/issues/3), all in public. Knowing that Gitea community members and even Gitea Ltd. shareholders were browsing those debates probably played a role in leaning towards a soft and friendly fork. And [a proposal was sent to Codeberg members](https://codeberg.org/forgejo/meta/issues/3#issuecomment-688648), kindly asking them to be the custodian of the project. After ten days of debate and consideration, the proposal was accepted and Forgejo started to build on that foundation.
 
-It is easy to get enthusiastic when a new cooperation is born. It is extremely rare to see a combination that stands a good chance to last. The Codeberg members entrusted the Forgejo community with a light and strong commitment: report back to the general assembly to reassure all Codeberg members that it keeps going in the right direction. In return the Forgejo community trusts Codeberg e.V. to be the custodian of the most precious assets a project can have: its domains.
+It is easy to get enthusiastic when a new cooperation is born. It is extremely rare to see a combination that stands a good chance to last. The Codeberg members entrusted the Forgejo community with a light and strong commitment: report back to the general assembly to reassure all Codeberg members that it keeps going in the right direction. In return the Forgejo community trusts Codeberg e.V. to be the custodian one of the most precious assets a project can have: its domains.
 
 #### The Gitea community
 
-Despite good intentions it was impossible to know for sure that a cooperation would happen between the Forgejo and the community members that stayed with Gitea even after Gitea Ltd. established its control over the project. But it happened a few times and in particular when a [bug was discovered](https://codeberg.org/Codeberg/Community/issues/800) in the package registry. Codeberg e.V. runs the largest known instance face scaling problems that are not easily reproducible. It took a few weeks for Forgejo contributors to collect enough evidence and understand the root cause of the problem. And a Gitea community member took care of fixing the bug and backporting it so it could be installed on Codeberg.org.
+Despite good intentions it was impossible to know for sure that a cooperation would happen between the Forgejo and the community members that stayed with Gitea even after Gitea Ltd. established its control over the project. But it happened a few times and in particular when a [bug was discovered](https://codeberg.org/Codeberg/Community/issues/800) in the package registry. Codeberg e.V. runs the largest known instance and faces scaling problems that are not easily reproducible. It took a few weeks for Forgejo contributors to collect enough evidence and understand the root cause of the problem. And a Gitea community member took care of fixing the bug and backporting it so it could be installed on Codeberg.org.
 
 ### Sustainability
 
@@ -95,8 +103,8 @@ The ideal Free Software project is sustainable because it involves many independ
 
 Forgejo is set to create a healthy balance that involves:
 
-* A majority of independent volunteers who are in control of Forgejo via a governance that empowers them. They are representative of the general public and ultimately the only one legitimate to represent its interests.
-* A minority of people who make a living to implement a roadmap co-created by the Forgejo community.
+* A majority of independent volunteers who are in control of Forgejo via a governance that empowers them. They are representative of the general public and ultimately the only ones who legitimately to represent its interests.
+* A minority of people who earn a living by implementing a roadmap co-created by the Forgejo community.
 
 As of today there are just a handful of [people paid for their work](https://codeberg.org/forgejo/sustainability) and an order of magnitude more who volunteer. A grant application was [submitted December 1st](https://codeberg.org/forgejo/sustainability/issues/1) while [another is ongoing](https://forum.forgefriends.org/t/nlnet-grant-application-for-federation-in-gitea-deadline-august-1st-2022/823) and already funds some of the work towards forge federation.
 
