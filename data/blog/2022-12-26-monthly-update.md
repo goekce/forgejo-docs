@@ -5,36 +5,36 @@ tags: ['news']
 excerpt: Forgejo was announced 15 December 2022, here is how it happened.
 ---
 
-Forgejo was [announced in December 2022](https://forgejo.org/2022-12-15-hello-forgejo/) and this report explains how it happened. It is the creation of a collective of people from diverse backgrounds united towards a common goal: enabling Free Software contributors with Free Software tools. The software forge it provides can be downloaded and used right away and it has a unique non technical feature: the community that drives its roadmap can be trusted to put the interest of the general public first. Forging Free Software is not just about writing code, it is a [social construct](https://coding.social/) that involves everyone in a continuous loop.
+Forgejo was [announced in December 2022](https://forgejo.org/2022-12-15-hello-forgejo/) and this report explains how it happened. It is the creation of a collective of people from diverse backgrounds united towards a common goal: enabling Free Software contributors with Free Software tools. The software forge it provides can be downloaded and used right away and it has a unique non-technical feature: the community that drives its roadmap can be trusted to put the interest of the general public first. Forging Free Software is not just about writing code, it is a [social construct](https://coding.social/) that involves everyone in a continuous loop.
 
-This first monthly report is meant to provide a high level update of what happened in Forgejo, for people who want to follow its progress from a distance. Fact checking is made easy with links to the issue trackers or chat rooms where the action happened: everything in Forgejo since its inception has been 100% transparent. Video conferences are also [organized monthly](https://codeberg.org/forgejo/meta/issues/36) for Forgejo community members to ask questions.
+This first monthly report is meant to provide a high-level update of what happened in Forgejo, for people who want to follow its progress from a distance. Fact checking is made easy with links to the issue trackers or chat rooms where the action happened: everything in Forgejo since its inception has been 100% transparent. Video conferences are also [organized monthly](https://codeberg.org/forgejo/meta/issues/36) for Forgejo community members to ask questions.
 
 ### Bootstrap
 
 After [Gitea Ltd confirmed the takeover of the Gitea project](https://gitea-open-letter.coding.social/#gitea-ltd-confirms-its-takeover-of-the-gitea-project) on 30 October 2022, a group of people proposed that [Codeberg e.V.](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F) should become the custodian of a fork of Gitea. The proposal was [accepted 16 November 2022](https://codeberg.org/forgejo/meta/issues/3#issuecomment-688648):
 
 * Codeberg e.V. is in control of the domains and the trademarks (if any)
-* Forgejo contributors are self-governed group of people (a "gremium" in the Codeberg e.V. parlance)
+* Forgejo contributors are a self-governed group of people (a "gremium" in the Codeberg e.V. parlance)
 * The Codeberg e.V. general assembly reviews if Forgejo is aligned with its mission on a yearly basis, based on the monthly reports Forgejo publishes
 
-The essential conditions for a fork to succeed were met and Forgejo was able to be bootstraped in a sustainable way:
+The essential conditions for a fork to succeed were met and Forgejo was able to be bootstrapped in a sustainable way:
 
-* A well known and trusted organization agreed to support and use Forgejo
-* A group of people with the right skills and stamina committed to provide a long term effort
+* A well-known and trusted organization agreed to support and use Forgejo
+* A group of people with the right skills and stamina committed to provide a long-term effort
 * The strategy to create a soft fork was a good match for the Forgejo contributors workforce
 
 It took another month for the bootstrap to complete and Forgejo was [announced 15 December 2022](https://forgejo.org/2022-12-15-hello-forgejo/).
 
 ### Development and Distribution
 
-From a technical point of view, Forgejo is a [drop in replacement for Gitea](https://forgejo.org/download/): it can be used without any modification by simply replacing the Gitea binary (or container image).
+From a technical point of view, Forgejo is a [drop-in replacement for Gitea](https://forgejo.org/download/): it can be used without any modification by simply replacing the Gitea binary (or container image).
 
 The first technical work that was done was to replace the Drone release pipeline used by Gitea with a pipeline based on [Woodpecker CI](https://woodpecker-ci.org/). It produced a release candidate [for Forgejo 1.18.0-rc1-1](https://forgejo.org/releases/) and is ready for the 1.18 release that will include:
 
 * binaries for GNU/Linux amd64, arm64 and armv6 (which can also be used on armv7)
 * container images for amd64 and arm64, either running as root or rootless
 
-It will include some [Forgejo branding changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#branding) and default settings to [enhance privacy](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#privacy). And more importantly it provides a non technical feature: trust in a sustainable non profit community to further the interest of the general public.
+It will include some [Forgejo branding changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#branding) and default settings to [enhance privacy](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#privacy). And more importantly, it provides a non-technical feature: trust in a sustainable non-profit community to further the interest of the general public.
 
 The forge federation features is a focus of Forgejo. Although it is not ready to be released with version 1.18, active development started to [support ActivityPub and F3](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#federation-https-codeberg-org-forgejo-forgejo-issues-labels-79349).
 
@@ -42,7 +42,7 @@ The forge federation features is a focus of Forgejo. Although it is not ready to
 
 Within a few days dozens of [ideas for improving Forgejo](https://codeberg.org/forgejo/forgejo/issues?labels=78139) were submitted. They are the raw material from which a roadmap should emerge. It is not for GitHub or GitLab to unilaterally decide how software should be forged and what tools Free Software contributors need. It must be whatever the community collectively decides.
 
-How can Forgejo go from an unsorted pile of ideas to a sensible roadmap? How can Forgejo have dreams that are big enough to inspire contributors and realistic enough to be implemented instead of lingering forever? The route Forgejo takes to solve that equation is a mix combining the [long term vision of Social Coding](https://coding.social/) and a method called "[User Research](https://jdittrich.github.io/userNeedResearchBook/)". The outcome of which should be a roadmap that is driven by the needs of the users, the interest of the general public, rather than what paying customers are most interested in in the short term or whatever is most profitable to shareholders at a given point in time.
+How can Forgejo go from an unsorted pile of ideas to a sensible roadmap? How can Forgejo have dreams that are big enough to inspire contributors and realistic enough to be implemented instead of lingering forever? The route Forgejo takes to solve that equation is a mix combining the [long-term vision of Social Coding](https://coding.social/) and a method called "[User Research](https://jdittrich.github.io/userNeedResearchBook/)". The outcome of which should be a roadmap that is driven by the needs of the users, the interest of the general public, rather than what paying customers are most interested in in the short term or whatever is most profitable to shareholders at a given point in time.
 
 A [repository was created](https://codeberg.org/forgejo/user-research) to bootstrap that effort. It requires a kind of skill that is rare but Forgejo is in a lucky position and [benefits from mentoring](https://codeberg.org/forgejo/meta/issues/20) and [past examples related to forge federation](https://lab.forgefriends.org/fedeproxy/ux/-/wikis/2021-06-user-research-report). Some Forgejo contributors also intend to participate in the [OSD devroom](https://discourse.opensourcedesign.net/t/fosdem-2023/3093) early 2023 during [FOSDEM](https://fosdem.org/2023/).
 
@@ -66,7 +66,7 @@ The more substantial work then started in [a dedicated branch](https://codeberg.
 
 The Gitea codebase is internationalized in a way that follows the expected standards. But the localization (i.e. the translations in various languages) relies on a proprietary service that has the translation community locked in. Since Forgejo is committed to exclusively use Free Software dependencies and services, it has to use an alternative.
 
-Fortunately [Weblate](https://weblate.org/) is a quality self-hostable translation platform and an instance [is provided by Codeberg](https://translate.codeberg.org/). Intial work started in a [dedicated branch](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#internationalization-https-codeberg-org-forgejo-forgejo-issues-labels-82637), for the technical part.
+Fortunately, [Weblate](https://weblate.org/) is a quality self-hostable translation platform and an instance [is provided by Codeberg](https://translate.codeberg.org/). Initial work started in a [dedicated branch](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#internationalization-https-codeberg-org-forgejo-forgejo-issues-labels-82637), for the technical part.
 
 The most difficult part will be to bootstrap a community of translator working on Weblate instead of the proprietary platform that Gitea depends on. Ideas on how to achieve that in an incremental way are [most welcome](https://codeberg.org/forgejo/meta/issues/72).
 
@@ -75,7 +75,7 @@ The most difficult part will be to bootstrap a community of translator working o
 As a new project Forgejo had to create new communication channels:
 
 * a static website at https://forgejo.org built by a CI pipeline from [a repository](https://codeberg.org/Forgejo/website) for collaborative editing.
-* a social account at https://floss.social/@forgejo where content is either published after a consensus is reached from the Forgejo community or signed by the author trusted with an access to the account.
+* a social account at https://floss.social/@forgejo where content is either published after a consensus is reached from the Forgejo community or signed by the author trusted with access to the account.
 * a [Matrix space](https://matrix.to/#/#forgejo:matrix.org) where the main room welcomes Forgejo users to answer any question they may have and development rooms where technical discussions happen between people actively working.
 * all other communications happen on the forge itself, in a spirit of dogfooding. For instance, although it may be more convenient to use a forum such as Discourse for informal discussions or a task manager to organize the work, the issue tracker is used instead. 
 
