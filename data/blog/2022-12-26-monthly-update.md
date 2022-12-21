@@ -38,7 +38,7 @@ The forge federation features is a focus of Forgejo. Although it is not ready to
 
 ### User Centric Roadmap
 
-Within a few days dozens of [ideas for improving Forgejos](https://codeberg.org/forgejo/forgejo/issues?labels=78139) were submitted. They are the raw material from which a roadmap should emerge. It is not for GitHub or GitLab to unilaterally decide how software should be forged and what tools Free Software contributors need. It must be whatever the community collectively decides.
+Within a few days dozens of [ideas for improving Forgejo](https://codeberg.org/forgejo/forgejo/issues?labels=78139) were submitted. They are the raw material from which a roadmap should emerge. It is not for GitHub or GitLab to unilaterally decide how software should be forged and what tools Free Software contributors need. It must be whatever the community collectively decides.
 
 How can Forgejo go from an unsorted pile of ideas to a sensible roadmap? How can Forgejo have dreams that are big enough to inspire contributors and realistic enough to be implemented instead of lingering forever? The route Forgejo takes to solve that equation is a mix combining the [long term vision of Social Coding](https://coding.social/) and a method called "[User Research](https://jdittrich.github.io/userNeedResearchBook/)". The outcome of which should be a roadmap that is driven by the needs of the users, the interest of the general public, rather than what paying customers are most interested in in the short term or whatever is most profitable to shareholders at a given point in time.
 
@@ -77,7 +77,7 @@ As a new project Forgejo had to create new communication channels:
 * a [Matrix space](https://matrix.to/#/#forgejo:matrix.org) where the main room welcomes Forgejo users to answer any question they may have and development rooms where technical discussions happen between people actively working.
 * all other communications happen on the forge itself, in a spirit of dogfooding. For instance, although it may be more convenient to use a forum such as Discourse for informal discussions or a task manager to organize the work, the issue tracker is used instead. 
 
-All communication happens in public, transparently, so a newcomer can immediately get up to speed by reading the backlog. A [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) was adopted [very early on](https://codeberg.org/forgejo/meta/issues/13) and applies to all spaces under the responsibility of the Forgejo community. It is essential to create an inclusive environment where everyone can feel safe and a [Well Being](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/COC.md) is here to help if needed.
+All communication happens in public, transparently, so a newcomer can immediately get up to speed by reading the backlog. A [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) was adopted [very early on](https://codeberg.org/forgejo/meta/issues/13) and applies to all spaces under the responsibility of the Forgejo community. It is essential to create an inclusive environment where everyone can feel safe and a [Well Being](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/COC.md) team is here to help if needed.
 
 A particular effort was made when drafting the [Forgejo announcement](https://forgejo.org/2022-12-15-hello-forgejo/) and the [Codeberg blog post](https://blog.codeberg.org/codeberg-launches-forgejo.html) to explain that Forgejo is meant to reunite the community. It does not compete with Gitea, it builds upon it.
 
@@ -87,7 +87,7 @@ The ideal Free Software project is sustainable because it involves many independ
 
 Forgejo is set to create a healthy balance that involves:
 
-* A majority of independent volunteers who are in control of Forgejo via a governance that empowers them. They are representative of the general public and ultimately the only ones who legitimately to represent its interests.
+* A majority of independent volunteers who are in control of Forgejo via a governance that empowers them. They are representatives of the general public and ultimately the only ones who legitimate to make decisions.
 * A minority of people who earn a living by implementing a roadmap co-created by the Forgejo community.
 
 As of today there are just a handful of [people paid for their work](https://codeberg.org/forgejo/sustainability) and an order of magnitude more who volunteer. A grant application was [submitted December 1st](https://codeberg.org/forgejo/sustainability/issues/1) while [another is ongoing](https://forum.forgefriends.org/t/nlnet-grant-application-for-federation-in-gitea-deadline-august-1st-2022/823) and already funds some of the work towards forge federation.
