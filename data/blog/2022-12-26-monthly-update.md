@@ -60,7 +60,7 @@ The support for theming in Gitea is brittle and rebranding is a challenge.
 
 The easy part was the choice of the Forgejo name, which started [6 November](https://codeberg.org/forgejo/meta/issues/1) and took ten days, with multiple rounds of discussion. The forgejo.org domain was [then acquired](https://codeberg.org/forgejo/meta/issues/35) and [Codeberg e.V. has control over the registrar account](https://codeberg.org/forgejo/meta/issues/41#issuecomment-726673). A logo was then [created](https://codeberg.org/forgejo/meta/issues/23#issuecomment-693408) as well as [a mascot](https://codeberg.org/forgejo/meta/issues/56).
 
-The more substantial work then started in [a dedicated branch](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#branding). The rebranding touches many areas and needs to be done in such a way that it is transparent for people upgrading from Gitea. It involves filenames, environment variables, configuration settings, web templates, ... Not only is it tedious, it is also subject to conflicts when rebasing from Gitea.
+The more substantial work then started in [a dedicated branch](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#branding). The rebranding touches many areas and needs to be done in such a way that it is transparent for people upgrading from Gitea. It involves filenames, environment variables, configuration settings, web templates, ... Not only is it tedious, it is also subject to conflicts when rebasing on top of Gitea.
 
 ### Localization
 
