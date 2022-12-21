@@ -81,22 +81,6 @@ All communication happens in public, transparently, so a newcomer can immediatel
 
 A particular effort was made when drafting the [Forgejo announcement](https://forgejo.org/2022-12-15-hello-forgejo/) and the [Codeberg blog post](https://blog.codeberg.org/codeberg-launches-forgejo.html) to explain that Forgejo is meant to reunite the community. It does not compete with Gitea, it builds upon it.
 
-### Cooperation
-
-If anything Forgejo is a cooperative effort involving people and organizations from various horizons, some of them united for the first time. Here are two stories that show that unique spirit in a different light. There are many others to be found in the [meta issue tracker](https://codeberg.org/forgejo/meta/issues).
-
-#### The Codeberg members
-
-After Gitea Ltd. published their second blog post and re-affirmed their control over the Gitea project, the decision to fork was made by a group of people far smaller than the Forgejo community is today. And they had a difficult task ahead of them: there is no established recipe to properly fork a project. It can be hard and sever all ties with the original project, which is what happened when LibreOffice and OpenOffice went their separate ways. Or it can be soft and find ways for the two projects that were once united to keep working together. It can be hostile and divide a community. Or it can be friendly and reunite a community shaken by an isolated event. A new organization can be created from scratch. Or the fork can be part of an existing organization.
-
-A number of options were [drafted and discussed](https://codeberg.org/forgejo/meta/issues/3), all in public. Knowing that Gitea community members and even Gitea Ltd. shareholders were browsing those debates probably played a role in leaning towards a soft and friendly fork. And [a proposal was sent to Codeberg members](https://codeberg.org/forgejo/meta/issues/3#issuecomment-688648), kindly asking them to be the custodian of the project. After ten days of debate and consideration, the proposal was accepted and Forgejo started to build on that foundation.
-
-It is easy to get enthusiastic when a new cooperation is born. It is extremely rare to see a combination that stands a good chance to last. The Codeberg members entrusted the Forgejo community with a light and strong commitment: report back to the general assembly to reassure all Codeberg members that it keeps going in the right direction. In return the Forgejo community trusts Codeberg e.V. to be the custodian one of the most precious assets a project can have: its domains.
-
-#### The Gitea community
-
-Despite good intentions it was impossible to know for sure that a cooperation would happen between the Forgejo and the community members that stayed with Gitea even after Gitea Ltd. established its control over the project. But it happened a few times and in particular when a [bug was discovered](https://codeberg.org/Codeberg/Community/issues/800) in the package registry. Codeberg e.V. runs the largest known instance and faces scaling problems that are not easily reproducible. It took a few weeks for Forgejo contributors to collect enough evidence and understand the root cause of the problem. And a Gitea community member took care of fixing the bug and backporting it so it could be installed on Codeberg.org.
-
 ### Sustainability
 
 The ideal Free Software project is sustainable because it involves many independent individuals who have the means to work for the interest of the general public, in the long run. It is unhealthy when it relies heavily on overworked volunteers who eventually burn out. It is also unhealthy when it is exclusively under the control of a single for-profit organization that works for the benefit of its shareholders.
