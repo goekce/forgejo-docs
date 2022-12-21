@@ -29,7 +29,7 @@ It took another month for the bootstrap to complete and Forgejo was [announced 1
 
 From a technical point of view, Forgejo is a [drop-in replacement for Gitea](https://forgejo.org/download/): it can be used without any modification by simply replacing the Gitea binary (or container image).
 
-The first technical work that was done was to replace the Drone release pipeline used by Gitea with a pipeline based on [Woodpecker CI](https://woodpecker-ci.org/). It produced a release candidate [for Forgejo 1.18.0-rc1-1](https://forgejo.org/releases/) and is ready for the 1.18 release that will include:
+The first technical work that was done was to replace the Drone (which is not Free Software) release pipeline used by Gitea with a pipeline based on [Woodpecker CI](https://woodpecker-ci.org/). It produced a release candidate [for Forgejo 1.18.0-rc1-1](https://forgejo.org/releases/) and is ready for the 1.18 release that will include:
 
 * binaries for GNU/Linux amd64, arm64 and armv6 (which can also be used on armv7)
 * container images for amd64 and arm64, either running as root or rootless
