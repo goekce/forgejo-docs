@@ -29,7 +29,7 @@ const asset_sig = latest.assets.find(asset => asset?.name === `forgejo-${latest_
 				You can get the latest binaries or container images for Forgejo via our <a href={getPermalink('releases')}>releases page</a>
 				or directly <a href="https://codeberg.org/forgejo/forgejo/releases">from our Codeberg repo</a>.
 			</p>
-			<h2>Installation from binary</h2>
+			<h2 id="installation-from-binary">Installation from binary</h2>
 			<h3>Download</h3>
 			<p>
 				The following instructions are for installing the latest Forgejo release on a Linux system with the `amd64` architecture.<br />
@@ -53,7 +53,7 @@ wget -O forgejo-{latest_v}.asc {asset_sig.browser_download_url}
 gpg --verify forgejo-{latest_v}.asc forgejo-{latest_v}
 </pre>
 
-			<h2>Container image</h2>
+			<h2 id="container-image">Container image</h2>
 			<p>
 				Forgejo provides <a href="https://codeberg.org/forgejo/-/packages/container/forgejo/versions">container images</a>
 				for use with Docker or other containerization tools.
