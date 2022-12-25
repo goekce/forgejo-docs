@@ -46,6 +46,8 @@ How can Forgejo go from an unsorted pile of ideas to an exciting roadmap? What i
 
 A [repository was created](https://codeberg.org/forgejo/user-research) to bootstrap that effort. It requires a kind of skill that is rare but Forgejo is in a lucky position and [benefits from mentoring](https://codeberg.org/forgejo/meta/issues/20) and [past examples related to forge federation](https://lab.forgefriends.org/fedeproxy/ux/-/wikis/2021-06-user-research-report). Some Forgejo contributors also intend to participate in the [OSD devroom](https://discourse.opensourcedesign.net/t/fosdem-2023/3093) early 2023 during [FOSDEM](https://fosdem.org/2023/).
 
+The [Forgejo accessibility team was created](https://codeberg.org/forgejo/meta/src/branch/readme/TEAMS.md#accessibility) and just [began User Research](https://codeberg.org/forgejo/user-research/src/branch/master/accessibility) to figure out what matters most to people who struggle with Forgejo because of its accessibility shortcomings.
+
 ### Governance
 
 The Forgejo [domains](https://codeberg.org/forgejo/meta/issues/41) are owned by [Codeberg e.V.](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md). Forgejo is therefore ultimately under the control of Codeberg e.V. and its governance. However, although Codeberg e.V. is committed to use and host Forgejo, it is expected that Forgejo defines its own governance.
