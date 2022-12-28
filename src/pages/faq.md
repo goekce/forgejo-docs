@@ -46,3 +46,9 @@ No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/for
 ## How are security vulnerabilities handled?
 Security issues are managed by [a team](https://forgejo.org/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
 The security team is available at `security@forgejo.org` (GPG public key [1B638BDF10969D627926B8D9F585D0F99E1FB56F](https://keyoxide.org/security@forgejo.org)) and is tasked to identify, define, and respond to vulnerabilities.
+
+## Why are container images published with the 1.18 tag instead of 1.18.0-rc1-2?
+
+The **1.18** tag is set to be the latest patch release. If only **1.18.0-0** is published, **1.18** will be equal to **1.18.0-0**. When **1.18.1-0** is released, **1.18** will be equal to **1.18.1-0** and so on.
+
+Forgejo [container images](https://codeberg.org/forgejo/-/packages/container/forgejo/versions) are published with a tag matching the release, for instance [1.18.0-rc1-2](https://codeberg.org/forgejo/-/packages/container/forgejo/1.18.0-rc1-2). Patch releases will follow: 1.18.1-0, 1.18.2-0, etc. and the admin will need to explicitly change that tag to get the update. But since Forgejo guarantees that such patch releases do not require manual intervention, it is more convenient to use the **1.18** tag and automatically pull the image on a regular basis.
