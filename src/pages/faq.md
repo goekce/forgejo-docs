@@ -44,5 +44,5 @@ Yes. The [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) applies
 No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is the same as the license of Gitea. It was suggested to change the license to AGPL in order to prevent a takeover from a for-profit company. It was however decided that the best way to prevent such a takeover was to have the Forgejo domains and trademarks in the custody of the Codeberg e.V. non-profit.
 
 ## How are security vulnerabilities handled?
-Security issues are managed by [a team](https://forgejo.codeberg.page/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
+Security issues are managed by [a team](https://forgejo.org/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
 The security team is available at `security@forgejo.org` (GPG public key [1B638BDF10969D627926B8D9F585D0F99E1FB56F](https://keyoxide.org/security@forgejo.org)) and is tasked to identify, define, and respond to vulnerabilities.
