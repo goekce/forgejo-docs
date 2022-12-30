@@ -56,3 +56,19 @@ Forgejo [container images](https://codeberg.org/forgejo/-/packages/container/for
 ## Why is there no latest tag for container images?
 
 Because upgrading from **1.X** to **1.X+1** (for instance from **1.17** to **1.18**) requires a manual operation and human verification.
+
+## What are the names of the built-in Forgejo themes?
+
+Forgejo introduces two new themes: light version named **forgejo-light** and a dark version named **forgejo-dark**. They are the default for a new installation but will need to be set explicitly if the `app.ini` file already has a custom list of themes. For instance, if it looks like this:
+
+```
+[ui]
+THEMES = auto,arc-green,earl-grey,gitea
+```
+
+the **forgejo-auto**, **forgejo-light** and **forgejo-dark** can be added as follows:
+
+```
+[ui]
+THEMES = forgejo-auto,forgejo-light,forgejo-dark,auto,arc-green,earl-grey,gitea
+```
