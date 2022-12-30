@@ -55,4 +55,4 @@ Forgejo [container images](https://codeberg.org/forgejo/-/packages/container/for
 
 ## Why is there no latest tag for container images?
 
-Because upgrading from **1.X** to **1.X+1** (for instance from **1.17** to **1.18**) require a manual operation and human verification.
+Because upgrading from **1.X** to **1.X+1** (for instance from **1.17** to **1.18**) requires a manual operation and human verification.
