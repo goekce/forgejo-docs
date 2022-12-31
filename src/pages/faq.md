@@ -63,12 +63,12 @@ Forgejo introduces two new themes: light version named **forgejo-light** and a d
 
 ```
 [ui]
-THEMES = auto,arc-green,earl-grey,gitea
+THEMES = auto,arc-green,gitea
 ```
 
 the **forgejo-auto**, **forgejo-light** and **forgejo-dark** can be added as follows:
 
 ```
 [ui]
-THEMES = forgejo-auto,forgejo-light,forgejo-dark,auto,arc-green,earl-grey,gitea
+THEMES = forgejo-auto,forgejo-light,forgejo-dark,auto,arc-green,gitea
 ```
