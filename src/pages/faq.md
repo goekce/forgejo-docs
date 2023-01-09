@@ -25,6 +25,9 @@ Forgejo development happens on [Codeberg](https://codeberg.org), which is runnin
 ## Who owns the Forgejo domains and trademarks?
 The Forgejo domains are in the custody of [Codeberg e.V.](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F) a non-profit based in Germany and dedicated to [hosting Free Software projects](https://codeberg.org/) since 2019. It is ultimately in control of Forgejo and [its bylaws](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md) guarantee it will keep further the interest of the general public. No trademark was registered at this point in time.
 
+## What is 'Codeberg e.V.'?
+[Codeberg e.V.](https://codeberg.org/Codeberg/org/src/branch/main/Imprint.md) is an association registered in Berlin, Germany. The **e.V.** abbreviation is for *eingetragener Verein*, which translates as 'registered association'. The link above is to the Impressum, which includes the required contact information, statements regarding non-profit status, and other helpful information. You may verify this information via the [German Federal Registration portal](https://www.handelsregister.de/rp_web/normalesuche.xhtml); just type in `Codeberg e.V.` as the company, click the Find button, and select the SI link for an xml structured report.
+
 ## Is Forgejo sustainable? How is it funded?
 Sustaining Free Software projects developed in the interest of the general public is an ongoing challenge. Forgejo relies on a mixture of volunteer contributions, grants, donations and employee delegation to keep going. The details are documented transparently [in a repository dedicated to sustainability](https://codeberg.org/forgejo/sustainability).
 
