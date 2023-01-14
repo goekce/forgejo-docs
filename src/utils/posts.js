@@ -15,6 +15,7 @@ const getNormalizedPost = async (post) => {
 		description: frontmatter.description,
 		image: frontmatter.image,
 
+    compiledContent: post.compiledContent(),
 		Content: Content,
 		// or 'body' in case you consume from API
 
