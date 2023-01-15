@@ -4,29 +4,26 @@ pipeline:
     commands:
       - corepack enable
       - pnpm install --frozen-lockfile
-    when:
-      event: [push, tag, deployment]
 
   preview:
     image: node:19
     pull: true
-    commands:
-      - colon=':'
-      - sed -i.orig -e "s|origin$$colon '.*|origin$$colon 'https$$colon//forgejo.codeberg.page',|" -e "s|basePathname$$colon '/'|basePathname$$colon '/@$CI_COMMIT_BRANCH//'|" src/config.mjs
-      - cat src/config.mjs
-      - corepack enable
-      - pnpm run build
-      - git clone https://release-team:$WEBSITETOKEN@codeberg.org/forgejo/pages /tmp/pages
-      - git -C /tmp/pages switch -C $CI_COMMIT_BRANCH
-      - mv /tmp/pages/.git dist
-      - cd dist
-      - git config user.email "release@forgejo.org" ; git config user.name "Release Team"
-      - git add .
-      - git diff-index --quiet HEAD || git commit -m 'publish' -a
-      - git push --force origin $CI_COMMIT_BRANCH
+    commands: |
+      colon=':'
+      if test "$CI_COMMIT_PULL_REQUEST" ; then branch=pull_$CI_COMMIT_PULL_REQUEST ; else branch=$CI_COMMIT_BRANCH ; fi
+      sed -i.orig -e "s|origin$$colon '.*|origin$$colon 'https$$colon//forgejo.codeberg.page',|" -e "s|basePathname$$colon '/'|basePathname$$colon '/@$$branch//'|" src/config.mjs
+      cat src/config.mjs
+      corepack enable
+      pnpm run build
+      git clone https://forgejo-website:$WEBSITETOKEN@codeberg.org/forgejo/pages /tmp/pages
+      git -C /tmp/pages switch -C $$branch
+      mv /tmp/pages/.git dist
+      cd dist
+      git config user.email "release@forgejo.org" ; git config user.name "Release Team"
+      git add .
+      git diff-index --quiet HEAD || git commit -m 'publish' -a
+      git push --force origin $$branch
     secrets: [ websitetoken ]
-    when:
-      event: [push, tag, deployment]
 
   publish:
     image: node:19
@@ -38,5 +35,5 @@ pipeline:
       - rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/
     secrets: [ sshpass ]
     when:
-      event: [push]
       branch: main
+      event: [push]
