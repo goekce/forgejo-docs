@@ -3,6 +3,9 @@
 This website is built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com/),
 and is based on the [AstroWind](https://github.com/onwidget/astrowind) template.
 
+When a branch `foobar` is pushed to the repository, the content is rendered for preview at `https://forgejo.codeberg.page/@foobar/`.
+
+When a PR is created, its content is rendered for preview at `https://forgejo.codeberg.page/@pull_1234/` where `1234` is the number of the PR.
 
 ### Project structure
 
