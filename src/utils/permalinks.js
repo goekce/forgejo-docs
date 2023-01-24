@@ -13,7 +13,7 @@ const trim = (str, ch) => {
 const trimSlash = (s) => trim(trim(s, '/'));
 const createPath = (...params) => {
 	const paths = params.filter((el) => !!el).join('/');
-	return '/' + paths + (SITE.trailingSlash && paths ? '/' : '');
+	return '/' + paths + (SITE.trailingSlash && paths && !paths.endsWith('.xml') ? '/' : '');
 };
 
 const basePathname = trimSlash(SITE.basePathname);
