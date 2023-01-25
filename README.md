@@ -7,6 +7,10 @@ When a branch `foobar` is pushed to the repository, the content is rendered for 
 
 When a PR is created, its content is rendered for preview at `https://forgejo.codeberg.page/@pull_1234/` where `1234` is the number of the PR.
 
+### Hosting
+
+The website is hosted at https://uberspace.de and the technical details on how this is done can be found in the CI configuration at `.woodpecker.yml`
+
 ### Project structure
 
 The following is the default structure of the AstroWind template:
