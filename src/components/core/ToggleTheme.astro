@@ -76,15 +76,16 @@ const {
 		};
 	}
 
-	document.querySelectorAll('[data-aw-toggle-color-scheme]')?.forEach(elem => {
-		elem.classList.remove('hidden');
-	});
-
-	window.addEventListener("load", () => {
+	window.addEventListener('load', () => {
 		// THIS SHOULD ONLY BE CALLED WHEN ALL CSS HAS BEEN LOADED
 		const toggleTheme = themeToggler();
 
-		document.querySelectorAll('[data-aw-toggle-color-scheme]')?.forEach(elem => {
+		document.querySelectorAll('[data-aw-toggle-color-scheme]')?.forEach((elem) => {
+			if (!elem.classList.contains('hidden')) {
+				// elem already visible, prevent adding event listener again
+				return;
+			}
+			elem.classList.remove('hidden');
 			elem.addEventListener('click', toggleTheme, false);
 		});
 	});
