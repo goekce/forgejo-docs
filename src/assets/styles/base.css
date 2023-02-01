@@ -58,3 +58,7 @@
 [data-aw-toggle-menu].expanded g > path:last-child {
 	@apply rotate-45 translate-y-[-8px] translate-x-[14px];
 }
+
+div.container > h2 {
+	scroll-margin-block-start: 5rem; /* 5rem is the approximate height of the navigation header */
+}
