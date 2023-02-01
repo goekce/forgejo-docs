@@ -20,7 +20,7 @@ No. Forgejo is a soft fork of Gitea, in a way that is similar to [LineageOS](htt
 Yes, because for now Forgejo is a "soft fork". This means that all commits made on [Gitea](https://github.com/go-gitea/gitea/) are also present in Forgejo. Some additional modifications are made, to improve scaling, federation and privacy.
 
 ## Using Free Software to develop Free Software
-Forgejo development happens on [Codeberg](https://codeberg.org), which is running Gitea (waiting for the first stable release of Forgejo) and [Woodpecker](https://woodpecker-ci.org/) (for continuous integration). By "dogfooding" our code, we aim at being close to our users and serve them better.
+Forgejo development happens on [Codeberg](https://codeberg.org), which is itself running Forgejo and [Woodpecker](https://woodpecker-ci.org/) (for continuous integration). By "dogfooding" our code, we aim at being close to our users and serve them better.
 
 ## Who owns the Forgejo domains and trademarks?
 The Forgejo domains are in the custody of [Codeberg e.V.](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F) a non-profit based in Germany and dedicated to [hosting Free Software projects](https://codeberg.org/) since 2019. It is ultimately in control of Forgejo and [its bylaws](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md) guarantee it will keep further the interest of the general public. No trademark was registered at this point in time.
@@ -35,7 +35,7 @@ Sustaining Free Software projects developed in the interest of the general publi
 There is just one item on the roadmap: forge federation. [User research](https://jdittrich.github.io/userNeedResearchBook/) is ongoing to build a roadmap that reflects actual user needs. If you are interested to participate, please [join the chat room](https://matrix.to/#/#forgejo-chat:matrix.org).
 
 ## Who is using Forgejo?
-[Codeberg.org](https://codeberg.org) will use Forgejo starting with version 1.18.0 to host over 50,000 projects and 40,000 users. Various organizations and individuals will also upgrade from Gitea [to Forgejo](/download/) simply by changing the URL from which they download releases.
+[Codeberg.org](https://codeberg.org) has been using Forgejo starting with version 1.18.0 to host over 50,000 projects and 40,000 users. Various organizations and individuals will also upgrade from Gitea [to Forgejo](/download/) simply by changing the URL from which they download releases.
 
 ## What is the governance of Forgejo?
 Forgejo is a collective of individuals who [define their own governance](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/GOVERNANCE.md). The first meeting happened [on October 24th, 2022](https://codeberg.org/forgejo/meta/issues/19#issuecomment-694460) and everyone is [welcome to participate](https://codeberg.org/forgejo/meta/issues/19). Codeberg e.V. does not run the day to day operations of Forgejo nor does it require the members of the project to follow its governance. It is solely responsible for ensuring the domains and trademarks are ultimately used to further the interest of the general public in accordance to its bylaws.
