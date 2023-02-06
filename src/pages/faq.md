@@ -59,7 +59,7 @@ Forgejo [container images](https://codeberg.org/forgejo/-/packages/container/for
 ## Why must I keep the binary name `gitea` on upgrade?
 
 Because the `gitea` binary file name is referenced by an existing Gitea installation
-and would need to be replaced if Forgejo was installed if installed as `forgejo` instead.
+and would need to be replaced if Forgejo was installed as `forgejo` instead.
 It is the case, for instance, within the `git` hooks.
 
 Using a symbolic link from `gitea` to `forgejo` makes it simple and convenient to use both
