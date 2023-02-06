@@ -56,6 +56,15 @@ The **1.18** tag is set to be the latest patch release, starting with [1.18.0-rc
 
 Forgejo [container images](https://codeberg.org/forgejo/-/packages/container/forgejo/versions) are published with a tag matching the release, for instance [1.18.0-rc1-2](https://codeberg.org/forgejo/-/packages/container/forgejo/1.18.0-rc1-2). Patch releases will follow: 1.18.1-0, 1.18.2-0, etc. and the admin will need to explicitly change that tag to get the update. But since Forgejo guarantees that such patch releases do not require manual intervention, it is more convenient to use the **1.18** tag and automatically pull the image on a regular basis.
 
+## Why must I keep the binary name `gitea` on upgrade?
+
+Because the `gitea` binary file name is referenced by an existing Gitea installation
+and would need to be replaced if Forgejo was installed if installed as `forgejo` instead.
+It is the case, for instance, within the `git` hooks.
+
+Using a symbolic link from `gitea` to `forgejo` makes it simple and convenient to use both
+names while preserving backward compatibility.
+
 ## Why is there no latest tag for container images?
 
 Because upgrading from **1.X** to **1.X+1** (for instance from **1.17** to **1.18**) requires a manual operation and human verification.
