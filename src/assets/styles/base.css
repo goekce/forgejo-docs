@@ -61,7 +61,8 @@
 
 /* Autolinked headings */
 .icon.icon-link::after {
-	content: " #";
+	content: "#";
+	margin-inline-start: 0.25em;
 }
 
 div.container > h2 {
