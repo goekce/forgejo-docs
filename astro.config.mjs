@@ -7,6 +7,8 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import image from '@astrojs/image';
 import mdx from '@astrojs/mdx';
+import remarkGfm from 'remark-gfm';
+import remarkSmartypants from 'remark-smartypants';
 
 import { SITE } from './src/config.mjs';
 
@@ -34,6 +36,10 @@ export default defineConfig({
 
 	markdown: {
 		extendDefaultPlugins: true,
+
+		// GfM and Smartypants plugins can be dropped after upgrade to Astro v2:
+		// https://docs.astro.build/en/guides/upgrade-to/v2/#changed-markdown-plugin-configuration
+		remarkPlugins: [remarkGfm, remarkSmartypants],
 	},
 
 	vite: {
