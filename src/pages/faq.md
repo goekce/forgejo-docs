@@ -50,11 +50,13 @@ No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/for
 Security issues are managed by [a team](https://forgejo.org/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
 The security team is available at `security@forgejo.org` (GPG public key [1B638BDF10969D627926B8D9F585D0F99E1FB56F](https://keyoxide.org/security@forgejo.org)) and is tasked to identify, define, and respond to vulnerabilities.
 
-## Why are container images published with the 1.18 tag instead of 1.18.0-rc1-2?
+## Why are container images published with the 1.18 tag?
 
-The **1.18** tag is set to be the latest patch release, starting with [1.18.0-rc1-2](https://codeberg.org/forgejo/-/packages/container/forgejo/1.18.0-rc1-2). **1.18** will then be equal to **1.18.1-0** when it is released and so on.
+The **1.18** tag is set to be the latest patch release, starting with [1.18.0-rc1-2](https://codeberg.org/forgejo/-/packages/container/forgejo/1.18.0-rc1-2). **1.18** will then be equal to **1.18.1-0** when it is released and so on. It can conveniently be used for automated upgrades to the latest stable release.
 
-Forgejo [container images](https://codeberg.org/forgejo/-/packages/container/forgejo/versions) are published with a tag matching the release, for instance [1.18.0-rc1-2](https://codeberg.org/forgejo/-/packages/container/forgejo/1.18.0-rc1-2). Patch releases will follow: 1.18.1-0, 1.18.2-0, etc. and the admin will need to explicitly change that tag to get the update. But since Forgejo guarantees that such patch releases do not require manual intervention, it is more convenient to use the **1.18** tag and automatically pull the image on a regular basis.
+## Why is there no latest tag for container images?
+
+Because upgrading from **1.X** to **1.X+1** (for instance from **1.17** to **1.18**) requires a manual operation and human verification.
 
 ## Why must I keep the binary name `gitea` on upgrade?
 
@@ -64,10 +66,6 @@ It is the case, for instance, within the `git` hooks.
 
 Using a symbolic link from `gitea` to `forgejo` makes it simple and convenient to use both
 names while preserving backward compatibility.
-
-## Why is there no latest tag for container images?
-
-Because upgrading from **1.X** to **1.X+1** (for instance from **1.17** to **1.18**) requires a manual operation and human verification.
 
 ## What are the names of the built-in Forgejo themes?
 
