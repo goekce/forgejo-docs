@@ -16,6 +16,20 @@ import { SITE } from './src/config.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+function getAutolink (el) {
+	const heading = el.children.length > 0 ? el.children[0].value : 'this'
+
+	return {
+		type: 'element',
+		tagName: 'span',
+		properties: {
+			ariaLabel: `Permalink to „${heading}” section`,
+			className: ['icon', 'icon-link']
+		},
+		children: []
+	};
+}
+
 export default defineConfig({
 	site: SITE.origin,
 	base: SITE.basePathname,
@@ -40,7 +54,7 @@ export default defineConfig({
 		extendDefaultPlugins: true,
 		rehypePlugins: [
 			rehypeSlug,
-			[rehypeAutolinkHeadings, { behavior: 'append' }],
+			[rehypeAutolinkHeadings, { behavior: 'append', content: getAutolink }],
 		],
 
 		// GfM and Smartypants plugins can be dropped after upgrade to Astro v2:
