@@ -13,15 +13,15 @@ This first monthly report is meant to provide a high-level update of what happen
 
 After [Gitea Ltd confirmed the takeover of the Gitea project](https://gitea-open-letter.coding.social/#gitea-ltd-confirms-its-takeover-of-the-gitea-project) on 30 October 2022, a group of people proposed that [Codeberg e.V.](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F) should become the custodian of a fork of Gitea. The proposal was [accepted 16 November 2022](https://codeberg.org/forgejo/meta/issues/3#issuecomment-688648):
 
-* Codeberg e.V. is in control of the domains and the trademarks (if any)
-* Forgejo contributors are a self-governed group of people (a "gremium" in the Codeberg e.V. parlance)
-* The Codeberg e.V. general assembly reviews if Forgejo is aligned with its mission on a yearly basis, based on the monthly reports Forgejo publishes
+- Codeberg e.V. is in control of the domains and the trademarks (if any)
+- Forgejo contributors are a self-governed group of people (a "gremium" in the Codeberg e.V. parlance)
+- The Codeberg e.V. general assembly reviews if Forgejo is aligned with its mission on a yearly basis, based on the monthly reports Forgejo publishes
 
 The essential conditions for a fork to succeed were met and Forgejo was able to be bootstrapped in a sustainable way:
 
-* A well-known and trusted organization agreed to support and use Forgejo
-* A group of people with the right skills and stamina committed to provide a long-term effort
-* The strategy to create a soft fork was a good match for the Forgejo contributors workforce
+- A well-known and trusted organization agreed to support and use Forgejo
+- A group of people with the right skills and stamina committed to provide a long-term effort
+- The strategy to create a soft fork was a good match for the Forgejo contributors workforce
 
 It took another month for the bootstrap to complete and Forgejo was [announced 15 December 2022](https://forgejo.org/2022-12-15-hello-forgejo/).
 
@@ -31,8 +31,8 @@ From a technical point of view, Forgejo is a [drop-in replacement for Gitea](htt
 
 The first technical work that was done was to replace the Drone (which is not Free Software) release pipeline used by Gitea with a pipeline based on [Woodpecker CI](https://woodpecker-ci.org/). It produced a release candidate [for Forgejo 1.18.0-rc1-1](https://forgejo.org/releases/) and is ready for the 1.18 release that will include:
 
-* binaries for GNU/Linux amd64, arm64 and armv6 (which can also be used on armv7)
-* container images for amd64 and arm64, either running as root or rootless
+- binaries for GNU/Linux amd64, arm64 and armv6 (which can also be used on armv7)
+- container images for amd64 and arm64, either running as root or rootless
 
 It will include some [Forgejo branding changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#branding) and default settings to [enhance privacy](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#privacy). And more importantly, it provides a non-technical feature: trust in a sustainable non-profit community to further the interest of the general public.
 
@@ -76,10 +76,10 @@ The most difficult part will be to bootstrap a community of translator working o
 
 As a new project Forgejo had to create new communication channels:
 
-* a static website at https://forgejo.org built by a CI pipeline from [a repository](https://codeberg.org/Forgejo/website) for collaborative editing.
-* a social account at https://floss.social/@forgejo where content is either published after a consensus is reached from the Forgejo community or signed by the author trusted with access to the account.
-* a [Matrix space](https://matrix.to/#/#forgejo:matrix.org) where the main room welcomes Forgejo users to answer any question they may have and development rooms where technical discussions happen between people actively working.
-* all other communications happen on the forge itself, in a spirit of dogfooding. For instance, although it may be more convenient to use a forum such as Discourse for informal discussions or a task manager to organize the work, the issue tracker is used instead. 
+- a static website at https://forgejo.org built by a CI pipeline from [a repository](https://codeberg.org/Forgejo/website) for collaborative editing.
+- a social account at https://floss.social/@forgejo where content is either published after a consensus is reached from the Forgejo community or signed by the author trusted with access to the account.
+- a [Matrix space](https://matrix.to/#/#forgejo:matrix.org) where the main room welcomes Forgejo users to answer any question they may have and development rooms where technical discussions happen between people actively working.
+- all other communications happen on the forge itself, in a spirit of dogfooding. For instance, although it may be more convenient to use a forum such as Discourse for informal discussions or a task manager to organize the work, the issue tracker is used instead.
 
 All communication happens in public, transparently, so a newcomer can immediately get up to speed by reading the backlog. A [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) was adopted [very early on](https://codeberg.org/forgejo/meta/issues/13) and applies to all spaces under the responsibility of the Forgejo community. It is essential to create an inclusive environment where everyone can feel safe and a [Well Being](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/COC.md) team is here to help if needed.
 
@@ -91,8 +91,8 @@ The ideal Free Software project is sustainable because it involves many independ
 
 Forgejo is set to create a healthy balance that involves:
 
-* A majority of independent volunteers who are in control of Forgejo via a governance that empowers them. They are representatives of the general public and ultimately the only ones who legitimate to make decisions.
-* A minority of people who earn a living by implementing a roadmap co-created by the Forgejo community.
+- A majority of independent volunteers who are in control of Forgejo via a governance that empowers them. They are representatives of the general public and ultimately the only ones who legitimate to make decisions.
+- A minority of people who earn a living by implementing a roadmap co-created by the Forgejo community.
 
 As of today there are just a handful of [people paid for their work](https://codeberg.org/forgejo/sustainability) and an order of magnitude more who volunteer. A grant application was [submitted December 1st](https://codeberg.org/forgejo/sustainability/issues/1) while [another is ongoing](https://forum.forgefriends.org/t/nlnet-grant-application-for-federation-in-gitea-deadline-august-1st-2022/823) and already funds some of the work towards forge federation.
 

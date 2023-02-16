@@ -11,4 +11,4 @@ export const fetchReleases = async () => {
 export const getLatestRelease = async () => {
 	const releases = await fetchReleases();
 	return releases[0];
-}
+};

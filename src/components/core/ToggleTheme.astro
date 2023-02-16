@@ -28,14 +28,16 @@ const {
 
 		return function setDarkTheme(theme) {
 			let medium = '(prefers-color-scheme: dark)'; // auto
-			if (theme == 'dark') {  // enable all dark-scheme styles
+			if (theme == 'dark') {
+				// enable all dark-scheme styles
 				medium = '';
-			} else if (theme == 'light') {  // disable all dark-scheme styles
+			} else if (theme == 'light') {
+				// disable all dark-scheme styles
 				medium = '(original-prefers-color-scheme)';
 			}
 			console.log(theme, medium);
 
-			darkRules.forEach(rule => {
+			darkRules.forEach((rule) => {
 				rule.media.mediaText = medium;
 			});
 		};

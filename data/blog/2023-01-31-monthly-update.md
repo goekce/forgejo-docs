@@ -47,11 +47,11 @@ The key to a robust release process is the ability to run tests verifying that i
 
 The Forgejo release is published in the [Forgejo experimental organization](https://codeberg.org/forgejo-experimental) and then used to [run tests](https://codeberg.org/Codeberg-Infrastructure/scripted-configuration/src/branch/main/.woodpecker.yml) that do something along these lines:
 
-* Deploy Woodpecker
-* Deploy Forgejo
-* Create a user and repository in Forgejo
-* Submit a job to Woodpecker by pushing to the repository
-* Verify the outcome of the job is as expected
+- Deploy Woodpecker
+- Deploy Forgejo
+- Create a user and repository in Forgejo
+- Submit a job to Woodpecker by pushing to the repository
+- Verify the outcome of the job is as expected
 
 Because Forgejo is small, it takes around two minutes for this test to complete. It is now run against every release, and while verification by human beings is still needed, they can focus on what matters instead of trivial mistakes.
 
@@ -73,7 +73,7 @@ The [Forgejo contrib organization](https://codeberg.org/forgejo-contrib) was cre
 
 ### Well-Being & Code of Conduct
 
-Forgejo created a [Well-Being team](https://codeberg.org/forgejo/meta/src/branch/readme/TEAMS.md#well-being) and adopted a [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) from day one because tensions are bound to happen in such an inclusive environment. And with over three hundred people in the chat room, it happened a few times in the past weeks. When someone uses coarse language and engages in a heated discussion, it has a chilling effect and silently drives people away. To help prevent that, the  [Well-Being team](https://codeberg.org/forgejo/meta/src/branch/readme/TEAMS.md#well-being) does its best to intervene in a gentle way before it escalates to a point where the Code of Conduct would have to be enforced. There were only two instances where a reminder of the Code of Conduct had to be mentioned: there is zero tolerance for calling another community member names or making derogatory comments towards an ethnic community.
+Forgejo created a [Well-Being team](https://codeberg.org/forgejo/meta/src/branch/readme/TEAMS.md#well-being) and adopted a [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) from day one because tensions are bound to happen in such an inclusive environment. And with over three hundred people in the chat room, it happened a few times in the past weeks. When someone uses coarse language and engages in a heated discussion, it has a chilling effect and silently drives people away. To help prevent that, the [Well-Being team](https://codeberg.org/forgejo/meta/src/branch/readme/TEAMS.md#well-being) does its best to intervene in a gentle way before it escalates to a point where the Code of Conduct would have to be enforced. There were only two instances where a reminder of the Code of Conduct had to be mentioned: there is zero tolerance for calling another community member names or making derogatory comments towards an ethnic community.
 
 Obviously it would be better if no such comments had been made at all, but it is hoped that the actions taken will alleviate any fears that any intolerance would be permitted. Hopefully any affected individuals will be encouraged to continue to participate in discussions as endeavors are made to ensure this is a safe space for all community members.
 
@@ -95,71 +95,71 @@ Meanwhile, this ongoing governance work inspired community members to move forwa
 
 As time passes, the need to replace the [teams that have been in place](https://codeberg.org/forgejo/meta/src/branch/readme/TEAMS.md) since Forgejo started becomes more pressing. For instance, given how critical their work is, members of the security team must be agreed upon by the community. It was suggested during the last governance meeting that the procedure goes as follows:
 
-* **Discussion**: people willing to participate in the security team send a formal and public application (see [this application for the release team for an example](https://codeberg.org/forgejo/meta/issues/123))
-* **Proposing an agreement**: if the discussion about the applicant seems to meet the approval of the Forgejo community, a pull request to modify the [security team](https://codeberg.org/forgejo/meta/src/branch/readme/TEAMS.md#security) is proposed
-* **Documenting the agreement**: if the pull request is approved, it is merged and the agreement is published in the [meta repository](https://codeberg.org/forgejo/meta/).
+- **Discussion**: people willing to participate in the security team send a formal and public application (see [this application for the release team for an example](https://codeberg.org/forgejo/meta/issues/123))
+- **Proposing an agreement**: if the discussion about the applicant seems to meet the approval of the Forgejo community, a pull request to modify the [security team](https://codeberg.org/forgejo/meta/src/branch/readme/TEAMS.md#security) is proposed
+- **Documenting the agreement**: if the pull request is approved, it is merged and the agreement is published in the [meta repository](https://codeberg.org/forgejo/meta/).
 
 ### We Forge
 
 Forgejo is a **community of people** who contribute in an inclusive environment. We forge on an equal footing, by reporting a bug, voicing an idea in the chatroom or implementing a new feature. The following list of contributors is meant to reflect this diversity and acknowledge all contributions since the last monthly report was published. If you are missing, please [ask for an update](https://codeberg.org/forgejo/website/issues/new).
 
-* https://codeberg.org/Amolith
-* https://codeberg.org/Andre601
-* https://codeberg.org/AnselmF
-* https://codeberg.org/aral
-* https://codeberg.org/azmeuk
-* https://codeberg.org/bartavi
-* https://codeberg.org/bitbat
-* https://codeberg.org/braydofficial
-* https://codeberg.org/caesar
-* https://codeberg.org/chizutan5
-* https://codeberg.org/circlebuilder
-* https://codeberg.org/copyrights
-* https://codeberg.org/crystal
-* https://codeberg.org/dachary
-* https://codeberg.org/Daeraxa
-* https://codeberg.org/das-g
-* https://codeberg.org/dataCobra
-* https://codeberg.org/DiamonC
-* https://codeberg.org/duxsco
-* https://codeberg.org/earl-warren
-* https://codeberg.org/earthjasonlin
-* https://codeberg.org/erkinalp
-* https://codeberg.org/f0x
-* https://codeberg.org/faust
-* https://codeberg.org/fnetX
-* https://codeberg.org/fr33domlover
-* https://codeberg.org/fsologureng
-* https://codeberg.org/gapodo
-* https://codeberg.org/h3xx
-* https://codeberg.org/Infinidoge
-* https://codeberg.org/jamie
-* https://codeberg.org/johanneskastl
-* https://codeberg.org/KaKi87
-* https://codeberg.org/kytta
-* https://codeberg.org/MagicLike
-* https://codeberg.org/MB175
-* https://codeberg.org/Mikaela
-* https://codeberg.org/Mylloon
-* https://codeberg.org/n0toose
-* https://codeberg.org/ocdtrekkie
-* https://codeberg.org/oliverpool
-* https://codeberg.org/om
-* https://codeberg.org/polettix
-* https://codeberg.org/redwerkz
-* https://codeberg.org/rudolphfroger
-* https://codeberg.org/Ryuno-Ki
-* https://codeberg.org/SamWhited
-* https://codeberg.org/steko
-* https://codeberg.org/tallship
-* https://codeberg.org/thatonecalculator
-* https://codeberg.org/TheEvilSkeleton
-* https://codeberg.org/till
-* https://codeberg.org/tuxracer
-* https://codeberg.org/tyman
-* https://codeberg.org/viceice
-* https://codeberg.org/vwbusguy
-* https://codeberg.org/xy
-* https://codeberg.org/zander
+- https://codeberg.org/Amolith
+- https://codeberg.org/Andre601
+- https://codeberg.org/AnselmF
+- https://codeberg.org/aral
+- https://codeberg.org/azmeuk
+- https://codeberg.org/bartavi
+- https://codeberg.org/bitbat
+- https://codeberg.org/braydofficial
+- https://codeberg.org/caesar
+- https://codeberg.org/chizutan5
+- https://codeberg.org/circlebuilder
+- https://codeberg.org/copyrights
+- https://codeberg.org/crystal
+- https://codeberg.org/dachary
+- https://codeberg.org/Daeraxa
+- https://codeberg.org/das-g
+- https://codeberg.org/dataCobra
+- https://codeberg.org/DiamonC
+- https://codeberg.org/duxsco
+- https://codeberg.org/earl-warren
+- https://codeberg.org/earthjasonlin
+- https://codeberg.org/erkinalp
+- https://codeberg.org/f0x
+- https://codeberg.org/faust
+- https://codeberg.org/fnetX
+- https://codeberg.org/fr33domlover
+- https://codeberg.org/fsologureng
+- https://codeberg.org/gapodo
+- https://codeberg.org/h3xx
+- https://codeberg.org/Infinidoge
+- https://codeberg.org/jamie
+- https://codeberg.org/johanneskastl
+- https://codeberg.org/KaKi87
+- https://codeberg.org/kytta
+- https://codeberg.org/MagicLike
+- https://codeberg.org/MB175
+- https://codeberg.org/Mikaela
+- https://codeberg.org/Mylloon
+- https://codeberg.org/n0toose
+- https://codeberg.org/ocdtrekkie
+- https://codeberg.org/oliverpool
+- https://codeberg.org/om
+- https://codeberg.org/polettix
+- https://codeberg.org/redwerkz
+- https://codeberg.org/rudolphfroger
+- https://codeberg.org/Ryuno-Ki
+- https://codeberg.org/SamWhited
+- https://codeberg.org/steko
+- https://codeberg.org/tallship
+- https://codeberg.org/thatonecalculator
+- https://codeberg.org/TheEvilSkeleton
+- https://codeberg.org/till
+- https://codeberg.org/tuxracer
+- https://codeberg.org/tyman
+- https://codeberg.org/viceice
+- https://codeberg.org/vwbusguy
+- https://codeberg.org/xy
+- https://codeberg.org/zander
 
 A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) repository for the details.
