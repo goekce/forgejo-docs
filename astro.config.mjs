@@ -38,7 +38,10 @@ export default defineConfig({
 
 	markdown: {
 		extendDefaultPlugins: true,
-		rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'append' }]],
+		rehypePlugins: [
+			rehypeSlug,
+			[rehypeAutolinkHeadings, { behavior: 'append' }],
+		],
 
 		// GfM and Smartypants plugins can be dropped after upgrade to Astro v2:
 		// https://docs.astro.build/en/guides/upgrade-to/v2/#changed-markdown-plugin-configuration
