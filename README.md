@@ -13,6 +13,12 @@ The `forgejo-website` user is dedicated to providing an application token set to
 
 The website is hosted at https://uberspace.de and the technical details on how this is done can be found in the CI configuration at `.woodpecker.yml`
 
+The `sshpass` password is not stored anywhere. It is set via https://dashboard.uberspace.de/dashboard/authentication and copied over to the secrets of the CI where it will never be displayed again. It can be verified to work with
+
+```
+SSHPASS=xyz rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no -o PubkeyAuthentication=no' -av forgejo@atria.uberspace.de:html/ /tmp/html/
+```
+
 ### Project structure
 
 The following is the default structure of the AstroWind template:
