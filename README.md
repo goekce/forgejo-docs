@@ -19,6 +19,13 @@ The `sshpass` password is not stored anywhere. It is set via https://dashboard.u
 SSHPASS=xyz rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no -o PubkeyAuthentication=no' -av forgejo@atria.uberspace.de:html/ /tmp/html/
 ```
 
+Google [topics are disabled](https://manual.uberspace.de/web-headers/#disable-google-topics)
+
+```
+[forgejo@atria ~]$ uberspace web header set / Permissions-Policy "browsing-topics=()"
+Set header "Permissions-Policy: browsing-topics=()" for /
+```
+
 ### Project structure
 
 The following is the default structure of the AstroWind template:
