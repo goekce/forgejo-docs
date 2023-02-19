@@ -26,6 +26,12 @@ module.exports = {
 			typography: ({ theme }) => ({
 				steel: {
 					css: {
+						'code::after': {
+							content: 'none',
+						},
+						'code::before': {
+							content: 'none',
+						},
 						'--tw-prose-body': theme('colors.steel[600]'),
 						'--tw-prose-headings': theme('colors.steel[700]'),
 						'--tw-prose-lead': theme('colors.steel[600]'),
