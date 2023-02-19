@@ -24,25 +24,24 @@
 	.blog-list-item {
 		grid-template-columns: 3em 1fr;
 		grid-template-areas:
-			"line title"
-			"line meta"
-			"line content";
+			'line title'
+			'line meta'
+			'line content';
 		@apply gap-0;
 		@apply pr-4;
 	}
 	.blog-list-item-wide {
 		grid-template-columns: minmax(8rem, 2fr) 1fr 9fr;
 		grid-template-areas:
-			"meta line title"
-			"meta line content";
+			'meta line title'
+			'meta line content';
 		@apply gap-0;
 	}
 }
 
 .dropdown:hover .dropdown-menu {
-  display: block;
+	display: block;
 }
-
 
 [astro-icon].icon-light > * {
 	stroke-width: 1.2;
@@ -61,7 +60,7 @@
 
 /* Autolinked headings */
 .icon.icon-link::after {
-	content: "#";
+	content: '#';
 	margin-inline-start: 0.25em;
 }
 

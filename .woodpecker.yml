@@ -23,7 +23,7 @@ pipeline:
       git add .
       git diff-index --quiet HEAD || git commit -m 'publish' -a
       git push --force origin $$branch
-    secrets: [ websitetoken ]
+    secrets: [websitetoken]
 
   publish:
     image: node:19
@@ -33,7 +33,7 @@ pipeline:
       - pnpm run build
       - apt-get update && apt-get install -y --quiet sshpass rsync
       - rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/
-    secrets: [ sshpass ]
+    secrets: [sshpass]
     when:
       branch: main
       event: [push]

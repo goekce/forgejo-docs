@@ -15,7 +15,7 @@ const meta = {
 	description: SITE.description,
 	canonical: getCanonical(getPermalink('releases')),
 	ogType: 'blog',
-	additionalLinkTags: [{rel:'alternate', type:'application/rss+xml', href:'./rss.xml'}]
+	additionalLinkTags: [{ rel: 'alternate', type: 'application/rss+xml', href: './rss.xml' }],
 };
 
 const releases = await fetchReleases();

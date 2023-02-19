@@ -18,7 +18,7 @@ export const get = async () => {
 			title: post.title,
 			description: post.description || post.excerpt,
 			pubDate: post.publishDate,
-      content: sanitizeHtml(post.compiledContent),
+			content: sanitizeHtml(post.compiledContent),
 		})),
 
 		stylesheet: import.meta.env.BASE_URL + 'pretty-feed-v3.xsl',

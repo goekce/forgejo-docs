@@ -7,7 +7,7 @@ const items = [
 			title: 'Simple software project management',
 			description:
 				'<strong>Ease of use</strong> is important to get things done efficiently. Forgejo’s user experience is designed for <strong>collaboration</strong> and <strong>productivity</strong>.',
-				icon: 'ic:round-checklist',
+			icon: 'ic:round-checklist',
 		},
 		{
 			title: 'Self-hosted alternative to GitHub',
@@ -51,19 +51,16 @@ const items = [
 			<!-- <p class="text-base mb-4 text-primary-600 dark:text-steel-200 font-semibold tracking-wide uppercase">
 				Highlights
 			</p> -->
-			<h2 class="
-				text-4xl md:text-5xl leading-tighter tracking-tighter font-heading
-				pb-6
-				bg-gradient-to-r from-amber-500 to-red-600 bg-clip-text text-transparent
-				font-bold
-			">
+			<h2
+				class="text-4xl md:text-5xl leading-tighter tracking-tighter font-heading pb-6 bg-gradient-to-r from-amber-500 to-red-600 bg-clip-text text-transparent font-bold"
+			>
 				Forge great software with Forgejo
 			</h2>
-			<p class="
-				max-w-3xl mx-auto sm:text-center text-xl text-steel-600 dark:text-steel-100
-				py-3 my-3 border-y border-steel-100 dark:border-steel-600
-			">
-				Take back control of your software development process, self-host your projects and get everyone involved in delivering quality software on the same page.
+			<p
+				class="max-w-3xl mx-auto sm:text-center text-xl text-steel-600 dark:text-steel-100 py-3 my-3 border-y border-steel-100 dark:border-steel-600"
+			>
+				Take back control of your software development process, self-host your projects and get everyone involved in
+				delivering quality software on the same page.
 			</p>
 		</div>
 		<div class="grid mx-auto space-y-6 md:grid-cols-2 md:space-y-0 justify-center">
@@ -73,14 +70,18 @@ const items = [
 						{subitems.map(({ title, description, icon }) => (
 							<div class="flex flex-row max-w-md">
 								<div class="mb-4 mr-5">
-										{icon && <Icon name={icon} class="w-10 h-10 text-primary-600 dark:text-primary-500" />}
+									{icon && <Icon name={icon} class="w-10 h-10 text-primary-600 dark:text-primary-500" />}
 								</div>
 								<div>
-									<h3 class="
+									<h3
+										class="
 										leading-10 text-xl font-bold text-steel-600 dark:text-white
 										underline decoration-1 decoration-steel-100 dark:decoration-steel-600 underline-offset-[0.5rem]
-									">{title}</h3>
-									<p class="text-steel-600 dark:text-steel-200" set:html={description}></p>
+									"
+									>
+										{title}
+									</h3>
+									<p class="text-steel-600 dark:text-steel-200" set:html={description} />
 								</div>
 							</div>
 						))}
