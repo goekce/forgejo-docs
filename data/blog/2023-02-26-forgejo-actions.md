@@ -75,6 +75,8 @@ The implementation is very new and has many limitations which makes it unfit for
 * There is no support to run services such as a Postgres database
 * The container running the job is not systemd capable
 * There is no guarantee of compatibility with GitHub Actions, although the syntax of the files and the terminology is similar
+* The logs of a job are not visible in Forgejo
+* (Forgejo does not communicate secrets to the runner ?)
 
 ### Under the hood
 
