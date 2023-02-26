@@ -2,10 +2,10 @@
 title: Forgejo gets an integrated CI named Actions
 publishDate: 2023-02-26
 tags: ['releases', 'ci']
-excerpt: With the release of Forgejo v1.19 comes an integrated CI similar to GitHub. It is easier to configure than an external CI and can be controled via the Forgejo web interface.
+excerpt: With the release of Forgejo v1.19 comes an experimental integrated CI similar to GitHub. It aims at being easier to configure than an external CI and is controled via the Forgejo web interface.
 ---
 
-Prior to Forgejo v1.19 running CI jobs required a third party software such as Woodpecker CI. It has its own web interface, relies on webhooks to be notified something needs building and relies on the Forgejo API to figure out user permissions or access to private repositories. When it is finished, the error or success is also sent back to Forgejo via the API, with a link the user needs to click to get more details. It works and Forgejo has been using Woodpecker CI from day one, for [testing pull requests](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.woodpecker) or [publishing releases](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/releases).
+Prior to Forgejo v1.19 running CI jobs required a third party software such as Woodpecker CI. It has its own web interface, relies on webhooks to be notified something changed in a repository and relies on the Forgejo API to figure out user permissions or access to private repositories. When it is finished, the error or success is also sent back to Forgejo via the API, with a link the user needs to click to get more details. It works well enough and Forgejo has been using Woodpecker CI from day one, for [testing pull requests](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.woodpecker) or [publishing releases](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/releases).
 
 With v1.19 comes an experimental CI (not ready for production just yet) integrated in Forgejo. The CI jobs are configured with a syntax that is similar to GitHub Actions:
 
@@ -39,23 +39,25 @@ And the results are displayed in the Forgejo web interface:
 
 * Create a Forgejo v1.19 instance with the user root password admin1234
   ```shell
-  docker run --name forgejo -e FORGEJO__security__INSTALL_LOCK=true -e FORGEJO__actions__ENABLED=true -d codeberg.org/forgejo/forgejo:1.19
-  docker exec --user 1000 forgejo gitea admin user create --admin --username root --password admin1234 --email root@example.com
+  docker run --name forgejo -e FORGEJO__security__INSTALL_LOCK=true -e FORGEJO__actions__ENABLED=true -d codeberg.org/forgejo-experimental/forgejo:1.19
+  docker exec --user 1000 forgejo forgejo admin user create --admin --username root --password admin1234 --email root@example.com
   ```
-* Create a test project and activate actions in the settings
-[src/assets/2023-02-actions-settings.png]
-* Get the runner token from the runner tab in the `Site administration` (`mytoken` in the following)
-[src/assets/2023-02-register-runner.png]
 * Get the IP of the Forgejo instance (172.17.0.2 in the following)
   ```
   docker exec --user 1000 forgejo ip a
   ```
+* Login at http://172.17.0.2:3000/ with user root password admin1234
+* Create a test project and activate actions in the settings
+[src/assets/2023-02-actions-settings.png]
+* Get the runner token from the runner tab in the `Site administration` (`mytoken` in the following)
+[src/assets/2023-02-register-runner.png]
 * Register and start the runner
   ```shell
   git clone https://codeberg.org/forgejo/runner
   cd runner
+  git checkout v1.1.0
   make build
-  ./forgejo-runner register --token mytoken --name myrunner --no-interactive --instance http://172.17.0.2:3000
+  ./forgejo-runner register --name myrunner --no-interactive --instance http://172.17.0.2:3000 --token mytoken
   ./forgejo-runner daemon
   ```
 * Add the `.forgejo/workflows/demo.yaml` file above to the test repository, via the web interface
@@ -66,7 +68,7 @@ And the results are displayed in the Forgejo web interface:
 
 The `forgejo-runner` creates a docker container and runs the job inside it. It can be shell commands (e.g. `ls ${{ github.workspace }}`) or `actions` (e.g. `uses: actions/checkout@v3`). The actions are references to repositories that are cloned and executed. For instance `actions/checkout` will clone https://codeberg.org/actions/checkout.
 
-The container image used to run the container is specified by `runs-on: ubuntu-latest` but it may not contain all the tools required to complete the job. Reason why some actions are allowed to create new container based on other images. In the end a single job may involve running multiple containers and they are all terminated when the job completes.
+The container image used to run the container is specified by `runs-on: ubuntu-latest` but it may not contain all the tools required to complete the job. Reason why some actions are allowed to create a new container based on other images. In the end a single job may involve running multiple containers and they are all terminated when the job completes.
 
 ### Limitations
 
@@ -75,8 +77,6 @@ The implementation is very new and has many limitations which makes it unfit for
 * There is no support to run services such as a Postgres database
 * The container running the job is not systemd capable
 * There is no guarantee of compatibility with GitHub Actions, although the syntax of the files and the terminology is similar
-* The logs of a job are not visible in Forgejo
-* (Forgejo does not communicate secrets to the runner ?)
 
 ### Under the hood
 
