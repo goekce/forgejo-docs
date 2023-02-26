@@ -48,7 +48,7 @@ And the results are displayed in the Forgejo web interface:
   ```
 * Login at http://172.17.0.2:3000/ with user root password admin1234
 * Create a test project and activate actions in the settings
-  <img src="/assets/2023-02-actions-settings.png" alt="Project creation page.">
+  <img src={getRelativeLink('images/2023-02-actions-settings.png')} alt="Project creation page" />
 * Get the runner token from the runner tab in the `Site administration` (`mytoken` in the following)
 [src/assets/2023-02-register-runner.png]
 * Register and start the runner
