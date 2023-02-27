@@ -1,12 +1,13 @@
 ---
 import { Icon } from 'astro-icon';
 import { getBlogPermalink, getHomePermalink, getPermalink, getRelativeLink } from '~/utils/permalinks';
+import { SITE } from '~/config.mjs';
 
 const links = [
 	{
 		title: 'Forgejo',
 		items: [
-			{ title: 'FAQ', href: getPermalink('faq', 'page') },
+			{ title: 'Documentation', href: SITE.basePathname + 'docs/admin/' },
 			{ title: 'Releases', href: getPermalink('releases', 'page') },
 			{ title: 'News', href: getBlogPermalink() },
 			{ title: 'RSS feed', href: getRelativeLink('/rss.xml') },
