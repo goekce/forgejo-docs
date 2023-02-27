@@ -80,4 +80,4 @@ The implementation is very new and has many limitations which makes it unfit for
 
 ### Under the hood
 
-The [Forgejo runner](https://codeberg.org/forgejo/runner) is a new addition to the Forgejo dependencies (git & ssh) and it not yet packaged, it must be built from sources as explained above. It is a thin layer on top of [ACT](https://github.com/nektos/act) which implements the core of the logic to interpret and run the jobs. A [soft fork of ACT](https://codeberg.org/forgejo/act) is used and contains commits that are not yet submitted or accepted upstream.
+The [Forgejo runner](https://codeberg.org/forgejo/runner) is a new addition to the Forgejo dependencies (git & ssh) and is not yet packaged, it must be built from sources as explained above. It is a thin layer on top of [ACT](https://github.com/nektos/act) which implements the core of the logic to interpret and run the jobs. A [soft fork of ACT](https://codeberg.org/forgejo/act) is used and contains commits that are not yet submitted or accepted upstream.
