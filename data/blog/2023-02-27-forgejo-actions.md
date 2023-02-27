@@ -1,6 +1,6 @@
 ---
 title: Forgejo gets an integrated CI named Actions
-publishDate: 2023-02-26
+publishDate: 2023-02-27
 tags: ['releases', 'ci']
 excerpt: With the release of Forgejo v1.19 comes an experimental integrated CI similar to GitHub. It aims at being easier to configure than an external CI and is controled via the Forgejo web interface.
 ---
