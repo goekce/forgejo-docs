@@ -29,7 +29,7 @@ pipeline:
   comment:
     image: curlimages/curl:latest
     commands: |
-      curl -d '{"body": "Preview ready: https://forgejo.codeberg.page/@pull_'"$CI_COMMIT_PULL_REQUEST"'/"}' -H "Content-Type: application/json" -X POST "https://forgejo-website:$WEBSITETOKEN@codeberg.org/api/v1/forgejo/website/issues/$CI_COMMIT_PULL_REQUEST/comments"
+      curl -d '{"body": "Preview ready: https://forgejo.codeberg.page/@pull_'"$CI_COMMIT_PULL_REQUEST"'/"}' -H "Content-Type: application/json" -X POST "https://forgejo-website:$WEBSITETOKEN@codeberg.org/api/v1/repos/forgejo/website/issues/$CI_COMMIT_PULL_REQUEST/comments"
     secrets: [websitetoken]
     when:
       event: [pull_request]
