@@ -25,6 +25,12 @@ let license_url;
 if (frontmatter.license != null) {
 	license_url = 'https://spdx.org/licenses/' + frontmatter.license + '.html';
 }
+
+let origin_link = "";
+if (frontmatter.origin_url != null) {
+	origin_link = ' It is derived from <a href="' + frontmatter.origin_url + '">this page</a>.'
+}
+
 ---
 
 <Layout title={frontmatter.title}>
@@ -39,7 +45,7 @@ if (frontmatter.license != null) {
 			{
 				frontmatter.license && (
 					<p class="page-license">
-						This page's content is available under the <a href={license_url}>{frontmatter.license}</a> license.
+						This page's content is available under the <a href={license_url}>{frontmatter.license}</a> license.{origin_link}
 					</p>
 				)
 			}
