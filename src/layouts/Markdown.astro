@@ -6,6 +6,7 @@ interface Props {
 		title: string;
 		pubDate: string;
 		tags?: string[];
+		license?: string;
 	};
 	headings: {
 		depth: number;
@@ -19,6 +20,11 @@ function formatDate(s: string) {
 	const d = new Date(s);
 	return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
+
+let license_url;
+if (frontmatter.license != null) {
+	license_url = 'https://spdx.org/licenses/' + frontmatter.license + '.html';
+}
 ---
 
 <Layout title={frontmatter.title}>
@@ -30,6 +36,13 @@ function formatDate(s: string) {
 				{frontmatter.title}
 			</h1>
 			<slot />
+			{
+				frontmatter.license && (
+					<p class="page-license">
+						This page's content is available under the <a href={license_url}>{frontmatter.license}</a> license.
+					</p>
+				)
+			}
 		</div>
 	</section>
 </Layout>
