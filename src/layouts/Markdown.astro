@@ -7,6 +7,7 @@ interface Props {
 		pubDate: string;
 		tags?: string[];
 		license?: string;
+		origin_url?: string;
 	};
 	headings: {
 		depth: number;
@@ -39,7 +40,12 @@ if (frontmatter.license != null) {
 			{
 				frontmatter.license && (
 					<p class="page-license">
-						This page's content is available under the <a href={license_url}>{frontmatter.license}</a> license.
+						This page's content is available under the <a href={license_url}>{frontmatter.license}</a> license.{' '}
+						{frontmatter.origin_url && (
+							<span>
+								It is derived from <a href={frontmatter.origin_url}>this page</a>.
+							</span>
+						)}
 					</p>
 				)
 			}
