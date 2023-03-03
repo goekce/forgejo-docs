@@ -19,11 +19,20 @@ pipeline:
       git -C /tmp/pages switch -C $$branch
       mv /tmp/pages/.git dist
       cd dist
+      ln -s v1.19 docs/latest
       git config user.email "release@forgejo.org" ; git config user.name "Release Team"
       git add .
       git diff-index --quiet HEAD || git commit -m 'publish' -a
       git push --force origin $$branch
     secrets: [websitetoken]
+
+  comment:
+    image: curlimages/curl:latest
+    commands: |
+      curl -d '{"body": "Preview ready: https://forgejo.codeberg.page/@pull_'"$CI_COMMIT_PULL_REQUEST"'/"}' -H "Content-Type: application/json" -X POST "https://forgejo-website:$WEBSITETOKEN@codeberg.org/api/v1/repos/forgejo/website/issues/$CI_COMMIT_PULL_REQUEST/comments"
+    secrets: [websitetoken]
+    when:
+      event: [pull_request]
 
   publish:
     image: node:19
