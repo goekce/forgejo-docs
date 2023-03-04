@@ -27,8 +27,9 @@ pipeline:
     secrets: [websitetoken]
 
   comment:
-    image: sc.cryxtal.org/ci-img/curl-jq-grep:latest
+    image: curlimages/curl:latest
     commands: |
+      apk add grep jq
       export COMMENT_EXISTS=$(curl https://codeberg.org/api/v1/repos/forgejo/website/issues/$CI_COMMIT_PULL_REQUEST/comments | jq | grep '"username": "forgejo-website"')
       if [ ! "$COMMENT_EXISTS" ] ; then
         curl -d '{"body": "Preview ready: https://forgejo.codeberg.page/@pull_'"$CI_COMMIT_PULL_REQUEST"'/"}' -H "Content-Type: application/json" -X POST "https://forgejo-website:$WEBSITETOKEN@codeberg.org/api/v1/repos/forgejo/website/issues/$CI_COMMIT_PULL_REQUEST/comments"
