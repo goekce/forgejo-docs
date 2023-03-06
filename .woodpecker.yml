@@ -27,7 +27,7 @@ pipeline:
     secrets: [websitetoken]
 
   comment:
-    image: alpine:latest
+    image: alpine:3.17
     commands: |
       apk add curl jq grep
       export COMMENT_EXISTS=$(curl https://codeberg.org/api/v1/repos/forgejo/website/issues/$CI_COMMIT_PULL_REQUEST/comments | jq | grep '"username": "forgejo-website"')
