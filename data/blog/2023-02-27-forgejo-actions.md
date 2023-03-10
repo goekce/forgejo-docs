@@ -33,7 +33,7 @@ jobs:
 
 And the results are displayed in the Forgejo web interface:
 
-![](../images/2023-02-forgejo-actions.png)
+![Running actions](../images/2023-02-forgejo-actions.png)
 
 ### Try it out
 
@@ -48,9 +48,9 @@ And the results are displayed in the Forgejo web interface:
   ```
 * Login at http://172.17.0.2:3000/ with user root password admin1234
 * Create a test project and activate actions in the settings
-  ![](../images/2023-02-actions-settings.png')
+  ![Actions settings](../images/2023-02-actions-settings.png)
 * Get the runner token from the runner tab in the `Site administration` (`mytoken` in the following)
-  ![](../images/2023-02-register-runner.png)
+  ![Register runner](../images/2023-02-register-runner.png)
 * Register and start the runner
   ```shell
   git clone https://codeberg.org/forgejo/runner
@@ -62,7 +62,7 @@ And the results are displayed in the Forgejo web interface:
   ```
 * Add the `.forgejo/workflows/demo.yaml` file above to the test repository, via the web interface
 * Go to the `Actions` tab of the project and watch it run to completion
-  ![](../images/2023-02-forgejo-actions.png)
+  ![Running actions](../images/2023-02-forgejo-actions.png)
 
 ### How does it work?
 
