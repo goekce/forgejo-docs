@@ -21,6 +21,13 @@
 		@apply text-white bg-primary-700 border-primary-700 hover:border-primary-900 hover:bg-primary-900;
 	}
 
+	.btn-red {
+		@apply font-semibold bg-red-600 text-white border-red-600 hover:bg-red-800 hover:border-red-800 hover:text-white;
+	}
+	.btn-red.btn-dark {
+		@apply text-white bg-red-700 border-red-700 hover:border-red-900 hover:bg-red-900;
+	}
+
 	.blog-list-item {
 		grid-template-columns: 3em 1fr;
 		grid-template-areas:
@@ -78,4 +85,10 @@ p.page-license {
 	font-size: 0.75em;
 	opacity: 0.75;
 	margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+	.btn-hero-features {
+		display: none;
+	}
 }
