@@ -1,7 +1,7 @@
 export const SITE = {
 	name: 'Forgejo',
 
-	origin: 'https://forgejo.org',
+	origin: 'https://forgejo.org/',
 	basePathname: '/',
 	trailingSlash: false,
 

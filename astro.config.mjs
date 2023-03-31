@@ -51,7 +51,6 @@ export default defineConfig({
 	],
 
 	markdown: {
-		extendDefaultPlugins: true,
 		rehypePlugins: [
 			rehypeSlug,
 			[

@@ -9,7 +9,7 @@ Prior to Forgejo v1.19 running CI jobs required a third party software such as W
 
 With v1.19 comes an experimental CI (not ready for production just yet) integrated in Forgejo. The CI jobs are configured with a syntax that is similar to GitHub Actions:
 
-```yml
+```yaml
 # .forgejo/workflows/demo.yaml
 name: Demo
 run-name: ${{ github.actor }} is testing
@@ -37,21 +37,21 @@ And the results are displayed in the Forgejo web interface:
 
 ### Try it out
 
-* Create a Forgejo v1.19 instance with the user root password admin1234
+- Create a Forgejo v1.19 instance with the user root password admin1234
   ```shell
   docker run --name forgejo -e FORGEJO__security__INSTALL_LOCK=true -e FORGEJO__actions__ENABLED=true -d codeberg.org/forgejo-experimental/forgejo:1.19
   docker exec --user 1000 forgejo forgejo admin user create --admin --username root --password admin1234 --email root@example.com
   ```
-* Get the IP of the Forgejo instance (172.17.0.2 in the following)
+- Get the IP of the Forgejo instance (172.17.0.2 in the following)
   ```
   docker exec --user 1000 forgejo ip a
   ```
-* Login at http://172.17.0.2:3000/ with user root password admin1234
-* Create a test project and activate actions in the settings
+- Login at http://172.17.0.2:3000/ with user root password admin1234
+- Create a test project and activate actions in the settings
   ![Actions settings](../images/2023-02-actions-settings.png)
-* Get the runner token from the runner tab in the `Site administration` (`mytoken` in the following)
+- Get the runner token from the runner tab in the `Site administration` (`mytoken` in the following)
   ![Register runner](../images/2023-02-register-runner.png)
-* Register and start the runner
+- Register and start the runner
   ```shell
   git clone https://codeberg.org/forgejo/runner
   cd runner
@@ -60,8 +60,8 @@ And the results are displayed in the Forgejo web interface:
   ./forgejo-runner register --name myrunner --no-interactive --instance http://172.17.0.2:3000 --token mytoken
   ./forgejo-runner daemon
   ```
-* Add the `.forgejo/workflows/demo.yaml` file above to the test repository, via the web interface
-* Go to the `Actions` tab of the project and watch it run to completion
+- Add the `.forgejo/workflows/demo.yaml` file above to the test repository, via the web interface
+- Go to the `Actions` tab of the project and watch it run to completion
   ![Running actions](../images/2023-02-forgejo-actions.png)
 
 ### How does it work?
@@ -74,9 +74,9 @@ The container image used to run the container is specified by `runs-on: ubuntu-l
 
 The implementation is very new and has many limitations which makes it unfit for production.
 
-* There is no support to run services such as a Postgres database
-* The container running the job is not systemd capable
-* There is no guarantee of compatibility with GitHub Actions, although the syntax of the files and the terminology is similar
+- There is no support to run services such as a Postgres database
+- The container running the job is not systemd capable
+- There is no guarantee of compatibility with GitHub Actions, although the syntax of the files and the terminology is similar
 
 ### Under the hood
 
