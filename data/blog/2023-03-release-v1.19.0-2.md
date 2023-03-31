@@ -10,10 +10,10 @@ was released. It comes with an extensive [user guide](https://forgejo.org/docs/v
 
 The most prominent new features are:
 
-* **[Actions](https://forgejo.org/2023-02-27-forgejo-actions/)**: an experimental CI/CD, although not ready for real world usage, is present and [can be used to run a demo](https://forgejo.org/2023-02-27-forgejo-actions/).
-* **[Incoming emails](https://forgejo.org/docs/v1.19/admin/incoming-email/)**: you can now set up Forgejo to receive incoming emails. When enabled, it is possible to reply to an email notification from Forgejo and (i) add a comment to an issue or a pull request, (ii) unsubscribe to notifications.
-* **[Scoped access tokens](https://forgejo.org/docs/v1.19/user/oauth2-provider/#scoped-tokens)**: Forgejo access token, used with the [API](https://forgejo.org/docs/v1.19/user/api-usage/), can now have a "scope" that limits what it can access.
-* **[Package registries](https://forgejo.org/docs/v1.19/user/packages/)** now support [Cargo](https://forgejo.org/docs/v1.19/user/packages/cargo/), [Conda](https://forgejo.org/docs/v1.19/user/packages/conda/) and [Chef](https://forgejo.org/docs/v1.19/user/packages/chef/).
+- **[Actions](https://forgejo.org/2023-02-27-forgejo-actions/)**: an experimental CI/CD, although not ready for real world usage, is present and [can be used to run a demo](https://forgejo.org/2023-02-27-forgejo-actions/).
+- **[Incoming emails](https://forgejo.org/docs/v1.19/admin/incoming-email/)**: you can now set up Forgejo to receive incoming emails. When enabled, it is possible to reply to an email notification from Forgejo and (i) add a comment to an issue or a pull request, (ii) unsubscribe to notifications.
+- **[Scoped access tokens](https://forgejo.org/docs/v1.19/user/oauth2-provider/#scoped-tokens)**: Forgejo access token, used with the [API](https://forgejo.org/docs/v1.19/user/api-usage/), can now have a "scope" that limits what it can access.
+- **[Package registries](https://forgejo.org/docs/v1.19/user/packages/)** now support [Cargo](https://forgejo.org/docs/v1.19/user/packages/cargo/), [Conda](https://forgejo.org/docs/v1.19/user/packages/conda/) and [Chef](https://forgejo.org/docs/v1.19/user/packages/chef/).
 
 Read more [in the Forgejo v1.19.0-2 release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-19-0-2)
 
@@ -28,7 +28,7 @@ for more information.
 
 Carefully read
 [the breaking changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-19-0-2)
-section of the release notes. 
+section of the release notes.
 
 The actual upgrade process is as simple as replacing the binary or container image
 with the corresponding [Forgejo binary](https://codeberg.org/forgejo/forgejo/releases/tag/v1.19.0-2)
