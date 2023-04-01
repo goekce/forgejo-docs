@@ -10,6 +10,7 @@
     "astro": "astro",
     "prepare": "husky install",
     "format": "prettier -w --plugin-search-dir=. .",
+    "format-ci": "prettier --check --plugin-search-dir=. .",
     "format-staged": "pretty-quick --staged",
     "lint:eslint": "eslint . --ext .js,.ts,.astro"
   },

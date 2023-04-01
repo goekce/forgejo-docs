@@ -5,6 +5,14 @@ pipeline:
       - corepack enable
       - pnpm install --frozen-lockfile
 
+  lint:
+    image: node:19
+    pull: true
+    commands:
+      - corepack enable
+      - pnpm run format-ci
+      - pnpm run lint:eslint
+
   preview:
     image: node:19
     pull: true

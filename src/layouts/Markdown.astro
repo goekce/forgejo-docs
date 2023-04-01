@@ -18,11 +18,6 @@ interface Props {
 }
 const { frontmatter } = Astro.props;
 
-function formatDate(s: string) {
-	const d = new Date(s);
-	return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-}
-
 let license_url;
 if (frontmatter.license != null) {
 	license_url = 'https://spdx.org/licenses/' + frontmatter.license + '.html';

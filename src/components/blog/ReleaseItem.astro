@@ -2,16 +2,11 @@
 import { Icon } from 'astro-icon';
 import { marked } from 'marked';
 
-import { Picture } from '@astrojs/image/components';
 import ReleaseStatus from '~/components/atoms/ReleaseStatus.astro';
 
-import { getPermalink } from '~/utils/permalinks';
-import { findImage } from '~/utils/images';
 import { getFormattedDate } from '~/utils/utils';
 
 const { release } = Astro.props;
-
-const image = await findImage(release.image);
 ---
 
 <article class="max-w-xl mx-auto md:max-w-none grid blog-list-item md:blog-list-item-wide">
