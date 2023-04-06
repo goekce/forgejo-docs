@@ -77,3 +77,44 @@ It is in the nature of inclusive communities to be subject to that sort of troub
 As a followup to questions sent by NLnet on [a grant application](https://codeberg.org/forgejo/sustainability/issues/1) to create a Forgejo distribution, potential beneficiaries worked on a [detailed project plan](https://codeberg.org/forgejo/sustainability/issues/1#issuecomment-855819). It was sent late March and it will take a few weeks before a reply is received to determine if it is allowed to proceed to the next step.
 
 Another [grant application focused on improving Forgejo UI/UX](https://codeberg.org/forgejo/sustainability/issues/4#issuecomment-840994) was declined.
+
+### We Forge
+
+Forgejo is a **community of people** who contribute in an inclusive environment. We forge on an equal footing, by reporting a bug, voicing an idea in the chatroom or implementing a new feature. The following list of contributors is meant to reflect this diversity and acknowledge all contributions since the last monthly report was published. If you are missing, please [ask for an update](https://codeberg.org/forgejo/website/issues/new).
+
+- https://codeberg.org/aral
+- https://codeberg.org/caesar
+- https://codeberg.org/circlebuilder
+- https://codeberg.org/crystal
+- https://codeberg.org/cweiske
+- https://codeberg.org/dachary
+- https://codeberg.org/delvh
+- https://codeberg.org/earl-warren
+- https://codeberg.org/Eragon
+- https://codeberg.org/fnetX
+- https://codeberg.org/fr33domlover
+- https://codeberg.org/fsologureng
+- https://codeberg.org/GamePlayer-8
+- https://codeberg.org/Gusted
+- https://codeberg.org/jan_x7
+- https://codeberg.org/jerger
+- https://codeberg.org/jolheiser
+- https://codeberg.org/KaKi87
+- https://codeberg.org/KOLANICH
+- https://codeberg.org/n0toose
+- https://codeberg.org/NextFire
+- https://codeberg.org/oliverpool
+- https://codeberg.org/redwerkz
+- https://codeberg.org/Ryuno-Ki
+- https://codeberg.org/SHuRiKeN
+- https://codeberg.org/tallship
+- https://codeberg.org/TheEvilSkeleton
+- https://codeberg.org/trymeout
+- https://codeberg.org/uda
+- https://codeberg.org/viceice
+- https://codeberg.org/wxiaoguang
+- https://codeberg.org/xtex
+- https://codeberg.org/xy
+- https://codeberg.org/zander
+
+A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) repository for the details.
