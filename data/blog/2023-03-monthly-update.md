@@ -9,6 +9,8 @@ excerpt: Forgejo v1.19, the first major upgrade, was published by the release te
 
 Forgejo Actions, the experimental integrated CI, now runs on the new Forgejo infrastructure which includes two instance. One [for experimenting and debugging](https://next.forgejo.org) and another dedicated to [Forgejo development](https://code.forgejo.org). In a spirit of dogfooding, the [Forgejo runner](https://code.forgejo.org/forgejo/runner) that spawns CI jobs is now [released using Forgejo Actions](https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo/workflows/release.yml). A new action, [setup-forgejo](https://code.forgejo.org/actions/setup-forgejo) was also created to conveniently spawn a Forgejo instance for the duration of a test.
 
+There also are noteworthy activities in the [wider Forgejo community](https://codeberg.org/forgejo-contrib/delightful-forgejo) not covered in this update.
+
 ### Forgejo v1.19 release
 
 On 21 March 2023 [Forgejo v1.19](https://codeberg.org/forgejo/forgejo/releases/tag/v1.19.0-2) was [released](https://forgejo.org/2023-03-release-v1/). It was challenging to figure out how [the new documentation](https://forgejo.org/docs/v1.19/) and additional binaries required for [Forgejo Actions](https://forgejo.org/2023-02-27-forgejo-actions/) fit in.
