@@ -100,7 +100,6 @@ Forgejo is a **community of people** who contribute in an inclusive environment.
 - https://codeberg.org/Gusted
 - https://codeberg.org/jan_x7
 - https://codeberg.org/jerger
-- https://codeberg.org/jolheiser
 - https://codeberg.org/KaKi87
 - https://codeberg.org/KOLANICH
 - https://codeberg.org/n0toose
