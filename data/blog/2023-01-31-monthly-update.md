@@ -162,4 +162,4 @@ Forgejo is a **community of people** who contribute in an inclusive environment.
 - https://codeberg.org/xy
 - https://codeberg.org/zander
 
-A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) repository for the details.
+A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) for the details.
