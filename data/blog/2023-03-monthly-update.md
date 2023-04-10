@@ -58,11 +58,11 @@ The CI of the [Forgejo Runner](https://code.forgejo.org/forgejo/runner/) itself 
 - [Publishing](https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo/workflows/release.yml) its own [releases](https://code.forgejo.org/forgejo/runner/releases)
 - [Integration testing](https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo/workflows/release.yml) to verify it performs as intended with a live Forgejo instance
 
-The Forgejo Runner integration tests [uses](https://codeberg.org/forgejo/runner/src/commit/bcd6096e5b0fb701eca85a391c0dafb0f606fc85/.forgejo/workflows/integration.yml#L16-L21) a new [setup-forgejo action](https://code.forgejo.org/actions/setup-forgejo). It runs a Forgejo instance for the duration of the test, very much like a MySQL or PostgresQL service. It can conveniently be used by software that depends on Forgejo, for instance to test interactions with the Forgejo API instead of relying on mocks.
+The Forgejo Runner integration tests [uses](https://codeberg.org/forgejo/runner/src/commit/bcd6096e5b0fb701eca85a391c0dafb0f606fc85/.forgejo/workflows/integration.yml#L16-L21) a new [setup-forgejo action](https://code.forgejo.org/actions/setup-forgejo). It runs a Forgejo instance for the duration of the test, very much like a MySQL or PostgreSQL service. It can conveniently be used by software that depends on Forgejo, for instance to test interactions with the Forgejo API instead of relying on mocks.
 
 The `setup-forgejo` action uses itself, recursively, for [integration testing](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/.forgejo/workflows/integration.yml) with two levels of nesting:
 
-- Forgejo 0: https://code.forgejo.org is a Forgejo instance that hosts `[setup-forgejo](https://code.forgejo.org/actions/setup-forgejo)`.
+- Forgejo 0: https://code.forgejo.org is a Forgejo instance that hosts [setup-forgejo](https://code.forgejo.org/actions/setup-forgejo).
 - Forgejo 1: when a pull request is proposed `setup-forgejo`, the CI job creates a brand new Forgejo instance with a runner to experiment with the proposed change.
 - Forgejo 2: The [experiment](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/testdata/sanity-checks/.forgejo/workflows/test.yml) consists of running `setup-forgejo` and verify the Forgejo instance it creates actually works as expected.
 
