@@ -62,7 +62,7 @@ The Forgejo Runner integration tests [uses](https://codeberg.org/forgejo/runner/
 
 The `setup-forgejo` action uses itself, recursively, for [integration testing](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/.forgejo/workflows/integration.yml) with two levels of nesting:
 
-- Forgejo 0: https://code.forgejo.org is a Forgejo instance that hosts `[setup-forgejo](https://code.forgejo.org/actions/setup-forgejo)`.
+- Forgejo 0: https://code.forgejo.org is a Forgejo instance that hosts [setup-forgejo](https://code.forgejo.org/actions/setup-forgejo).
 - Forgejo 1: when a pull request is proposed `setup-forgejo`, the CI job creates a brand new Forgejo instance with a runner to experiment with the proposed change.
 - Forgejo 2: The [experiment](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/testdata/sanity-checks/.forgejo/workflows/test.yml) consists of running `setup-forgejo` and verify the Forgejo instance it creates actually works as expected.
 
