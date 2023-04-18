@@ -71,7 +71,7 @@ The **1.19** tag is set to be the latest patch release, starting with [1.19.0-2]
 
 ## Why is there no latest tag for container images?
 
-Because upgrading from **1.X** to **1.X+1** (for instance from **1.18** to **1.19**) requires a manual operation and human verification.
+Because upgrading from **1.X** to **1.X+1** (for instance from **1.18** to **1.19**) requires a [manual operation and human verification](https://forgejo.org/docs/latest/admin/upgrade/). However it is possible to use the **X.Y** tag (for instance **1.19**) to get the latest point release automatically.
 
 ## Why must I keep the binary name `gitea` on upgrade?
 
