@@ -98,3 +98,7 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm run astro ...`     | Run CLI commands like `astro add`, `astro preview` |
 
 See the [AstroWind docs](https://github.com/onwidget/astrowind) for more information.
+
+### Format locally
+
+`docker run --rm -ti -v $(pwd):$(pwd) -w $(pwd) node:19 bash -c 'corepack enable ; pnpm install --frozen-lockfile ; pnpm run format'`
