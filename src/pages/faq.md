@@ -54,7 +54,7 @@ Forgejo is a collective of individuals who [define their own governance](https:/
 
 ## Does Forgejo have a Code of Conduct?
 
-Yes. The [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) applies to all spaces that are under the responsibility of the Forgejo project. The [Well Being and Moderation](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/COC.md) teams are available to avoid tension and resolve conflicts.
+Yes. The [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) applies to all spaces that are under the responsibility of the Forgejo project. The [moderation](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/COC.md) teams is available to resolve conflicts.
 
 ## Is Forgejo licensed under AGPL?
 
