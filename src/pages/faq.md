@@ -50,7 +50,7 @@ There is just one item on the roadmap: forge federation. [User research](https:/
 
 ## What is the governance of Forgejo?
 
-Forgejo is a collective of individuals who [define their own governance](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/GOVERNANCE.md). The first meeting happened [on October 24th, 2022](https://codeberg.org/forgejo/meta/issues/19#issuecomment-694460) and everyone is [welcome to participate](https://codeberg.org/forgejo/meta/issues/19). Codeberg e.V. does not run the day to day operations of Forgejo nor does it require the members of the project to follow its governance. It is solely responsible for ensuring the domains and trademarks are ultimately used to further the interest of the general public in accordance to its bylaws.
+Forgejo is a collective of individuals who [define their own governance](https://codeberg.org/forgejo/governance/src/branch/main/README.md). Its evolution is discussed [in a dedicated forum](https://codeberg.org/forgejo/discussions/issues) until an [decision is made](https://codeberg.org/forgejo/governance/src/branch/main/DECISION-MAKING.md) and [documented](https://codeberg.org/forgejo/governance/pulls). Codeberg e.V. does not run the day to day operations of Forgejo nor does it require the members of the project to follow its governance. It is solely responsible for ensuring the domains and trademarks are ultimately used to further the interest of the general public in accordance to its bylaws.
 
 ## Does Forgejo have a Code of Conduct?
 
