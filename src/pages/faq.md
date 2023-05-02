@@ -97,8 +97,3 @@ the **forgejo-auto**, **forgejo-light** and **forgejo-dark** can be added as fol
 [ui]
 THEMES = forgejo-auto,forgejo-light,forgejo-dark,auto,arc-green,gitea
 ```
-
-## Is Woodpecker integrated with Forgejo?
-
-[Woodpecker CI](https://woodpecker-ci.org/) is compatible with Forgejo but requires [a separate installation](https://woodpecker-ci.org/docs/next/administration/setup).
-It is not integrated or distributed with Forgejo.
