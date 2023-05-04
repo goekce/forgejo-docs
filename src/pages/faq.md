@@ -1,6 +1,6 @@
 ---
 layout: '~/layouts/Markdown.astro'
-publishDate: 'Aug 08 2022'
+publishDate: 'May 2023'
 title: 'Forgejo FAQ'
 ---
 
@@ -8,21 +8,15 @@ title: 'Forgejo FAQ'
 
 **Forgejo** ([pronounced /forˈd͡ʒe.jo/](/static/forgejo.mp4)) is inspired by <i lang="eo">forĝejo</i>, the Esperanto word for forge.
 
-## Why fork Gitea?
+## Why was Forgejo created?
 
-In October 2022 the domains and trademark of Gitea were transferred to a for-profit company without knowledge or approval of the community. Despite [writing an open letter](https://gitea-open-letter.coding.social/), the takeover was later confirmed. The goal of Forgejo is to continue developing the code with a healthy democratic governance.
+In October 2022 the domains and trademark of Gitea were transferred to a for-profit company without knowledge or approval of the community. Despite [writing an open letter](https://gitea-open-letter.coding.social/), the takeover was later confirmed. Forgejo was created as an alternative providing a software forge whose governance further the interest of the general public.
 
-## How is it different from Gitea?
+Forgejo was initially presented as a "soft-fork" of Gitea, similar to [LineageOS](https://lineageos.org/), a community led distribution based on Android from Google. It is however better described as a product built on top of Gitea, Git and hundreds of other Free Software projects. Forgejo also has its own documentation, infrastructure, release pipeline, CI infrastructure, distribution channels etc.
 
-Gitea is [controlled by the for profit company Gitea Ltd](https://codeberg.org/SocialCoding/gitea-open-letter). Forgejo is a [community led](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/GOVERNANCE.md) soft fork of Gitea with [additional features](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/WORKFLOW.md#feature-branches).
+## Are migrations from Gitea to Forgejo possible?
 
-## Does Forgejo compete with Gitea?
-
-No. Forgejo is a soft fork of Gitea, in a way that is similar to [LineageOS](https://lineageos.org/) a community led distribution based on Android from Google. It intends to reunite the Gitea community: all Gitea contributors are welcome in Forgejo and Forgejo contributor can also participate in Gitea.
-
-## Are migrations between Gitea and Forgejo possible?
-
-Yes, because for now Forgejo is a "soft fork". This means that all commits made on [Gitea](https://github.com/go-gitea/gitea/) are also present in Forgejo. Some additional modifications are made, to improve scaling, federation and privacy.
+Yes, because Forgejo includes all of Gitea. All commits made on [Gitea](https://github.com/go-gitea/gitea/) are also present in Forgejo. Some additional modifications are made, to improve scaling, federation and privacy.
 
 ## Using Free Software to develop Free Software
 
