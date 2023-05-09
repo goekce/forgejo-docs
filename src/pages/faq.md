@@ -92,7 +92,7 @@ the **forgejo-auto**, **forgejo-light** and **forgejo-dark** can be added as fol
 THEMES = forgejo-auto,forgejo-light,forgejo-dark,auto,arc-green,gitea
 ```
 
-## Why are there no mentions of mssql in the documentation? Or Windows binaires?
+## Why are there no mentions of mssql in the documentation? Or Windows binaries?
 
 Although the Forgejo codebase is known to be easy to built for Windows
 and reliably run with a mssql database, there currently is no
