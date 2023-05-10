@@ -1,6 +1,6 @@
 ---
 title: Forgejo welcomes copyleft contributions
-publishDate: 2023-04-25
+publishDate: 2023-05-17
 tags: ['news']
 excerpt: The world of Free Software includes copylefted software and Git is one of the most widely known example. Distributing Forgejo under a permissive license means that all copyleft authors and software are excluded from participating in its development. The community made a decision to change that status quo and welcome copyleft contributions, just like Git.
 ---
