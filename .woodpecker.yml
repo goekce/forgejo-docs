@@ -27,7 +27,6 @@ pipeline:
       git -C /tmp/pages switch -C $$branch
       mv /tmp/pages/.git dist
       cd dist
-      ln -s v1.19 docs/latest
       git config user.email "release@forgejo.org" ; git config user.name "Release Team"
       git add .
       git diff-index --quiet HEAD || git commit -m 'publish' -a
@@ -53,7 +52,7 @@ pipeline:
       - corepack enable
       - pnpm run build
       - apt-get update && apt-get install -y --quiet sshpass rsync
-      - ( cd dist/docs ; ln -s v1.19 latest )
+      - ( cd dist/docs ; ln -s v1.19 latest ; ln -s v1.20 next )
       - rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/
     secrets: [sshpass]
     when:
