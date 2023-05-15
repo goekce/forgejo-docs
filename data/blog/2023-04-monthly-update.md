@@ -27,9 +27,9 @@ For federation to happen, Forgejo instances must be able to mirror each other. I
 
 A [F3 driver](https://codeberg.org/forgejo/forgejo/commits/branch/forgejo-f3) was developed for Forgejo and merged into the development branch. It is not ready for experimenting but it passes some integration tests and will be part of the weekly round of rebase together with the other Forgejo feature branches.
 
-### Forgejo action progress
+### Forgejo actions progress
 
-As an experimental feature, [Forgejo action](https://forgejo.org/2023-02-27-forgejo-actions/) keeps improving. The [Forgejo runner](https://codeberg.org/forgejo/runner) saw a few more releases, [using itself](https://codeberg.org/forgejo/runner/src/branch/main/.forgejo/workflows/release.yml) in a nicely recursive way.
+As an experimental feature, [Forgejo actions](https://forgejo.org/2023-02-27-forgejo-actions/) keeps improving. The [Forgejo runner](https://codeberg.org/forgejo/runner) saw a few more releases, [using itself](https://codeberg.org/forgejo/runner/src/branch/main/.forgejo/workflows/release.yml) in a nicely recursive way.
 
 It is developed on [code.forgejo.org](https://code.forgejo.org/) which runs Forgejo v1.19 and includes a CLI that allows it to obtain a registration token: `forgejo actions generate-runner-token`. It was not documented or advertised which led to confusion when it was changed to match the Gitea implementation that came later. It is fine when a feature is experimental. But it was a reminder that care must be taken when introducing new features in Forgejo so they do not conflict with Gitea and other dependencies.
 
