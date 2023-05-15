@@ -17,7 +17,7 @@ Three point releases were published ([1.19.1-0](https://codeberg.org/forgejo/for
 
 Codeberg.org waited until Forgejo v1.19 proved to be stable enough to upgrade. It did not go smoothly because of a [performance issue](https://codeberg.org/forgejo/forgejo/issues/680). However, a diagnostic and a workaround were found and applied within 24h. This problem impacts all Forgejo v1.19 instances but was only noticed in Codeberg.org because of its scale. It will be properly fixed in the next point release.
 
-To make them easier to digest for the Forgejo administrators and users, the release notes now have detailed explainations of the most prominent changes. This is speciallly useful for security fixes to better understand their impact and evaluate the urgency of the update on a case by case basis.
+To make them easier to digest for the Forgejo administrators and users, the release notes now have detailed explanations of the most prominent changes. This is specially useful for security fixes to better understand their impact and evaluate the urgency of the update on a case by case basis.
 
 The [Forgejo semantic version](https://forgejo.org/docs/v1.19/user/semver/) is included in the release notes as a reminder that it can be used for scripting to automatically identify a release that includes a breaking change and avoid unexpected breakage.
 
@@ -25,13 +25,13 @@ The [Forgejo semantic version](https://forgejo.org/docs/v1.19/user/semver/) is i
 
 For federation to happen, Forgejo instances must be able to mirror each other. It is different from being able to migrate a project from one instance to another. The [F3](https://forum.forgefriends.org/t/about-the-friendly-forge-format-f3/681) reference [implementation](https://lab.forgefriends.org/friendlyforgeformat/gof3), which is still in development stage, will allow for mirroring a single issue as well as an entire project.
 
-A [F3 driver](https://codeberg.org/forgejo/forgejo/commits/branch/forgejo-f3) was developped for Forgejo and merged into the development branch. It is not ready for experimenting but it passes some integration tests and will be part of the weekly round of rebase together with the other Forgejo feature branches.
+A [F3 driver](https://codeberg.org/forgejo/forgejo/commits/branch/forgejo-f3) was developed for Forgejo and merged into the development branch. It is not ready for experimenting but it passes some integration tests and will be part of the weekly round of rebase together with the other Forgejo feature branches.
 
 ### Forgejo action progress
 
 As an experimental feature, [Forgejo action](https://forgejo.org/2023-02-27-forgejo-actions/) keeps improving. The [Forgejo runner](https://codeberg.org/forgejo/runner) saw a few more releases, [using itself](https://codeberg.org/forgejo/runner/src/branch/main/.forgejo/workflows/release.yml) in a nicely recursive way.
 
-It is developped on [code.forgejo.org](https://code.forgejo.org/) which runs Forgejo v1.19 and includes a CLI that allows it to obtain a registration token: `forgejo actions generate-runner-token`. It was not documented or advertised which led to confusion when it was changed to match the Gitea implementation that came later. It is fine when a feature is experimental. But it was a reminder that care must be taken when introducing new features in Forgejo so they do not conflict with Gitea and other dependencies.
+It is developed on [code.forgejo.org](https://code.forgejo.org/) which runs Forgejo v1.19 and includes a CLI that allows it to obtain a registration token: `forgejo actions generate-runner-token`. It was not documented or advertised which led to confusion when it was changed to match the Gitea implementation that came later. It is fine when a feature is experimental. But it was a reminder that care must be taken when introducing new features in Forgejo so they do not conflict with Gitea and other dependencies.
 
 [LXC](https://linuxcontainers.org/lxc/) is confirmed to be a good option for job isolation. The runner is based on [ACT](https://github.com/nektos/act/) which is designed to run jobs on a local machine and assumes its user is trusted. When running a job from a pull request authored by less trusted users, their ability to use docker as a mean to access files from the host becomes problematic. One option is to spawn a [dind](https://hub.docker.com/_/docker/tags?page=1&name=dind) on every job. Another is to run the job in LXC.
 
