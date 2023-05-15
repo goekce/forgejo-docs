@@ -19,7 +19,7 @@ Codeberg.org waited until Forgejo v1.19 proved to be stable enough to upgrade. I
 
 To make them easier to digest for the Forgejo administrators and users, the release notes now have detailed explanations of the most prominent changes. This is specially useful for security fixes to better understand their impact and evaluate the urgency of the update on a case by case basis.
 
-The [Forgejo semantic version](https://forgejo.org/docs/v1.19/user/semver/) is included in the release notes as a reminder that it can be used for scripting to automatically identify a release that includes a breaking change and avoid unexpected breakage.
+The [Forgejo semantic version](https://forgejo.org/docs/v1.19/user/semver/) is included in the release notes as a reminder that it can be used for scripting to automatically identify a release that includes a breaking change and avoid unexpected downtime.
 
 ### A step towards federation
 
@@ -37,25 +37,23 @@ It is developed on [code.forgejo.org](https://code.forgejo.org/) which runs Forg
 
 ### Hardware infrastructure
 
-The [devops team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#devops) was [appointed](https://codeberg.org/forgejo/governance/pulls/21) in accordance to the [decision making process](https://codeberg.org/forgejo-contrib/governance/src/branch/main/DECISION-MAKING.md). It is responsible for the day to day operations of https://code.forgejo.org, https://next.forgejo.org, https://forgejo-ci.codeberg.org.
+The [devops team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#devops) was [appointed](https://codeberg.org/forgejo/governance/pulls/21) in accordance to the [decision making process](https://codeberg.org/forgejo-contrib/governance/src/branch/main/DECISION-MAKING.md). It is responsible for the day to day operations of https://code.forgejo.org, https://next.forgejo.org and https://forgejo-ci.codeberg.org.
 
-The new hardware is `octopuce.forgejo.org` is being deployed and provides a VPN for the release team to secure the last step of the release process which involves a pipeline to sign the binaries. It reduces the [attack surface](https://en.wikipedia.org/wiki/Attack_surface) compared to using a public facing Forgejo instance to do the same. It will first be used for releasing the Forgejo runner and, when stabilized, the Forgejo releases themselves.
+A new hardware at `octopuce.forgejo.org` is being deployed and provides a VPN for the release team to secure the last step which involves a pipeline to sign the binaries. It reduces the [attack surface](https://en.wikipedia.org/wiki/Attack_surface) compared to using a public facing Forgejo instance to do the same. It will first be used for releasing the Forgejo runner and, when stabilized, the Forgejo itself.
 
-### Governance
-
-### Grant applications
+## Grant applications
 
 The NLnet grant application focused on producing quality Forgejo releases that are essential for federation to happen was [accepted to the next step](https://codeberg.org/forgejo/sustainability/issues/1#issuecomment-911709). This is the last one and it will few weeks before the final decision is known.
 
-### Moderation team
+## Moderation team
 
 The [moderation team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#moderation) now has [one member](https://codeberg.org/forgejo/governance/pulls/23). All moderation actions are [bound to the moderation process](https://codeberg.org/forgejo/governance/src/branch/main/MODERATION-PROCESS.md) for transparency and audit by the Forgejo community.
 
-### Licensing
+## Licensing
 
 It was decided on principle that [Forgejo would accept copylefted contributions](https://codeberg.org/forgejo/governance/pulls/20). Before it happens a decision will need be made on the choice of a license. Until then the licensing terms of Forgejo are not modified.
 
-### We Forge
+## We Forge
 
 Forgejo is a **community of people** who contribute in an inclusive environment. We forge on an equal footing, by reporting a bug, voicing an idea in the chatroom or implementing a new feature. The following list of contributors is meant to reflect this diversity and acknowledge all contributions since the last monthly report was published. If you are missing, please [ask for an update](https://codeberg.org/forgejo/website/issues/new).
 
