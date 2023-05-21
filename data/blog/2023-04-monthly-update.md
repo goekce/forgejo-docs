@@ -39,7 +39,7 @@ It is developed on [code.forgejo.org](https://code.forgejo.org/) which runs Forg
 
 The [devops team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#devops) was [appointed](https://codeberg.org/forgejo/governance/pulls/21) in accordance to the [decision making process](https://codeberg.org/forgejo-contrib/governance/src/branch/main/DECISION-MAKING.md). It is responsible for the day to day operations of https://code.forgejo.org, https://next.forgejo.org and https://forgejo-ci.codeberg.org.
 
-A new hardware at `octopuce.forgejo.org` is being deployed and provides a VPN for the release team to secure the last step which involves a pipeline to sign the binaries. It reduces the [attack surface](https://en.wikipedia.org/wiki/Attack_surface) compared to using a public facing Forgejo instance to do the same. It will first be used for releasing the Forgejo runner and, when stabilized, the Forgejo itself.
+A new hardware at `octopuce.forgejo.org` is being deployed and provides a VPN for the release team to secure the last step which involves a pipeline to sign the binaries. It reduces the [attack surface](https://en.wikipedia.org/wiki/Attack_surface) compared to using a public facing Forgejo instance to do the same. It will first be used for releasing the Forgejo runner and, when stabilized, Forgejo itself.
 
 ## Grant applications
 
