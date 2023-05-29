@@ -1,7 +1,7 @@
 ---
 import { getLatestRelease } from '~/utils/releases';
 import Layout from '~/layouts/PageLayout.astro';
-import { getPermalink } from '~/utils/permalinks';
+import { getRelativeLink } from '~/utils/permalinks';
 
 const latest = await getLatestRelease();
 const latest_v = latest.tag_name.replace(/^v/, '');
@@ -21,10 +21,10 @@ const asset_sig_lnk = [latest_dl, asset_sig.name].join('/');
 		>
 			<h1 class="mb-6 pb-6 border-b border-steel-100 dark:border-steel-700">Get Forgejo</h1>
 			<p>
-				You can get the latest binaries or container images for Forgejo via our <a href={getPermalink('releases')}
-					>releases page</a
-				>
-				or directly <a href="https://codeberg.org/forgejo/forgejo/releases">from our Codeberg repo</a>.
+				You can get the binaries or container images for Forgejo as explained below. For more information on how to
+				setup and configure Forgejo, checkout the <a href={getRelativeLink('/docs/next/admin/installation')}
+					>installation guide</a
+				>.
 			</p>
 			<h2 id="installation-from-binary">Installation from binary</h2>
 			<h3>Download</h3>
