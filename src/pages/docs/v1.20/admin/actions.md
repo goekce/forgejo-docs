@@ -13,6 +13,21 @@ ENABLED = true
 
 `Forgejo` itself does not run the jobs, it relies on the [Forgejo runner](https://code.forgejo.org/forgejo/runner) to do so.
 
+# Default Actions URL
+
+When `uses:` does not specify an absolution URL for the `Action`, the value of `DEFAULT_ACTIONS_URL` is prepended to it.
+
+```yaml
+[actions]
+ENABLED = true
+DEFAULT_ACTIONS_URL = https://code.forgejo.org
+```
+
+The [actions organization](https://code.forgejo.org/actions) contains a set of actions that are:
+
+- known to work with Forgejo Actions
+- published under a Free Software license
+
 # Forgejo runner
 
 ## Installation
@@ -61,7 +76,8 @@ $ ./lxc-helpers/lxc-helpers.sh lxc_container_run bash
 The `Forgejo runner` needs to connect to a `Forgejo` instance and must register itself before doing so. It will be given permission to read the repositories and send back information to `Forgejo` such as the logs or its status. A special kind of token is needed and can be obtained from the `Create new runner` button:
 
 - in `/admin/runners` to gain access to all repositories.
-- in `/org/{organization}/settings/actions/runners` to gain access to all repositories within the organization.
+- in `/org/{org}/settings/actions/runners` to gain access to all repositories within the organization.
+- in `/user/settings/actions/runners` to gain access to all repositories of the logged in user
 - in `/{owner}/{repository}/settings/actions/runners` to gain access to a single repository.
 
 For instance, using a token obtained for a test repository from `next.forgejo.org`:
