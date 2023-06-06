@@ -1,13 +1,13 @@
 ---
 title: Forgejo monthly update - May 2023
-publishDate: 2023-06-10
+publishDate: 2023-06-07
 tags: ['news']
 excerpt: NLnet awarded a grant to Forgejo to develop its release process and additional features, starting June 2023. User blocking was implemented to protect repositories you own from unwanted interactions, an essential self-service moderation tool. An extended installation section was added to the documentation as well as a user and admin documentation for Forgejo Actions.
 ---
 
-Forgejo was awarded grant from https://nlnet.nl/ which will allow Codeberg e.V. and community members to get funding for improving the Forgejo release process and develop additional features, starting June 2023. It complements the on-going grant dedicated to federation: the features it will provide can only be deployed if releases are published and tested to work in a secure environment.
+Forgejo was [awarded grant](https://nlnet.nl/project/Forgejo/) from https://nlnet.nl/ which will allow Codeberg e.V. and community members to get funding for improving the Forgejo release process and develop additional features, starting June 2023. It complements the on-going grant dedicated to federation: the features it will provide can only be deployed if releases are published and tested to work in a secure environment.
 
-Codeberg moderation team is facing daily challenges that are a heavy burden. A new feature was implemented to allow [users to block someone](https://forgejo.org/docs/next/user/blocking-user/) in the repositories they own, allowing them to mitigate some of the most common problems. This not only helps relieve the pressure on the moderation team of any public Forgejo instance, it also is an essential building block for federation because it creates more opportunities for unwanted attention.
+The Codeberg moderation team is facing daily challenges that are a heavy burden. A new feature was implemented to allow [users to block someone](https://forgejo.org/docs/next/user/blocking-user/) in the repositories they own, allowing them to mitigate some of the most common problems. This not only helps relieve the pressure on the moderation team of any public Forgejo instance, it also is an essential building block for federation because it creates more opportunities for unwanted attention.
 
 ## Development
 
@@ -19,7 +19,9 @@ When upgrading Forgejo, database migrations are applied using a set of files and
 
 ### User moderation feature
 
-Moderation features now [have their dedicated feature branch](https://forgejo.org/docs/next/developer/WORKFLOW/#moderation). The first to [land](https://codeberg.org/forgejo/forgejo/pulls/540) was [user blocking](https://forgejo.org/docs/next/user/blocking-user/) and [organization level blocking](https://codeberg.org/forgejo/forgejo/pulls/802) is in progress. Blocking another user is desirable if they are acting maliciously or are spamming your repository.
+Moderation features now [have their dedicated feature branch](https://forgejo.org/docs/next/developer/WORKFLOW/#moderation). It will contain tools that fall in two categories: self-service to help users in the simpler cases and helpers for a dedicated moderation team with admin privileges who take care of the entire Forgejo instance.
+
+The first to [land](https://codeberg.org/forgejo/forgejo/pulls/540) was [user blocking](https://forgejo.org/docs/next/user/blocking-user/) and [organization level blocking](https://codeberg.org/forgejo/forgejo/pulls/802) is in progress. Blocking another user is desirable if they are acting maliciously or are spamming your repository.
 
 ### Documentation
 
@@ -37,7 +39,7 @@ The [Forgejo runner](https://code.forgejo.org/forgejo/runner) saw [more releases
 
 ### Simpler and more secure release process
 
-The release process was [revisited](https://codeberg.org/forgejo/website/pulls/230), taking the opportunity of the [brand new Forgejo runner](https://code.forgejo.org/forgejo/runner) to do so. In a nutshell it is a set of [Forgejo Actions](https://forgejo.org/docs/next/user/actions/) workflow that behave differently depending on the variables/secrets that are available. The repository is automatically mirrored in different organizations (experimental, integration, release) that have different variables/secrets to perform their expected role.
+The release process was [revisited](https://codeberg.org/forgejo/website/pulls/230), taking the opportunity of the [brand new Forgejo runner](https://code.forgejo.org/forgejo/runner) to do so. In a nutshell it is a set of [Forgejo Actions](https://forgejo.org/docs/next/user/actions/) workflows that behave differently depending on the variables/secrets that are available. The repository is automatically mirrored in different organizations (experimental, integration, release) that have different variables/secrets to perform their expected role.
 
 Here is how it goes for the Forgejo runner:
 
@@ -46,11 +48,11 @@ Here is how it goes for the Forgejo runner:
 
 ## Hardware
 
-The [devops team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#devops) completed the deployment of the new hardware at `octopuce.forgejo.org`. It is now in production and part of the [new release process](https://codeberg.org/forgejo/website/pulls/230) that was used to produce the latest releases of the [Forgejo runner](https://code.forgejo.org/forgejo/runner/releases). It provides a VPN for the release team to secure the last step which involves a pipeline to sign the binaries.
+The [devops team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#devops) completed the deployment of the new hardware at `octopuce.forgejo.org`. It is now in production and part of the [new release process](https://codeberg.org/forgejo/website/pulls/230) that was used to produce the latest releases of the [Forgejo runner](https://code.forgejo.org/forgejo/runner/releases). It provides a VPN for the release team to secure the last step which involves a workflow to sign the binaries.
 
 ## Funding
 
-The NLnet grant application focused on producing quality Forgejo releases that are essential for federation to happen was [granted](https://codeberg.org/forgejo/sustainability/issues/1#issuecomment-921831). It will provide funding to Codeberg e.V., https://codeberg.org/oliverpool, https://codeberg.org/crystal and https://codeberg.org/earl-warren for their work starting in June 2023.
+The NLnet grant application focused on producing quality Forgejo releases that are essential for federation to happen was [granted](https://codeberg.org/forgejo/sustainability/issues/1#issuecomment-921831). It will provide funding to Codeberg e.V., https://codeberg.org/oliverpool, https://codeberg.org/crystal and https://codeberg.org/earl-warren for their work starting in June 2023. It complements the on-going grant that provides funding for developing moderation features.
 
 The general assembly of Codeberg e.V. renewed its support to Forgejo and decided to allocate funding in 2023 to further Forgejo.
 
