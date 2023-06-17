@@ -1,7 +1,7 @@
 ---
 title: Forgejo monthly update - May 2023
 publishDate: 2023-06-07
-tags: ['news']
+tags: ['news', 'report']
 excerpt: NLnet awarded a grant to Forgejo to develop its release process and additional features, starting June 2023. User blocking was implemented to protect repositories you own from unwanted interactions, an essential self-service moderation tool. An extended installation section was added to the documentation as well as a user and admin documentation for Forgejo Actions.
 ---
 

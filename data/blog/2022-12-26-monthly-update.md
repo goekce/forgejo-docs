@@ -1,7 +1,7 @@
 ---
 title: First forgejo monthly update - December 2022
 publishDate: 2022-12-26
-tags: ['news']
+tags: ['news', 'report']
 excerpt: Forgejo was announced 15 December 2022, here is how it happened.
 ---
 
