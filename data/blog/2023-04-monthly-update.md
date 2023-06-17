@@ -1,7 +1,7 @@
 ---
 title: Forgejo monthly update - April 2023
 publishDate: 2023-05-20
-tags: ['news']
+tags: ['news', 'report']
 excerpt: Codeberg upgraded to Forgejo v1.19 and, as can be expected from the largest instance in existence, hit a performance issue which was dealt with quickly. The security of Forgejo actions and the release process was a focus with solutions being found that involve LXC and a VPN. Federation is taking a step forward with the F3 driver entering the Forgejo development branch.
 ---
 

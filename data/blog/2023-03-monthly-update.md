@@ -1,7 +1,7 @@
 ---
 title: Forgejo monthly update - March 2023
 publishDate: 2023-04-10
-tags: ['news']
+tags: ['news', 'report']
 excerpt: Forgejo v1.19, the first major upgrade, was published by the release team. Although still experimental, Forgejo Actions is now used daily to develop and maintain the runner. The `setup-forgejo` action was created to spawn a Forgejo instance for the duration of a test.
 ---
 

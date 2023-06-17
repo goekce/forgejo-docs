@@ -1,7 +1,7 @@
 ---
 title: Forgejo monthly update - January 2023
 publishDate: 2023-01-31
-tags: ['news']
+tags: ['news', 'report']
 excerpt: The first Forgejo releases were published and proved to be secure and reliable for day to day operations. The Forgejo community blossomed and is working on defining its own governance. A wide range of skills contributed to the improvement of Forgejo itself but mostly to the larger Free Software ecosystem it depends on.
 ---
 
