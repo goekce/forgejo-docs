@@ -19,7 +19,7 @@ Codeberg.org waited until Forgejo v1.19 proved to be stable enough to upgrade. I
 
 To make them easier to digest for the Forgejo administrators and users, the release notes now have detailed explanations of the most prominent changes. This is specially useful for security fixes to better understand their impact and evaluate the urgency of the update on a case by case basis.
 
-The [Forgejo semantic version](https://forgejo.org/docs/v1.19/user/semver/) is included in the release notes as a reminder that it can be used for scripting to automatically identify a release that includes a breaking change and avoid unexpected downtime.
+The [Forgejo semantic version](/docs/v1.19/user/semver) is included in the release notes as a reminder that it can be used for scripting to automatically identify a release that includes a breaking change and avoid unexpected downtime.
 
 ### A step towards federation
 
@@ -29,7 +29,7 @@ A [F3 driver](https://codeberg.org/forgejo/forgejo/commits/branch/forgejo-f3) wa
 
 ### Forgejo actions progress
 
-As an experimental feature, [Forgejo actions](https://forgejo.org/2023-02-27-forgejo-actions/) keeps improving. The [Forgejo runner](https://codeberg.org/forgejo/runner) saw a few more releases, [using itself](https://codeberg.org/forgejo/runner/src/branch/main/.forgejo/workflows/release.yml) in a nicely recursive way.
+As an experimental feature, [Forgejo actions](/2023-02-27-forgejo-actions) keeps improving. The [Forgejo runner](https://codeberg.org/forgejo/runner) saw a few more releases, [using itself](https://codeberg.org/forgejo/runner/src/branch/main/.forgejo/workflows/release.yml) in a nicely recursive way.
 
 It is developed on [code.forgejo.org](https://code.forgejo.org/) which runs Forgejo v1.19 and includes a CLI that allows it to obtain a registration token: `forgejo actions generate-runner-token`. It was not documented or advertised which led to confusion when it was changed to match the Gitea implementation that came later. It is fine when a feature is experimental. But it was a reminder that care must be taken when introducing new features in Forgejo so they do not conflict with Gitea and other dependencies.
 

@@ -13,7 +13,7 @@ There also are noteworthy activities in the [wider Forgejo community](https://co
 
 ### Forgejo v1.19 release
 
-On 21 March 2023 [Forgejo v1.19](https://codeberg.org/forgejo/forgejo/releases/tag/v1.19.0-2) was [released](https://forgejo.org/2023-03-release-v1/). It was challenging to figure out how [the new documentation](https://forgejo.org/docs/v1.19/) and additional binaries required for [Forgejo Actions](https://forgejo.org/2023-02-27-forgejo-actions/) fit in.
+On 21 March 2023 [Forgejo v1.19](https://codeberg.org/forgejo/forgejo/releases/tag/v1.19.0-2) was [released](/2023-03-release-v1). It was challenging to figure out how [the new documentation](/docs/v1.19) and additional binaries required for [Forgejo Actions](/2023-02-27-forgejo-actions) fit in.
 
 - The documentation is versioned and maintained in a directory that has the same name as the Forgejo release
 - The [Forgejo runner](https://code.forgejo.org/forgejo/runner) is released independently and tested to be compatibility with existing Forgejo releases
@@ -28,7 +28,7 @@ When Forgejo started, people stepped up to create the releases. There was no dec
 
 #### next.forgejo.org
 
-A volatile Forgejo v1.19 instance dedicated to trying new features and demonstrate bugs is now running at https://next.forgejo.org. It is [linked from the website](https://forgejo.org) and in the [bug report template](https://codeberg.org/forgejo/forgejo/issues/new?template=.gitea%2fISSUE_TEMPLATE%2fbug-report.md).
+A volatile Forgejo v1.19 instance dedicated to trying new features and demonstrate bugs is now running at https://next.forgejo.org. It is [linked from the website](/) and in the [bug report template](https://codeberg.org/forgejo/forgejo/issues/new?template=.gitea%2fISSUE_TEMPLATE%2fbug-report.md).
 
 #### code.forgejo.org
 
