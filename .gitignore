@@ -5,6 +5,9 @@
 dist/
 .output/
 
+# cache
+.eslintcache
+
 # dependencies
 node_modules/
 
