@@ -7,11 +7,11 @@ excerpt: NLnet awarded a grant to Forgejo to develop its release process and add
 
 Forgejo was [awarded grant](https://nlnet.nl/project/Forgejo/) from https://nlnet.nl/ which will allow Codeberg e.V. and community members to get funding for improving the Forgejo release process and develop additional features, starting June 2023. It complements the on-going grant dedicated to federation: the features it will provide can only be deployed if releases are published and tested to work in a secure environment.
 
-The Codeberg moderation team is facing daily challenges that are a heavy burden. A new feature was implemented to allow [users to block someone](https://forgejo.org/docs/next/user/blocking-user/) in the repositories they own, allowing them to mitigate some of the most common problems. This not only helps relieve the pressure on the moderation team of any public Forgejo instance, it also is an essential building block for federation because it creates more opportunities for unwanted attention.
+The Codeberg moderation team is facing daily challenges that are a heavy burden. A new feature was implemented to allow [users to block someone](/docs/v1.20/user/blocking-user) in the repositories they own, allowing them to mitigate some of the most common problems. This not only helps relieve the pressure on the moderation team of any public Forgejo instance, it also is an essential building block for federation because it creates more opportunities for unwanted attention.
 
 ## Development
 
-Forgejo depends on Gitea and over a hundred other Go packages. But Gitea is not provided or designed as a package and that creates unique challenges when upgrading, which is done on a weekly basis. Forgejo developed [workflows](https://forgejo.org/docs/v1.20/developer/WORKFLOW/) since its inception to reduce the workload.
+Forgejo depends on Gitea and over a hundred other Go packages. But Gitea is not provided or designed as a package and that creates unique challenges when upgrading, which is done on a weekly basis. Forgejo developed [workflows](/docs/v1.20/developer/WORKFLOW) since its inception to reduce the workload.
 
 Every automated test reduces the scrutiny required from Forgejo contributors when upgrading Gitea. This is specially challenging when dealing with the authentication system because it has almost no test coverage. A mechanism to allow for [dependency injection](https://codeberg.org/forgejo/forgejo/pulls/8030) in integration tests was added as well as a simple OAuth2 test to demonstrate how to use it.
 
@@ -19,15 +19,15 @@ When upgrading Forgejo, database migrations are applied using a set of files and
 
 ### User moderation feature
 
-Moderation features now [have their dedicated feature branch](https://forgejo.org/docs/next/developer/WORKFLOW/#moderation). It will contain tools that fall in two categories: self-service to help users in the simpler cases and helpers for a dedicated moderation team with admin privileges who take care of the entire Forgejo instance.
+Moderation features now [have their dedicated feature branch](/docs/v1.20/developer/WORKFLOW#moderation). It will contain tools that fall in two categories: self-service to help users in the simpler cases and helpers for a dedicated moderation team with admin privileges who take care of the entire Forgejo instance.
 
-The first to [land](https://codeberg.org/forgejo/forgejo/pulls/540) was [user blocking](https://forgejo.org/docs/next/user/blocking-user/) and [organization level blocking](https://codeberg.org/forgejo/forgejo/pulls/802) is in progress. Blocking another user is desirable if they are acting maliciously or are spamming your repository.
+The first to [land](https://codeberg.org/forgejo/forgejo/pulls/540) was [user blocking](/docs/v1.20/user/blocking-user) and [organization level blocking](https://codeberg.org/forgejo/forgejo/pulls/802) is in progress. Blocking another user is desirable if they are acting maliciously or are spamming your repository.
 
 ### Documentation
 
-A new section was added to the documentation with a very detailed explanation of how to [install and setup Forgejo using a binary](https://forgejo.org/docs/next/admin/installation/#installation-from-binary). And also minimal install instructions for [container images](https://forgejo.org/docs/next/admin/installation/#installation-with-docker).
+A new section was added to the documentation with a very detailed explanation of how to [install and setup Forgejo using a binary](/docs/v1.20/admin/installation#installation-from-binary). And also minimal install instructions for [container images](/docs/v1.20/admin/installation#installation-with-docker).
 
-Two other sections were also added for the [admin](https://forgejo.org/docs/next/admin/actions/) and [user](https://forgejo.org/docs/next/user/actions/) documentation of Forgejo Actions. It is still work in progress but provides the basics to [get started](https://forgejo.org/docs/next/user/actions/#quick-start) and replaces the [older blog post](https://forgejo.org/2023-02-27-forgejo-actions/).
+Two other sections were also added for the [admin](/docs/v1.20/admin/actions) and [user](/docs/v1.20/user/actions) documentation of Forgejo Actions. It is still work in progress but provides the basics to [get started](/docs/v1.20/user/actions#quick-start) and replaces the [older blog post](/2023-02-27-forgejo-actions).
 
 ### Forgejo Actions
 
@@ -39,7 +39,7 @@ The [Forgejo runner](https://code.forgejo.org/forgejo/runner) saw [more releases
 
 ### Simpler and more secure release process
 
-The release process was [revisited](https://codeberg.org/forgejo/website/pulls/230), taking the opportunity of the [brand new Forgejo runner](https://code.forgejo.org/forgejo/runner) to do so. In a nutshell it is a set of [Forgejo Actions](https://forgejo.org/docs/next/user/actions/) workflows that behave differently depending on the variables/secrets that are available. The repository is automatically mirrored in different organizations (experimental, integration, release) that have different variables/secrets to perform their expected role.
+The release process was [revisited](https://codeberg.org/forgejo/website/pulls/230), taking the opportunity of the [brand new Forgejo runner](https://code.forgejo.org/forgejo/runner) to do so. In a nutshell it is a set of [Forgejo Actions](/docs/v1.20/user/actions) workflows that behave differently depending on the variables/secrets that are available. The repository is automatically mirrored in different organizations (experimental, integration, release) that have different variables/secrets to perform their expected role.
 
 Here is how it goes for the Forgejo runner:
 
@@ -64,7 +64,7 @@ A few months ago a chatroom was created and is dedicated to the reconciliation o
 
 ## Licensing
 
-Following the decision that [Forgejo will accept copylefted contributions](https://codeberg.org/forgejo/governance/pulls/20), a blog post was [published to explain](https://forgejo.org/2023-06-copyleft/) the reasoning. The next step is an agreement to [accept contributions compatible with GPLv3-or-later](https://codeberg.org/forgejo/governance/pulls/24).
+Following the decision that [Forgejo will accept copylefted contributions](https://codeberg.org/forgejo/governance/pulls/20), a blog post was [published to explain](/2023-06-copyleft) the reasoning. The next step is an agreement to [accept contributions compatible with GPLv3-or-later](https://codeberg.org/forgejo/governance/pulls/24).
 
 ## We Forge
 

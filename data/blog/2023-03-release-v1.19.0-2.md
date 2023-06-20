@@ -6,14 +6,14 @@ excerpt: Forgejo v1.19 is available and comes with an extensive documentation, a
 ---
 
 [Forgejo v1.19.0-2](https://codeberg.org/forgejo/forgejo/releases/tag/v1.19.0-2)
-was released. It comes with an extensive [user guide](https://forgejo.org/docs/v1.19/user/), derived for the most part from the [Codeberg documentation](https://docs.codeberg.org/). The new [admin guide](https://forgejo.org/docs/v1.19/admin/) covers upgrades and configuration of Forgejo instances.
+was released. It comes with an extensive [user guide](/docs/v1.19/user), derived for the most part from the [Codeberg documentation](https://docs.codeberg.org/). The new [admin guide](/docs/v1.19/admin) covers upgrades and configuration of Forgejo instances.
 
 The most prominent new features are:
 
-- **[Actions](https://forgejo.org/2023-02-27-forgejo-actions/)**: an experimental CI/CD, although not ready for real world usage, is present and [can be used to run a demo](https://forgejo.org/2023-02-27-forgejo-actions/).
-- **[Incoming emails](https://forgejo.org/docs/v1.19/admin/incoming-email/)**: you can now set up Forgejo to receive incoming emails. When enabled, it is possible to reply to an email notification from Forgejo and (i) add a comment to an issue or a pull request, (ii) unsubscribe to notifications.
-- **[Scoped access tokens](https://forgejo.org/docs/v1.19/user/oauth2-provider/#scoped-tokens)**: Forgejo access token, used with the [API](https://forgejo.org/docs/v1.19/user/api-usage/), can now have a "scope" that limits what it can access.
-- **[Package registries](https://forgejo.org/docs/v1.19/user/packages/)** now support [Cargo](https://forgejo.org/docs/v1.19/user/packages/cargo/), [Conda](https://forgejo.org/docs/v1.19/user/packages/conda/) and [Chef](https://forgejo.org/docs/v1.19/user/packages/chef/).
+- **[Actions](/2023-02-27-forgejo-actions)**: an experimental CI/CD, although not ready for real world usage, is present and [can be used to run a demo](/2023-02-27-forgejo-actions).
+- **[Incoming emails](/docs/v1.19/admin/incoming-email)**: you can now set up Forgejo to receive incoming emails. When enabled, it is possible to reply to an email notification from Forgejo and (i) add a comment to an issue or a pull request, (ii) unsubscribe to notifications.
+- **[Scoped access tokens](/docs/v1.19/user/oauth2-provider#scoped-tokens)**: Forgejo access token, used with the [API](/docs/v1.19/user/api-usage), can now have a "scope" that limits what it can access.
+- **[Package registries](/docs/v1.19/user/packages)** now support [Cargo](/docs/v1.19/user/packages/cargo), [Conda](/docs/v1.19/user/packages/conda) and [Chef](/docs/v1.19/user/packages/chef).
 
 Read more [in the Forgejo v1.19.0-2 release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-19-0-2)
 
@@ -38,13 +38,13 @@ If you're using the container images, you can use the
 to stay up to date with the latest `1.19.x` point release automatically.
 
 Make sure to check the [Forgejo upgrade
-documentation](https://forgejo.org/docs/v1.19/admin/upgrade/) for
+documentation](/docs/v1.19/admin/upgrade) for
 recommendations on how to properly backup your instance before the
 upgrade. It also covers upgrading from Gitea, as far back as version 1.2.0.
 Forgejo includes all of Gitea v1.19, with improvements.
 
 The Forgejo instances [built from an incorrect
-tag](https://forgejo.org/2023-02-12-tags/) can safely be upgraded.
+tag](/2023-02-12-tags) can safely be upgraded.
 
 ### Contribute to Forgejo
 

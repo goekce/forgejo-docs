@@ -5,7 +5,7 @@ tags: ['news', 'report']
 excerpt: Forgejo was announced 15 December 2022, here is how it happened.
 ---
 
-Forgejo was [announced in December 2022](https://forgejo.org/2022-12-15-hello-forgejo/) and this report explains how it happened. It is the creation of a collective of people from diverse backgrounds united towards a common goal: enabling Free Software contributors with Free Software tools. The software forge it provides can be downloaded and used right away and it has a unique non-technical feature: the community that drives its roadmap can be trusted to put the interest of the general public first. Forging Free Software is not just about writing code, it is a [social construct](https://coding.social/) that involves everyone in a continuous loop.
+Forgejo was [announced in December 2022](/2022-12-15-hello-forgejo) and this report explains how it happened. It is the creation of a collective of people from diverse backgrounds united towards a common goal: enabling Free Software contributors with Free Software tools. The software forge it provides can be downloaded and used right away and it has a unique non-technical feature: the community that drives its roadmap can be trusted to put the interest of the general public first. Forging Free Software is not just about writing code, it is a [social construct](https://coding.social/) that involves everyone in a continuous loop.
 
 This first monthly report is meant to provide a high-level update of what happened in Forgejo, for people who want to follow its progress from a distance. Fact checking is made easy with links to the issue trackers or chat rooms where the action happened: everything in Forgejo since its inception has been 100% transparent. Video conferences are also [organized monthly](https://codeberg.org/forgejo/meta/issues/36) for Forgejo community members to ask questions.
 
@@ -23,13 +23,13 @@ The essential conditions for a fork to succeed were met and Forgejo was able to 
 - A group of people with the right skills and stamina committed to provide a long-term effort
 - The strategy to create a soft fork was a good match for the Forgejo contributors workforce
 
-It took another month for the bootstrap to complete and Forgejo was [announced 15 December 2022](https://forgejo.org/2022-12-15-hello-forgejo/).
+It took another month for the bootstrap to complete and Forgejo was [announced 15 December 2022](/2022-12-15-hello-forgejo).
 
 ### Development and Distribution
 
-From a technical point of view, Forgejo is a [drop-in replacement for Gitea](https://forgejo.org/download/): it can be used without any modification by simply replacing the Gitea binary (or container image).
+From a technical point of view, Forgejo is a [drop-in replacement for Gitea](/download): it can be used without any modification by simply replacing the Gitea binary (or container image).
 
-The first technical work that was done was to replace the Drone (which is not Free Software) release pipeline used by Gitea with a pipeline based on [Woodpecker CI](https://woodpecker-ci.org/). It produced a release candidate [for Forgejo 1.18.0-rc1-1](https://forgejo.org/releases/) and is ready for the 1.18 release that will include:
+The first technical work that was done was to replace the Drone (which is not Free Software) release pipeline used by Gitea with a pipeline based on [Woodpecker CI](https://woodpecker-ci.org/). It produced a release candidate [for Forgejo 1.18.0-rc1-1](/releases) and is ready for the 1.18 release that will include:
 
 - binaries for GNU/Linux amd64, arm64 and armv6 (which can also be used on armv7)
 - container images for amd64 and arm64, either running as root or rootless
@@ -83,7 +83,7 @@ As a new project Forgejo had to create new communication channels:
 
 All communication happens in public, transparently, so a newcomer can immediately get up to speed by reading the backlog. A [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) was adopted [very early on](https://codeberg.org/forgejo/meta/issues/13) and applies to all spaces under the responsibility of the Forgejo community. It is essential to create an inclusive environment where everyone can feel safe and a [Well Being](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING/COC.md) team is here to help if needed.
 
-A particular effort was made when drafting the [Forgejo announcement](https://forgejo.org/2022-12-15-hello-forgejo/) and the [Codeberg blog post](https://blog.codeberg.org/codeberg-launches-forgejo.html) to explain that Forgejo is meant to reunite the community. It does not compete with Gitea, it builds upon it.
+A particular effort was made when drafting the [Forgejo announcement](/2022-12-15-hello-forgejo) and the [Codeberg blog post](https://blog.codeberg.org/codeberg-launches-forgejo.html) to explain that Forgejo is meant to reunite the community. It does not compete with Gitea, it builds upon it.
 
 ### Sustainability
 

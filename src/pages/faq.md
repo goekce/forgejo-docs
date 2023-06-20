@@ -56,7 +56,7 @@ No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/for
 
 ## How are security vulnerabilities handled?
 
-Security issues are managed by [a team](https://forgejo.org/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
+Security issues are managed by [a team](/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
 The security team is available at `security@forgejo.org` (GPG public key [1B638BDF10969D627926B8D9F585D0F99E1FB56F](https://keyoxide.org/security@forgejo.org)) and is tasked to identify, define, and respond to vulnerabilities.
 
 ## Why are container images published with the 1.19 tag?
@@ -65,7 +65,7 @@ The **1.19** tag is set to be the latest patch release, starting with [1.19.0-2]
 
 ## Why is there no latest tag for container images?
 
-Because upgrading from **1.X** to **1.X+1** (for instance from **1.18** to **1.19**) requires a [manual operation and human verification](https://forgejo.org/docs/latest/admin/upgrade/). However it is possible to use the **X.Y** tag (for instance **1.19**) to get the latest point release automatically.
+Because upgrading from **1.X** to **1.X+1** (for instance from **1.18** to **1.19**) requires a [manual operation and human verification](/docs/latest/admin/upgrade). However it is possible to use the **X.Y** tag (for instance **1.19**) to get the latest point release automatically.
 
 ## Why must I keep the binary name `gitea` on upgrade?
 
