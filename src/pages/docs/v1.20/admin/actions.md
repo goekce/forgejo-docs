@@ -78,7 +78,7 @@ The `Forgejo runner` can then be installed and run within the `myrunner` contain
 
 ```shell
 $ lxc-helpers.sh lxc_container_run forgejo-runners -- sudo --user debian bash
-$ apt-get install docker.io wget gnupg2
+$ sudo apt-get install docker.io wget gnupg2
 $ wget -O forgejo-runner https://code.forgejo.org/forgejo/runner/releases/download/v2.1.0/forgejo-runner-amd64
 ...
 ```
@@ -94,7 +94,7 @@ The `Forgejo runner` needs to connect to a `Forgejo` instance and must register 
 - in `/user/settings/actions/runners` to gain access to all repositories of the logged in user
 - in `/{owner}/{repository}/settings/actions/runners` to gain access to a single repository.
 
-![add a runner](../../../../images/v1.20/user/actions/runner-add.png)
+![add a runner](../../../../images/v1.20/user/actions/runners-add.png)
 
 For instance, using a token obtained for a test repository from `next.forgejo.org`:
 

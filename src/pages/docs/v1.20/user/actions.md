@@ -65,7 +65,7 @@ A `Forgejo runner` listens on a `Forgejo` instance, waiting for jobs. To figure 
 
 ![list of runners](../../../../images/v1.20/user/actions/list-of-runners.png)
 
-Some runners are **Global** and are available for every repository, others are only available for the repositories within a given user or organization. And there can even be runners dedicated to a single repository. The `Forgejo` administrator is the only one able to launch a **Global** runner. But the user who owns an organization can launch their own runner without requiring any special permission. All they need to do is to get a runner registration token and [install the runner]() on their own laptop or on a server of their choosing (see the [Forgejo Actions administrator guide](../../admin/actions) for more information).
+Some runners are **Global** and are available for every repository, others are only available for the repositories within a given user or organization. And there can even be runners dedicated to a single repository. The `Forgejo` administrator is the only one able to launch a **Global** runner. But the user who owns an organization can launch a runner without requiring any special permission. All they need to do is to get a runner registration token and install the runner on their own laptop or on a server of their choosing (see the [Forgejo Actions administrator guide](../../admin/actions) for more information).
 
 Clicking on the pencil icon next to a runner shows the list of tasks it executed, with the status and a link to display the details of the execution.
 
@@ -191,7 +191,7 @@ The `runs-on: self-hosted` label will run the jobs in a [LXC](https://linuxconta
 
 Specifies the repository from which the `Action` will be cloned.
 
-A relative `Action` such as `uses: actions/checkout@v3` will clone the repository at the URL composed by prepending the default actions URL which is https://code.forgejo.org/actions. It is the equivalent of providing the fully qualified URL `uses: https://code.forgejo.org/actions/checkout@v3`. In other words the following:
+A relative `Action` such as `uses: actions/checkout@v3` will clone the repository at the URL composed by prepending the default actions URL which is https://code.forgejo.org/. It is the equivalent of providing the fully qualified URL `uses: https://code.forgejo.org/actions/checkout@v3`. In other words the following:
 
 ```yaml
 on: [push]
@@ -212,6 +212,13 @@ jobs:
     steps:
       - uses: https://code.forgejo.org/actions/checkout@v3
 ```
+
+When possible **it is strongly recommended to choose fully qualified
+URLs** to avoid ambiguities. During installation, the `Forgejo'
+instance may use another default URL and a workflow could fail because
+it gets an outdated version from https://tooold.org/actions/checkout
+instead. Or even a repository that does not contain the intended
+action.
 
 # Examples
 
