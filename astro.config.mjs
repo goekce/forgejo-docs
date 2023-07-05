@@ -69,4 +69,11 @@ export default defineConfig({
 			},
 		},
 	},
+
+	experimental: {
+		redirects: true,
+	},
+	redirects: {
+		'/docs': '/docs/latest',
+	},
 });
