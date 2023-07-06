@@ -13,14 +13,13 @@ excerpt: ???
 
 The first [release candidates](../2023-06-10-release-v1/) for Forgejo v1.20 were published. The highlights are:
 
-- The [internal CI/CD](/docs/v1.20/user/actions) known as `Forgejo Actions` is now used by [Forgejo itself](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows) and the [Forgejo Runner](https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo/workflows) for testing pull requests and publishing releases. It is still in beta stage and disabled by default but it is stable and secure enough to be activated on [Forgejo's own instance](https://code.forgejo.org). The documentation was updated to explain how to [install](/docs/v1.20/admin/actions) and [use](/docs/v1.20/user/actions) it.
-- The User Interface (UI) and User eXperience (UX) changed significantly and will require some adjustment from users and admins who created their own customized templates.
-- New API features and endpoints were added (activity feeds, renaming users, uploading file, retrieving commits, etc.).
-- Essential sub-systems were refactored (the queue system that handles background tasks such as checking pull requests, the logger used to display Forgejo's logs, ...). In theory these changes are transparent to the Forgejo user and admin but the risk of subtle regressions is real.
+- The [internal CI/CD](/docs/v1.20/user/actions) known as `Forgejo Actions` is now used by [Forgejo itself](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows) and the [Forgejo Runner](https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo/workflows) for testing pull requests and publishing releases. It is still in beta stage and disabled by default but it is stable and secure enough to be activated on [Forgejo's own instance](https://code.forgejo.org). An extensive [admin](/docs/v1.20/admin/actions) and [user](/docs/v1.20/user/actions) documentation is available.
+- The User Interface (UI) and User eXperience (UX) changed significantly and will require some adjustment from users who will have to adapt to a different layout. And admins who created their own templates and styles to figure out, by reading the sources, how it evolved.
+- New API endpoints were added (activity feeds, renaming users, uploading file, retrieving commits, etc.).
 
 The [draft release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#draft-1-20-0-0) are mostly complete but they still work and contributions would be most welcome.
 
-Publishing one of the release candidates was made specially difficult because Codeberg suffered from a hardware failure that was followed by a DOS attack. It took about a week instead of a few hours. A similar situation happened in the early days of Forgejo, when the first release was only half published because the process unexpectedly broke at the wrong time. The release process was refactored on that occasion to be resilient to network and hardware failure. This effort paid of when the release process had to be restarted dozens of time over three days until it finally succeeded.
+Publishing one of the release candidates was made specially difficult because Codeberg suffered from a hardware failure that was followed by a DOS attack. It took about a week instead of a few hours. A similar situation happened in the early days of Forgejo, when the first release was only half published because the process unexpectedly broke at the wrong time. The release process was refactored on that occasion to be resilient to network and hardware failures. This effort paid off this time around, when the release process had to be restarted no less than a dozen times over three days until it finally succeeded.
 
 ### Moderation
 
