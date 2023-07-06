@@ -94,7 +94,7 @@ It is not a roadmap just yet, but it can help create one.
 
 During its General Assembly, Codeberg decided to [allocate funds to Forgejo](https://codeberg.org/forgejo/sustainability/issues/9#issuecomment-956394) and ideas are welcome to decide how they should be spent.
 
-A [funding opportunity was discovered](https://codeberg.org/forgejo/sustainability/issues/13) to raise as much as 600K€ with a reasonable amount of administrative work involved. No application was sent by the deadline (6 July). However there is [another opportunity](https://codeberg.org/forgejo/sustainability/issues/14), with a 31 July deadline.
+A [funding opportunity was discovered](https://codeberg.org/forgejo/sustainability/issues/13) to raise as much as 600K€ with an amount of administrative work well suited for small companies. No application was sent by the deadline (6 July). However there is [another opportunity](https://codeberg.org/forgejo/sustainability/issues/14), with a 31 July deadline.
 
 ## We Forge
 
