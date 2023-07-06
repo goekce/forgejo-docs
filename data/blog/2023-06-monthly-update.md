@@ -62,7 +62,7 @@ In the [State of the Forge Federation: 2023 edition](https://forgefriends.org/bl
 
 The privacy expectations of people visiting the [Forgejo chatrooms](https://matrix.to/#/#forgejo:matrix.org) is not high: they are fully aware they are publicly available and that anyone can visit them.
 
-But even in this context the sudden appearance of an archive bot from Matrix.org surpised a number of active participants. The bot was banned while [the situation was discussed](https://codeberg.org/forgejo/discussions/issues/37). A few weeks later [Matrix.org shutdown this service](https://codeberg.org/forgejo/discussions/issues/37#issuecomment-953680). Forgejo community members were likely not the only one to protest.
+But even in this context the sudden appearance of an archive bot from Matrix.org surprised a number of active participants. The bot was banned while [the situation was discussed](https://codeberg.org/forgejo/discussions/issues/37). A few weeks later [Matrix.org shutdown this service](https://codeberg.org/forgejo/discussions/issues/37#issuecomment-953680). Forgejo community members were likely not the only one to protest.
 
 ### Governance
 
@@ -70,7 +70,7 @@ There has been some discussions about how teams are useful and why but no signif
 
 ## Hardware
 
-In addition to the hosting provided by Codeberg, Forgejo needs a very secure hardware to host the cryptographic keys used to sign releases as well as the most sensitive work of the security team. It also occasionally needs to run resource consuming Continus Integration jobs, for instance when performing end to end testing to verify a release can actually be used in a production environment. Or when hardware emulation is required to verify multi-architecture binaries run as expected.
+In addition to the hosting provided by Codeberg, Forgejo needs a very secure hardware to host the cryptographic keys used to sign releases as well as the most sensitive work of the security team. It also occasionally needs to run resource consuming Continuous Integration jobs, for instance when performing end to end testing to verify a release can actually be used in a production environment. Or when hardware emulation is required to verify multi-architecture binaries run as expected.
 
 A [new hardware](https://www.hetzner.com/dedicated-rootserver/ex101) was acquired and is being configured. It suffered intermittent failures that took significant time to figure out during the first week and was eventually replaced. These investigations were an opportunity to confirm that the stack on which Forgejo hardware is deployed is solid (Debian GNU/Linux and LXC). There was little doubt about it since Codeberg uses the same. But when a machine reboots randomly multiple times per day for not apparent reason and all hardware tests confirm it should not, it is a motivation to doubt about everything.
 
@@ -80,12 +80,12 @@ The [security team](https://codeberg.org/forgejo/governance/src/branch/main/TEAM
 
 Forgejo is still in the process of [defining its roadmap](https://codeberg.org/forgejo/discussions/issues/17), a concrete strategy to move forward with federation, scaling and robustness.
 
-The [NLnet grant](https://codeberg.org/forgejo/sustainability/issues/1) that was awarded last month demanded a [workplan](https://codeberg.org/forgejo/sustainability/src/branch/main/2022-12-01-nlnet/2023-06-workplan.md). This provides some clarity about what the benefiaries are set to accomplish in the following areas:
+The [NLnet grant](https://codeberg.org/forgejo/sustainability/issues/1) that was awarded last month demanded a [workplan](https://codeberg.org/forgejo/sustainability/src/branch/main/2022-12-01-nlnet/2023-06-workplan.md). This provides some clarity about what the beneficiaries are set to accomplish in the following areas:
 
 - UI and accessibility improvements
 - DNS-Update-Checker RFC
 - Cleaner Webhook system
-- A new continous integration agent
+- A new continuous integration agent
 - Tools to produce a source distribution and multi-architecture Forgejo binaries
 - An integrated release pipeline based on Forgejo
 
@@ -95,7 +95,7 @@ It is not a roadmap just yet, but it can help create one.
 
 During its General Assembly, Codeberg decided to [allocate funds to Forgejo](https://codeberg.org/forgejo/sustainability/issues/9#issuecomment-956394) and ideas are welcome to decide how they should be spent.
 
-A [funding opportunity was discovered](https://codeberg.org/forgejo/sustainability/issues/13) to raise as much as 600K€ with a reasonable amount of adminsitrative work involved. No application was sent by the deadline (6 July). However there is [another opportunity](https://codeberg.org/forgejo/sustainability/issues/14), with a 31 July deadline.
+A [funding opportunity was discovered](https://codeberg.org/forgejo/sustainability/issues/13) to raise as much as 600K€ with a reasonable amount of administrative work involved. No application was sent by the deadline (6 July). However there is [another opportunity](https://codeberg.org/forgejo/sustainability/issues/14), with a 31 July deadline.
 
 ## We Forge
 
