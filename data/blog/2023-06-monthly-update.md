@@ -23,17 +23,17 @@ Publishing one of the release candidates was made specially difficult because Co
 
 ### Moderation
 
-An [API was implemented](https://codeberg.org/forgejo/forgejo/pulls/827) manage blocked users in organizations and user accounts.
+An [API was implemented](https://codeberg.org/forgejo/forgejo/pulls/827) to manage blocked users in organizations and user accounts.
 
 ### Federation
 
 When artifacts (repositories, issues, etc.) are imported in Forgejo, they are now associated with a user [that acts as a placeholder if it does not already exists](https://codeberg.org/forgejo/forgejo/pulls/943). If that same user authenticate themselves on Forgejo via OAuth at a later time, [this placeholder will be promoted to a real user](https://codeberg.org/forgejo/forgejo/pulls/934).
 
-In other words, if a repository that belongs to Jane Doe is federated from GitLab to a Forgejo instance, she will be able to reclaim it as soon as she registers via OAuth2 on the Forgejo instance. The OAuth2 authorization from GitLab is proof enough that they are the legitimate owner of this repository.
+In other words, if a repository that belongs to Jane Doe is federated from GitLab to a Forgejo instance, she will be able to reclaim it as soon as she registers via OAuth2 on the Forgejo instance. The OAuth2 authorization from GitLab is proof enough that she is the legitimate owner of this repository.
 
 ### Documentation
 
-The Forgejo documentation is a patchwork from various sources (Codeberg, Gitea, etc.) as well as content authored by Forgejo contributors. To improve the documentation for the Forgejo v1.20 release a full pass was done to get relevant updates from these sources. In addition a new section [Recommended Settings and Tips](https://forgejo.org/docs/v1.20/admin/recommendations/).
+The Forgejo documentation is a patchwork from various sources (Codeberg, Gitea, etc.) as well as content authored by Forgejo contributors. To improve the documentation for the Forgejo v1.20 release a full pass was done to get relevant updates from these sources. In addition a new section was created with [Recommended Settings and Tips](https://forgejo.org/docs/v1.20/admin/recommendations/).
 
 The `Forgejo Actions` [admin](https://forgejo.org/docs/v1.20/admin/actions/) and [user](https://forgejo.org/docs/v1.20/user/actions/) guides got much better. An effort is made to include [examples](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/testdata) that are part of the CI of actively maintained repositories so they can be verified to work.
 
