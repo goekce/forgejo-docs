@@ -2,10 +2,12 @@
 title: Forgejo monthly update - June 2023
 publishDate: 2023-07-10
 tags: ['news', 'report']
-excerpt: ???
+excerpt: Forgejo v1.20 is around the corner. Release candidates were published and most of the activity went into testing it, updating the documentation and rebuilding the release process. Forgejo Actions is now used for all Forgejo development and releases in a spirit of dogfooding. A hardware failure and a DOS disrupted the work during a week but did not break anything.
 ---
 
-(insert summary here)
+Forgejo v1.20 is around the corner: [release candidates](../2023-06-10-release-v1/) were published and most of the activity went into testing it, updating the documentation and rebuilding the release process. Although `Forgejo Actions` is not yet considered production ready, it proved stable enough to be used for all Forgejo development and releases. It did not always go smoothly and there were challenging times when a hardware failure and a DOS disrupted the work during a week.
+
+Forgejo does not do much of anything in terms of communication but [got its first Wikipedia page](https://de.wikipedia.org/wiki/Forgejo) and was mentioned in the [State of the Forge Federation: 2023 edition](https://forgefriends.org/blog/2023/06/21/2023-06-state-forge-federation/). There is a great need for contributors who have strong skills that do not involve writing code, even beyond spreading the word about Forgejo, such as writing documentation, organizing video-conferences, etc. [Codeberg allocated funds](https://codeberg.org/forgejo/sustainability/issues/9#issuecomment-956394) to Forgejo that could be used to compensate contributors willing to help but who cannot afford to be volunteers.
 
 ### Development
 
