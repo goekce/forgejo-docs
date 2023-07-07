@@ -61,7 +61,7 @@ In the [State of the Forge Federation: 2023 edition](https://forgefriends.org/bl
 
 The privacy expectations of people visiting the [Forgejo chatrooms](https://matrix.to/#/#forgejo:matrix.org) is not high: they are fully aware they are publicly available and that anyone can visit them.
 
-But even in this context the sudden appearance of an archive bot from Matrix.org surprised a number of active participants. The bot was banned while [the situation was discussed](https://codeberg.org/forgejo/discussions/issues/37). A few weeks later [Matrix.org shutdown this service](https://codeberg.org/forgejo/discussions/issues/37#issuecomment-953680). Forgejo community members were likely not the only one to protest.
+But even in this context the sudden appearance of an archive bot from Matrix.org surprised a number of active participants. The bot was banned while [the situation was discussed](https://codeberg.org/forgejo/discussions/issues/37). A few weeks later [Matrix.org shut down this service](https://codeberg.org/forgejo/discussions/issues/37#issuecomment-953680). Forgejo community members were likely not the only ones to protest.
 
 ### Governance
 
