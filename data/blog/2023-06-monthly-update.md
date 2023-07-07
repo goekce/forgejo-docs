@@ -102,21 +102,41 @@ A [funding opportunity was discovered](https://codeberg.org/forgejo/sustainabili
 
 Forgejo is a **community of people** who contribute in an inclusive environment. We forge on an equal footing, by reporting a bug, voicing an idea in the chatroom or implementing a new feature. The following list of contributors is meant to reflect this diversity and acknowledge all contributions since the last monthly report was published. If you are missing, please [ask for an update](https://codeberg.org/forgejo/website/issues/new).
 
+- https://codeberg.org/alex19srv
+- https://codeberg.org/Beowulf
 - https://codeberg.org/caesar
 - https://codeberg.org/circlebuilder
+- https://codeberg.org/cmonty14
 - https://codeberg.org/crystal
 - https://codeberg.org/dachary
 - https://codeberg.org/DanielGibson
+- https://codeberg.org/DansLeRuSH
+- https://codeberg.org/Dirk
+- https://codeberg.org/dumblob
 - https://codeberg.org/earl-warren
+- https://codeberg.org/Fl1tzi
 - https://codeberg.org/fluzz
 - https://codeberg.org/fnetX
 - https://codeberg.org/fr33domlover
 - https://codeberg.org/GamePlayer-8
+- https://codeberg.org/grosmanal
 - https://codeberg.org/Gusted
+- https://codeberg.org/helge
+- https://codeberg.org/hrnz
+- https://codeberg.org/JohnWalkerx
 - https://codeberg.org/KaKi87
+- https://codeberg.org/linos
 - https://codeberg.org/macfanpl
+- https://codeberg.org/maralorn
+- https://codeberg.org/meaz
+- https://codeberg.org/Mikaela
 - https://codeberg.org/n0toose
+- https://codeberg.org/Nulo
+- https://codeberg.org/oewbgoieqwb
 - https://codeberg.org/oliverpool
+- https://codeberg.org/RaptaG
+- https://codeberg.org/samrland
+- https://codeberg.org/update.freak
 - https://codeberg.org/viceice
 - https://codeberg.org/xy
 
