@@ -1,11 +1,11 @@
 ---
 title: Forgejo monthly update - June 2023
-publishDate: 2023-07-10
+publishDate: 2023-07-07
 tags: ['news', 'report']
-excerpt: Forgejo v1.20 is around the corner. Release candidates were published and most of the activity went into testing it, updating the documentation and rebuilding the release process. Forgejo Actions is now used for all Forgejo development and releases in a spirit of dogfooding. A hardware failure and a DOS disrupted the work during a week but did not break anything.
+excerpt: Forgejo v1.20 is around the corner. Release candidates were published and most of the activity went into testing it, updating the documentation and rebuilding the release process. Forgejo Actions is now used for all Forgejo development and releases in a spirit of dogfooding. A hardware failure and a Denial of Service (DoS) attack disrupted the work during a week but did not break anything.
 ---
 
-Forgejo v1.20 is around the corner: [release candidates](../2023-06-10-release-v1/) were published and most of the activity went into testing it, updating the documentation and rebuilding the release process. Although `Forgejo Actions` is not yet considered production ready, it proved stable enough to be used for all Forgejo development and releases. It did not always go smoothly and there were challenging times when a hardware failure and a DOS disrupted the work during a week.
+Forgejo v1.20 is around the corner: [release candidates](../2023-06-10-release-v1/) were published and most of the activity went into testing it, updating the documentation and rebuilding the release process. Although `Forgejo Actions` is not yet considered production ready, it proved stable enough to be used for all Forgejo development and releases. It did not always go smoothly and there were challenging times when a hardware failure and a Denial of Service (DoS) attack disrupted the work during a week.
 
 Forgejo does not do much of anything in terms of communication but [got its first Wikipedia page](https://de.wikipedia.org/wiki/Forgejo) and was mentioned in the [State of the Forge Federation: 2023 edition](https://forgefriends.org/blog/2023/06/21/2023-06-state-forge-federation/). There is a great need for contributors who have strong skills that do not involve writing code, even beyond spreading the word about Forgejo, such as writing documentation, organizing video-conferences, etc. [Codeberg allocated funds](https://codeberg.org/forgejo/sustainability/issues/9#issuecomment-956394) to Forgejo that could be used to compensate contributors willing to help but who cannot afford to be volunteers.
 
@@ -21,7 +21,7 @@ The first [release candidates](../2023-06-10-release-v1/) for Forgejo v1.20 were
 
 The [draft release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#draft-1-20-0-0) are mostly complete but they still work and contributions would be most welcome.
 
-Publishing one of the release candidates was made specially difficult because Codeberg suffered from a hardware failure that was followed by a DOS attack. It took about a week instead of a few hours. A similar situation happened in the early days of Forgejo, when the first release was only half published because the process unexpectedly broke at the wrong time. The release process was refactored on that occasion to be resilient to network and hardware failures. This effort paid off this time around, when the release process had to be restarted no less than a dozen times over three days until it finally succeeded.
+Publishing one of the release candidates was made specially difficult because Codeberg suffered from a hardware failure that was followed by a DoS attack. It took about a week instead of a few hours. A similar situation happened in the early days of Forgejo, when the first release was only half published because the process unexpectedly broke at the wrong time. The release process was refactored on that occasion to be resilient to network and hardware failures. This effort paid off this time around, when the release process had to be restarted no less than a dozen times over three days until it finally succeeded.
 
 ### Moderation
 
@@ -43,7 +43,7 @@ The `Forgejo Actions` [admin](https://forgejo.org/docs/v1.20/admin/actions/) gui
 
 A [new version of the Forgejo runner](https://code.forgejo.org/forgejo/runner/releases/tag/v2.1.0) was published to fix bugs and security issues. Although it is stable and runs for weeks uninterrupted, it is best confined on an isolated machine that is reset on a regular basis for security reasons.
 
-There has been no report of security issues when enabling actions in Forgejo v1.19 and [Codeberg decided to enable it](https://codeberg.org/forgejo/discussions/issues/36#issuecomment-935435). That allowed for a simpler release process based on Forgejo Actions for both `Forgejo` and the `Forgejo runner` to be [implemented](https://codeberg.org/forgejo/website/pulls/230). It was used to publish all release candidates in the [experimental](https://codeberg.org/forgejo-experimental/) organization and helped fine tune it.
+There has been no report of security issues when enabling actions in Forgejo v1.19 and [Codeberg decided to enable it](https://codeberg.org/forgejo/discussions/issues/36#issuecomment-935435). That allowed for a simpler release process based on Forgejo Actions for both Forgejo and the `Forgejo runner` to be [implemented](https://codeberg.org/forgejo/website/pulls/230). It was used to publish all release candidates in the [experimental](https://codeberg.org/forgejo-experimental/) organization and helped fine tune it.
 
 The [Woodpecker CI release process](https://codeberg.org/forgejo/forgejo/src/branch/v1.19/forgejo/releases) was still used to publish the [latest v1.19.4-0](https://codeberg.org/forgejo/forgejo/releases/tag/v1.19.4-0) release. It was retired and [moved to its own repository](https://codeberg.org/forgejo-contrib/forgejo-ci-woodpecker) as of Forgejo v1.20.
 
