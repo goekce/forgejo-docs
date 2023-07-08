@@ -34,6 +34,7 @@ export default defineConfig({
 	trailingSlash: SITE.trailingSlash ? 'always' : 'never',
 
 	output: 'static',
+	compressHTML: true,
 
 	integrations: [
 		tailwind({
