@@ -30,20 +30,22 @@ pipeline:
       git config user.email "release@forgejo.org" ; git config user.name "Release Team"
       git add .
       git diff-index --quiet HEAD || git commit -m 'publish' -a
+      remote_branch_present=$(git show-branch refs/remotes/origin/$$branch || true)
       git push --force origin $$branch
-    secrets: [websitetoken]
 
-  comment:
-    image: alpine:3.17
-    commands: |
-      apk add curl jq grep
-      export COMMENT_EXISTS=$(curl https://codeberg.org/api/v1/repos/forgejo/website/issues/$CI_COMMIT_PULL_REQUEST/comments | jq | grep '"username": "forgejo-website"')
-      if [ ! "$COMMENT_EXISTS" ] ; then
-        curl -d '{"body": "Preview ready: https://forgejo.codeberg.page/@pull_'"$CI_COMMIT_PULL_REQUEST"'/"}' -H "Content-Type: application/json" -X POST "https://forgejo-website:$WEBSITETOKEN@codeberg.org/api/v1/repos/forgejo/website/issues/$CI_COMMIT_PULL_REQUEST/comments"
+      # Add PR comment with preview links on PR which were not already deployed
+      if [ "$CI_COMMIT_PULL_REQUEST" ] && [ ! "$$remote_branch_present" ]; then
+        echo -n '{"body": "Preview ready: https://forgejo.codeberg.page/@'"$$branch"'/' > comment.json
+
+        # Add link to 5 first pages with more than 100 changes
+        # awk is actually mawk, which does not support regex interval {n,m}
+        git diff --stat origin/main | awk '/\.html *\| *[0-9][0-9][0-9]+ [+-]*$/ { print $3, $1 }' | sort -rn | head -n5 | cut -d" " -f2 | sed 's/index\.html//' | sed 's#^#\\\\nhttps://forgejo.codeberg.page/@'"$$branch"'/#' | tr -d '\n' >> comment.json
+        echo '"}' >> comment.json
+
+        # Post PR comment
+        curl -d @comment.json -H "Content-Type: application/json" -X POST "https://forgejo-website:$WEBSITETOKEN@codeberg.org/api/v1/repos/forgejo/website/issues/$CI_COMMIT_PULL_REQUEST/comments"
       fi
     secrets: [websitetoken]
-    when:
-      event: [pull_request]
 
   publish:
     image: node:19
