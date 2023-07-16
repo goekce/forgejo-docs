@@ -40,9 +40,11 @@ const meta = {
 						</a>
 						<ul class="mt-4 text-xs">
 							{headings.map(({ depth, slug, text }) => (
-								<li class="line-clamp-2 w-max">
+								<li class="line-clamp-2">
 									<a
-										class={`block hover:text-primary-600 ${depth <= 2 ? 'mt-3' : 'mt-2 ps-3 text-[0.6875rem]'}`}
+										class={`block hover:text-primary-600 break-words ${
+											depth <= 2 ? 'mt-3' : 'mt-2 ps-3 text-[0.6875rem]'
+										}`}
 										href={`#${slug}`}
 										aria-label={`Scroll to section: ${text}`}
 									>
