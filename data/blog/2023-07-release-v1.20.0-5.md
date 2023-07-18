@@ -2,7 +2,7 @@
 title: Forgejo v1.20 is available
 publishDate: 2023-07-24
 tags: ['releases']
-excerpt: Forgejo v1.20 is available ....
+excerpt: Forgejo v1.20 is available and comes with an integrated CI, still in alpha stage but robust enough to build this release and verify all Forgejo pull requests. This release also brings customizable user profiles, a simpler Markdown editor, user blocking for self moderation, pinned issues, six more registries and many new API endpoints. As always, make sure to carefully read the breaking changes from the release notes and make a full backup before upgrading.
 ---
 
 [Forgejo v1.20.0-5](https://forgejo.org/download/) is here and you will find the most interesting changes it introduces below. Before upgrading it is **strongly recommended** to make a full backup as explained in the [upgrade guide](https://forgejo.org/docs/next/admin/upgrade/) and carefully read **all breaking changes** from the [release notes](https://codeberg.org/forgejo/forgejo/releases/tag/v1.20.0-5). If in doubt, do not hesitate to ask for help [on the Fediverse](https://floss.social/@forgejo),
@@ -162,7 +162,7 @@ how they need to be modified to keep working with v1.20.
 
 Does `Forgejo` support federation? Not yet. Was there progress? Yes.
 
-The monthly report [have details](https://forgejo.org/tag/report/) on
+The monthly report [has details](https://forgejo.org/tag/report/) on
 these progress and the [State of the Forge Federation: 2023
 edition](https://forgefriends.org/blog/2023/06/21/2023-06-state-forge-federation/)
 published last month explains how Forgejo fits in the big picture.
