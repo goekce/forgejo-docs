@@ -11,36 +11,111 @@ was released. ...
 The most prominent changes are:
 
 - **[Actions](/docs/v1.20/user/actions)**: the internal CI graduated from **experimental** to **[alpha](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha)** and is now used by Forgejo to verify pull requests and to create releases, including this one. It comes with a [user](/docs/v1.20/user/actions) documentation that includes examples and an extensive [administrator](/docs/v1.20/admin/actions) guide to set it up.
-- The web editor used when creating issues, adding comments, etc. [changed](https://codeberg.org/forgejo/forgejo/commit/5cc0801de90d16b4d528e62de11c9b525be5d122) from [EasyMDE](https://github.com/Ionaru/easy-markdown-editor) which was no longer actively maintained to [GitHub markdown](https://github.com/github/markdown-toolbar-element). To help with the transition it is still possible to switch back to using EasyMDE using the double arrow button in the menubar.
-- User profile customization with a Markdown file](https://codeberg.org/forgejo/forgejo/commit/c090f87a8db5b51e0aa9c7278b38ddc862c048ac)
-  The profile page of a user is rendered using the `README.md` file of the `.profile` repository, if it exists. It is a
-  breaking change because it will display the .profile/README.md of a pre-existing repository, private or not.
-- Blocking another user is desirable if they are acting maliciously or are spamming your repository. When you block a user, Forgejo does not explicitly notify them, but they may learn through an interaction with you that is blocked. [Read more about blocking users](https://forgejo.org/docs/v1.20/user/blocking-user/).
+- **New markdown editor**: the editor used when creating issues, adding comments, etc. is now [GitHub markdown](https://github.com/github/markdown-toolbar-element).
+- \*_User profile_: the Forgejo home page for a user [can now be a Markdown file](https://codeberg.org/forgejo/forgejo/commit/c090f87a8db5b51e0aa9c7278b38ddc862c048ac) instead of the list of repositories they own.
+- **[Blocking users](/docs/v1.20/user/blocking-user/)** is a new self-moderation tool a user or an organization can use to prevent users from interacting with the repositories they own.
 - New registries are available for [SWIFT](https://forgejo.org/docs/v1.20/user/packages/swift), [debian](https://forgejo.org/docs/v1.20/user/packages/debian), [RPM](https://forgejo.org/docs/v1.20/user/packages/rpm), [alpine](https://forgejo.org/docs/v1.20/user/packages/alpine), [Go](https://forgejo.org/docs/v1.20/user/packages/go) and [CRAN](https://forgejo.org/docs/v1.20/user/packages/cran).
-- **API**
-  - [Add admin API for email](https://codeberg.org/forgejo/forgejo/commit/d56bb7420184c0c2f451f4bcaa96c9b3b00c393d)
-  - [Add admin API to rename a user](https://codeberg.org/forgejo/forgejo/commit/03591f0f95823a0b1dcca969d2a3ed505c7e6d73)
-  - [Add login name and source id to admin user searching API](https://codeberg.org/forgejo/forgejo/commit/6f9cc617fcc42477dec5ccab83d06f0a96544403)
-  - [Add missing units to create and edit repo API](https://codeberg.org/forgejo/forgejo/commit/574d8fe6d6675c8aa05e2b75fdbc01c009efd8be)
-  - [Add API to manage issue dependencies](https://codeberg.org/forgejo/forgejo/commit/3cab9c6b0c050bfcb9f2f067e7dc1b0242875254)
-  - [Add API for activity feeds](https://codeberg.org/forgejo/forgejo/commit/6b0df6d8da76d77a9b5c42dcfa78dbfe197fd56d)
-  - [Add API for license templates](https://codeberg.org/forgejo/forgejo/commit/fb37eefa282543fd8ce63c361cd4cf0dfac9943c)
-  - [Add API for gitignore templates](https://codeberg.org/forgejo/forgejo/commit/36a5d4c2f3b5670e5e921034cd5d25817534a6d4)
-  - [Add API to upuload a file to an empty repository](https://codeberg.org/forgejo/forgejo/commit/cf465b472166ccf6d3e001e3043e4bf43e16e6b3)
-  - [Allow for --not when listing the commits of a repo](https://codeberg.org/forgejo/forgejo/commit/f766b002938b5c81e343c81fda3c0669fa09809f)
-  - [Add `files` and `verification` parameters to improve performances when listing the commits of a a repo](https://codeberg.org/forgejo/forgejo/commit/1dd83dbb917d55bd253001646d6743f247a4d98b)
-  - [Allow for listing a single commit in a repository](https://codeberg.org/forgejo/forgejo/commit/5930ab5fdf7a970fcca3cd50b44cf1cacb615a54)
-  - [Create a branch directly from commit on the create branch API](https://codeberg.org/forgejo/forgejo/commit/cd9a13ebb47d32f46b38439a524e3b2e0c619490)
-  - [Add API for Label templates](https://codeberg.org/forgejo/forgejo/commit/25dc1556cd70b567a4920beb002a0addfbfd6ef2)
-  - [Add API for changing/creating/deleting multiple files](https://codeberg.org/forgejo/forgejo/commit/275d4b7e3f4595206e5c4b1657d4f6d6969d9ce2)
-- [Add support](https://codeberg.org/forgejo/forgejo/commit/58caf422e67c78f87327bc9b00f89083a2432940) for rendering [.livemd](https://livebook.dev/)
-- [Issues and pull requests can be pinned](https://codeberg.org/forgejo/forgejo/commit/aaa109466350c531b9238a61115b2877daca57d3) and will show on top of the list of issues (or pull requests) and can be re-arranged by dragging them.
+- **New API endpoints** including [email](https://codeberg.org/forgejo/forgejo/commit/d56bb7420184c0c2f451f4bcaa96c9b3b00c393d), [renaming a user](https://codeberg.org/forgejo/forgejo/commit/03591f0f95823a0b1dcca969d2a3ed505c7e6d73), [issue dependencies management](https://codeberg.org/forgejo/forgejo/commit/3cab9c6b0c050bfcb9f2f067e7dc1b0242875254), [activity feeds](https://codeberg.org/forgejo/forgejo/commit/6b0df6d8da76d77a9b5c42dcfa78dbfe197fd56d), [license templates](https://codeberg.org/forgejo/forgejo/commit/fb37eefa282543fd8ce63c361cd4cf0dfac9943c), [gitignore templates](https://codeberg.org/forgejo/forgejo/commit/36a5d4c2f3b5670e5e921034cd5d25817534a6d4), [uploading files to an empty repository](https://codeberg.org/forgejo/forgejo/commit/cf465b472166ccf6d3e001e3043e4bf43e16e6b3), [creating a branch directly from commit](https://codeberg.org/forgejo/forgejo/commit/cd9a13ebb47d32f46b38439a524e3b2e0c619490), [label templates](https://codeberg.org/forgejo/forgejo/commit/25dc1556cd70b567a4920beb002a0addfbfd6ef2), [changing/creating/deleting multiple files](https://codeberg.org/forgejo/forgejo/commit/275d4b7e3f4595206e5c4b1657d4f6d6969d9ce2).
+- **[Pinned issues](https://codeberg.org/forgejo/forgejo/commit/aaa109466350c531b9238a61115b2877daca57d3)**: and pull requests will show on top of the list.
 
 Read more [in the Forgejo v1.20.0-5 release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-0-5) and be sure to review **all breaking changes** before upgrading.
 
-### Markdown editor
+### Pin issues
 
-before / after show how to switch
+[Issues and pull requests can be pinned](https://codeberg.org/forgejo/forgejo/commit/aaa109466350c531b9238a61115b2877daca57d3) and will show on top of the list of issues (or pull requests). They can be re-arranged by dragging them.
+
+![Profile page](../images/2023-07-pin-step1.png)
+
+### User profile
+
+By default the profile page of a user is the list of repositories they
+own. It is possible to customized it with a short description that
+shows to the left, under their avatar. It can now be customized with a
+markdown file that is displayed instead of the list of repositories.
+
+![Profile page](../images/2023-07-profile-step1.png)
+
+It uses the `README.md` file from the `.profile` repository of the
+user, if it exists.
+
+![Profile page](../images/2023-07-profile-step2.png)
+
+> **NOTE:** if a the `.profile` repository is private the `README.md`
+
+    they contain will be displayed publicly. It is **strongly
+    recommended** to verify no such repository exist in a given
+    instance before upgrading.
+
+- User profile customization with a Markdown file](https://codeberg.org/forgejo/forgejo/commit/c090f87a8db5b51e0aa9c7278b38ddc862c048ac)
+  The profile page of a user is rendered using the `README.md` file of the `.profile` repository, if it exists. It is a
+  breaking change because it will display the .profile/README.md of a pre-existing repository, private or not.
+
+### New markdown editor
+
+The web editor used when creating issues, adding comments,
+etc. [changed](https://codeberg.org/forgejo/forgejo/commit/5cc0801de90d16b4d528e62de11c9b525be5d122)
+from [EasyMDE](https://github.com/Ionaru/easy-markdown-editor) to
+[GitHub
+markdown](https://github.com/github/markdown-toolbar-element). To help
+with the transition it is still possible to switch back to using
+EasyMDE using the double arrow button in the menubar.
+
+![GitHub markdown editor](../images/2023-07-markdown-step1.png)
+
+This new markdown editor does not provide an WYSIWIG features. As
+[shown in the
+demo](https://github.github.com/markdown-toolbar-element/examples/) it
+is a helper for users who are not familiar with
+[markdown](https://en.wikipedia.org/wiki/Markdown).
+
+![GitHub markdown example](../images/2023-07-markdown-step3.png)
+
+Want to add a bullet list? Click on the bullet list menu item and see
+that a star is inserted for you. Select a word and click the bold
+button so it is surrounded by two stars. Nothing fancier. By
+comparison the
+[EasyMDE](https://github.com/Ionaru/easy-markdown-editor) editor has
+more features such as showing in bold the word that is surrounded by two stars.
+
+![EasyMDE editor](../images/2023-07-markdown-step2.png)
+
+Unfortunately it is no longer actively maintained and has long
+standing bugs.
+
+### Blocking users
+
+On large Forgejo instances with tenths of thousands of users it may be
+challenging for the the moderation team to properly address all
+requests. The most common one being a malicious user spaming issues
+with advertisements or unwanted noise. It will be immediately noticed
+by the repository owner and it may take a while for the moderation
+team to properly address the issue.
+
+The owner of a repository or an organization can now block user as
+soon as they notice an undesirable interaction. When they go to the
+profile page of the user, a new **Block** button shows on the left
+hand side.
+
+![Block button on user profile](../images/2023-07-block-step1.png)
+
+After confirmation the user will be added to the list of blocked user.
+
+![Blocking a user confirmation](../images/2023-07-block-step1.png)
+
+From the **Blocked user** tab in their profile, the user can review
+them and unblock them when the moderation team had a chance to explain
+the issue and heal the relationship between them.
+
+![List of blocked users](../images/2023-07-block-step2.png)
+
+The user being blocked is not notified and does not see any difference
+until they try to participate in a repository that is owned by the
+user blocking them. Their action will fail with a message informing
+them they have been blocked.
+
+![Forbiden interaction from the point of view of the blocked user](../images/2023-07-block-step3.png)
+
+[Read more about blocking users](/docs/v1.20/user/blocking-user/).
 
 ### Theming and custom templates
 
