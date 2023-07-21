@@ -1,6 +1,8 @@
 ---
 import { SITE } from '~/config.mjs';
 import Layout from '@layouts/PageLayout.astro';
+import { Icon } from 'astro-icon';
+import { relative } from 'path';
 
 interface Props {
 	frontmatter: {
@@ -16,7 +18,8 @@ interface Props {
 		slug: string;
 	}[];
 }
-const { frontmatter, headings } = Astro.props;
+const { frontmatter, headings, file } = Astro.props;
+const sourceURL = `https://codeberg.org/forgejo/website/src/branch/main/${relative(process.cwd(), file)}`;
 
 let license_url;
 if (frontmatter.license != null) {
@@ -63,18 +66,25 @@ const meta = {
 					{frontmatter.title}
 				</h1>
 				<slot />
-				{
-					frontmatter.license && (
-						<p class="page-license">
-							This page's content is available under the <a href={license_url}>{frontmatter.license}</a> license.
-							{frontmatter.origin_url && (
-								<span>
-									It is derived from this <a href={frontmatter.origin_url}>original source</a>.
-								</span>
-							)}
-						</p>
-					)
-				}
+				<div class="page-footer">
+					{
+						frontmatter.license && (
+							<span>
+								This page's content is available under the <a href={license_url}>{frontmatter.license}</a> license.
+								{frontmatter.origin_url && (
+									<span>
+										It is derived from this <a href={frontmatter.origin_url}>original source</a>.
+									</span>
+								)}
+							</span>
+						)
+					}
+					<br />
+					<a class="inline-flex items-center" href={sourceURL}>
+						<Icon name="tabler:code" class="w-4 h-4" />
+						<span class="ml-1">Edit this page</span>
+					</a>
+				</div>
 			</div>
 		</div>
 	</section>
