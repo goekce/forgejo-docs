@@ -63,7 +63,7 @@ For jobs to run in containers, the `Forgejo runner` needs access to [Docker](htt
 ### Podman
 
 While Podman is generally compatible to Docker,
-it doesn not run socket for managing containers by default
+it does not run socket for managing containers by default
 (because it doesn't usually need one).
 
 If the Forgejo runner complains about "daemon Docker Engine socket not found", or "cannot ping the docker daemon",
