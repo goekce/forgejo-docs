@@ -6,7 +6,7 @@ excerpt: Forgejo v1.20 is available and comes with an integrated CI, still in al
 ---
 
 [Forgejo v1.20.1-0](https://forgejo.org/download/) is here and you will find the most interesting changes it introduces below. Before upgrading it is **strongly recommended** to make a full backup as explained in the [upgrade guide](https://forgejo.org/docs/next/admin/upgrade/) and carefully read **all breaking changes** from the [release notes](https://codeberg.org/forgejo/forgejo/releases/tag/v1.20.1-0). If in doubt, do not hesitate to ask for help [on the Fediverse](https://floss.social/@forgejo),
-or in the ([chat room](https://matrix.to/#/#forgejo-chat:matrix.org)).
+or in the [chat room](https://matrix.to/#/#forgejo-chat:matrix.org).
 
 - **[Actions](/docs/v1.20/user/actions)**: the internal CI graduated from **experimental** to **[alpha](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha)** and is now used by Forgejo to verify pull requests and to create releases, including this one. It comes with a [user](/docs/v1.20/user/actions) documentation that includes examples and an extensive [administrator](/docs/v1.20/admin/actions) guide to set it up.
   ![List of actions](../images/2023-07-actions-step1.png)
