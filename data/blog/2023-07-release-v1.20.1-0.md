@@ -5,7 +5,7 @@ tags: ['releases']
 excerpt: Forgejo v1.20 is available and comes with an integrated CI, still in alpha stage but robust enough to build this release and verify all Forgejo pull requests. This release also brings customizable user profiles, a simpler Markdown editor, user blocking for self moderation, pinned issues, six more registries and many new API endpoints. As always, make sure to carefully read the breaking changes from the release notes and make a full backup before upgrading.
 ---
 
-[Forgejo v1.20.0-5](https://forgejo.org/download/) is here and you will find the most interesting changes it introduces below. Before upgrading it is **strongly recommended** to make a full backup as explained in the [upgrade guide](https://forgejo.org/docs/next/admin/upgrade/) and carefully read **all breaking changes** from the [release notes](https://codeberg.org/forgejo/forgejo/releases/tag/v1.20.0-5). If in doubt, do not hesitate to ask for help [on the Fediverse](https://floss.social/@forgejo),
+[Forgejo v1.20.1-0](https://forgejo.org/download/) is here and you will find the most interesting changes it introduces below. Before upgrading it is **strongly recommended** to make a full backup as explained in the [upgrade guide](https://forgejo.org/docs/next/admin/upgrade/) and carefully read **all breaking changes** from the [release notes](https://codeberg.org/forgejo/forgejo/releases/tag/v1.20.1-0). If in doubt, do not hesitate to ask for help [on the Fediverse](https://floss.social/@forgejo),
 or in the ([chat room](https://matrix.to/#/#forgejo-chat:matrix.org)).
 
 - **[Actions](/docs/v1.20/user/actions)**: the internal CI graduated from **experimental** to **[alpha](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha)** and is now used by Forgejo to verify pull requests and to create releases, including this one. It comes with a [user](/docs/v1.20/user/actions) documentation that includes examples and an extensive [administrator](/docs/v1.20/admin/actions) guide to set it up.
@@ -21,7 +21,7 @@ or in the ([chat room](https://matrix.to/#/#forgejo-chat:matrix.org)).
 - **Registries:** additional registries are now available for [SWIFT](https://forgejo.org/docs/v1.20/user/packages/swift), [debian](https://forgejo.org/docs/v1.20/user/packages/debian), [RPM](https://forgejo.org/docs/v1.20/user/packages/rpm), [alpine](https://forgejo.org/docs/v1.20/user/packages/alpine), [Go](https://forgejo.org/docs/v1.20/user/packages/go) and [CRAN](https://forgejo.org/docs/v1.20/user/packages/cran).
 - **API endpoints:** new API endpoints are now available for [email](https://codeberg.org/forgejo/forgejo/commit/d56bb7420184c0c2f451f4bcaa96c9b3b00c393d), [renaming a user](https://codeberg.org/forgejo/forgejo/commit/03591f0f95823a0b1dcca969d2a3ed505c7e6d73), [issue dependencies management](https://codeberg.org/forgejo/forgejo/commit/3cab9c6b0c050bfcb9f2f067e7dc1b0242875254), [activity feeds](https://codeberg.org/forgejo/forgejo/commit/6b0df6d8da76d77a9b5c42dcfa78dbfe197fd56d), [license templates](https://codeberg.org/forgejo/forgejo/commit/fb37eefa282543fd8ce63c361cd4cf0dfac9943c), [gitignore templates](https://codeberg.org/forgejo/forgejo/commit/36a5d4c2f3b5670e5e921034cd5d25817534a6d4), [uploading files to an empty repository](https://codeberg.org/forgejo/forgejo/commit/cf465b472166ccf6d3e001e3043e4bf43e16e6b3), [creating a branch directly from commit](https://codeberg.org/forgejo/forgejo/commit/cd9a13ebb47d32f46b38439a524e3b2e0c619490), [label templates](https://codeberg.org/forgejo/forgejo/commit/25dc1556cd70b567a4920beb002a0addfbfd6ef2), [changing/creating/deleting multiple files](https://codeberg.org/forgejo/forgejo/commit/275d4b7e3f4595206e5c4b1657d4f6d6969d9ce2).
 
-Read more [in the Forgejo v1.20.0-5 release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-0-5).
+Read more [in the Forgejo v1.20.1-0 release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-1-0).
 
 ### Forgejo Actions
 
@@ -177,18 +177,18 @@ in this direction.
 
 See the [download page](/download)
 for instructions on how to install Forgejo, and read the
-[release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-0-5)
+[release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-1-0)
 for more information.
 
 ### Upgrading
 
 Carefully read
-[the breaking changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-0-5)
+[the breaking changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-1-0)
 section of the release notes.
 
 The actual upgrade process is as simple as replacing the binary or container image
-with the corresponding [Forgejo binary](https://codeberg.org/forgejo/forgejo/releases/tag/v1.20.0-5)
-or [container image](https://codeberg.org/forgejo/-/packages/container/forgejo/1.20.0-5).
+with the corresponding [Forgejo binary](https://codeberg.org/forgejo/forgejo/releases/tag/v1.20.1-0)
+or [container image](https://codeberg.org/forgejo/-/packages/container/forgejo/1.20.1-0).
 If you're using the container images, you can use the
 [`1.20` tag](https://codeberg.org/forgejo/-/packages/container/forgejo/1.20)
 to stay up to date with the latest `1.20.x` point release automatically.
