@@ -11,7 +11,7 @@ or in the [chat room](https://matrix.to/#/#forgejo-chat:matrix.org).
 - **[Actions](/docs/v1.20/user/actions)**: the internal CI graduated from **experimental** to **[alpha](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha)** and is now used by Forgejo to verify pull requests and to create releases, including this one. It comes with a [user](/docs/v1.20/user/actions) documentation that includes examples and an extensive [administrator](/docs/v1.20/admin/actions) guide to set it up.
   ![List of actions](../images/2023-07-actions-step1.png)
 - **User profile**: the Forgejo home page for a user [can now be a Markdown file](https://codeberg.org/forgejo/forgejo/commit/c090f87a8db5b51e0aa9c7278b38ddc862c048ac) instead of the list of repositories they own.
-  ![Profile page](../images/2023-07-profile-step1.png)
+  ![Profile page](../images/v1.20/user/profile/profile-step1.png)
 - **New markdown editor**: the editor used when creating issues, adding comments, etc. is now [GitHub markdown](https://github.com/github/markdown-toolbar-element).
   ![GitHub markdown editor](../images/2023-07-markdown-step2.png)
 - **[Blocking users](/docs/v1.20/user/blocking-user/):** is a new self-moderation tool a user or an organization can use to prevent users from interacting with the repositories they own.
@@ -65,7 +65,7 @@ shows to the left, under their avatar. It can now be fully
 personalized with a markdown file that is displayed instead of the
 list of repositories.
 
-![Profile page](../images/2023-07-profile-step1.png)
+![Profile page](../images/v1.20/user/profile/profile-step1.png)
 
 [Read more user profile customization](/docs/v1.20/user/profile/).
 
