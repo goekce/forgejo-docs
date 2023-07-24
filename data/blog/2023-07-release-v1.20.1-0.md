@@ -17,7 +17,7 @@ or in the [chat room](https://matrix.to/#/#forgejo-chat:matrix.org).
 - **[Blocking users](/docs/v1.20/user/blocking-user/):** is a new self-moderation tool a user or an organization can use to prevent users from interacting with the repositories they own.
   ![Forbidden interaction from the point of view of the blocked user](../images/2023-07-block-step4.png)
 - **[Pinned issues](https://codeberg.org/forgejo/forgejo/commit/aaa109466350c531b9238a61115b2877daca57d3)**: it is now possible to select issues and pull requests to show on top of the list.
-  ![Profile page](../images/2023-07-pin-step1.png)
+  ![Pinned issues](../images/2023-07-pin-step1.png)
 - **Registries:** additional registries are now available for [SWIFT](https://forgejo.org/docs/v1.20/user/packages/swift), [debian](https://forgejo.org/docs/v1.20/user/packages/debian), [RPM](https://forgejo.org/docs/v1.20/user/packages/rpm), [alpine](https://forgejo.org/docs/v1.20/user/packages/alpine), [Go](https://forgejo.org/docs/v1.20/user/packages/go) and [CRAN](https://forgejo.org/docs/v1.20/user/packages/cran).
 - **API endpoints:** new API endpoints are now available for [email](https://codeberg.org/forgejo/forgejo/commit/d56bb7420184c0c2f451f4bcaa96c9b3b00c393d), [renaming a user](https://codeberg.org/forgejo/forgejo/commit/03591f0f95823a0b1dcca969d2a3ed505c7e6d73), [issue dependencies management](https://codeberg.org/forgejo/forgejo/commit/3cab9c6b0c050bfcb9f2f067e7dc1b0242875254), [activity feeds](https://codeberg.org/forgejo/forgejo/commit/6b0df6d8da76d77a9b5c42dcfa78dbfe197fd56d), [license templates](https://codeberg.org/forgejo/forgejo/commit/fb37eefa282543fd8ce63c361cd4cf0dfac9943c), [gitignore templates](https://codeberg.org/forgejo/forgejo/commit/36a5d4c2f3b5670e5e921034cd5d25817534a6d4), [uploading files to an empty repository](https://codeberg.org/forgejo/forgejo/commit/cf465b472166ccf6d3e001e3043e4bf43e16e6b3), [creating a branch directly from commit](https://codeberg.org/forgejo/forgejo/commit/cd9a13ebb47d32f46b38439a524e3b2e0c619490), [label templates](https://codeberg.org/forgejo/forgejo/commit/25dc1556cd70b567a4920beb002a0addfbfd6ef2), [changing/creating/deleting multiple files](https://codeberg.org/forgejo/forgejo/commit/275d4b7e3f4595206e5c4b1657d4f6d6969d9ce2).
 
@@ -67,12 +67,7 @@ list of repositories.
 
 ![Profile page](../images/2023-07-profile-step1.png)
 
-It uses the `README.md` file from the `.profile` repository of the
-user, if it exists.
-
-![Profile page](../images/2023-07-profile-step2.png)
-
-> **NOTE:** if a the `.profile` repository is private the `README.md` they contain will be displayed publicly. It is **strongly recommended** to verify no such repository exist in a given instance before upgrading.
+[Read more user profile customization](/docs/v1.20/user/profile/).
 
 ### New markdown editor
 
