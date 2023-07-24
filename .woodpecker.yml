@@ -54,7 +54,7 @@ pipeline:
       - corepack enable
       - pnpm run build
       - apt-get update && apt-get install -y --quiet sshpass rsync
-      - ( cd dist/docs ; ln -s v1.19 latest ; ln -s v1.20 next )
+      - ( cd dist/docs ; ln -s v1.20 latest ; ln -s v1.20 next )
       - rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/
     secrets: [sshpass]
     when:
