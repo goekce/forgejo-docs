@@ -4,6 +4,7 @@ import PostTags from '~/components/atoms/Tags.astro';
 import { getFormattedDate } from '~/utils/utils';
 
 const { post } = Astro.props;
+const { Content } = await post.render();
 ---
 
 <section class="py-8 sm:py-16 lg:py-20 mx-auto">
@@ -15,14 +16,14 @@ const { post } = Astro.props;
 					<PostTags tags={post.tags} class="inline ml-4" />
 				</div>
 				<h1 class="text-3xl md:text-4xl font-bold leading-tighter tracking-tighter font-heading">
-					{post.title}
+					{post.data.title}
 				</h1>
 			</hgroup>
 		</header>
 		<div
 			class="container mx-auto px-6 sm:px-6 max-w-3xl prose prose-steel dark:prose-invert prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:underline-offset-4 prose-a:decoration-steel-200 dark:prose-a:decoration-steel-500 hover:prose-a:text-primary-600 dark:hover:prose-a:text-primary-400 prose-img:rounded-md prose-img:shadow-lg"
 		>
-			{post.Content ? <post.Content /> : <Fragment set:html={post.body} />}
+			<Content />
 		</div>
 	</article>
 </section>
