@@ -3,7 +3,7 @@ export const SITE = {
 
 	origin: 'https://forgejo.org/',
 	basePathname: '/',
-	trailingSlash: false,
+	trailingSlash: true,
 
 	title: 'Forgejo – Beyond coding. We forge.',
 	description:

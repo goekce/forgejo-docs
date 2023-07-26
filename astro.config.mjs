@@ -72,6 +72,6 @@ export default defineConfig({
 	},
 
 	redirects: {
-		'/docs': '/docs/latest',
+		'/docs/': '/docs/latest/',
 	},
 });
