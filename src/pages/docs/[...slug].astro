@@ -3,21 +3,43 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 
 import DocsLayout from '@layouts/DocsLayout.astro';
+import { forgejoVersions } from '~/config.mjs';
 
 export type Props = CollectionEntry<'docs'>;
 
 export async function getStaticPaths() {
+	const latestVersion = `v${forgejoVersions.latest}`;
+	const nextVersion = `v${forgejoVersions.next}`;
+
 	const docsPages = await getCollection('docs');
-	return docsPages.map((page) => {
+
+	const latestPaths = Array();
+	const nextPaths = Array();
+
+	const paths = docsPages.map((page) => {
 		const version = page.id.split('/')[0];
 		const [, ...slugParts] = page.slug.split('/');
-		const slug = [version, ...slugParts].join('/');
+
+		if (version == latestVersion) {
+			latestPaths.push({
+				params: { slug: ['latest', ...slugParts].join('/') },
+				props: page,
+			});
+		}
+		if (version == nextVersion) {
+			nextPaths.push({
+				params: { slug: ['next', ...slugParts].join('/') },
+				props: page,
+			});
+		}
 
 		return {
-			params: { slug },
+			params: { slug: [version, ...slugParts].join('/') },
 			props: page,
 		};
 	});
+
+	return [...paths, ...latestPaths, ...nextPaths];
 }
 ---
 

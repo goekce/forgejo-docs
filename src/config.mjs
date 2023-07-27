@@ -34,3 +34,8 @@ export const BLOG = {
 		pathname: 'tag', // set empty to change from /tag/some-tag to /some-tag
 	},
 };
+
+export const forgejoVersions = {
+	latest: '1.20',
+	next: '1.20',
+};
