@@ -16,19 +16,19 @@ const { post } = Astro.props;
 				class="text-primary-600 hover:text-primary-400 dark:text-primary-400 dark:hover:text-primary-600 hover:decoration-current transition ease-in duration-200"
 				href={getPermalink(post.slug, 'post')}
 			>
-				{post.title}
+				{post.data.title}
 			</a>
 		</h2>
 	</header>
 	<footer class="[grid-area:meta] text-sm md:text-right md:leading-8">
-		<time class="text-zinc-500 dark:text-zinc-400" datetime={post.publishDate}>
-			{getFormattedDate(post.publishDate)}
+		<time class="text-zinc-500 dark:text-zinc-400" datetime={post.data.publishDate}>
+			{getFormattedDate(post.data.publishDate)}
 		</time>
-		<PostTags tags={post.tags} class="inline md:block text-sm ml-2" />
+		<PostTags tags={post.data.tags} class="inline md:block text-sm ml-2" />
 	</footer>
 	<div class="[grid-area:content] pb-8">
 		<p class="mb-2">
-			{post.excerpt || post.description}
+			{post.data.excerpt}
 		</p>
 		<a
 			class="text-primary-600 hover:text-primary-400 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"

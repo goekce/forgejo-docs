@@ -3,7 +3,7 @@ export const SITE = {
 
 	origin: 'https://forgejo.org/',
 	basePathname: '/',
-	trailingSlash: false,
+	trailingSlash: true,
 
 	title: 'Forgejo – Beyond coding. We forge.',
 	description:
@@ -12,7 +12,7 @@ export const SITE = {
 
 export const BLOG = {
 	disabled: false,
-	postsPerPage: 4,
+	postsPerPage: 5,
 
 	blog: {
 		disabled: false,
@@ -33,4 +33,9 @@ export const BLOG = {
 		disabled: false,
 		pathname: 'tag', // set empty to change from /tag/some-tag to /some-tag
 	},
+};
+
+export const forgejoVersions = {
+	latest: '1.20',
+	next: '1.20',
 };
