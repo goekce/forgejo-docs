@@ -39,3 +39,7 @@ export const forgejoVersions = {
 	latest: '1.20',
 	next: '1.21',
 };
+
+export const DOCS = {
+	repo: 'https://codeberg.org/forgejo/docs',
+};

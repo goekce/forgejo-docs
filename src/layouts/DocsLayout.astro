@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
-import { SITE } from '~/config.mjs';
+import { SITE, DOCS } from '~/config.mjs';
 import Layout from '@layouts/PageLayout.astro';
 import MarkdownSidebar from '~/components/widgets/MarkdownSidebar.astro';
 import DocsFooter from '~/components/widgets/DocsFooter.astro';
@@ -12,7 +12,8 @@ const page = Astro.props;
 const { data, render } = Astro.props;
 const { Content, headings } = await render();
 
-const sourceURL = `https://codeberg.org/forgejo/website/src/branch/main/src/content/docs/${page.id}`;
+const [version, ...pathParts] = page.id.split('/');
+const sourceURL = `${DOCS.repo}/src/branch/${version}/docs/${pathParts.join('/')}`;
 
 const meta = {
 	title: `${data.title} | ${SITE.title}`,
