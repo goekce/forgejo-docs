@@ -50,6 +50,9 @@ devDependencies:
   eslint-plugin-jsx-a11y:
     specifier: ^6.7.1
     version: 6.7.1(eslint@8.47.0)
+  gitea-js:
+    specifier: ^1.20.1
+    version: 1.20.1
   husky:
     specifier: ^8.0.3
     version: 8.0.3
@@ -2902,6 +2905,10 @@ packages:
     dependencies:
       call-bind: 1.0.2
       get-intrinsic: 1.2.1
+    dev: true
+
+  /gitea-js@1.20.1:
+    resolution: {integrity: sha512-g1wdNP5zYN258tTVIm2vGY8bRJTwVwCfYH0ockUpi34RAuOwJ0FavpFVVvazxXEcdo2XmXRKZcAmVhAhwMXkgg==}
     dev: true
 
   /github-from-package@0.0.0:

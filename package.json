@@ -33,6 +33,7 @@
     "eslint": "^8.47.0",
     "eslint-plugin-astro": "^0.28.0",
     "eslint-plugin-jsx-a11y": "^6.7.1",
+    "gitea-js": "^1.20.1",
     "husky": "^8.0.3",
     "lint-staged": "^14.0.0",
     "marked": "^7.0.4",
