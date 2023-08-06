@@ -1,5 +1,11 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+
 import Item from '~/components/blog/ListItem.astro';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+}
 
 const { posts } = Astro.props;
 ---
