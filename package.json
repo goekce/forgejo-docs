@@ -11,11 +11,18 @@
     "prepare": "husky install",
     "format": "prettier -w --cache --plugin-search-dir=. .",
     "format-ci": "prettier --check --plugin-search-dir=. .",
-    "lint:eslint": "eslint --cache --ext .js,.ts,.astro ."
+    "lint:eslint": "eslint --cache --ext .js,.ts,.astro .",
+    "lint:tsc": "tsc --noEmit",
+    "lint:astro": "astro check",
+    "lint": "pnpm run lint:tsc && pnpm run lint:eslint && pnpm run lint:astro"
   },
   "lint-staged": {
     "*": "prettier -w --cache --ignore-unknown",
-    "*.{js,ts,astro}": "eslint  --cache"
+    "*.{js,ts,astro}": [
+      "eslint --cache",
+      "tsc --noEmit",
+      "astro check"
+    ]
   },
   "devDependencies": {
     "@astrojs/image": "^0.17.3",
