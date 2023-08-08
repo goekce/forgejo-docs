@@ -31,6 +31,7 @@
     "astro": "^2.10.12",
     "astro-icon": "^0.8.1",
     "eslint": "^8.47.0",
+    "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-astro": "^0.28.0",
     "eslint-plugin-jsx-a11y": "^6.7.1",
     "gitea-js": "^1.20.1",
