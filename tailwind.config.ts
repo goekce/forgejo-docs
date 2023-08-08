@@ -1,7 +1,10 @@
-const defaultTheme = require('tailwindcss/defaultTheme');
-const colors = require('tailwindcss/colors');
+import defaultTheme from 'tailwindcss/defaultTheme';
+import colors from 'tailwindcss/colors';
+import type { Config } from 'tailwindcss';
+import typography from '@tailwindcss/typography';
+import type { PluginUtils } from 'tailwindcss/types/config';
 
-module.exports = {
+export default {
 	content: ['./src/**/*.{astro,html,js,jsx,md,svelte,ts,tsx,vue}'],
 	theme: {
 		extend: {
@@ -23,7 +26,7 @@ module.exports = {
 			fontFamily: {
 				sans: ["'Inter Variable'", ...defaultTheme.fontFamily.sans],
 			},
-			typography: ({ theme }) => ({
+			typography: ({ theme }: { theme: PluginUtils['theme'] }) => ({
 				steel: {
 					css: {
 						'code::after': {
@@ -69,6 +72,6 @@ module.exports = {
 			}),
 		},
 	},
-	plugins: [require('@tailwindcss/typography')],
+	plugins: [typography],
 	darkMode: 'media',
-};
+} satisfies Config;

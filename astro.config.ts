@@ -12,7 +12,7 @@ import type { Options as rehypeAutolinkOptions } from 'rehype-autolink-headings'
 import rehypeSlug from 'rehype-slug';
 import { toString } from 'hast-util-to-string';
 
-import { SITE } from './src/config.mjs';
+import { SITE } from './src/config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 

@@ -70,7 +70,7 @@ The following is the default structure of the AstroWind template:
 |   |   ├── 404.astro
 |   |   └-- rss.xml.js
 │   ├── utils/
-│   └── config.mjs
+│   └── config.ts
 ├── package.json
 └── ...
 ```
