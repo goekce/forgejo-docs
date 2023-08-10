@@ -1210,7 +1210,7 @@ WARNING: Changing the settings below can break federation.
 
 | storage           | default base path  | app.ini sections                                   |
 | ----------------- | ------------------ | -------------------------------------------------- |
-| attachments       | attachments/       | [attachments] or [storage.attachements]            |
+| attachments       | attachments/       | [attachments] or [storage.attachments]             |
 | lfs               | lfs/               | [lfs] or [storage.lfs]                             |
 | avatars           | avatars/           | [avatars] or [storage.avatars]                     |
 | repo-avatars      | repo-avatars/      | [repo-avatars] or [storage.repo-avatars]           |
