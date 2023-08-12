@@ -17,6 +17,7 @@ pipeline:
     image: node:19
     pull: true
     commands: |
+      git submodule update --remote
       colon=':'
       if test "$CI_COMMIT_PULL_REQUEST" ; then branch=pull_$CI_COMMIT_PULL_REQUEST ; else branch=$CI_COMMIT_BRANCH ; fi
       sed -i.orig -e "s|origin$$colon '.*|origin$$colon 'https$$colon//forgejo.codeberg.page',|" -e "s|basePathname$$colon '/'|basePathname$$colon '/@$$branch//'|" src/config.mjs
