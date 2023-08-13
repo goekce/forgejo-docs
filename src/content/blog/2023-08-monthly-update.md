@@ -11,7 +11,9 @@ excerpt: (TBD)
 
 [Forgejo v1.20](https://forgejo.org/2023-07-release-v1201-0/) was published 24 July 2023 and there are reasons to be happy about the new features described in the blog post. And also by the fact that the entire release process is now based on Forgejo Actions. It is a challenging release for Forgejo admins because thre are [many breaking changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-1-0). A lot of attention went into ensuring a seamless experience when upgrading from any Gitea version, v1.20 included, and there have been no reports of failed upgrades so far.
 
-Codeberg was successfully upgraded to Forgejo v1.20.2-0 on 10 August 2023 after a few tests of database upgrades. A mail was sent to all users a few days before, warning them to re-create their personal access tokens in order to ensure their scope were not unexpectedly modified. This was the most prominent breaking change since it required all users to be aware of its impact. Shortly after the upgrade all [packages](https://forgejo.org/docs/v1.20/user/packages/) became unexpectedly unavailable and the feature was disabled while investigating. It turned out to be a regression caused by conflicting storage settings in the `app.ini` file and the problem was fixed a few hours later. The lesson was learned and the Forgejo v1.20.3-0 release will include a safeguard against that particular issue. Other (less impactful) bugs were discovered and some of them were fixed right away ([profile rendering](https://codeberg.org/forgejo/forgejo/pulls/1240), [auth icons ratio](https://codeberg.org/forgejo/forgejo/pulls/1241), [dropzone filename hidden](https://codeberg.org/forgejo/forgejo/pulls/1242), ...).
+Codeberg was successfully upgraded to Forgejo v1.20.2-0 on 10 August 2023 after a few tests of database upgrades. A mail was sent to all users a few days before, warning them to re-create their personal access tokens in order to ensure their scope were not unexpectedly modified. This was the most prominent breaking change since it required all users to be aware of its impact.
+
+Shortly after the upgrade all [packages](https://forgejo.org/docs/v1.20/user/packages/) became unexpectedly unavailable and the feature was disabled while investigating. It turned out to be a regression caused by conflicting storage settings in the `app.ini` file and the problem was fixed a few hours later. The lesson was learned and the Forgejo v1.20.3-0 release will include a safeguard against that particular issue. Other (less impactful) bugs were discovered and some of them were fixed right away ([profile rendering](https://codeberg.org/forgejo/forgejo/pulls/1240), [auth icons ratio](https://codeberg.org/forgejo/forgejo/pulls/1241), [dropzone filename hidden](https://codeberg.org/forgejo/forgejo/pulls/1242), ...).
 
 ### Development
 
@@ -23,7 +25,7 @@ A pull request [started a few months ago](https://codeberg.org/forgejo/forgejo/p
 
 The [F3](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/services/f3/driver) driver for Forgejo [now relies](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/cmd/forgejo/f3.go) on the [gof3 CLI](https://lab.forgefriends.org/friendlyforgeformat/gof3) instead of implementing its own. It was made possible by a [refactor of gof3](https://lab.forgefriends.org/friendlyforgeformat/gof3/-/merge_requests/63/diffs) that uses [urfave/v2](https://pkg.go.dev/github.com/urfave/cli/v2) to be compatible with Forgejo. This kind of factorization reduces the redundant work required to maintain independent projects and keeps their combined codebases [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
 
-It provides the `forgejo-cli f3 mirror` subcommand which will do what it suggests: mirrors projects, issues, pull requests, etc. from one forge to the other. The implementation is not complete but [made progress together with tests](https://codeberg.org/forgejo/forgejo/pulls/1191/files).
+The new `forgejo-cli f3 mirror` subcommand will do what it suggests: mirrors projects, issues, pull requests, etc. from one forge to the other. The implementation is not complete but [made progress together with tests](https://codeberg.org/forgejo/forgejo/pulls/1191/files).
 
 #### Storage settings regressions
 
@@ -35,9 +37,9 @@ Around 6 August work started to deal with a difficult problem regarding storage 
 - The safeguard has to prevent downgrading from a point release but the information about the previously running Forgejo instance is not available
 - Testing the safeguard can only be done reliably with automated upgrade tests which do not exist
 
-A solution for all those issues was [implemented](https://codeberg.org/forgejo/forgejo/pulls/1225/commits) and [backported to v1.20](https://codeberg.org/forgejo/forgejo/pulls/1220). It was almost done when the Codeberg upgrade to v1.20 happened on 10 August and discovered one manifestation of the bug that was overlooked (conflicting `[packages]` and `[storage.packages]` sections). It was an unfortunate oversight but had the benefit of improving the fix to be released in `v1.20.3-0`.
+A solution for those issues was [implemented](https://codeberg.org/forgejo/forgejo/pulls/1225/commits) and [backported to v1.20](https://codeberg.org/forgejo/forgejo/pulls/1220). It was almost done when the Codeberg upgrade to v1.20 happened on 10 August and discovered one manifestation of the bug that was overlooked (conflicting `[packages]` and `[storage.packages]` sections). It was an unfortunate oversight but had the benefit of improving the fix to be released in v1.20.3-0.
 
-Codeberg hit the issue a few hours after [extensive manual upgrade testing](https://codeberg.org/forgejo/forgejo/pulls/1225#issuecomment-1037223) was conducted. All of which had to be re-done after fixing the newly found issue. It was a great example of why manual testing is generally a bad idea and eventually much more time consuming than writing automated tests. Instead of running the upgrade tests manually again, [automated upgrade tests were implemented instead](https://codeberg.org/forgejo/forgejo/commit/884ca63738cc2e2c7cde31c649e9fa77cd590044). Although they launch multiple versions of Forgejo a dozen times, they run under 3 minutes altogether.
+Codeberg hit the issue shortly after [extensive manual upgrade testing](https://codeberg.org/forgejo/forgejo/pulls/1225#issuecomment-1037223) was conducted. All of which had to be repeated after fixing the newly found issue. It was a great example of why manual testing is generally a bad idea and eventually more time consuming than writing automated tests. Instead of running the upgrade tests manually again, [automated upgrade tests were implemented](https://codeberg.org/forgejo/forgejo/commit/884ca63738cc2e2c7cde31c649e9fa77cd590044). Although they launch multiple versions of Forgejo a dozen times, they run under five minutes.
 
 #### Semantic Version
 
@@ -45,33 +47,35 @@ The Forgejo semantic version was used when [implementing the storage setting san
 
 #### Moderation
 
-When a user is blocked and is also a collaborator on a repository that the blocker owns, [remove that collaboration](https://codeberg.org/forgejo/forgejo/pulls/1151).
+When a user is blocked and is also a collaborator on a repository that the blocker owns, [that collaboration is removed](https://codeberg.org/forgejo/forgejo/pulls/1151).
 
 #### Publishing development versions
 
-It was [proposed to publish Forgejo development versions](https://codeberg.org/forgejo/discussions/issues/51) on a weekly basis. Although they have been published as a byproduct of the weekly Forgejo rebase [in August](https://codeberg.org/forgejo/forgejo/milestones?sort=furthestduedate&state=closed&q=rebase), the discussion is still ongoing. They are not meant to be used for anything but experimentation and could be used to run https://next.forgejo.org which is meant to help figure out if a bug is happening in the most recent develpment branches.
+It was [proposed to publish Forgejo development versions](https://codeberg.org/forgejo/discussions/issues/51) on a weekly basis. Although this was done as a byproduct of the weekly Forgejo rebase [in August](https://codeberg.org/forgejo/forgejo/milestones?sort=furthestduedate&state=closed&q=rebase), the discussion is still ongoing. They are not meant for experimentation and could be used to run https://next.forgejo.org which is meant to help figure out if a bug is happening in the most recent develpment branches.
 
 ### Forgejo contrib
 
-The [forgejo-contrib](https://codeberg.org/forgejo-contrib/) is where projects related to Forgejo can find a home while they are being developped or when the long term maintenance is still unsure.
+The [forgejo-contrib](https://codeberg.org/forgejo-contrib/) organization is where projects related to Forgejo can find a home while they are being developped or when the long term maintenance is still unsure.
 
 #### Debian packages for Forgejo
 
-The [Debian packages for Forgejo](https://codeberg.org/forgejo-contrib/forgejo-deb) project moved to `forgejo-contrib`. The packages [it provides](https://code.forgejo.org/forgejo-contrib/-/packages) use the [Debian package](https://forgejo.org/docs/v1.20/user/packages/debian/) registry that was introduced in `Forgejo v1.20`.
+The [Debian packages for Forgejo](https://codeberg.org/forgejo-contrib/forgejo-deb) project moved to `forgejo-contrib`. The packages [it provides](https://code.forgejo.org/forgejo-contrib/-/packages) use the [Debian package](https://forgejo.org/docs/v1.20/user/packages/debian/) registry that was introduced in Forgejo v1.20.
 
 #### Helm chart for forgejo
 
-A pull request was proposed to the [Helm chart for forgejo](https://codeberg.org/forgejo-contrib/forgejo-helm) to deploy the [Forgejo runner](https://code.forgejo.org/forgejo/runner) alongside Forgejo. The [offline registration](https://forgejo.org/docs/v1.20/admin/actions/#offline-registration) implemented in Forgejo and the runner were designed to help that particular use case.
+A [pull request was proposed](https://codeberg.org/forgejo-contrib/forgejo-helm/pulls/165) to the [Helm chart for forgejo](https://codeberg.org/forgejo-contrib/forgejo-helm) to deploy the [Forgejo runner](https://code.forgejo.org/forgejo/runner) alongside Forgejo. The [offline registration](https://forgejo.org/docs/v1.20/admin/actions/#offline-registration) implemented in Forgejo and the runner were designed to help that particular use case.
 
 ### Website and Documentation
 
-The website was restructured to use [Astro content collections](https://docs.astro.build/en/guides/content-collections/) to better separate content from the source and improve maintainability over the ad-hoc system previously in use. There also were smaller changes such as [custom 404 pages](https://codeberg.org/forgejo/website/pulls/329)
+The website [was restructured](https://codeberg.org/forgejo/website/pulls/323) to use [Astro content collections](https://docs.astro.build/en/guides/content-collections/) to better separate content from the source and improve maintainability over the ad-hoc system previously in use. There also were smaller changes such as [custom 404 pages](https://codeberg.org/forgejo/website/pulls/329).
 
-Now that `v1.20` was published, the [v1.21 documenation](https://codeberg.org/forgejo/website/pulls/336) was created to receive updates that are not relevant to `v1.20` such as the [new moderation features](https://codeberg.org/forgejo/website/pulls/335/files). A [table of content](https://codeberg.org/forgejo/website/pulls/292) was added to help navigate large pages. Preparations are also made to [move the documentation into a separate repository](https://codeberg.org/forgejo/website/pulls/331).
+Now that v1.20 was published, the [v1.21 documenation](https://codeberg.org/forgejo/website/pulls/336) was created to receive updates that are not relevant to v1.20 such as the [new moderation features](https://codeberg.org/forgejo/website/pulls/335/files).
+
+A [table of content](https://codeberg.org/forgejo/website/pulls/292) was added to help navigate large pages and preparations were made to [move the documentation into a separate repository](https://codeberg.org/forgejo/website/pulls/331).
 
 ### New workflow for stable releases
 
-The Forgejo development branch is [rebased weekly](https://forgejo.org/docs/v1.21/developer/workflow/) and that worked out nicely for almost a year. The same was done until last month for stable branches. It also worked well but had one confusing side effects: the tags of the stable versions could not be found in the stable version branch. For instance the [v1.93.3-0 tag](https://codeberg.org/forgejo/forgejo/src/tag/v1.19.0-3) is not on a commit found in the [forgejo/v1.19](https://codeberg.org/forgejo/forgejo/src/branch/v1.19/forgejo) branch. Although it did not seem to create any actual problems, it is unusual and cause for confusion.
+The Forgejo development branch is [rebased weekly](https://forgejo.org/docs/v1.21/developer/workflow/) and that worked out nicely for almost a year. The same was done until last month for stable branches. It also worked well but had one confusing side effect: the tags of the stable versions could not be found in the stable version branch. For instance the [v1.93.3-0 tag](https://codeberg.org/forgejo/forgejo/src/tag/v1.19.0-3) is not on a commit found in the [forgejo/v1.19](https://codeberg.org/forgejo/forgejo/src/branch/v1.19/forgejo) branch. Although it did not seem to create any actual problems, it is unusual and cause for confusion.
 
 Early July a [proposal was made](https://codeberg.org/forgejo/website/pulls/296) for a different workflow to address this issue. It has been adopted when the first v1.20 release was published and the [v1.20.1-0](https://codeberg.org/forgejo/forgejo/src/tag/v1.20.1-0) and [v1.20.2-0](https://codeberg.org/forgejo/forgejo/src/tag/v1.20.2-0) are now both found in the [forgejo/v1.20](https://codeberg.org/forgejo/forgejo/src/branch/v1.20/forgejo) branch.
 
@@ -97,7 +101,7 @@ Time is as valuable as funding and Forgejo durability heavily depends on how muc
 
 ### Moderation
 
-With the upgrade to `Forgejo v1.20`, the [self-moderation features](https://forgejo.org/docs/v1.20/user/blocking-user/) are available and were used to [enforce the ban](https://codeberg.org/forgejo/governance/issues/16) decided on 17 March 2023 for a period of one year.
+With the upgrade to Forgejo v1.20, the [self-moderation features](https://forgejo.org/docs/v1.20/user/blocking-user/) are available on Codeberg and were used to [enforce the ban](https://codeberg.org/forgejo/governance/issues/16) decided on 17 March 2023 for a period of one year.
 
 Two spam bots posted a dozen messages that have been sent via email to people watching the Forgejo repositories. The bots were removed by the Codeberg moderation team before the incident was even noticed by the Forgejo moderation team.
 
