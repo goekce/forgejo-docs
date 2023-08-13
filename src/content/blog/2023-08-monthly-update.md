@@ -2,18 +2,20 @@
 title: Forgejo summer update - July & August 2023
 publishDate: 2023-08-15
 tags: ['news', 'report']
-excerpt: (TBD)
+excerpt: A new major release, Forgejo v1.20, was published. It has some interesting new features and was 100% built with Forgejo Actions. Codeberg was upgraded a few days ago and discovered an unexpected issue. It was fortunately resolved within hours and a fix will be integrated in the next point release. Meanwhile development continued on the code, the website, the documentaion etc. All signs of a healthy project that needs your help to keep going in the long run.
 ---
 
-(TBD)x
+[Publishing Forgejo v1.20](https://forgejo.org/2023-07-release-v1201-0/) was the highlight of these past few weeks and also required more time than the previous major releases. The new features are the most attractive part of the announcement but most of the work went into listing and explaining the breaking changes in [the release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-1-0). They have to be as clear as possible for Forgejo admins asking themselves: does it matter to me? What should I do then? Unfortunately a few issues were missed and one of them caused a downtime when upgrading Codeberg. A robust and durable solution was developed as a followup.
+
+Meanwhile the development quietly went on, a project to produce Debian packages entered the Forgejo contrib organization, the website was reorganized internally, new documentation chapters were created, the hardware infrastructure did not cause any trouble and the Codeberg moderation dealt with spam bots efficiently. Are these signs that Forgejo is a healthy project? Definitely. Does this mean someone willing to help would be turned down because there is nothing else to do? Absolutely not! If you are serious about creating a world where Free Software can be developed with Free Software, step in, your help is needed.
 
 ### Forgejo v1.20
 
-[Forgejo v1.20](https://forgejo.org/2023-07-release-v1201-0/) was published 24 July 2023 and there are reasons to be happy about the new features described in the blog post. And also by the fact that the entire release process is now based on Forgejo Actions. It is a challenging release for Forgejo admins because thre are [many breaking changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-1-0). A lot of attention went into ensuring a seamless experience when upgrading from any Gitea version, v1.20 included, and there have been no reports of failed upgrades so far.
+[Forgejo v1.20](https://forgejo.org/2023-07-release-v1201-0/) was published 24 July 2023 and there are reasons to be happy about the new features described in the blog post. And also by the fact that the entire release process is now based on Forgejo Actions. It is a challenging release for Forgejo admins because there are [many breaking changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-1-0). A lot of attention went into ensuring a seamless experience when upgrading from any Gitea version, v1.20 included, and there have been no reports of failed upgrades so far.
 
 Codeberg was successfully upgraded to Forgejo v1.20.2-0 on 10 August 2023 after a few tests of database upgrades. A mail was sent to all users a few days before, warning them to re-create their personal access tokens in order to ensure their scope were not unexpectedly modified. This was the most prominent breaking change since it required all users to be aware of its impact.
 
-Shortly after the upgrade all [packages](https://forgejo.org/docs/v1.20/user/packages/) became unexpectedly unavailable and the feature was disabled while investigating. It turned out to be a regression caused by conflicting storage settings in the `app.ini` file and the problem was fixed a few hours later. The lesson was learned and the Forgejo v1.20.3-0 release will include a safeguard against that particular issue. Other (less impactful) bugs were discovered and some of them were fixed right away ([profile rendering](https://codeberg.org/forgejo/forgejo/pulls/1240), [auth icons ratio](https://codeberg.org/forgejo/forgejo/pulls/1241), [dropzone filename hidden](https://codeberg.org/forgejo/forgejo/pulls/1242), ...).
+Shortly after the upgrade all [packages](https://forgejo.org/docs/v1.20/user/packages/) became unexpectedly unavailable and the feature was disabled while investigating. It turned out to be a regression caused by conflicting storage settings in the `app.ini` file and the problem was fixed a few hours later. The lesson was learned and the Forgejo v1.20.3-0 release will include a safeguard against that particular issue. Other (less impact) bugs were discovered and some of them were fixed right away ([profile rendering](https://codeberg.org/forgejo/forgejo/pulls/1240), [auth icons ratio](https://codeberg.org/forgejo/forgejo/pulls/1241), [dropzone filename hidden](https://codeberg.org/forgejo/forgejo/pulls/1242), ...).
 
 ### Development
 
@@ -51,11 +53,11 @@ When a user is blocked and is also a collaborator on a repository that the block
 
 #### Publishing development versions
 
-It was [proposed to publish Forgejo development versions](https://codeberg.org/forgejo/discussions/issues/51) on a weekly basis. Although this was done as a byproduct of the weekly Forgejo rebase [in August](https://codeberg.org/forgejo/forgejo/milestones?sort=furthestduedate&state=closed&q=rebase), the discussion is still ongoing. They are not meant for experimentation and could be used to run https://next.forgejo.org which is meant to help figure out if a bug is happening in the most recent develpment branches.
+It was [proposed to publish Forgejo development versions](https://codeberg.org/forgejo/discussions/issues/51) on a weekly basis. Although this was done as a byproduct of the weekly Forgejo rebase [in August](https://codeberg.org/forgejo/forgejo/milestones?sort=furthestduedate&state=closed&q=rebase), the discussion is still ongoing. They are not meant for experimentation and could be used to run https://next.forgejo.org which is meant to help figure out if a bug is happening in the most recent development branches.
 
 ### Forgejo contrib
 
-The [forgejo-contrib](https://codeberg.org/forgejo-contrib/) organization is where projects related to Forgejo can find a home while they are being developped or when the long term maintenance is still unsure.
+The [forgejo-contrib](https://codeberg.org/forgejo-contrib/) organization is where projects related to Forgejo can find a home while they are being developed or when the long term maintenance is still unsure.
 
 #### Debian packages for Forgejo
 
@@ -69,7 +71,7 @@ A [pull request was proposed](https://codeberg.org/forgejo-contrib/forgejo-helm/
 
 The website [was restructured](https://codeberg.org/forgejo/website/pulls/323) to use [Astro content collections](https://docs.astro.build/en/guides/content-collections/) to better separate content from the source and improve maintainability over the ad-hoc system previously in use. There also were smaller changes such as [custom 404 pages](https://codeberg.org/forgejo/website/pulls/329).
 
-Now that v1.20 was published, the [v1.21 documenation](https://codeberg.org/forgejo/website/pulls/336) was created to receive updates that are not relevant to v1.20 such as the [new moderation features](https://codeberg.org/forgejo/website/pulls/335/files).
+Now that v1.20 was published, the [v1.21 documentation](https://codeberg.org/forgejo/website/pulls/336) was created to receive updates that are not relevant to v1.20 such as the [new moderation features](https://codeberg.org/forgejo/website/pulls/335/files).
 
 A [table of content](https://codeberg.org/forgejo/website/pulls/292) was added to help navigate large pages and preparations were made to [move the documentation into a separate repository](https://codeberg.org/forgejo/website/pulls/331).
 
@@ -85,7 +87,7 @@ There **has been no issue** with any of the [hardware in the Forgejo infrastruct
 
 This kind of stability is taken for granted when relying on cloud providers but it does not happen magically. Their staff is hard at work to maintain a stable environment over time. Forgejo chose to rely on Free Software only and runs its own hardware. Part of the infrastructure is using an [OpenStack](https://www.openstack.org/) provider, similar to AWS but based on a Free Software stack and API. The rest is running on dedicated [LXC](https://linuxcontainers.org/lxc/) hypervisors.
 
-Being independent from cloud providers running proprietary software means more work for Forgejo community members. But since Free Software is [one of the core values](https://codeberg.org/forgejo/governance/src/branch/main/MISSION.md#values) of Forgejo, it is also a requirement. The promise is to deliver a Free Software codebase but also to ensure it can be developped and released in a Free Software environment. The big question is: can the Forgejo devops team durably maintain a reliable and secure infrastructure? It is too early to tell but over four weeks of uninterrupted and stable service is a very positive sign.
+Being independent from cloud providers running proprietary software means more work for Forgejo community members. But since Free Software is [one of the core values](https://codeberg.org/forgejo/governance/src/branch/main/MISSION.md#values) of Forgejo, it is also a requirement. The promise is to deliver a Free Software codebase but also to ensure it can be developed and released in a Free Software environment. The big question is: can the Forgejo devops team durably maintain a reliable and secure infrastructure? It is too early to tell but over four weeks of uninterrupted and stable service is a very positive sign.
 
 ## Governance and communication
 
@@ -97,7 +99,7 @@ Being independent from cloud providers running proprietary software means more w
 
 The [NLnet grant](https://codeberg.org/forgejo/sustainability#2023) is progressing and some tasks related to the release process were completed. A "Requests for Payment" was [approved](https://codeberg.org/forgejo/sustainability/pulls/22) and another [is pending](https://codeberg.org/forgejo/sustainability/pulls/24). The relationship between NLnet and Forgejo is not a contract in the traditional sense and a "Request for Payment" is the equivalent of an invoice, only it is payed to the beneficiary as a charitable donation. In this case the payment will go to Codeberg e.V.
 
-Time is as valuable as funding and Forgejo durability heavily depends on how much time volunteers are willing to devote to moderation, sorting bugs, fixing them etc. It is, in fact, arguably the most precious resource any Free Software project has. The time spent by [one volunteer](https://codeberg.org/forgejo/sustainability#2023) was added to the sustainability repository to account for that. It is not a requirement and each volunteer decides wether or not they want their time to be accounted for in this way.
+Time is as valuable as funding and Forgejo durability heavily depends on how much time volunteers are willing to devote to moderation, sorting bugs, fixing them etc. It is, in fact, arguably the most precious resource any Free Software project has. The time spent by [one volunteer](https://codeberg.org/forgejo/sustainability#2023) was added to the sustainability repository to account for that. It is not a requirement and each volunteer decides whether or not they want their time to be accounted for in this way.
 
 ### Moderation
 
