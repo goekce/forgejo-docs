@@ -27,6 +27,8 @@ jobs:
           pnpm run format-ci
           pnpm run lint:eslint
       - name: preview
+        env:
+          websitetoken: ${{ secrets.WEBSITETOKEN }}
         run: |
           cd /tmp/website
           colon=':'
@@ -36,6 +38,7 @@ jobs:
           corepack enable
           pnpm run build
           echo ">>> ${{ secrets.WEBSITETOKEN }}"
+          echo ">>> $websitetoken"
           git clone https://forgejo-website:${{ secrets.WEBSITETOKEN }}@codeberg.org/forgejo/pages /tmp/pages
           git -C /tmp/pages switch -C $branch
           mv /tmp/pages/.git dist
