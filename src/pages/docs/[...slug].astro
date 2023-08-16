@@ -26,9 +26,9 @@ export async function getStaticPaths() {
 				props: page,
 			});
 		}
-		if (version == nextVersion) {
+		if (version == 'next') {
 			nextPaths.push({
-				params: { slug: ['next', ...slugParts].join('/') },
+				params: { slug: [nextVersion, ...slugParts].join('/') },
 				props: page,
 			});
 		}

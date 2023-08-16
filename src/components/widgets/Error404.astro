@@ -1,5 +1,6 @@
 ---
 import { getHomePermalink } from '~/utils/permalinks';
+import { DOCS } from '~/config.mjs';
 ---
 
 <section class="flex items-center h-full p-16">
@@ -15,8 +16,9 @@ import { getHomePermalink } from '~/utils/permalinks';
 				<a
 					id="report404"
 					class="underline underline-offset-4 decoration-steel-200 dark:decoration-steel-500 hover:text-primary-600 dark:hover:text-primary-400"
-					href="https://codeberg.org/forgejo/website/issues/new">open an issue</a
-				> and let us know!
+					href={`${DOCS.repo}/issues/new`}>open an issue</a
+				>
+				and let us know!
 			</p>
 			<a href={getHomePermalink()} class="btn ml-4">Back to homepage</a>
 		</div>
@@ -35,9 +37,7 @@ Referrer: ${document.referrer}
 `;
 		link.setAttribute(
 			'href',
-			`https://codeberg.org/forgejo/website/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(
-				body
-			)}`
+			`${link.getAttribute('href')}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
 		);
 	}
 </script>
