@@ -4,3 +4,5 @@ node_modules
 .changeset
 pnpm-lock.yaml
 .woodpecker.yml
+forgejo-docs
+src/content/docs
