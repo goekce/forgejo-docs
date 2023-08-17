@@ -1,6 +1,6 @@
 ---
 title: Forgejo summer update - July & August 2023
-publishDate: 2023-08-15
+publishDate: 2023-08-17
 tags: ['news', 'report']
 excerpt: A new major release, Forgejo v1.20, was published. It has some interesting new features and was 100% built with Forgejo Actions. Codeberg was upgraded a few days ago and discovered an unexpected issue. It was fortunately resolved within hours and a fix will be integrated in the next point release. Meanwhile development continued on the code, the website, the documentaion etc. All signs of a healthy project that needs your help to keep going in the long run.
 ---
@@ -11,11 +11,11 @@ Meanwhile the development quietly went on, a project to produce Debian packages 
 
 ### Forgejo v1.20
 
-[Forgejo v1.20](https://forgejo.org/2023-07-release-v1201-0/) was published 24 July 2023 and there are reasons to be happy about the new features described in the blog post. And also by the fact that the entire release process is now based on Forgejo Actions. It is a challenging release for Forgejo admins because there are [many breaking changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-1-0). A lot of attention went into ensuring a seamless experience when upgrading from any Gitea version, v1.20 included, and there have been no reports of failed upgrades so far.
+[Forgejo v1.20](https://forgejo.org/2023-07-release-v1201-0/) was published 24 July 2023 and there are reasons to be happy about the new features described in the blog post. And also by the fact that the entire release process is now based on Forgejo Actions. It is a challenging release for Forgejo admins because there are [many breaking changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-1-0). A lot of attention went into ensuring a seamless experience when upgrading from any Gitea version, v1.20 included, and there has been no report of failed upgrades so far.
 
 Codeberg was successfully upgraded to Forgejo v1.20.2-0 on 10 August 2023 after a few tests of database upgrades. In the days prior to the upgrade, Forgejo contributors and Codeberg volunteers worked together to figure out the potential issues and prepare the ground. A [mail was sent](https://blog.codeberg.org/the-permissions-for-your-scoped-access-tokens-might-change-on-thursday.html) to all users a few days before, warning them to re-create their personal access tokens in order to ensure their scope were not unexpectedly modified. This was the most prominent breaking change since it required all users to be aware of its impact.
 
-Shortly after the upgrade all [packages](https://forgejo.org/docs/v1.20/user/packages/) became unexpectedly unavailable and the feature was disabled while investigating. It turned out to be a regression caused by conflicting storage settings in the `app.ini` file and the problem was fixed a few hours later. The lesson was learned and the Forgejo v1.20.3-0 release will include a safeguard against that particular issue. Other (less impact) bugs were discovered and some of them were fixed right away ([profile rendering](https://codeberg.org/forgejo/forgejo/pulls/1240), [auth icons ratio](https://codeberg.org/forgejo/forgejo/pulls/1241), [dropzone filename hidden](https://codeberg.org/forgejo/forgejo/pulls/1242), ...).
+Shortly after the upgrade all [packages](https://forgejo.org/docs/v1.20/user/packages/) became unexpectedly unavailable and the feature was disabled while investigating. It turned out to be a regression caused by conflicting storage settings in the `app.ini` file and the problem was fixed a few hours later. The lesson was learned and the Forgejo v1.20.3-0 release will include a safeguard against that particular issue. Other bugs (with less impact) were discovered and some of them were fixed right away ([profile rendering](https://codeberg.org/forgejo/forgejo/pulls/1240), [auth icons ratio](https://codeberg.org/forgejo/forgejo/pulls/1241), [dropzone filename hidden](https://codeberg.org/forgejo/forgejo/pulls/1242), ...).
 
 ### Development
 
@@ -53,11 +53,11 @@ When a user is blocked and is also a collaborator on a repository that the block
 
 #### Publishing development versions
 
-It was [proposed to publish Forgejo development versions](https://codeberg.org/forgejo/discussions/issues/51) on a weekly basis. Although this was done as a byproduct of the weekly Forgejo rebase [in August](https://codeberg.org/forgejo/forgejo/milestones?sort=furthestduedate&state=closed&q=rebase), the discussion is still ongoing. They are not meant for experimentation and could be used to run https://next.forgejo.org which is meant to help figure out if a bug is happening in the most recent development branches.
+It was [proposed to publish Forgejo development versions](https://codeberg.org/forgejo/discussions/issues/51) on a weekly basis. Although this was done as a byproduct of the weekly Forgejo rebase [in August](https://codeberg.org/forgejo/forgejo/milestones?sort=furthestduedate&state=closed&q=rebase), the discussion is still ongoing. They are only for experimentation and could be used to run https://next.forgejo.org which is meant to help figure out if a bug is happening in the most recent development branch.
 
 ### Forgejo contrib
 
-The [forgejo-contrib](https://codeberg.org/forgejo-contrib/) organization is where projects related to Forgejo can find a home while they are being developed or when the long term maintenance is still unsure.
+The [forgejo-contrib](https://codeberg.org/forgejo-contrib/) organization is where projects related to Forgejo can find a home while they are being developed or when the long term maintenance is uncertain.
 
 #### Debian packages for Forgejo
 
