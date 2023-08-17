@@ -71,7 +71,7 @@ A [pull request was proposed](https://codeberg.org/forgejo-contrib/forgejo-helm/
 
 The website [was restructured](https://codeberg.org/forgejo/website/pulls/323) to use [Astro content collections](https://docs.astro.build/en/guides/content-collections/) to better separate content from the source and improve maintainability over the ad-hoc system previously in use. There also were smaller changes such as [custom 404 pages](https://codeberg.org/forgejo/website/pulls/329).
 
-Now that v1.20 was published, the [v1.21 documentation](https://codeberg.org/forgejo/website/pulls/336) was created to receive updates that are not relevant to v1.20 such as the [new moderation features](https://codeberg.org/forgejo/website/pulls/335/files).
+Now that v1.20 was published, the [v1.21 documentation](https://codeberg.org/forgejo/docs/src/branch/next) was created to receive updates that are not relevant to v1.20 such as the [new moderation features](https://codeberg.org/forgejo/website/pulls/335/files).
 
 A [table of content](https://codeberg.org/forgejo/website/pulls/292) was added to help navigate large pages and preparations were made to [move the documentation into a separate repository](https://codeberg.org/forgejo/website/pulls/331).
 
