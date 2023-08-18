@@ -37,7 +37,6 @@ jobs:
           pnpm run build
           mv dist /tmp
       - name: preview
-        if: ${{ secrets.WEBSITETOKEN != '' }}
         uses: https://code.forgejo.org/forgejo/action-website-preview@main
         with:
           directory: /tmp/dist
