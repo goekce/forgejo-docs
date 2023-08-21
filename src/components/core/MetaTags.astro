@@ -5,7 +5,7 @@ import { getRelativeUrlByFilePath } from '~/utils/directories';
 
 import ogPreviewImage from '~/assets/images/og-preview.png';
 
-import { SITE } from '~/config.mjs';
+import { SITE } from '~/config.js';
 import Fonts from '../atoms/Fonts.astro';
 import ExtraMetaTags from '../atoms/ExtraMetaTags.astro';
 
@@ -13,6 +13,7 @@ const { src: defaultImage } = await getImage({
 	src: ogPreviewImage,
 	width: 1200,
 	height: 628,
+	alt: '',
 });
 
 const {
@@ -34,7 +35,7 @@ const image =
 	typeof _image === 'string'
 		? new URL(_image, Astro.site)
 		: _image && typeof _image['src'] !== 'undefined'
-		? new URL(getRelativeUrlByFilePath(_image.src), Astro.site)
+		? new URL(getRelativeUrlByFilePath(_image.src) || '', Astro.site)
 		: null;
 ---
 

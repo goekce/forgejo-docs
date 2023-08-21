@@ -1,7 +1,8 @@
 ---
+import type { GetStaticPathsOptions } from 'astro';
 import { getCollection } from 'astro:content';
 
-import { SITE, BLOG } from '~/config.mjs';
+import { SITE, BLOG } from '~/config.js';
 
 import Layout from '~/layouts/BlogLayout.astro';
 import BlogList from '~/components/blog/List.astro';
@@ -9,7 +10,7 @@ import Pagination from '~/components/atoms/Pagination.astro';
 
 import { getCanonical, getPermalink, cleanSlug, TAG_BASE } from '~/utils/permalinks';
 
-export async function getStaticPaths({ paginate }) {
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 	if (BLOG?.disabled || BLOG?.tag?.disabled) return [];
 
 	const allPosts = await getCollection('blog');

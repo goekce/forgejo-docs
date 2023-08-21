@@ -1,4 +1,10 @@
 ---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+	title: string;
+}
 const { headings, title } = Astro.props;
 ---
 

@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon';
 
 const { license, sourceURL, originURL } = Astro.props;
 
-let license_url;
+let license_url = '';
 if (license != null) {
 	license_url = 'https://spdx.org/licenses/' + license + '.html';
 }

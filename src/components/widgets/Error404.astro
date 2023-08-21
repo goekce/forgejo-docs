@@ -1,6 +1,6 @@
 ---
 import { getHomePermalink } from '~/utils/permalinks';
-import { DOCS } from '~/config.mjs';
+import { DOCS } from '~/config';
 ---
 
 <section class="flex items-center h-full p-16">
@@ -18,7 +18,7 @@ import { DOCS } from '~/config.mjs';
 					class="underline underline-offset-4 decoration-steel-200 dark:decoration-steel-500 hover:text-primary-600 dark:hover:text-primary-400"
 					href={`${DOCS.repo}/issues/new`}>open an issue</a
 				>
-				and let us know!
+				 and let us know!
 			</p>
 			<a href={getHomePermalink()} class="btn ml-4">Back to homepage</a>
 		</div>

@@ -3,12 +3,12 @@ import rss from '@astrojs/rss';
 import sanitizeHtml from 'sanitize-html';
 import { marked } from 'marked';
 
-import { SITE } from '~/config.mjs';
+import { SITE } from '~/config';
 import { getPermalink } from '~/utils/permalinks';
 
 export const get = async () => {
 	const posts = await getCollection('blog');
-	posts.sort((a, b) => b.data.publishDate - a.data.publishDate);
+	posts.sort((a, b) => b.data.publishDate?.getTime() - a.data.publishDate?.getTime());
 
 	return rss({
 		title: `Forgejo News`,

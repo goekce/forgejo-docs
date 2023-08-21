@@ -8,25 +8,29 @@ import sitemap from '@astrojs/sitemap';
 import image from '@astrojs/image';
 import mdx from '@astrojs/mdx';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+import type { Options as rehypeAutolinkOptions } from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
+import { toString } from 'hast-util-to-string';
 
-import { SITE } from './src/config.mjs';
+import { SITE } from './src/config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-function getAutolink(el) {
-	const heading = el.children.length > 0 ? el.children[0].value : 'this';
-
-	return {
-		type: 'element',
-		tagName: 'span',
-		properties: {
-			ariaLabel: `Permalink to „${heading}” section`,
-			className: ['icon', 'icon-link'],
-		},
-		children: [],
-	};
-}
+const autolinkOptions: rehypeAutolinkOptions = {
+	behavior: 'append',
+	properties: {},
+	content: (heading) => {
+		return {
+			type: 'element',
+			tagName: 'span',
+			properties: {
+				ariaLabel: `Permalink to “${toString(heading)}” section`,
+				className: ['icon', 'icon-link'],
+			},
+			children: [],
+		};
+	},
+};
 
 export default defineConfig({
 	site: SITE.origin,
@@ -38,9 +42,7 @@ export default defineConfig({
 
 	integrations: [
 		tailwind({
-			config: {
-				applyBaseStyles: false,
-			},
+			applyBaseStyles: false,
 		}),
 		sitemap(),
 		image({
@@ -50,17 +52,7 @@ export default defineConfig({
 	],
 
 	markdown: {
-		rehypePlugins: [
-			rehypeSlug,
-			[
-				rehypeAutolinkHeadings,
-				{
-					behavior: 'append',
-					properties: {},
-					content: getAutolink,
-				},
-			],
-		],
+		rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, autolinkOptions]],
 	},
 
 	vite: {
