@@ -1,23 +1,38 @@
 ---
+import type { GetStaticPathsOptions } from 'astro';
+import type { Release } from 'gitea-js';
+
 import { Icon } from 'astro-icon';
 
 import { SITE } from '~/config.js';
 
 import Layout from '~/layouts/BlogLayout.astro';
 import Item from '~/components/blog/ReleaseItem.astro';
+import Pagination from '~/components/atoms/Pagination.astro';
 
 import { fetchReleases } from '~/utils/releases';
 import { getCanonical, getPermalink } from '~/utils/permalinks';
 
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+	const releases = await fetchReleases();
+
+	return paginate(releases, {
+		pageSize: 10,
+	});
+}
+
+const { page } = Astro.props;
+const currentPage = page.currentPage ?? 1;
+const releases: Release[] = page.data;
+
 const meta = {
-	title: `Releases — ${SITE.name}`,
+	title: `Releases ${currentPage > 1 ? `— Page ${currentPage} ` : ''}— ${SITE.name}`,
 	description: SITE.description,
 	canonical: getCanonical(getPermalink('releases')),
 	ogType: 'blog',
 	additionalLinkTags: [{ rel: 'alternate', type: 'application/rss+xml', href: './rss.xml' }],
 };
 
-const releases = await fetchReleases();
 ---
 
 <Layout {meta}>
@@ -40,4 +55,5 @@ const releases = await fetchReleases();
 			))
 		}
 	</ul>
+	<Pagination prevUrl={page.url.prev} nextUrl={page.url.next} prevText="Newer releases" nextText="Older releases" />
 </Layout>
