@@ -1,12 +1,16 @@
 ---
 import { Icon } from 'astro-icon';
-import { marked } from 'marked';
 
 import ReleaseStatus from '~/components/atoms/ReleaseStatus.astro';
 
 import { getFormattedDate } from '~/utils/utils';
 
 const { release } = Astro.props;
+
+const version = release.tag_name.replace(/^v/, '');
+const versionSlug = version.replaceAll('.', '-');
+
+const releaseNotesUrl = `https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#${versionSlug}`;
 ---
 
 <article class="max-w-xl mx-auto md:max-w-none grid blog-list-item md:blog-list-item-wide">
@@ -29,18 +33,13 @@ const { release } = Astro.props;
 		<ReleaseStatus release={release} class="inline md:block text-sm ml-2" />
 	</footer>
 	<div class="[grid-area:content] pb-10">
-		<!-- {release.body && <details class="mb-1 open:bg-white dark:open:bg-steel-900 open:ring-1 open:ring-black/5 dark:open:ring-white/10 p-3 -mx-3 open:mb-3 open:shadow-lg rounded-lg">
-			<summary class="font-bold">Release Notes</summary>
-			<div class="prose dark:prose-invert prose-sm mt-3 mx-4" set:html={marked.parse(release.body)} />
-		</details>} -->
-		{
-			release.body && (
-				<div
-					class="prose prose-steel dark:prose-invert prose-sm mt-2 mb-4 leading-tight"
-					set:html={marked.parse(release.body)}
-				/>
-			)
-		}
+		<Icon name="mdi:file-document-outline" class="w-4 h-4 mr-1 -mt-1 inline-block" />
+		<a
+			class="text-primary-700 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"
+			href={releaseNotesUrl}
+		>
+			Release notes →
+		</a><br />
 		<Icon name="tabler:download" class="w-4 h-4 mr-1 -mt-1 inline-block" />
 		<a
 			class="text-primary-700 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"
@@ -51,7 +50,7 @@ const { release } = Astro.props;
 		<Icon name="octicon:container-24" class="w-4 h-4 mr-1 -mt-1 inline-block" />
 		<a
 			class="text-primary-700 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"
-			href={`https://codeberg.org/forgejo/-/packages/container/forgejo/${release.tag_name.replace(/^v/, '')}`}
+			href={`https://codeberg.org/forgejo/-/packages/container/forgejo/${version}`}
 		>
 			Get container image →
 		</a>
