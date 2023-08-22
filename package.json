@@ -18,10 +18,13 @@
   },
   "lint-staged": {
     "*": "prettier -w --cache --ignore-unknown",
-    "*.{js,ts,astro}": [
+    "*.astro": [
       "eslint --cache",
-      "tsc --noEmit",
       "astro check"
+    ],
+    "*.{js,ts}": [
+      "eslint --cache",
+      "tsc --noEmit"
     ]
   },
   "devDependencies": {
