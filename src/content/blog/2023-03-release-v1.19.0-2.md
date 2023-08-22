@@ -2,6 +2,7 @@
 title: Forgejo v1.19 is available
 publishDate: 2023-03-21
 tags: ['releases']
+release: 1.19.0-2
 excerpt: Forgejo v1.19 is available and comes with an extensive documentation, an experimental CI, incoming emails, scoped access tokens, registries for Cargo, Chef & Conda and more.
 ---
 

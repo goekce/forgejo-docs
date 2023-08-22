@@ -2,6 +2,7 @@
 title: Forgejo v1.20 is available
 publishDate: 2023-07-24
 tags: ['releases']
+release: 1.20.1-0
 excerpt: Forgejo v1.20 is available and comes with an integrated CI, still in alpha stage but robust enough to build this release and verify all Forgejo pull requests. This release also brings customizable user profiles, a simpler Markdown editor, user blocking for self moderation, pinned issues, six more registries and many new API endpoints. As always, make sure to carefully read the breaking changes from the release notes and make a full backup before upgrading.
 ---
 
