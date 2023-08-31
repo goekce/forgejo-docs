@@ -1,6 +1,6 @@
-import { getCollection, CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
-import { giteaApi, Release } from 'gitea-js';
+import { giteaApi, type Release } from 'gitea-js';
 const api = giteaApi('https://codeberg.org', {});
 
 let _releases: Release[];

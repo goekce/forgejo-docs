@@ -10,15 +10,15 @@ excerpt: Forgejo v1.20 is available and comes with an integrated CI, still in al
 or in the [chat room](https://matrix.to/#/#forgejo-chat:matrix.org).
 
 - **[Actions](/docs/v1.20/user/actions)**: the internal CI graduated from **experimental** to **[alpha](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha)** and is now used by Forgejo to verify pull requests and to create releases, including this one. It comes with a [user](/docs/v1.20/user/actions) documentation that includes examples and an extensive [administrator](/docs/v1.20/admin/actions) guide to set it up.
-  ![List of actions](../images/2023-07-actions-step1.png)
+  ![List of actions](./_images/2023-07-actions-step1.png)
 - **User profile**: the Forgejo home page for a user [can now be a Markdown file](https://codeberg.org/forgejo/forgejo/commit/c090f87a8db5b51e0aa9c7278b38ddc862c048ac) instead of the list of repositories they own.
-  ![Profile page](../images/v1.20/user/profile/profile-step1.png)
+  ![Profile page](../docs/v1.20/_images/user/profile/profile-step1.png)
 - **New markdown editor**: the editor used when creating issues, adding comments, etc. is now [GitHub markdown](https://github.com/github/markdown-toolbar-element).
-  ![GitHub markdown editor](../images/2023-07-markdown-step2.png)
+  ![GitHub markdown editor](./_images/2023-07-markdown-step2.png)
 - **[Blocking users](/docs/v1.20/user/blocking-user/):** is a new self-moderation tool a user or an organization can use to prevent users from interacting with the repositories they own.
-  ![Forbidden interaction from the point of view of the blocked user](../images/2023-07-block-step4.png)
+  ![Forbidden interaction from the point of view of the blocked user](./_images/2023-07-block-step4.png)
 - **[Pinned issues](https://codeberg.org/forgejo/forgejo/commit/aaa109466350c531b9238a61115b2877daca57d3)**: it is now possible to select issues and pull requests to show on top of the list.
-  ![Pinned issues](../images/2023-07-pin-step1.png)
+  ![Pinned issues](./_images/2023-07-pin-step1.png)
 - **Registries:** additional registries are now available for [SWIFT](https://forgejo.org/docs/v1.20/user/packages/swift), [debian](https://forgejo.org/docs/v1.20/user/packages/debian), [RPM](https://forgejo.org/docs/v1.20/user/packages/rpm), [alpine](https://forgejo.org/docs/v1.20/user/packages/alpine), [Go](https://forgejo.org/docs/v1.20/user/packages/go) and [CRAN](https://forgejo.org/docs/v1.20/user/packages/cran).
 - **API endpoints:** new API endpoints are now available for [email](https://codeberg.org/forgejo/forgejo/commit/d56bb7420184c0c2f451f4bcaa96c9b3b00c393d), [renaming a user](https://codeberg.org/forgejo/forgejo/commit/03591f0f95823a0b1dcca969d2a3ed505c7e6d73), [issue dependencies management](https://codeberg.org/forgejo/forgejo/commit/3cab9c6b0c050bfcb9f2f067e7dc1b0242875254), [activity feeds](https://codeberg.org/forgejo/forgejo/commit/6b0df6d8da76d77a9b5c42dcfa78dbfe197fd56d), [license templates](https://codeberg.org/forgejo/forgejo/commit/fb37eefa282543fd8ce63c361cd4cf0dfac9943c), [gitignore templates](https://codeberg.org/forgejo/forgejo/commit/36a5d4c2f3b5670e5e921034cd5d25817534a6d4), [uploading files to an empty repository](https://codeberg.org/forgejo/forgejo/commit/cf465b472166ccf6d3e001e3043e4bf43e16e6b3), [creating a branch directly from commit](https://codeberg.org/forgejo/forgejo/commit/cd9a13ebb47d32f46b38439a524e3b2e0c619490), [label templates](https://codeberg.org/forgejo/forgejo/commit/25dc1556cd70b567a4920beb002a0addfbfd6ef2), [changing/creating/deleting multiple files](https://codeberg.org/forgejo/forgejo/commit/275d4b7e3f4595206e5c4b1657d4f6d6969d9ce2).
 
@@ -28,7 +28,7 @@ Read more [in the Forgejo v1.20.1-0 release notes](https://codeberg.org/forgejo/
 
 Although [Forgejo Actions](/docs/v1.20/user/actions) is **not yet production ready**, it became good enough for Forgejo itself to use in production. It [verifies pull requests](https://codeberg.org/forgejo/forgejo/actions) (see also the [testing workflow](https://codeberg.org/forgejo/forgejo/src/commit/60b10cd66051ffd4cbdbae9a4aa63aa0f55b2e8d/.forgejo/workflows/testing.yml)), [builds](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/build-release.yml) and [publishes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/publish-release.yml) releases (this one and the release candidates before it).
 
-![List of actions](../images/2023-07-actions-step1.png)
+![List of actions](./_images/2023-07-actions-step1.png)
 
 It is still considered **[alpha](https://en.wikipedia.org/wiki/Software_release_life_cycle#Alpha)** stage because:
 
@@ -36,7 +36,7 @@ It is still considered **[alpha](https://en.wikipedia.org/wiki/Software_release_
 - a single `Forgejo runner` will poll `Forgejo` every two seconds by default which is not scalable
 - some errors only show in the `Forgejo runner` logs and not in the `Forgejo` user interface which is not a good user experience
 
-![Details of a task](../images/2023-07-actions-step2.png)
+![Details of a task](./_images/2023-07-actions-step2.png)
 
 The potential security bugs are a concern and `Forgejo` took the following precautions to reduce the risks in its own infrastructure.
 
@@ -66,7 +66,7 @@ shows to the left, under their avatar. It can now be fully
 personalized with a markdown file that is displayed instead of the
 list of repositories.
 
-![Profile page](../images/v1.20/user/profile/profile-step1.png)
+![Profile page](../docs/v1.20/_images/user/profile/profile-step1.png)
 
 [Read more user profile customization](/docs/v1.20/user/profile/).
 
@@ -80,7 +80,7 @@ markdown](https://github.com/github/markdown-toolbar-element). To help
 with the transition it is still possible to switch back to using
 EasyMDE with the double arrow button in the menubar.
 
-![GitHub markdown editor](../images/2023-07-markdown-step2.png)
+![GitHub markdown editor](./_images/2023-07-markdown-step2.png)
 
 This new markdown editor does not provide any WYSIWIG features. As
 [shown in the
@@ -88,7 +88,7 @@ demo](https://github.github.com/markdown-toolbar-element/examples/) it
 is merely a helper for users who are not familiar with
 [markdown](https://en.wikipedia.org/wiki/Markdown).
 
-![GitHub markdown example](../images/2023-07-markdown-step3.png)
+![GitHub markdown example](./_images/2023-07-markdown-step3.png)
 
 Want to add a list? Click on the list menu item and see
 that a star is inserted for you. Select a word and click the bold
@@ -97,7 +97,7 @@ comparison the
 [EasyMDE](https://github.com/Ionaru/easy-markdown-editor) editor has
 more features such as showing in bold the word that is surrounded by two stars.
 
-![EasyMDE editor](../images/2023-07-markdown-step1.png)
+![EasyMDE editor](./_images/2023-07-markdown-step1.png)
 
 Unfortunately it is no longer actively maintained and enough has long
 standing bugs to justify a replacement.
@@ -115,23 +115,23 @@ The owner of a repository or an organization can now block a user as
 soon as they notice an undesirable interaction. When they go to the
 profile page of the user, a new **Block** button shows on the left.
 
-![Block button on user profile](../images/2023-07-block-step1.png)
+![Block button on user profile](./_images/2023-07-block-step1.png)
 
 After confirmation the user will be added to the list of blocked users.
 
-![Blocking a user confirmation](../images/2023-07-block-step2.png)
+![Blocking a user confirmation](./_images/2023-07-block-step2.png)
 
 From the **Blocked Users** tab in their profile, the user can unblock
 them when the relationship gets better.
 
-![List of blocked users](../images/2023-07-block-step3.png)
+![List of blocked users](./_images/2023-07-block-step3.png)
 
 The user being blocked is not notified and does not see any difference
 until they try to participate in a repository from which they are
 blocked. Their action will fail with a message informing them they
 have been blocked.
 
-![Forbidden interaction from the point of view of the blocked user](../images/2023-07-block-step4.png)
+![Forbidden interaction from the point of view of the blocked user](./_images/2023-07-block-step4.png)
 
 [Read more about blocking users](/docs/v1.20/user/blocking-user/).
 
@@ -139,7 +139,7 @@ have been blocked.
 
 [Issues and pull requests can be pinned](https://codeberg.org/forgejo/forgejo/commit/aaa109466350c531b9238a61115b2877daca57d3) and will show on top of the list of issues (or pull requests). They can be re-arranged by dragging them.
 
-![Profile page](../images/2023-07-pin-step1.png)
+![Profile page](./_images/2023-07-pin-step1.png)
 
 ### Theming and custom templates
 

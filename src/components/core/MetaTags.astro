@@ -1,6 +1,6 @@
 ---
 import { AstroSeo } from '@astrolib/seo';
-import { getImage } from '@astrojs/image';
+import { getImage } from 'astro:assets';
 import { getRelativeUrlByFilePath } from '~/utils/directories';
 
 import ogPreviewImage from '~/assets/images/og-preview.png';
@@ -13,7 +13,6 @@ const { src: defaultImage } = await getImage({
 	src: ogPreviewImage,
 	width: 1200,
 	height: 628,
-	alt: '',
 });
 
 const {

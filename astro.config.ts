@@ -5,7 +5,6 @@ import { defineConfig } from 'astro/config';
 
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
-import image from '@astrojs/image';
 import mdx from '@astrojs/mdx';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import type { Options as rehypeAutolinkOptions } from 'rehype-autolink-headings';
@@ -38,16 +37,12 @@ export default defineConfig({
 	trailingSlash: SITE.trailingSlash ? 'always' : 'never',
 
 	output: 'static',
-	compressHTML: true,
 
 	integrations: [
 		tailwind({
 			applyBaseStyles: false,
 		}),
 		sitemap(),
-		image({
-			serviceEntryPoint: '@astrojs/image/sharp',
-		}),
 		mdx(),
 	],
 
