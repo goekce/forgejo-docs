@@ -250,7 +250,7 @@ env:
 
 [Checkout the example](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/testdata/example-expression/.forgejo/workflows/test.yml).
 
-### `jobs.<job_id>.runs-on`
+### `jobs.<job_id>`
 
 Each `job` in a `workflow` must specify the kind of machine it needs to run its `steps` with `runs-on`. For instance `docker` in the following `workflow`:
 
@@ -296,6 +296,16 @@ A string of additional options, as documented [docker run](https://docs.docker.c
 ### `jobs.<job_id>.steps`
 
 An array of steps executed sequentially on the host specified by `runs-on`.
+
+### `jobs.<job_id>.steps.if`
+
+The step is run if the **expression** evaluates to true. The following additional boolean functions are supported:
+
+- **success()**: returns true when none of the previous steps have failed or been canceled.
+- **always()**: causes the step to always execute, and returns true, even when canceled. If you want to run a job or step regardless of its success or failure, use the recommended alternative: **!cancelled()**.
+- **failure()**: returns true when any previous step of a job fails.
+
+Checkout the workflows in [example-if](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/testdata/example-if/) and [example-if-fail](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/testdata/example-if-fail/).
 
 ### `jobs.<job_id>.steps.uses`
 
