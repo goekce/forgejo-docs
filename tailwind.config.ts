@@ -24,7 +24,7 @@ export default {
 				},
 			},
 			fontFamily: {
-				sans: ["'Inter Variable'", ...defaultTheme.fontFamily.sans],
+				sans: [...defaultTheme.fontFamily.sans],
 			},
 			typography: ({ theme }: { theme: PluginUtils['theme'] }) => ({
 				steel: {
