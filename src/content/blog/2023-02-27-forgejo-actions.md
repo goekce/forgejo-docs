@@ -37,6 +37,8 @@ And the results are displayed in the Forgejo web interface:
 
 ### Try it out
 
+_WARNING: The following procedure was effective for setting up a test instance when early versions of the Forgejo runner were under development, but the details are now outdated. Precompiled [runner binaries](https://code.forgejo.org/forgejo/runner/releases) are available and you should refer to the [Forgejo Actions administrator documentation](https://forgejo.org/docs/latest/admin/actions/) for runner setup instructions._
+
 - Create a Forgejo v1.19 instance with the user root password admin1234
   ```shell
   docker run --name forgejo -e FORGEJO__security__INSTALL_LOCK=true -e FORGEJO__actions__ENABLED=true -d codeberg.org/forgejo-experimental/forgejo:1.19
