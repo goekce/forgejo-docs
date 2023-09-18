@@ -101,18 +101,16 @@ when the REST API (or the web UI endpoints) change.
 
 ## Website and documentation
 
-[Astro](https://astro.build/) was [upgraded to version 3](https://codeberg.org/forgejo/website/pulls/362),
-and further improvements were made to the file layout to further separate content from code.
+The documentation content [was moved](https://codeberg.org/forgejo/website/pulls/331) to
+[its own dedicated repository](https://codeberg.org/forgejo/docs) to ease contribution
+and separate the content from the website code.
 
-A number of small improvements were made, including a
-[switch to system fonts](https://codeberg.org/forgejo/website/pulls/366) to improve
-performance and fix a layout issue which sometimes caused scroll anchors to misbehave.
-
-Detailed instructions are
-now [provided](https://codeberg.org/forgejo/docs#contributing) to work
-locally on the documentation. It helps preview the results before
-sending a PR or fix linting errors in git hooks to avoid CI
-errors.
+[Detailed instructions](https://codeberg.org/forgejo/docs#contributing) are now provided
+for working locally on the documentation.
+Tooling is available to preview the results before sending a PR, and to fix linting errors.
+A Git hook helps to ensure badly-formatted content is not committed,
+and the Forgejo Actions CI helps to apply checks to the content before PRs are merged,
+as well as helping to backport changes to older versions of the docs where necessary.
 
 Creating previews for documentation PRs without exposing secrets is
 not a trivial problem. Some CI have a setting to take the risk. But
