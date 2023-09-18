@@ -19,45 +19,44 @@ They were focused on local storage and assumed S3 configuration was not subject 
 
 This assumption was not verified with any test and turned out to be
 wrong. A Forgejo instance setup to use
-[garage](https://garagehq.deuxfleurs.fr/) instead of MinIO face two
-simultaneous issues blocking their upgrade: the storage unexpectedly
-went from being in the filesystem to S3 and S3 failed to
-initialize. The S3 storage configuration regressions are real and
-manifest themselves in different ways. The failure to initialize was a
+[garage](https://garagehq.deuxfleurs.fr/) instead of MinIO faced two
+simultaneous issues blocking the upgrade: the storage unexpectedly
+went from being in the filesystem to S3, and the S3 backend failed to
+initialize. The failure to initialize was a
 rather simple error in the settings, hidden behind a [non human
 readable](https://codeberg.org/forgejo/forgejo/pulls/1365) error
-message. With a rather simple configuration change the Forgejo instance upgraded successfully.
+message. With a configuration change, the Forgejo instance was upgraded successfully.
 
 To help other Forgejo admins running into these bugs the storage documentation was
 [updated](https://codeberg.org/forgejo/docs/pulls/100) with examples
-and references, in case this is where they go first. The recommendations
-in the [Forgejo v1.20.3-0](https://forgejo.org/2023-08-release-v1-20-3-0/#fixing-the-risk-of-data-loss-related-to-storage-sections)
-blog post were also extensively updated to address both S3 and local storage. They were verified by implementing
+and references. The recommendations
+in the [Forgejo v1.20.3-0 blog post](https://forgejo.org/2023-08-release-v1-20-3-0/#fixing-the-risk-of-data-loss-related-to-storage-sections)
+were also extensively updated to address both S3 and local storage. They were verified with
 [more upgrade tests](https://codeberg.org/forgejo/forgejo/src/commit/a4369782e1cfbbc6f588c0cda5776ee823b0e493/.forgejo/upgrades/test-upgrade.sh#L577-L588)
-that essentially do the following for a variety of storage configurations:
+that do the following for a variety of storage configurations:
 
-- start a S3 server
+- start an S3 server
 - start a Forgejo instance at a given version
 - upload objects into all subsystems (avatars, packages, attachments, etc.)
 - verify they are found where they are supposed to be
 
-The upgrade tests are run before a pull request is merged and can be
+The upgrade tests are run before each pull request is merged. They can also be
 extended to identify breaking changes between major Forgejo versions
-and verify the recommended action to deal with them are accurate.
+and verify the recommended actions to deal with them are accurate.
 
 ### Changing the update time of issues via the API
 
 The pull request to allow for setting the update times of issues and
 comments via the API [was
 merged](https://codeberg.org/forgejo/forgejo/pulls/764). It is one of
-the most fragile commit in Forgejo and was made significantly more
+the most fragile commits in Forgejo and was made significantly more
 robust with an extensive set of tests.
 
 When upgrading Forgejo dependencies, Forgejo can be impacted in two
 ways:
 
 - the API or the codebase changed and Forgejo won't compile
-- there is no conflict be the **behavior** changed in an incompatible way, and Forgejo tests will fail
+- there is no conflict but the **behavior** changed in an incompatible way, and Forgejo tests will fail
 
 The Forgejo codebase is organized in a set of about 100 commits (as of
 today) and heavily relies on tests during upgrades. It allows
@@ -66,9 +65,9 @@ valuable time manually verifying, over and over, the same features keep working.
 
 ### Moderation
 
-When a user is blocked and tries to transfer a repository to a user or organization that the blocker owns, [that transfer is denied](https://codeberg.org/forgejo/forgejo/pulls/1436). Pre-existing transfer requests are also denied when the user is blocked. [Read more in the moderation section of the documentation](https://forgejo.org/docs/v1.21/user/blocking-user/).
+When a user tries to transfer a repository to a user or organization that has blocked them, [that transfer is denied](https://codeberg.org/forgejo/forgejo/pulls/1436). Pre-existing transfer requests are also denied when the user is blocked. [Read more in the moderation section of the documentation](https://forgejo.org/docs/v1.21/user/blocking-user/).
 
-See [all moderation pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed&labels=120787)
+See [all moderation pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed&labels=120787).
 
 ### Publishing development versions
 
@@ -90,7 +89,7 @@ The [F3](https://f3.forgefriends.org/) Forgejo driver entered a new [development
 
 It is still experimental.
 
-See [all F3 pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed&labels=114735)
+See [all F3 pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed&labels=114735).
 
 ### CURL based Forgejo client
 
@@ -102,10 +101,12 @@ when the REST API (or the web UI endpoints) change.
 
 ## Website and documentation
 
-[Astro](https://astro.build/) was [upgraded to version
-3](https://codeberg.org/forgejo/website/pulls/362), a change that goes
-with a global reorganization of the website content to better separate
-the content from the technical details.
+[Astro](https://astro.build/) was [upgraded to version 3](https://codeberg.org/forgejo/website/pulls/362),
+and further improvements were made to the file layout to further separate content from code.
+
+A number of small improvements were made, including a
+[switch to system fonts](https://codeberg.org/forgejo/website/pulls/366) to improve
+performance and fix a layout issue which sometimes caused scroll anchors to misbehave.
 
 Detailed instructions are
 now [provided](https://codeberg.org/forgejo/docs#contributing) to work
@@ -139,7 +140,7 @@ tests](https://code.forgejo.org/forgejo/forgejo-build-publish/src/branch/main/.f
 The [new version of the Forgejo
 runner](https://code.forgejo.org/forgejo/runner/releases/tag/v3.0.0)
 that came out of this new release process has binaries named
-differently that before and unified with the Forgejo binary naming
+differently than before and unified with the Forgejo binary naming
 scheme.
 
 The [container
@@ -148,7 +149,7 @@ already existed but was not supported or thought through. It is now
 [tested](https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo/workflows/example-docker-compose.yml)
 and documented with a standalone [docker-compose
 example](https://code.forgejo.org/forgejo/runner/src/branch/main/examples/docker-compose)
-verified to work.
+that is verified to work.
 
 The container image only contains the runner binary and does not run
 as root. The [docker-compose
@@ -168,8 +169,8 @@ lacked flexibility to:
 - Add more permissions to run a kubernetes cluster
 - Restrict permissions for better isolation
 
-The new [--config option](https://code.forgejo.org/forgejo/lxc-helpers/#usage)
-provides a range of pre-defined permissions to remedy that problem. It includes **k8s** which is
+The new [`--config` option](https://code.forgejo.org/forgejo/lxc-helpers/#usage)
+provides a range of pre-defined permissions to remedy that problem. It includes `k8s` which is
 [tested](https://code.forgejo.org/forgejo/lxc-helpers/src/branch/main/.forgejo/workflows/test.yml)
 to work when [installing](https://code.forgejo.org/forgejo/lxc-helpers/src/commit/e59af3f4257d6baff880b4cdbcaf9d1de1f28b60/lxc-helpers-lib-test.sh#L153-L171) [k3s](https://www.rancher.com/products/k3s).
 
@@ -187,7 +188,7 @@ decided according to the [decision making process](https://codeberg.org/forgejo/
 
 There were discussions about Forgejo at
 [Debconf23](https://debconf23.debconf.org/) and a contributor to
-FreedomBox was interested in packing Forgejo for Debian so that
+FreedomBox was interested in packaging Forgejo for Debian so that
 it can be distributed with FreedomBox. They could join the
 [forgejo-deb](https://codeberg.org/forgejo-contrib/forgejo-deb) which
 already provides functional Debian GNU/Linux packages.
