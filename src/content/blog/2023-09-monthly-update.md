@@ -101,6 +101,13 @@ when the REST API (or the web UI endpoints) change.
 
 ## Website and documentation
 
+[Astro](https://astro.build/) was [upgraded to version 3](https://codeberg.org/forgejo/website/pulls/362),
+and further improvements were made to the file layout to further separate content from code.
+
+A number of small improvements were made, including a
+[switch to system fonts](https://codeberg.org/forgejo/website/pulls/366) to improve
+performance and fix a layout issue which sometimes caused scroll anchors to misbehave.
+
 The documentation content [was moved](https://codeberg.org/forgejo/website/pulls/331) to
 [its own dedicated repository](https://codeberg.org/forgejo/docs) to ease contribution
 and separate the content from the website code.
