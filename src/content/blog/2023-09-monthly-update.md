@@ -63,7 +63,7 @@ today) and heavily relies on tests during upgrades. It allows
 maintainers to focus on meaningful problems instead of spending their
 valuable time manually verifying, over and over, the same features keep working.
 
-### Moderation
+### User blocking
 
 When a user tries to transfer a repository to a user or organization that has blocked them, [that transfer is denied](https://codeberg.org/forgejo/forgejo/pulls/1436). Pre-existing transfer requests are also denied when the user is blocked. [Read more in the moderation section of the documentation](https://forgejo.org/docs/v1.21/user/blocking-user/).
 
