@@ -36,7 +36,7 @@ Sustaining Free Software projects developed in the interest of the general publi
 
 ## Is there a roadmap for Forgejo?
 
-There is just one item on the roadmap: forge federation. [User research](https://jdittrich.github.io/userNeedResearchBook/) is ongoing to build a roadmap that reflects actual user needs. If you are interested to participate, please [join the chat room](https://matrix.to/#/#forgejo-chat:matrix.org).
+There is just one item on the roadmap: forge federation. [User research](https://codeberg.org/forgejo/user-research) is ongoing to build a roadmap that reflects actual user needs. If you are interested to participate, please [join the chat room](https://matrix.to/#/#forgejo-chat:matrix.org).
 
 ## Who is using Forgejo?
 
