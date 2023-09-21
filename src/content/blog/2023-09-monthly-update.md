@@ -1,6 +1,6 @@
 ---
 title: Forgejo monthly update - September 2023
-publishDate: 2023-09-22
+publishDate: 2023-09-21
 tags: ['news', 'report']
 excerpt: The lifecycle of Forgejo v1.20 is coming to an end and v1.21 is entering the release candidate phase this week. There is every reason to believe this new release will go smoothly, but that should not hide the fact that there a pressing need for more contributors. The storage settings regressions from v1.20.2-0 required more work but the issue is now resolved.
 ---
