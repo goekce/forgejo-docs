@@ -2,11 +2,11 @@
 title: Forgejo monthly update - September 2023
 publishDate: 2023-09-22
 tags: ['news', 'report']
-excerpt: The lifecycle of Forgejo v1.20 comes to an end and v1.21 is entering the release candidate phase this week. There is every reason to believe this new release will go smoothly, but that should not hide the fact that there a pressing need for more contributors. The storage settings regressions from v1.20.2-0 required more work but the issue is now resolved.
+excerpt: The lifecycle of Forgejo v1.20 is coming to an end and v1.21 is entering the release candidate phase this week. There is every reason to believe this new release will go smoothly, but that should not hide the fact that there a pressing need for more contributors. The storage settings regressions from v1.20.2-0 required more work but the issue is now resolved.
 ---
 
-The lifecycle of Forgejo v1.20 comes to an end and v1.21 is entering
-the release candidate phase this week. In addition to the codebase a
+The lifecycle of Forgejo v1.20 is coming to an end and v1.21 is entering
+the release candidate phase this week. In addition to work on the codebase a
 lot also happened on the
 [website](https://codeberg.org/Forgejo/website), the
 [documentation](https://codeberg.org/Forgejo/documentation) and the
@@ -15,7 +15,7 @@ lot also happened on the
 Judging from the activity of Forgejo contributors, there is every
 reason to believe this new release will go smoothly. No-one is
 overworked or stressed, dependencies are up to date, features are
-added, the technical debt is kept in check and it look like it could
+added, the technical debt is kept in check and it looks like it could
 go on forever. But that should not hide the fact that there are
 [many areas where progress could
 happen](https://codeberg.org/forgejo/discussions/issues/53) if only
@@ -23,7 +23,7 @@ there were more contributors.
 
 The past month was again dominated by the aftermath of the [storage
 settings regressions](https://forgejo.org/2023-08-release-v1-20-3-0)
-but it looks like this unfortunate episode is, at last, concluded. It
+but this unfortunate episode is, at last, concluded. It
 was a lesson for everyone involved on how to manage bugs that require
 action from the Forgejo admins because they cannot be fixed with a new
 release and an unattended upgrade. The recipe is simple enough but
