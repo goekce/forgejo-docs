@@ -1,29 +1,18 @@
 ---
-date: '2023-08-14T00:00:00+00:00'
 title: 'Blame File View'
-slug: 'blame'
-sidebar_position: 13
-toc: false
-draft: false
-aliases:
-  - /en-us/blame
-menu:
-  sidebar:
-    parent: 'usage'
-    name: 'Blame'
-    sidebar_position: 13
-    identifier: 'blame'
+license: 'Apache-2.0'
+origin_url: 'https://github.com/go-gitea/gitea/blob/8d9e2d07f3f84a86265fdbe0ab7fcf63cc34ddbd/docs/content/usage/blame.en-us.md'
 ---
 
-# Blame File View
-
-Gitea supports viewing the line-by-line revision history for a file also known as blame view.
+Forgejo supports viewing the line-by-line revision history for a file also known as blame view.
 You can also use [`git blame`](https://git-scm.com/docs/git-blame) on the command line to view the revision history of lines within a file.
+
+![Blame view of a file](../_images/user/blame/view.png)
 
 1. Navigate to and open the file whose line history you want to view.
 1. Click the `Blame` button in the file header bar.
 1. The new view shows the line-by-line revision history for a file with author and commit information on the left side.
-1. To navigate to an older commit, click the ![versions](/octicon-versions.svg) icon.
+1. To navigate to an older commit, click the icon.
 
 ## Ignore commits in the blame view
 
