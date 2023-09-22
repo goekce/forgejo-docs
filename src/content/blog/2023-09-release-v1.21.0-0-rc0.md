@@ -13,15 +13,15 @@ Beside a number of improvements to `Forgejo Actions` ([variables](https://codebe
 - [Newly pushed branches show in the web UI with a link to create a PR](https://codeberg.org/forgejo/forgejo/commit/6375419468edc95fdfac94aac3b0e10b23743557)
 - Improved [issue search](https://codeberg.org/forgejo/forgejo/commit/1e76a824bcd71acd59cdfb2c4547806bc34b3d86)
 - Admins can be notified via [email when a new user registers](https://codeberg.org/forgejo/forgejo/commit/7d2d9970115c94954dacb45684f9e3c16117ebfe) to help fight spam bots
-- Labels that are no longer useful [can be archived](https://codeberg.org/forgejo/forgejo/commit/cafce3b4b5afb3f254a48e87f1516d7b5dc209b6). They can no longer be selected but they remain on existing issues.
-- When a PR contains multiple commits, it is now [possible to each commit independently](https://codeberg.org/forgejo/forgejo/commit/55532061c83d38d33ef48bdc5eeac0f652844e8a)
-- In addition to the cron jobs defined to cleanup packages, it now [also possible to trigger the cleanup manually](https://codeberg.org/forgejo/forgejo/commit/0c6ae61229bce9d9ad3d359cee927464968a2dd1)
-- The `CODEOWNERS` file [automatically sets reviewers on PRs](https://codeberg.org/forgejo/forgejo/commit/3bdd48016f659c440d6e8bb57386fab7ad7b357b)
-- To improve performances, branch informations are [now cached in a database table](https://codeberg.org/forgejo/forgejo/commit/6e19484f4d3bf372212f2da462110a1a8c10cbf2)
+- Labels that are no longer useful [can be archived](https://codeberg.org/forgejo/forgejo/commit/cafce3b4b5afb3f254a48e87f1516d7b5dc209b6). They can no longer be selected but they remain on existing issues
+- When a PR contains multiple commits, it is now [possible review to each commit independently](https://codeberg.org/forgejo/forgejo/commit/55532061c83d38d33ef48bdc5eeac0f652844e8a)
+- In addition to the cron jobs defined to cleanup packages, it is now [also possible to trigger the cleanup manually](https://codeberg.org/forgejo/forgejo/commit/0c6ae61229bce9d9ad3d359cee927464968a2dd1)
+- The `CODEOWNERS` file is interpreted to [automatically sets reviewers on PRs](https://codeberg.org/forgejo/forgejo/commit/3bdd48016f659c440d6e8bb57386fab7ad7b357b)
+- To improve performances, branch information's are [now cached in a database table](https://codeberg.org/forgejo/forgejo/commit/6e19484f4d3bf372212f2da462110a1a8c10cbf2)
 
 The [draft release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#draft-1-21-0-0)
-have a categorized list of the other significant changes. Make sure to [check the breaking
-changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#draft-1-21-0-0)
+will be completed with a categorized in the following weeks. Make sure to [check the breaking
+changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md)
 and get your production instance ready for when the v1.21 release is available.
 
 There also was progress regarding federation with the new of the
