@@ -1,5 +1,5 @@
 ---
-title: Forgejo v1.20 release candidates
+title: Forgejo v1.21 release candidates
 publishDate: 2023-09-22
 tags: ['releases', 'rc']
 release: 1.21.0-0-rc0
