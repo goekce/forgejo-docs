@@ -217,7 +217,7 @@ networks:
 
 services:
   server:
--    image: codeberg.org/forgejo/forgejo:1.20-rootless
+-    image: codeberg.org/forgejo/forgejo:1.20
 +    image: codeberg.org/forgejo/forgejo:1.20-rootless
     container_name: forgejo
     environment:
