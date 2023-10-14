@@ -158,7 +158,7 @@ it is important that you know what you are doing here.
 
 Having disclosed that, we begin to describe a possible setup and will try to highlight all important aspects which
 the administrator will have to consider if a different hosting environment is present.
-An important assumption for the Forgejo image to make is to  own the folders it writes into
+An important assumption for the Forgejo image to make is to own the folders it writes into
 and reads from. This is naturally an issue since file-system permissions are a machine-local
 concept and don't translate over the network easily.
 
@@ -171,20 +171,20 @@ shared via NFS. Append an entry to your `/etc/exports` like
 ```
 
 Four aspects to consider:
- - The folder is mounted as `rw`, meaning clients can both read and write in the folder.
- - The folder is mounted as `sync`. This is NFS-specific but means that transactions block until they are finished. This is
-   not essential but increases the robustness against file corruption
- - The `all_squash` setting maps all file accesses to an anonymous user, meaning that both the files of a user with the UID of `1050`
-   and `1051` are mapped to a single `UID` on the server.
- - We set these anonymous (G/U)ID to explicit values on the server with `anonuid=1024,anongid=100`. Hence all files will be owned by
-   a user with the UID `1024`, belonging to a group `100`. Make sure the UID is available and a group with that ID is present.
+
+- The folder is mounted as `rw`, meaning clients can both read and write in the folder.
+- The folder is mounted as `sync`. This is NFS-specific but means that transactions block until they are finished. This is
+  not essential but increases the robustness against file corruption
+- The `all_squash` setting maps all file accesses to an anonymous user, meaning that both the files of a user with the UID of `1050`
+  and `1051` are mapped to a single `UID` on the server.
+- We set these anonymous (G/U)ID to explicit values on the server with `anonuid=1024,anongid=100`. Hence all files will be owned by
+  a user with the UID `1024`, belonging to a group `100`. Make sure the UID is available and a group with that ID is present.
 
 Effectively we are now able to write and create files and folders on the remote share. With the `all_squash` setting, we map
 all users to one user, hence all data writable by one user is writable by all users, implying all files have a `drwxrwxrwx`
 setting (abreviated "`0777` permissions"). We can also "fake-own" data, since all `chown` calls are now mapped to the anonymous user. This is an
 important behaviour.
 We now mount this folder on the `client` which will host Forgejo to a folder `/mnt/repositories`...
-
 
 ```shell
 sudo mount -o hard,timeo=10,retry=10,vers=4.1 server:/repositories /mnt/repositories/
