@@ -148,15 +148,13 @@ services:
 
 ### Hosting repository data on remote storage systems
 
-You might also mount the data and repository folder on a remote drive such as a
+You might also mount the data and repository folders on a remote drive such as a
 network-attached storage system. While there are a multitude of possible solutions,
 we will focus on a somewhat minimal setup with NFS here and explain what
 measures have to be taken in general so that the administrators can adapt this to
-their individual setup. Note that the Forgejo developement team does not endorse
-this method as it **can potentially lead to corrupted files depending on your setup**,
-it is important that you know what you are doing here.
+their individual setup.
 
-Having disclosed that, we begin to describe a possible setup and will try to highlight all important aspects which
+We begin to describe a possible setup and will try to highlight all important aspects which
 the administrator will have to consider if a different hosting environment is present.
 An important assumption for the Forgejo image to make is to own the folders it writes into
 and reads from. This is naturally an issue since file-system permissions are a machine-local
@@ -167,7 +165,7 @@ shared via NFS. Append an entry to your `/etc/exports` like
 
 ```shell
 [...]
-/repositories	*(rw,sync,no_wdelay,crossmnt,insecure,all_squash,insecure_locks,sec=sys,anonuid=1024,anongid=100)
+/repositories	*(rw,sync,all_squash,ec=sys,anonuid=1024,anongid=100)
 ```
 
 Four aspects to consider:
