@@ -185,26 +185,22 @@ important behaviour.
 We now mount this folder on the `client` which will host Forgejo to a folder `/mnt/repositories`...
 
 ```shell
-sudo mount -o hard,timeo=10,retry=10,vers=4.1 server:/repositories /mnt/repositories/
+# mount -o hard,timeo=10,retry=10,vers=4.1 server:/repositories /mnt/repositories/
 ```
 
 ... and create two folders
 
 ```shell
-mkdir conf
-mkdir data
+$ mkdir conf
+$ mkdir data
 ```
 
-To consider in the client setup is the `hard` setting, blocking all file operations if the share is not available. This prevents state
-changes in the repository which could potentially corrupt the repository data.
+To consider in the client setup is the `hard` setting, blocking all file operations if the share is not available.
+This prevents state changes in the repository which could potentially corrupt the repository data and is an NFS-specific setting.
 
-A problem is that if we create ssh keys on the server, they too will have `0777` permissions, which is prohibited by `openssh`.
-It is important for all involved tools that these files not be writable by just anybody with a login, so you would get you an error if you try to use them.
-Changing permissions will also not work through the chosen `all_squash` setup, which was however necessary to allow a correct ownership
-mechanic on the server.
-
-To circumvent this, you can use the `rootless` image, which hosts an embedded ssh folder. A possible entry in a `docker-compose` file
-would look like this
+To circumvent this, you can use the
+We will use the `rootless` image, which hosts the `ssh` server for Forgejo embedded. A possible entry for a `docker-compose` file
+would look like this (shown as a `diff like` view to the example shown [in our initial example](#installation-with-docker)):
 
 ```yaml
 version: "3"
@@ -238,10 +234,16 @@ services:
       - "222:22"
 ```
 
-This will write the configuration into our created `conf` folder and all other data into the `data` folder. The
-`ssh` server will be embedded. Make sure that `USER_UID` and `USER_GID` match the `anonuid` and `anongid` setting
+This will write the configuration into our created `conf` folder and all other data into the `data` folder.
+Make sure that `USER_UID` and `USER_GID` match the `anonuid` and `anongid` setting
 in the NFS server setting here such that the Forgejo user sees files and folders with the same UID and GID
 in the respective folders and thus identifies itself as the sole owner of the folder structure.
+
+Using the `rootless` image here solves another problem resulting from the file-system ownership issue.
+If we create ssh keys on the `client` image and save them on the `server`, they too will have `0777` permissions, which is prohibited by `openssh`.
+It is important for all involved tools that these files not be writable by just anybody with a login, so you would get you an error if you try to use them.
+Changing permissions will also not succeed through the chosen `all_squash` setup, which was necessary to allow a correct ownership
+mechanic on the server. To resolve this, we consider the `rootless` image, which embeds the `ssh` server, circumventing the problem entirely.
 
 Note that this is a comparatively simple setup which does not necessarily reflect the reality of your network.
 User mapping and ownership could theoretically be streamlined better with Kerberos, which is however out of scope
