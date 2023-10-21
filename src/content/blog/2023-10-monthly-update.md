@@ -30,7 +30,7 @@ When a user logs into Forgejo, they can click the **Remember This Device** check
 
 Given a copy of the Forgejo database, a **Long-term authentication** token could be constructed for any user and used to impersonate them. Such a token did not expire `LOGIN_REMEMBER_DAYS` days after it was created and remained valid for as long as users did not change their password.
 
-This security issue was the most significant discovered this year.
+This security issue does not require brute force and was the most significant discovered this year.
 A fix was published by the [Forgejo security team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#security) on [6 October
 2023](https://forgejo.org/2023-10-release-v1-20-5-0/) after a [90 days
 embargo](https://forgejo.org/2023-10-release-v1-20-5-0/#responsible-disclosure-to-gitea) and
