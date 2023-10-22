@@ -2,23 +2,23 @@
 title: Forgejo monthly update - October 2023
 publishDate: 2023-10-25
 tags: ['news', 'report']
-excerpt: A security issue related to Long Term Authentication was fixed for `Forgejo v1.21` and backported to `Forgejo v1.20.5-0`. Four release candidates were published for `Forgejo v1.21` and the documentation updated to cover the new functionalities. A service request was published to develop new functionalities for the benefit of German schools. Solutions were also identified for bootstrapping a fully Free Software hosting provider including Forgejo.
+excerpt: A security issue related to Long Term Authentication was fixed for Forgejo v1.21 and backported to Forgejo v1.20.5-0. Four release candidates were published for Forgejo v1.21 and the documentation updated to cover the new functionalities. A service request was published to develop new functionalities for the benefit of German schools. Solutions were also identified for bootstrapping a fully Free Software hosting provider including Forgejo.
 ---
 
-A security issue identified earlier this year was fixed for `Forgejo
-v1.21` and backported to `Forgejo v1.20`. It was non trivial and
-involved a 90 days embargo as well as a database upgrade. Four release
-candidates for `Forgejo v1.21` were published in the [experimental
+A security issue identified earlier this year was fixed for Forgejo
+v1.21 and backported to Forgejo v1.20. It was non trivial and
+involved a 90-day embargo as well as a database upgrade. Four release
+candidates for Forgejo v1.21 were published in the [experimental
 organization](https://codeberg.org/forgejo-experimental/forgejo/releases). The
-improvements it contains for `Forgejo Actions` were documented and are
+improvements it contains for Forgejo Actions were documented and are
 now associated with end to end testing to guard against future
 regressions.
 
 A [service
 request](https://codeberg.org/forgejo/sustainability/issues/28)
-originating from German schools in need of additional `Forgejo`
+originating from German schools in need of additional Forgejo
 features was published. There are currently no known freelance or
-company providing `Forgejo` expertise and discussions happened about
+company providing Forgejo expertise and discussions happened about
 what to do with such requests. Solutions were also identified for
 bootstraping a fully Free Software hosting provider including Forgejo.
 
@@ -32,34 +32,34 @@ Given a copy of the Forgejo database, a **Long-term authentication** token could
 
 This security issue does not require brute force and was the most significant discovered this year.
 A fix was published by the [Forgejo security team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#security) on [6 October
-2023](https://forgejo.org/2023-10-release-v1-20-5-0/) after a [90 days
+2023](https://forgejo.org/2023-10-release-v1-20-5-0/) after a [90-day
 embargo](https://forgejo.org/2023-10-release-v1-20-5-0/#responsible-disclosure-to-gitea) and
 was backported to [Forgejo
 v1.20.5-0](https://forgejo.org/2023-10-release-v1-20-5-0/) the same day.
 
 ### v1.21 release candidates
 
-The `Forgejo v1.21` release candidate cycle is coming to an end, with
+The Forgejo v1.21 release candidate cycle is coming to an end, with
 [four
 releases](https://codeberg.org/forgejo-experimental/forgejo/releases),
 published weekly in the [experimental
 organization](https://codeberg.org/forgejo-experimental/forgejo/releases). They
 are now used daily on the https://code.forgejo.org and
-https://next.forgejo.org instances and all the release blocker
+https://next.forgejo.org instances and all the release blockers
 discovered so far were fixed.
 
 Tests were conducted on a simulation of a Codeberg upgrade to verify
 the database migration was fast enough, despite some operations that
-were potentially expensive on large tables. The tests was conclusive.
+were potentially expensive on large tables.
 
-End to end testing for `Forgejo v1.20` is part of the
+End-to-end testing for Forgejo v1.20 is part of the
 [setup-forgejo](https://code.forgejo.org/actions/setup-forgejo) action
-testsuite. It was extended to [include the `Forgejo v1.21` release candidates](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/.forgejo/workflows/integration.yml#L14-L17) and new tests for the `Forgejo Actions` features that did not exist in `Forgejo v1.20`.
+testsuite. It was extended to [include the Forgejo v1.21 release candidates](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/.forgejo/workflows/integration.yml#L14-L17) and new tests for the Forgejo Actions features that did not exist in Forgejo v1.20.
 
 ### Federation
 
 [ForgeFlux](https://forgeflux.org/) is working towards providing
-compliance testing for the forge federation ecosystem using a tool called ["ftest"](https://docs.forgeflux.org/ftest/introduction). The tool ran successfully against Forgejo and produced this [compliance report](https://docs.forgeflux.org/example/ftest/results/targets/forgejo/results) proving the correctness of Forgejo's work-in-progress implementation.
+compliance testing for the forge federation ecosystem using a tool called ["ftest"](https://docs.forgeflux.org/ftest/introduction). The tool ran successfully against Forgejo and produced [this compliance report](https://docs.forgeflux.org/example/ftest/results/targets/forgejo/results) proving the correctness of Forgejo's work-in-progress implementation.
 
 The [F3](https://f3.forgefriends.org/) Forgejo driver is on pause
 while the underlying
@@ -71,9 +71,9 @@ API will roughly be the same and allow to copy data from one forge to another.
 ## Forgejo service providers
 
 Forgejo exists under the umbrella of Codeberg which is a non-profit
-organization. But it can be used by freelances or for-profit
+organization. But it can be used by freelancers or for-profit
 companies to generate an income. Just like there are many service
-providers using git which exists under the umbrella of [Software
+providers using Git which exists under the umbrella of [Software
 Freedom Conservancy](https://sfconservancy.org/projects/current/).
 
 ### Professional services
@@ -106,8 +106,8 @@ Forgejo driver.
 
 ## Documentation
 
-The bulk of documentation changes relate to the `Forgejo v1.21`
-changes, in the `Forgejo Action`
+The bulk of documentation changes relate to the Forgejo v1.21
+changes, in the Forgejo Action
 [user](https://forgejo.org/docs/v1.21/user/actions/) and
 [admin](https://forgejo.org/docs/v1.21/user/actions/) sections. They
 are associated with [examples and
@@ -125,7 +125,7 @@ Gitea](https://codeberg.org/forgejo/docs/commit/0b81e66c45cc6a7a24306a948707e8ee
 
 A number of actions
 (e.g. [checkout@v4](https://code.forgejo.org/actions/checkout/src/tag/v4))
-now depend on `node 20` which was only recently supported by
+now depend on node 20 which was only recently supported by
 [ACT](https://code.forgejo.org/forgejo/act) on top of which the
 [Forgejo runner](https://code.forgejo.org/forgejo/runner) is based.
 
@@ -133,25 +133,25 @@ The [Forgejo runner
 3.0.1](https://code.forgejo.org/forgejo/runner/src/branch/main/RELEASE-NOTES.md#301)
 contains that upgrade.
 
-### The `cascading-pr` action
+### The cascading-pr action
 
-Forgejo is not a mono-repository project. It is made of software that
+Forgejo is not a mono-repository project. It is made up of several software projects that
 have their own release cycle in multiple repositories. Synchronizing
-them is sometime challenging, as demonstrated by the [rather
+them is sometimes challenging, as demonstrated by the [rather
 involved](https://code.forgejo.org/forgejo/runner/src/tag/v3.0.0/README.md#hacking)
-test instructions of the `Forgejo runner`.
+test instructions of the Forgejo runner.
 
 To simplify the development workflow a new action was
 developed. [cascading-pr](https://code.forgejo.org/actions/cascading-pr/)
 can be used in the workflow of a repository to verify that a proposed
 change won't break anything when a dependent software upgrades.
-For instance, when a pull request is opened in the `Forgejo runner`,
+For instance, when a pull request is opened in the Forgejo runner,
 a [workflow](https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo/workflows/cascade-setup-forgejo.yml)
-will also [open a pull request](https://code.forgejo.org/actions/setup-forgejo/pulls/68/files) in `setup-forgejo`.
+will also [open a pull request](https://code.forgejo.org/actions/setup-forgejo/pulls/68/files) in setup-forgejo.
 
-If the CI passes on `setup-forgejo`, it is an additional confirmation
-that the proposed change in `Forgejo runner` does not contain a
-regression that would break `setup-forgejo` once released.
+If the CI passes on setup-forgejo, it is an additional confirmation
+that the proposed change in Forgejo runner does not contain a
+regression that would break setup-forgejo once released.
 
 ## Governance and communication
 
