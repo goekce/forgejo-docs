@@ -1,6 +1,6 @@
 ---
 title: Forgejo monthly update - October 2023
-publishDate: 2023-10-25
+publishDate: 2023-10-23
 tags: ['news', 'report']
 excerpt: A security issue related to Long Term Authentication was fixed for Forgejo v1.21 and backported to Forgejo v1.20.5-0. Four release candidates were published for Forgejo v1.21 and the documentation updated to cover the new functionalities. A service request was published to develop new functionalities for the benefit of German schools. Solutions were also identified for bootstrapping a fully Free Software hosting provider including Forgejo.
 ---
