@@ -2,7 +2,7 @@
 title: Forgejo monthly update - October 2023
 publishDate: 2023-10-23
 tags: ['news', 'report']
-excerpt: A security issue related to Long Term Authentication was fixed for Forgejo v1.21 and backported to Forgejo v1.20.5-0. Four release candidates were published for Forgejo v1.21 and the documentation updated to cover the new functionalities. A service request was published to develop new functionalities for the benefit of German schools. Solutions were also identified for bootstrapping a fully Free Software hosting provider including Forgejo.
+excerpt: A security issue related to Long-term Authentication was fixed for Forgejo v1.21 and backported to Forgejo v1.20.5-0. Four release candidates were published for Forgejo v1.21 and the documentation updated to cover the new functionalities. A service request was published to develop new functionalities for the benefit of German schools. Solutions were also identified for bootstrapping a fully Free Software hosting provider including Forgejo.
 ---
 
 A security issue identified earlier this year was fixed for Forgejo
@@ -24,7 +24,7 @@ bootstraping a fully Free Software hosting provider including Forgejo.
 
 ## Development
 
-### Refactor of Long Term Authentication
+### Refactor of Long-term Authentication
 
 When a user logs into Forgejo, they can click the **Remember This Device** checkbox and their browser will store a **Long-term authentication** token provided by the server, in a cookie that will allow them to stay logged in for a number of days as defined by the [`LOGIN_REMEMBER_DAYS`](https://forgejo.org/docs/v1.20/admin/config-cheat-sheet/#security-security) setting.
 
@@ -42,7 +42,7 @@ v1.20.5-0](https://forgejo.org/2023-10-release-v1-20-5-0/) the same day.
 The Forgejo v1.21 release candidate cycle is coming to an end, with
 [four
 releases](https://codeberg.org/forgejo-experimental/forgejo/releases),
-published weekly in the [experimental
+published in the [experimental
 organization](https://codeberg.org/forgejo-experimental/forgejo/releases). They
 are now used daily on the https://code.forgejo.org and
 https://next.forgejo.org instances and all the release blockers
@@ -62,11 +62,11 @@ testsuite. It was extended to [include the Forgejo v1.21 release candidates](htt
 compliance testing for the forge federation ecosystem using a tool called ["ftest"](https://docs.forgeflux.org/ftest/introduction). The tool ran successfully against Forgejo and produced [this compliance report](https://docs.forgeflux.org/example/ftest/results/targets/forgejo/results) proving the correctness of Forgejo's work-in-progress implementation.
 
 The [F3](https://f3.forgefriends.org/) Forgejo driver is on pause
-while the underlying
+while the
 [gof3](https://lab.forgefriends.org/friendlyforgeformat/gof3) package
 is undergoing a [complete
 refactor](https://lab.forgefriends.org/friendlyforgeformat/gof3/-/merge_requests/90/commits). The
-API will roughly be the same and allow to copy data from one forge to another.
+API will be roughly the same and allow to copy data from one forge to another.
 
 ## Forgejo service providers
 
@@ -78,7 +78,7 @@ Freedom Conservancy](https://sfconservancy.org/projects/current/).
 
 ### Professional services
 
-When someone needs a Forgejo instance of their own but do not have the
+When someone needs a Forgejo instance of their own but does not have the
 resources to maintain and improve upon it, they should be able to find
 help, for a fee. For instance the German state of
 [Baden-Württemberg](https://en.wikipedia.org/wiki/Baden-W%C3%BCrttemberg)
@@ -90,11 +90,11 @@ then be contributed back to Forgejo and be available for all.
 ### Hosting provider
 
 If someone is looking for a hosting provider where they can rent their
-own Forgejo instance and Forgejo runner without being bothered with
-upgrades and installation, they currently have nowhere to go.
+own Forgejo instance and Forgejo runner without being bothered by
+upgrades, they currently have nowhere to go.
 
 The easiest solution would be that Forgejo is part of the application
-portfolio of existing hosting providers. But none of them is powered
+portfolio of an existing hosting providers. But none of them is powered
 by Free Software and the Forgejo instance would be trapped: migrating
 to another hosting provider would require a significant effort.
 
@@ -106,16 +106,15 @@ Forgejo driver.
 
 ## Documentation
 
-The bulk of documentation changes relate to the Forgejo v1.21
-changes, in the Forgejo Action
+The bulk of the documentation updates relate to the new Forgejo v1.21
+features of Forgejo Action in the
 [user](https://forgejo.org/docs/v1.21/user/actions/) and
 [admin](https://forgejo.org/docs/v1.21/user/actions/) sections. They
 are associated with [examples and
 tests](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/testdata)
-that help understand how they actually work. And also verify there is
-no regression.
+that help understand how they actually work.
 
-A round of updates was done by harvesting documentation improvements
+A round of updates was also done by harvesting documentation improvements
 [from Codeberg](89c24509f03ea3fe1cbea866180dee8019e7e48f) and [from
 Gitea](https://codeberg.org/forgejo/docs/commit/0b81e66c45cc6a7a24306a948707e8ee01361876).
 
@@ -127,9 +126,7 @@ A number of actions
 (e.g. [checkout@v4](https://code.forgejo.org/actions/checkout/src/tag/v4))
 now depend on node 20 which was only recently supported by
 [ACT](https://code.forgejo.org/forgejo/act) on top of which the
-[Forgejo runner](https://code.forgejo.org/forgejo/runner) is based.
-
-The [Forgejo runner
+[Forgejo runner](https://code.forgejo.org/forgejo/runner) is based. The [Forgejo runner
 3.0.1](https://code.forgejo.org/forgejo/runner/src/branch/main/RELEASE-NOTES.md#301)
 contains that upgrade.
 
@@ -159,13 +156,13 @@ regression that would break setup-forgejo once released.
 
 Code contributions to Gitea now [require a copyright
 assignment](https://codeberg.org/forgejo/discussions/issues/67). It
-does not impact the most trivial bug fixes since they are not subject
+does not impact the most trivial bug fixes because they are not subject
 to copyright. But it means that it is not enough for a contribution to
 be released under the MIT license, all copyright headers must also be
 removed.
 
 This new requirement was discovered when the Forgejo security team
-contributed the fix for the Long Term Authentication security issue
+contributed the fix for the Long-term Authentication security issue
 explained above. It contained files with a `Copyright Forgejo` header
 in addition to the `Copyright Gitea` header and was blocked for that
 reason. The author of the patch agreed under protest to remove their
