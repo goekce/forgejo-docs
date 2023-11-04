@@ -7,6 +7,24 @@ Some Forgejo repositories that depend on each other have workflows
 that will trigger workflows on other repositories using the
 [cascading-pr](https://code.forgejo.org/actions/cascading-pr/) action.
 
+```mermaid
+flowchart TD
+    lxc-helper(lxc-helper) --> act(act)
+    act --> runner(Forgejo runner)
+    runner --> setup-forgejo(setup-forgejo)
+    setup-forgejo --> e2e(end-to-end)
+    forgejo-curl(forgejo-curl.sh) --> setup-forgejo
+    forgejo(forgejo) --> e2e
+
+    click lxc-helper "https://code.forgejo.org/forgejo/lxc-helpers/src/branch/main/.forgejo/workflows"
+    click act "https://code.forgejo.org/forgejo/act/src/branch/main/.forgejo/workflows"
+    click runner "https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo/workflows/cascade-setup-forgejo.yml"
+    click setup-forgejo "https://code.forgejo.org/actions/setup-forgejo/src/branch/main/.forgejo/workflows/cascade-end-to-end.yml"
+    click e2e "https://code.forgejo.org/actions/end-to-end"
+    click forgejo-curl "https://code.forgejo.org/forgejo/forgejo-curl/src/branch/main/.forgejo/workflows/cascade-setup-forgejo.yml"
+    click forgejo "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/cascade-setup-end-to-end.yml"
+```
+
 # Use cases and examples
 
 ## Files copied from other repositories
