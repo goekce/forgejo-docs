@@ -12,6 +12,6 @@ Some settings are provided to customize the look and feel of the Forgejo user in
 
 They are documented and supported to be backward compatible between versions.
 
-It is also possible to customize Forgejo by recompiling from sources and changing the files. Or by extracting and modifying the relevant files with the `forgejo embedded extract` CLI. In both cases an intimate knowledge of the underlying codebase is necessary to figure out what files should be modified to achieve the desired result. They are considered an internal detail: non backward compatible changes will be introduced without warning in the release notes and they will not be documented.
+It is also possible to customize Forgejo by recompiling from the sources and changing the files. Or by extracting and modifying the relevant files with the `forgejo embedded extract` CLI. In both cases an intimate knowledge of the underlying codebase is necessary to figure out what files should be modified to achieve the desired result. They are considered an internal detail: non backward compatible changes will be introduced without warning in the release notes and they will not be documented.
 
 See also the [developer section on interface customization](../../developer/customization/) for more information.
