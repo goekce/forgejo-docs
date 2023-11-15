@@ -306,6 +306,9 @@ container:
   # Could be host, bridge or the name of a custom network.
   # If it's empty, create a network automatically.
   network: ""
+  # Whether to create networks with IPv6 enabled. Requires the Docker daemon to be set up accordingly.
+  # Only takes effect if "network" is set to "".
+  enable_ipv6: false
   # Whether to use privileged mode or not when launching task containers (privileged mode is required for Docker-in-Docker).
   privileged: false
   # And other options to be used when the container is started (eg, --add-host=my.forgejo.url:host-gateway).
@@ -393,6 +396,23 @@ INFO[2023-05-28T18:54:53+02:00] task 29 repo is earl-warren/test https://code.fo
 It will also show a similar output in the `Actions` tab of the repository.
 
 If no `Forgejo runner` is available, `Forgejo` will wait for one to connect and submit the job as soon as it is available.
+
+### Enable IPv6 in Docker Networks
+
+When a `Forgejo runner` creates its own Docker networks, IPv6 is not enabled by default, as the Docker daemon requires additional configuration.
+
+To enable IPv6 in these networks, first configure the Docker daemon to [enable IPv6](https://docs.docker.com/config/daemon/ipv6/#use-ipv6-for-the-default-bridge-network) and to [allocate IPv6 addresses to subnets dynamically](https://docs.docker.com/config/daemon/ipv6/#dynamic-ipv6-subnet-allocation).
+
+Finally, enable IPv6 in the `config.yml` file of the `Forgejo runner`:
+
+```yaml
+container:
+  enable_ipv6: true
+```
+
+Now, `Forgejo runner` will create networks with IPv6 enabled, and workflow containers will be assigned addresses from the pools defined in the Docker daemon configuration.
+
+> **NOTE**: When running workflows with `forgejo-runner exec`, the flag `--enable-ipv6` must be provided to enable IPv6 support.
 
 ## Labels and `runs-on`
 
