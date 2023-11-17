@@ -401,15 +401,15 @@ If no `Forgejo runner` is available, `Forgejo` will wait for one to connect and 
 
 When a `Forgejo runner` creates its own Docker or Podman networks, IPv6 is not enabled by default, and must be enabled explicitly in the `Forgejo runner` configuration.
 
-**Docker only**: The Docker daemon requires additional configuration to enable IPv6.  To make use of IPv6 with Docker, you need to provide an `/etc/docker/daemon.json` configuration file with at least the following keys:
+**Docker only**: The Docker daemon requires additional configuration to enable IPv6. To make use of IPv6 with Docker, you need to provide an `/etc/docker/daemon.json` configuration file with at least the following keys:
 
 ```json
 {
   "ipv6": true,
   "fixed-cidr-v6": "fd00:d0ca:1::/64",
   "default-address-pools": [
-    {"base": "172.17.0.0/16", "size": 24},
-    {"base": "fd00:d0ca:2::/104", "size": 112}
+    { "base": "172.17.0.0/16", "size": 24 },
+    { "base": "fd00:d0ca:2::/104", "size": 112 }
   ]
 }
 ```
@@ -448,7 +448,7 @@ curl -s -o /dev/null http://ipv6.google.com
 [ipv6.yml/ipv6] 🏁  Job failed
 ```
 
-To actually enable IPv6 with `forgejo-runner exec`, the flag `--enable-ipv6` must be provided.  If you run this again with `forgejo-runner exec --enable-ipv6`, the job should succeed:
+To actually enable IPv6 with `forgejo-runner exec`, the flag `--enable-ipv6` must be provided. If you run this again with `forgejo-runner exec --enable-ipv6`, the job should succeed:
 
 ```shell-session
 $ forgejo-runner exec --enable-ipv6
