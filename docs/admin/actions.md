@@ -416,7 +416,7 @@ When a `Forgejo runner` creates its own Docker or Podman networks, IPv6 is not e
 
 Afterwards restart the Docker daemon with `systemctl restart docker.service`.
 
-> **NOTE**: These are example values. While this setup should work out of the box, it may not meet your requirements. Please refer to the Docker's documentation regarding [enabling IPv6](https://docs.docker.com/config/daemon/ipv6/#use-ipv6-for-the-default-bridge-network) and [allocating IPv6 addresses to subnets dynamically](https://docs.docker.com/config/daemon/ipv6/#dynamic-ipv6-subnet-allocation).
+> **NOTE**: These are example values. While this setup should work out of the box, it may not meet your requirements. Please refer to the Docker documentation regarding [enabling IPv6](https://docs.docker.com/config/daemon/ipv6/#use-ipv6-for-the-default-bridge-network) and [allocating IPv6 addresses to subnets dynamically](https://docs.docker.com/config/daemon/ipv6/#dynamic-ipv6-subnet-allocation).
 
 **Docker & Podman**:
 To test IPv6 connectivity in `Forgejo runner`-created networks, create a small workflow such as the following:
