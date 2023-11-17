@@ -585,7 +585,7 @@ INFO[0000] Start server on http://192.168.1.20:34567
 [checks/check and test] 🏁  Job succeeded
 ```
 
-> **NOTE:** When Docker is used and IPv6 support is required, the `--enable-ipv6` flag must be provided, and IPv6 must be enabled in the `Forgejo runner`'s Docker daemon configuration. See the [Forgejo Actions administrator guide](../../admin/actions/) for more information.
+> **NOTE:** When Docker or Podman is used and IPv6 support is required, the `--enable-ipv6` flag must be provided, and IPv6 must be enabled in the `Forgejo runner`'s Docker daemon configuration. See the [Forgejo Actions administrator guide](../../admin/actions/) for more information.
 
 ## Examples
 
