@@ -406,6 +406,8 @@ When a `Forgejo runner` creates its own Docker or Podman networks, IPv6 is not e
 ```json
 {
   "ipv6": true,
+  "experimental": true,
+  "ip6tables": true,
   "fixed-cidr-v6": "fd00:d0ca:1::/64",
   "default-address-pools": [
     { "base": "172.17.0.0/16", "size": 24 },
