@@ -4,8 +4,8 @@ license: 'CC-BY-SA-4.0'
 ---
 
 This guide covers the installation of Forgejo [with
-Docker](../installation-docker/) or [from
-binary](../installation-binary/). Both of these methods are created
+Docker](./installation-docker/) or [from
+binary](./installation-binary/). Both of these methods are created
 and extensively tested to work on every release. They consist of three
 steps:
 
