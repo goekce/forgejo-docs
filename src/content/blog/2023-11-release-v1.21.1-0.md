@@ -22,7 +22,7 @@ excerpt: Forgejo v1.21 is available and comes with significant improvements to F
 
   ![PR button on newly pushed branches](./_images/2023-11-pull-request-button.png)
 
-- **New user mail notification**: When a Forgejo instance has open registration, it is occasionally subject to spam accounts. With the `NOTIFY_NEW_SIGN_UPS = true` setting, the Forgejo admin will receive a mail when a new account is created and can immediately act on it, instead of discovering a dozen of spam bots a much later.
+- **New user mail notification**: When a Forgejo instance has open registration, it is occasionally subject to spam accounts. With the `SEND_NOTIFICATION_EMAIL_ON_NEW_USER = true` setting, the Forgejo admin will receive a mail when a new account is created and can immediately act on it, instead of discovering a dozen of spam bots a much later.
 
 - **Additional syntax highlighting**: for [Smali](https://github.com/alecthomas/chroma/pull/765), [DHCP](https://github.com/alecthomas/chroma/pull/772), [WebGPU Shading Language](https://github.com/alecthomas/chroma/pull/776), [AutoHotkey](https://github.com/alecthomas/chroma/commit/4779f9035a3aaea3ec650f0923657c12e12dd35a), [AutoIt](https://github.com/alecthomas/chroma/commit/029798b351baa9c3d0dd5ec16e87ab98486d843c), [tal (uxntal)](https://github.com/alecthomas/chroma/commit/e422a6286fdc61393deb09afd270293eb590d023), [ArangoDB Query Language (AQL)](https://github.com/alecthomas/chroma/pull/794), [BIND DNS Zone](https://github.com/alecthomas/chroma/pull/796), [Odin](https://github.com/alecthomas/chroma/pull/802), [Sourcepawn](https://github.com/alecthomas/chroma/pull/804), [CPP](https://github.com/alecthomas/chroma/pull/813), [C](https://github.com/alecthomas/chroma/pull/815).
 
