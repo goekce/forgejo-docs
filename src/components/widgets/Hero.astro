@@ -61,11 +61,10 @@ import mascot from '~/assets/images/mascot-dark.png';
 					</p>
 					<p class="text-l text-zinc-400 mb-8">
 						Brought to you by an inclusive community under the umbrella of
-						<a href="https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F"
+						<a class="hover:text-primary-600 hover:decoration-current transition ease-in duration-200 underline" href="https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F"
 							>Codeberg e.V.</a
-						>, a democratic non-profit organization, Forgejo can be trusted to be exclusively Free Software. It includes
-						and cooperates with hundreds of projects (Gitea, Git, ...) and is focused on scaling, federation and
-						privacy.
+						>, a democratic non-profit organization, Forgejo can be trusted to be exclusively Free Software. It focuses on security, scaling, federation and privacy. Learn more about
+						<a class="hover:text-primary-600 hover:decoration-current transition ease-in duration-200 underline" href={getPermalink('compare', 'page')}>how it compares with other forges</a>.
 					</p>
 					<div class="m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4">
 						<a class="btn btn-dark btn-primary sm:mb-0 w-full sm:w-auto" href={getPermalink('download', 'page')}>

@@ -4,23 +4,11 @@ publishDate: 'May 2023'
 title: 'Forgejo FAQ'
 ---
 
+For a FAQ on how Forgejo and Gitea are related, see the [dedicated comparison page](../compare/#faq).
+
 ## Where does the name come from?
 
 **Forgejo** ([pronounced /forˈd͡ʒe.jo/](/static/forgejo.mp4)) is inspired by <i lang="eo">forĝejo</i>, the Esperanto word for forge.
-
-## Why was Forgejo created?
-
-In October 2022 the domains and trademark of Gitea were transferred to a for-profit company without knowledge or approval of the community. Despite [writing an open letter](https://gitea-open-letter.coding.social/), the takeover was later confirmed. Forgejo was created as an alternative providing a software forge whose governance further the interest of the general public.
-
-Forgejo was initially presented as a "soft-fork" of Gitea, similar to [LineageOS](https://lineageos.org/), a community led distribution based on Android from Google. It is however better described as a product built on top of Gitea, Git and hundreds of other Free Software projects. Forgejo also has its own documentation, infrastructure, release pipeline, CI infrastructure, distribution channels etc.
-
-## Are migrations from Gitea to Forgejo possible?
-
-Yes, because Forgejo includes all of Gitea. All commits made on [Gitea](https://github.com/go-gitea/gitea/) are also present in Forgejo. Some additional modifications are made, to improve scaling, federation and privacy.
-
-## Using Free Software to develop Free Software
-
-Forgejo development happens on [Codeberg](https://codeberg.org), which is itself running Forgejo and [Woodpecker](https://woodpecker-ci.org/) (for continuous integration). By "dogfooding" our code, we aim at being close to our users and serve them better.
 
 ## Who owns the Forgejo domains and trademarks?
 
@@ -40,7 +28,12 @@ There is just one item on the roadmap: forge federation. [User research](https:/
 
 ## Who is using Forgejo?
 
-[Codeberg.org](https://codeberg.org) has been using Forgejo starting with version 1.18.0 to host over 50,000 projects and 40,000 users. Various organizations and individuals will also upgrade from Gitea [to Forgejo](/download/) simply by changing the URL from which they download releases.
+The largest known public instances are:
+
+- [Codeberg](https://codeberg.org) with around 100,000 users and 80,000 projects as of November 2023
+- [Disroot](https://git.disroot.org/)
+
+See also the [list of instances](https://codeberg.org/forgejo-contrib/delightful-forgejo#public-instances) maintained in the page dedicated to Forgejo related resources.
 
 ## What is the governance of Forgejo?
 
@@ -67,29 +60,20 @@ The **1.19** tag is set to be the latest patch release, starting with [1.19.0-2]
 
 Because upgrading from **1.X** to **1.X+1** (for instance from **1.18** to **1.19**) requires a [manual operation and human verification](/docs/latest/admin/upgrade). However it is possible to use the **X.Y** tag (for instance **1.19**) to get the latest point release automatically.
 
-## Why must I keep the binary name `gitea` on upgrade?
-
-Because the `gitea` binary file name is referenced by an existing Gitea installation
-and would need to be replaced if Forgejo was installed as `forgejo` instead.
-It is the case, for instance, within the `git` hooks.
-
-Using a symbolic link from `gitea` to `forgejo` makes it simple and convenient to use both
-names while preserving backward compatibility.
-
 ## What are the names of the built-in Forgejo themes?
 
 Forgejo introduces two new themes: light version named **forgejo-light** and a dark version named **forgejo-dark**. They are the default for a new installation but will need to be set explicitly if the `app.ini` file already has a custom list of themes. For instance, if it looks like this:
 
 ```
 [ui]
-THEMES = auto,arc-green,gitea
+THEMES = gitea-auto,gitea-light,gitea-dark
 ```
 
 the **forgejo-auto**, **forgejo-light** and **forgejo-dark** can be added as follows:
 
 ```
 [ui]
-THEMES = forgejo-auto,forgejo-light,forgejo-dark,auto,arc-green,gitea
+THEMES = forgejo-auto,forgejo-light,forgejo-dark,gitea-auto,gitea-light,gitea-dark
 ```
 
 ## Why are there no mentions of mssql in the documentation? Or Windows binaries?
