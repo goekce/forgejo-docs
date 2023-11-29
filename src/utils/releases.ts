@@ -53,7 +53,6 @@ async function ensureReleasesCached() {
 			}
 			return;
 		}
-		// console.log(release.tag_name);
 
 		if (_latestReleases.stable.lowerThan(rv)) {
 			_latestReleases.oldstable = _latestReleases.stable;
