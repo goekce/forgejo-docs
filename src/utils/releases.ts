@@ -65,7 +65,7 @@ async function ensureReleasesCached() {
 	});
 	if (_latestReleases.experimental.lowerThan(_latestReleases.stable)) {
 		// discared experimental if older than stable
-		// _latestReleases.experimental = new ReleaseVersion();
+		_latestReleases.experimental = new ReleaseVersion();
 	}
 }
 
