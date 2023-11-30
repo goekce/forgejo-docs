@@ -32,7 +32,6 @@ const meta = {
 	ogType: 'blog',
 	additionalLinkTags: [{ rel: 'alternate', type: 'application/rss+xml', href: './rss.xml' }],
 };
-
 ---
 
 <Layout {meta}>
@@ -47,7 +46,11 @@ const meta = {
 		</a>
 	</Fragment>
 	<p class="mb-5">
-		New versions are released regularly, consult the <a href={getRelativeLink('/docs/latest/developer/release/')} class="underline underline-offset-4 decoration-steel-200 dark:decoration-steel-500 hover:text-primary-600 dark:hover:text-primary-400">documentation regarding the numbering and maintenance policy</a>.
+		New versions are released regularly, consult the <a
+			href={getRelativeLink('/docs/latest/admin/upgrade/') + '#release-life-cycle'}
+			class="underline underline-offset-4 decoration-steel-200 dark:decoration-steel-500 hover:text-primary-600 dark:hover:text-primary-400"
+			>documentation regarding the life cycle and maintenance policy</a
+		>.
 	</p>
 	<ul>
 		{
