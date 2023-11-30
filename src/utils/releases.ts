@@ -78,15 +78,15 @@ export const getLatestRelease = async () => {
 	return release;
 };
 
-export const releaseStatus = async (release: Release) => {
+export const releaseLabel = async (release: Release) => {
 	await ensureReleasesCached();
 	switch (release.name) {
 		case _latestReleases.stable.release?.name:
-			return 'stable';
+			return 'Stable';
 		case _latestReleases.oldstable.release?.name:
-			return 'oldstable';
+			return 'Old Stable';
 		case _latestReleases.experimental.release?.name:
-			return 'experimental';
+			return 'Experimental';
 	}
 	return '';
 };
