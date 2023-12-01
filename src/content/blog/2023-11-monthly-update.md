@@ -44,7 +44,7 @@ As a rule changes introduced in Forgejo are associated with tests that verify th
 
 ### Federation
 
-A new pull request was open to implement [federated stars](https://codeberg.org/forgejo/forgejo/pulls/1680).
+A new pull request was open to implement [federated stars](https://codeberg.org/forgejo/forgejo/pulls/1680) and [an activity summary was published](https://codeberg.org/meissa/forgejo/src/commit/d6c49675438fe5d5f84364e081ab1cb60ca42d75/docs/unsure-where-to-put/blog.md).
 
 The [F3 refactor](https://lab.forgefriends.org/friendlyforgeformat/gof3/-/merge_requests/90/commits)
 is making daily progress.
