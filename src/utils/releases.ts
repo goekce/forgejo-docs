@@ -8,6 +8,22 @@ let _releaseBlogPosts: CollectionEntry<'blog'>[];
 
 const semverRegex = /^v(\d+)\.(\d+)\./;
 
+enum Comparison {
+	LeftIsGreater = -1,
+	Equal,
+	LeftIsLower,
+}
+
+function compare(a: number, b: number) {
+	if (a < b) {
+		return Comparison.LeftIsLower;
+	}
+	if (a > b) {
+		return Comparison.LeftIsGreater;
+	}
+	return Comparison.Equal;
+}
+
 class ReleaseVersion {
 	readonly release?: Release;
 	readonly major: number;
@@ -21,8 +37,12 @@ class ReleaseVersion {
 		this.minor = parseInt(minor);
 	}
 
-	lowerThan(other: ReleaseVersion) {
-		return this.major < other.major || (this.major == other.major && this.minor < other.minor);
+	compare(other: ReleaseVersion) {
+		const majorCmp = compare(this.major, other.major);
+		if (majorCmp != Comparison.Equal) {
+			return majorCmp;
+		}
+		return compare(this.minor, other.minor);
 	}
 }
 
@@ -48,21 +68,24 @@ async function ensureReleasesCached() {
 		const rv = new ReleaseVersion(release);
 
 		if (release.draft || release.prerelease) {
-			if (_latestReleases.experimental.lowerThan(rv)) {
+			if (_latestReleases.experimental.compare(rv) == Comparison.LeftIsLower) {
 				_latestReleases.experimental = rv;
 			}
 			return;
 		}
 
-		if (_latestReleases.stable.lowerThan(rv)) {
+		const stableComparison = _latestReleases.stable.compare(rv);
+		if (stableComparison == Comparison.LeftIsLower) {
 			_latestReleases.oldstable = _latestReleases.stable;
-
 			_latestReleases.stable = rv;
-		} else if (_latestReleases.oldstable.lowerThan(rv)) {
+		} else if (
+			stableComparison != Comparison.Equal &&
+			_latestReleases.oldstable.compare(rv) == Comparison.LeftIsLower
+		) {
 			_latestReleases.oldstable = rv;
 		}
 	});
-	if (_latestReleases.experimental.lowerThan(_latestReleases.stable)) {
+	if (_latestReleases.experimental.compare(_latestReleases.stable) != Comparison.LeftIsGreater) {
 		// discared experimental if older than stable
 		_latestReleases.experimental = new ReleaseVersion();
 	}
