@@ -52,7 +52,7 @@ We need to change the ownership of the files to the `forgejo` user and group too
     $ chown -R forgejo: /var/lib/forgejo/*
 
 Finally, we need to update the configuration, which currently points to `/var/lib/gitea`,
-to point to the new location. 
+to point to the new location.
 Edit `/etc/forgejo/app.ini` and replace all instances of `/var/lib/gitea` with `/var/lib/forgejo`.
 
 ### Data migration (no copy)
@@ -65,7 +65,7 @@ There's then no need to change the configuration.
 
 ### Starting Forgejo
 
-Whichever data migration you've chosen, it's now time to start the Forgejo service. 
+Whichever data migration you've chosen, it's now time to start the Forgejo service.
 
     $ sytemctl start forgejo
 
