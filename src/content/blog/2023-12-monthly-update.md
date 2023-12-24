@@ -1,0 +1,89 @@
+---
+title: Forgejo monthly update - December 2023
+publishDate: 2023-12-27
+tags: ['news', 'report']
+excerpt: ??? excerpt
+---
+
+??? highlights
+
+## Forgejo
+
+https://codeberg.org/forgejo/forgejo
+
+### In flight pull requests
+
+@gusted @wetneb @algernon @n0toose
+
+Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) are opened and closed within a week. But some of them take a longer time, either because they are more complex or because they are taken care of by volunteers who can only occasionally work on them in their free time. This is a list of those that were updated since the last monthly report. If they are of interest to you, reviewing the changes or providing solutions would be appreciated.
+
+- [Actions: Link to Workflow in View](https://codeberg.org/forgejo/forgejo/pulls/1866)
+- [pulls: "Edit File" button in "Files Changed" tab](https://codeberg.org/forgejo/forgejo/pulls/1992)
+- [Repo view enhancements](https://codeberg.org/forgejo/forgejo/pulls/2023)
+- [Federated repository stars](https://codeberg.org/forgejo/forgejo/pulls/1680)
+- [Add colorblind theme variants](https://codeberg.org/forgejo/forgejo/pulls/1746)
+
+### Releases
+
+@dachary @earl-warren
+
+## End to end testing
+
+@earl-warren @dachary
+
+- https://code.forgejo.org/earl-warren/cascading-pr/
+- https://code.forgejo.org/forgejo/end-to-end
+
+## Forgejo helm
+
+@viceice @Xinayder
+
+- https://codeberg.org/forgejo-contrib/forgejo-helm
+- https://code.forgejo.org/forgejo-contrib/forgejo-renovate/
+
+## Codeberg
+
+@n0toose @gusted @fnetX
+
+- https://codeberg.org/Codeberg/Community
+- https://codeberg.org/Codeberg/Community/issues/1356
+
+## Forgejo runner
+
+@Xinayder @earl-warren @dachary
+
+- https://code.forgejo.org/forgejo/lxc-helpers
+- https://code.forgejo.org/forgejo/runner
+
+## Governance
+
+@earl-warren @wetneb
+
+- https://codeberg.org/forgejo/governance
+
+## Professional services
+
+@oliverpool @fnetX
+
+- https://codeberg.org/forgejo/professional-services
+
+## Security
+
+- https://codeberg.org/forgejo/security-announcements
+- https://codeberg.org/forgejo/website/pulls/394
+
+## Hardware infrastructure
+
+- https://forgejo.org/docs/v1.21/developer/infrastructure/#hetzner0203
+
+## OCI mirrors
+
+- https://code.forgejo.org/oci/-/packages
+
+## We Forge
+
+Forgejo is a **community of people** who contribute in an inclusive environment. We forge on an equal footing, by reporting a bug, voicing an idea in the chatroom or implementing a new feature. The following list of contributors is meant to reflect this diversity and acknowledge all contributions since the last monthly report was published. If you are missing, please [ask for an update](https://codeberg.org/forgejo/website/issues/new).
+
+- https://codeberg.org/???
+
+A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) for the details.
