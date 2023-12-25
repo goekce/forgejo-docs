@@ -83,7 +83,9 @@ References:
 
 ## Forgejo runner
 
-@Xinayder @earl-warren @dachary
+[Forgejo runner 3.3.0](https://code.forgejo.org/forgejo/runner/src/branch/main/RELEASE-NOTES.md#3-3-0) was published and is now IPv6 capable. Unfortunately there is [a bug in Debian LXC support](https://code.forgejo.org/forgejo/lxc-helpers/issues/19) that limits the scope of tests it can support.
+
+References:
 
 - https://code.forgejo.org/forgejo/lxc-helpers
 - https://code.forgejo.org/forgejo/runner
@@ -91,6 +93,8 @@ References:
 ## Governance
 
 @earl-warren @wetneb
+
+References:
 
 - https://codeberg.org/forgejo/governance
 
