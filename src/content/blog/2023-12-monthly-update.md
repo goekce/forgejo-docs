@@ -18,8 +18,6 @@ Notable improvements or bug fixes:
 
 ### In flight pull requests
 
-@gusted @wetneb @n0toose
-
 Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) are opened and closed within a week. But some of them take a longer time, either because they are more complex or because they are taken care of by volunteers who can only occasionally work on them in their free time. This is a list of those that were updated since the last monthly report. If they are of interest to you, reviewing the changes or providing solutions would be appreciated.
 
 - [Optionally allow anyone (with an account) to edit Wikis](https://codeberg.org/forgejo/forgejo/pulls/2001): With this change, repo administrators can mark wikis "Editable by anyone", and then the Wikis will no longer be editable by contributors only, but by anyone with an account on the Forgejo instance.
@@ -56,9 +54,11 @@ References
 - https://forgejo.org/releases/
 - https://codeberg.org/forgejo/security-announcements
 
-## End to end testing
+## End-to-end testing
 
-@earl-warren @dachary
+Forgejo end-to-end tests require running an actual instance and were moved to [a dedicated repository](https://code.forgejo.org/forgejo/end-to-end) which requires a significant number of manual steps to run them on a given Forgejo pull request. It was made simpler by triggering them with the [`run-end-to-end-tests`](https://codeberg.org/forgejo/forgejo/pulls?labels=159443) label. For instance, in [this Forgejo pull request](https://codeberg.org/forgejo/forgejo/pulls/2015) setting the label triggered [this workflow in the end-to-end](https://code.forgejo.org/forgejo/end-to-end/actions/runs/391/jobs/1) repository, using a binary [created with the pull request](https://codeberg.org/forgejo/forgejo/src/commit/c98322ed9c877a9bf717f22c4035d3fc45a5ea54/.forgejo/workflows/cascade-setup-end-to-end.yml).
+
+References:
 
 - https://code.forgejo.org/earl-warren/cascading-pr/
 - https://code.forgejo.org/forgejo/end-to-end
