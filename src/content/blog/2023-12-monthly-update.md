@@ -78,9 +78,15 @@ The [federation implementation task list](https://codeberg.org/forgejo/forgejo/i
 
 ## Professional services
 
-@oliverpool @fnetX
+Forgejo, just like any other Free Software can be the base of commercial activity from service providers independent from the project itself. Forgejo exists under the umbrella of the Codeberg e.V. non profit which does not provide professional services so there is no competition and will never be.
 
-- https://codeberg.org/forgejo/professional-services
+Even if to address a handful of requests per year, it is convenient to have a place where people in need of professional services can meet service providers with the will and the skills to meet their needs. Here are some similar places in other Free Software projects:
+
+- Drupal https://www.drupal.org/drupal-services
+- OpenStack https://www.openstack.org/marketplace/consulting/
+- OSD https://discourse.opensourcedesign.net/t/posting-jobs-read-this-first/3416
+
+It was [decided](https://codeberg.org/forgejo/governance/issues/47) to create a kind of job board which was bootstraped as a [dedicated issue tracker](https://codeberg.org/forgejo/professional-services).
 
 ## Security
 
