@@ -33,6 +33,15 @@ Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) ar
 
 @dachary @earl-warren
 
+### Federation
+
+The pull request to implement [federated stars](https://codeberg.org/forgejo/forgejo/pulls/1680) can now be tested manually and [an activity summary was published](https://codeberg.org/meissa/forgejo/src/branch/forgejo-federated-star/docs/unsure-where-to-put/blog.md#2023-12-federated-staring-open-for-test).
+
+The [F3 refactor](https://lab.forgefriends.org/friendlyforgeformat/gof3/-/merge_requests/90/commits)
+is making daily progress.
+
+The [federation implementation task list](https://codeberg.org/forgejo/forgejo/issues/59) was updated.
+
 ## End to end testing
 
 @earl-warren @dachary
