@@ -76,7 +76,11 @@ References:
 
 ## Codeberg
 
-@n0toose @gusted @fnetX
+Codeberg migrated to Forgejo v1.21 and despite preliminary testing and a [curated list of potential regressions](https://codeberg.org/forgejo/forgejo/issues/1783), a performance issue prevented it from running. It was quickly diagnosed and fixed but the root problem remains: there is a lack of performance tests in Forgejo. That could be mitigated if there were other Forgejo (or Gitea) instances running at the same scale (~100,000 users and projects, publicly available) as they would also run into the same problems. But in the past years the vast majority of performance issues were discovered in the context of Codeberg, which strongly suggests it is the largest instance in existence.
+
+A [priority list](https://codeberg.org/Codeberg/Community/issues/1356) has been established so Forgejo contributors can quickly figure out which problems deserve their attention.
+
+References:
 
 - https://codeberg.org/Codeberg/Community
 - https://codeberg.org/Codeberg/Community/issues/1356
