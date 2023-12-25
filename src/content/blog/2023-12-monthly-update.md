@@ -96,7 +96,13 @@ References:
 
 ## Governance
 
-@earl-warren @wetneb
+### Mergers team
+
+The [Contributors](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#contributors) team has no permissions on "Code" which prevents members from merging pull requests although they have write permissions on "PullRequests" for the Forgejo repository. There is not much scrutiny to enter the contributors team because it bears almost no risk to the integrity of the Forgejo project. Being given permission to write the repository is a different matter. The new "Mergers" team is created [and requires a formal application process](https://codeberg.org/forgejo/governance/issues/46). However light, it will make a difference that matters in terms of trust and commitment.
+
+### Moderation
+
+Two [moderation actions](https://codeberg.org/forgejo/governance/src/branch/main/MODERATION-PROCESS.md) were carried out: one regarding an [ad-hominem attack](https://codeberg.org/forgejo/governance/issues/45) and another regarding the publication of [private information](https://codeberg.org/forgejo/governance/issues/49).
 
 References:
 
