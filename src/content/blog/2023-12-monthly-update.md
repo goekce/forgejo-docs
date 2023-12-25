@@ -116,6 +116,18 @@ References:
 
 ## OCI mirrors
 
+Container images hosted at https://hub.docker.com/ are subject to rate
+limiting which can be disrupting, for instance when the CI is used
+intensively by multiple contributors.
+
+Some of the most commonly used container images used by Forgejo were
+manually mirrored in a [dedicated
+organization](https://code.forgejo.org/oci/-/packages) to partially
+resolve that problem. Updating these images should be done
+automatically but there still is no script to do so.
+
+References:
+
 - https://code.forgejo.org/oci/-/packages
 
 ## We Forge
