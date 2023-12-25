@@ -158,6 +158,58 @@ References:
 
 Forgejo is a **community of people** who contribute in an inclusive environment. We forge on an equal footing, by reporting a bug, voicing an idea in the chatroom or implementing a new feature. The following list of contributors is meant to reflect this diversity and acknowledge all contributions since the last monthly report was published. If you are missing, please [ask for an update](https://codeberg.org/forgejo/website/issues/new).
 
-- https://codeberg.org/???
+- https://codeberg.org/6543
+- https://codeberg.org/adrinux
+- https://codeberg.org/adz
+- https://codeberg.org/algernon
+- https://codeberg.org/APoniatowski
+- https://codeberg.org/Aqa-Ib
+- https://codeberg.org/asandikci
+- https://codeberg.org/ashimokawa
+- https://codeberg.org/Cs137
+- https://codeberg.org/dachary
+- https://codeberg.org/dejan
+- https://codeberg.org/delgh1
+- https://codeberg.org/earl-warren
+- https://codeberg.org/fnetX
+- https://codeberg.org/foxy
+- https://codeberg.org/Freso
+- https://codeberg.org/GamePlayer-8
+- https://codeberg.org/Gusted
+- https://codeberg.org/halibut
+- https://codeberg.org/hazy
+- https://codeberg.org/HexagonCDN
+- https://codeberg.org/JakobDev
+- https://codeberg.org/jerger
+- https://codeberg.org/jfinkhaeuser
+- https://codeberg.org/joeroe
+- https://codeberg.org/jornfranke
+- https://codeberg.org/jthvai
+- https://codeberg.org/KN4CK3R
+- https://codeberg.org/lmaotrigine
+- https://codeberg.org/luca-pellegrini
+- https://codeberg.org/macfanpl
+- https://codeberg.org/Miraha
+- https://codeberg.org/n0toose
+- https://codeberg.org/oelmekki
+- https://codeberg.org/oliverpool
+- https://codeberg.org/realaravinth
+- https://codeberg.org/Ryuno-Ki
+- https://codeberg.org/sachaz
+- https://codeberg.org/schwarze
+- https://codeberg.org/sdolan99
+- https://codeberg.org/Septem9er
+- https://codeberg.org/SteffoSpieler
+- https://codeberg.org/teutat3s
+- https://codeberg.org/twann
+- https://codeberg.org/viceice
+- https://codeberg.org/Weebull
+- https://codeberg.org/wetneb
+- https://codeberg.org/Wild-Turtles
+- https://codeberg.org/wolcen
+- https://codeberg.org/woofman420
+- https://codeberg.org/Xinayder
+- https://codeberg.org/xyhhx
+- https://codeberg.org/zareck
 
 A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) for the details.
