@@ -29,10 +29,6 @@ Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) ar
 - [Federated repository stars](https://codeberg.org/forgejo/forgejo/pulls/1680)
 - [Add colorblind theme variants](https://codeberg.org/forgejo/forgejo/pulls/1746)
 
-### Releases
-
-@dachary @earl-warren
-
 ### Federation
 
 The pull request to implement [federated stars](https://codeberg.org/forgejo/forgejo/pulls/1680) can now be tested manually and [an activity summary was published](https://codeberg.org/meissa/forgejo/src/branch/forgejo-federated-star/docs/unsure-where-to-put/blog.md#2023-12-federated-staring-open-for-test).
@@ -41,6 +37,24 @@ The [F3 refactor](https://lab.forgefriends.org/friendlyforgeformat/gof3/-/merge_
 is making daily progress.
 
 The [federation implementation task list](https://codeberg.org/forgejo/forgejo/issues/59) was updated.
+
+### Releases
+
+Forgejo [maintains **two** stable releases](https://forgejo.org/docs/latest/admin/upgrade/#release-life-cycle) at any given time:
+
+- Stable (latest major version): receives full support, bugfixes and security fixes.
+- Old Stable (previous major version): receives only critical security support.
+
+There has been [one release a week](https://forgejo.org/releases/) in the past month, an unusually high frequency explained by a series of security vulnerabilities. They are labeled with a different color **Stable** and **Oldstable** to make it easier for the Forgejo admin to figure out which one applies to their instance.
+
+The [CVE-2023-49946](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-49946) was created a week after the publication of the [Forgejo v1.20.5-1 release that fixes this critical vulnerability](https://forgejo.org/2023-11-release-v1-20-5-1/). As a reminder the Forgejo v1.21 stable release already includes the associated security fixes and was never vulnerable.
+
+Forgejo admins are encouraged to [subscribe to security announcement](https://codeberg.org/forgejo/security-announcements) so they can better plan their upgrades.
+
+References
+
+- https://forgejo.org/releases/
+- https://codeberg.org/forgejo/security-announcements
 
 ## End to end testing
 
@@ -88,10 +102,9 @@ Even if to address a handful of requests per year, it is convenient to have a pl
 
 It was [decided](https://codeberg.org/forgejo/governance/issues/47) to create a kind of job board which was bootstraped as a [dedicated issue tracker](https://codeberg.org/forgejo/professional-services).
 
-## Security
+References:
 
-- https://codeberg.org/forgejo/security-announcements
-- https://codeberg.org/forgejo/website/pulls/394
+- https://codeberg.org/forgejo/professional-services
 
 ## Hardware infrastructure
 
