@@ -11,12 +11,18 @@ excerpt: ??? excerpt
 
 https://codeberg.org/forgejo/forgejo
 
+Notable improvements or bug fixes:
+
+- [Allow changing the email address before activation](https://codeberg.org/forgejo/forgejo/pulls/1891): In case someone accidentally registered with the wrong email address (made a typo, for example), with this PR, they will be able to change the email address, and request a new activation mail to be sent. This requires logging in, which _is_ possible, even while the account isn't activated yet. Previously, this required help from an instance administrator, now it can be self-serviced.
+- [Allow viewing the latest Action on the web](https://codeberg.org/forgejo/forgejo/pulls/1900): a tiny little convenience route that allows linking to the latest action of a repo. Useful for READMEs and CI badges.
+
 ### In flight pull requests
 
-@gusted @wetneb @algernon @n0toose
+@gusted @wetneb @n0toose
 
 Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) are opened and closed within a week. But some of them take a longer time, either because they are more complex or because they are taken care of by volunteers who can only occasionally work on them in their free time. This is a list of those that were updated since the last monthly report. If they are of interest to you, reviewing the changes or providing solutions would be appreciated.
 
+- [Optionally allow anyone (with an account) to edit Wikis](https://codeberg.org/forgejo/forgejo/pulls/2001): With this change, repo administrators can mark wikis "Editable by anyone", and then the Wikis will no longer be editable by contributors only, but by anyone with an account on the Forgejo instance.
 - [Actions: Link to Workflow in View](https://codeberg.org/forgejo/forgejo/pulls/1866)
 - [pulls: "Edit File" button in "Files Changed" tab](https://codeberg.org/forgejo/forgejo/pulls/1992)
 - [Repo view enhancements](https://codeberg.org/forgejo/forgejo/pulls/2023)
