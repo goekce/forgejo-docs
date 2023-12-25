@@ -65,7 +65,11 @@ References
 
 ## Forgejo helm
 
-@viceice @Xinayder
+Forgejo Helm Chart reached GA version 1.0.0 and is basically HA ready thanks to upstream Gitea Chart.
+
+The only remaining issue is that all cron jobs are run on all instances because there's no leader elections yet.
+
+References:
 
 - https://codeberg.org/forgejo-contrib/forgejo-helm
 - https://code.forgejo.org/forgejo-contrib/forgejo-renovate/
