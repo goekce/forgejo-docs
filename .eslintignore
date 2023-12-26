@@ -4,3 +4,4 @@ node_modules
 .astro
 src/env.d.ts
 forgejo-docs
+.pnpm-store

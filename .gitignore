@@ -1,6 +1,8 @@
 # emacs
 *~
 
+.pnpm-store
+
 # build output
 dist/
 .output/
