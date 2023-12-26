@@ -24,4 +24,4 @@ jobs:
         run: |
           pnpm run build
           export DEBIAN_FRONTEND=noninteractive ; apt-get -qq update && apt-get install -y --quiet sshpass rsync
-          SSHPASS="${{ secrets.SSHPASS }}" rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:earl-tmp/
+          SSHPASS="${{ secrets.SSHPASS }}" rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/
