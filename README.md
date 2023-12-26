@@ -11,7 +11,7 @@ The `forgejo-website` user is dedicated to providing an application token set to
 
 ### Hosting
 
-The website is hosted at https://uberspace.de and the technical details on how this is done can be found in the CI configuration at `.woodpecker.yml`
+The website is hosted at https://uberspace.de and the technical details on how this is done can be found in the CI configuration at `.forgejo/workflows`
 
 The `sshpass` password is not stored anywhere. It is set via https://dashboard.uberspace.de/dashboard/authentication and copied over to the secrets of the CI where it will never be displayed again. It can be verified to work with
 
