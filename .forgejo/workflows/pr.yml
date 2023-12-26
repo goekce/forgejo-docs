@@ -10,17 +10,16 @@ jobs:
       image: node:19
     steps:
       - uses: https://code.forgejo.org/actions/checkout@v3
+        with:
+          submodules: 'true'
       - name: lint
         run: |
-          set -x
           corepack enable
           pnpm install --frozen-lockfile
-          corepack enable
           pnpm run format-ci
           pnpm run lint:eslint
       - name: build
         run: |
-          git submodule update --remote
           colon=':'
           branch=pull_${{ github.event.pull_request.number }}
           sed -i.orig -e "s|origin$colon '.*|origin$colon 'https$colon//forgejo.codeberg.page',|" -e "s|basePathname$colon '/'|basePathname$colon '/@$branch//'|" src/config.ts
