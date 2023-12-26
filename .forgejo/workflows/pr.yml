@@ -12,8 +12,10 @@ jobs:
       - uses: https://code.forgejo.org/actions/checkout@v3
       - name: lint
         run: |
+          set -x
           corepack enable
           pnpm install --frozen-lockfile
+          corepack enable
           pnpm run format-ci
           pnpm run lint:eslint
       - name: build
