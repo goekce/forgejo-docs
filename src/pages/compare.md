@@ -34,7 +34,7 @@ Gitea does not have end-to-end or upgrade tests that can verify the stability of
 
 Forgejo exclusively develops software and documentation published under Free Software licenses.
 
-Gitea develops a software stack for its SaaS offering that is not published under a Free Software license.
+Gitea is [Open Core](https://en.wikipedia.org/wiki/Open-core_model) and develops software that is not published under a Free Software license, such as features on top of the Gitea codebase or the stack running its SaaS offering.
 
 ## In the interest of the general public
 
