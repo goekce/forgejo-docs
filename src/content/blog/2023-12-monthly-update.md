@@ -128,7 +128,7 @@ References:
 
 Two new machines were [added to the Forgejo infrastructure](https://forgejo.org/docs/next/developer/infrastructure/#hetzner0203) and are now hosting `code.forgejo.org` that was previously in an OpenStack virtual machine. It is faster (10 times more bandwidth) and also is IPv6 capable. The LXC containers are setup and maintained using [lxc-helpers](https://code.forgejo.org/forgejo/lxc-helpers/).
 
-A LXC container with extended capabilities required to run a nested k8s cluster was setup on an dedicated hardware for better isolation. Forgejo runners are installed for both [lxc-helpers](https://code.forgejo.org/forgejo/lxc-helpers) and [forgejo-helm](https://code.forgejo.org/forgejo-contrib/forgejo-helm) so they can [run workflows that depend on k8s](https://code.forgejo.org/forgejo/lxc-helpers/src/branch/main/.forgejo/workflows/test.yml#L13).
+A LXC container with extended capabilities required to run a nested k8s cluster was setup on an dedicated hardware for better isolation. Forgejo runners are installed for both [lxc-helpers](https://code.forgejo.org/forgejo/lxc-helpers) and [forgejo-helm](https://code.forgejo.org/forgejo-contrib/forgejo-helm) so they can [run workflows that depend on k8s](https://code.forgejo.org/forgejo/lxc-helpers/src/branch/main/.forgejo/workflows/test.yml#L13). For instance, it helped detect regressions with the Forgejo Helm chart prior to version 1.0.0.
 
 The `next.forgejo.org` instance that is running the development branch of Forgejo (updated weekly) is now also hosted on this hardware. It was reset entirely on that occasion and displays a prominent reminder that there is no guarantee that any data will persist. It is only for experimental purposes.
 
