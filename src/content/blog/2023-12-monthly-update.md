@@ -2,10 +2,16 @@
 title: Forgejo monthly update - December 2023
 publishDate: 2023-12-27
 tags: ['news', 'report']
-excerpt: ??? excerpt
+excerpt: Codeberg migrated to Forgejo v1.21, a long awaited forge comparison page was published, the Forgejo Helm Chart reached GA, end-to-end tests proved useful to fix Forgejo Actions bugs and two new machines were added to the infrastructure.
 ---
 
-??? highlights
+- Codeberg migrated to Forgejo v1.21 and suffered a downtime related to performance issues. Although it was quickly recovered, it shows work is still needed to improve scaling and stability.
+- A new [forge comparison](https://forgejo.org/compare/) page is available. Gitea turned Open Core this month and it articulates why Forgejo is a safe heaven for admins who want to escape this trap.
+- The [Forgejo Helm Chart](https://codeberg.org/forgejo-contrib/forgejo-helm) reached general availability with version 1.0.0.
+- [Forgejo end-to-end testing](https://code.forgejo.org/forgejo/end-to-end) can now be triggered from Forgejo pull requests by setting a label. For instance, they were [used to verify](https://code.forgejo.org/forgejo/end-to-end/src/commit/d3bd171b6edeab58ea5cbb547a2b1af9c63196dd/actions/example-cron/run.sh#L3-L16) a bug fix in how [scheduled actions](https://forgejo.org/docs/v1.21/user/actions/#onschedule) work by automatically running an actual Forgejo instance and a runner.
+- Two new machines were [added to the Forgejo infrastructure](https://forgejo.org/docs/next/developer/infrastructure/#hetzner0203) to service https://code.forgejo.org, an instance dedicated to Forgejo development.
+
+As Forgejo grows, the format of this monthly report changed to distribute the workload among all Forgejo contributors. The summary is replaced with a bullet list of the highlights and the sections are written by the Forgejo contributors who have been active on a given subject. If you would like to help, please get in touch in [the chatroom](https://matrix.to/#/!JpOtsqTARyyfkoizCU:matrix.org) or participate in the [ongoing discussions](https://codeberg.org/forgejo/discussions).
 
 ## Forgejo
 
@@ -60,7 +66,7 @@ Forgejo end-to-end tests require running an actual instance and were moved to [a
 
 References:
 
-- https://code.forgejo.org/earl-warren/cascading-pr/
+- https://code.forgejo.org/actions/cascading-pr/
 - https://code.forgejo.org/forgejo/end-to-end
 
 ## Forgejo helm
