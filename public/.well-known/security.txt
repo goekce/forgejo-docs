@@ -2,14 +2,14 @@
 Hash: SHA256
 
 Contact: mailto:security@forgejo.org
-Expires: 2023-12-31T23:59:59.000Z
+Expires: 2025-06-16T23:59:59.000Z
 Encryption: https://keys.openpgp.org/vks/v1/by-fingerprint/1B638BDF10969D627926B8D9F585D0F99E1FB56F
 Preferred-Languages: en
 Canonical: https://forgejo.org/.well-known/security.txt
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQQbY4vfEJadYnkmuNn1hdD5nh+1bwUCY4pb6AAKCRD1hdD5nh+1
-bxt5AQC9GHaR0gA35Aacw9mJQaBZg+5yyy+k1LnhbgYFVH30RwEA4L/sn/3Qt3Sk
-TTosbzsSbRZYRBY3uwSlQOfM9/PkFwg=
-=WKh8
+iHUEARYIAB0WIQQbY4vfEJadYnkmuNn1hdD5nh+1bwUCZYwsAgAKCRD1hdD5nh+1
+bwc6AQCJif/SdigSWucMC+UEAWzfQ9IVKdvHcNPWYfpxPf5rbAD/TtvzpXn1hTSm
+3OGw+TyRnrNGds7hWFp6cqNVeew8cwo=
+=PdRo
 -----END PGP SIGNATURE-----
