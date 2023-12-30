@@ -80,7 +80,7 @@ No.
 
 ### Will Forgejo become a hard fork of Gitea?
 
-No. Forgejo depends on Gitea and there is no motivation for a hard fork that would require duplicating the work. Just like there is no reason for hard forking packages such as [chi](github.com/go-chi/chi), [go-enry](https://github.com/go-enry/go-enry) or [chroma](https://github.com/alecthomas/chroma/).
+No. Forgejo depends on Gitea and there is no motivation for a hard fork that would require duplicating the work. Just like there is no reason for hard forking packages such as [chi](https://github.com/go-chi/chi), [go-enry](https://github.com/go-enry/go-enry) or [chroma](https://github.com/alecthomas/chroma/).
 
 ### Why must I keep the binary name `gitea` on upgrade?
 
