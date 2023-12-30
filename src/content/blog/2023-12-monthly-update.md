@@ -1,6 +1,6 @@
 ---
 title: Forgejo monthly update - December 2023
-publishDate: 2023-12-27
+publishDate: 2023-12-30
 tags: ['news', 'report']
 excerpt: Codeberg migrated to Forgejo v1.21, a long awaited forge comparison page was published, the Forgejo Helm Chart reached GA, end-to-end tests proved useful to fix Forgejo Actions bugs and two new machines were added to the infrastructure.
 ---
