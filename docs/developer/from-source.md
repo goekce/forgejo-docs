@@ -16,18 +16,11 @@ Next, [install Node.js with npm](https://nodejs.org/en/download/current) which i
 required to build the JavaScript and CSS files. The minimum supported Node.js
 version is 20.
 
-**Note**: When executing make tasks that require external tools, like
-`make misspell-check`, Forgejo will automatically download and build these as
-necessary. To be able to use these, you must have the `"$GOPATH/bin"` directory
-on the executable path. If you don't add the go bin directory to the
-executable path, you will have to manage this yourself.
+> **NOTE:** When executing make tasks that require external tools, like `make misspell-check`, Forgejo will automatically download and build these as necessary. To be able to use these, you must have the `"$GOPATH/bin"` directory on the executable path. If you don't add the go bin directory to the executable path, you will have to manage this yourself.
 
-**Note 2**: Go version 1.20 or higher is required. However, it is recommended to
-obtain the same version as the [continuous integration](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/testing.yml).
+> **NOTE:** Go version 1.21 or higher is required. However, it is recommended to obtain the same version as the [continuous integration](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/testing.yml).
 
-**Note 3**: If you want to avoid installing build dependencies manually,
-you can also [build the Docker image](#build-the-docker-image), which runs
-the build process in a Docker image containing all the required dependencies.
+> **NOTE:** If you want to avoid installing build dependencies manually, you can also [build the Docker image](#build-the-docker-image), which runs the build process in a Docker image containing all the required dependencies.
 
 ### Download
 
