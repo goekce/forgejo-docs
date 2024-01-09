@@ -29,8 +29,9 @@ The abbreviation **e.V.** stands for _eingetragener Verein_, which translates as
 [As defined by its Bylaws](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md),
 its goal is to "guarantee the openness and continued availability of free software".
 
-We believe that this arrangement reinforces the security of Forgejo,
-as Forgejo has to abide by Codeberg's goals as well.
+Forgejo has to abide by Codeberg's goals.
+We believe that this arrangement reinforces the longevity of Forgejo,
+as far as the project's stability and financial security is concerned.
 
 For more information, see [Codeberg's Documentation](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.).
 
