@@ -14,7 +14,7 @@ For a FAQ on how Forgejo and Gitea are related, see the [dedicated comparison pa
 
 The Forgejo domains are in the custody of the non-profit [Codeberg e.V.](https://codeberg.org).
 
-At this point in time, Forgejo has not registered any trademarks.
+At this point in time, Forgejo has **not** registered any trademarks.
 
 ## Who is using Forgejo?
 
@@ -42,18 +42,19 @@ See [Comparison with Gitea](/compare).
 
 Yes, because Forgejo includes all of Gitea. All commits made on [Gitea](https://github.com/go-gitea/gitea/) are also present in Forgejo.
 
-Upgrading to from Gitea [to Forgejo](/download/) is as easy as changing the URL from which they download releases.
+Upgrading to from Gitea [to Forgejo](/download/) is as easy as changing the URL from which you get your releases from.
 
 ## What is the governance of Forgejo?
 
 Forgejo's governance is [collectively defined by its contributors](https://codeberg.org/forgejo/governance/src/branch/main/README.md).
 
 Forgejo's repositories show [how it receives and allocates money](https://codeberg.org/forgejo/sustainability), [how it wants to evolve and what it needs to do next](https://codeberg.org/forgejo/discussions/issues), [as well as how it turns these ideas into decisions](https://codeberg.org/forgejo/governance).
+
 For less urgent conversations and real-time discussions, there is a [Matrix Space](https://matrix.to/#/#forgejo:matrix.org) that is open to everyone.
 
 ### Does Forgejo have a Code of Conduct?
 
-**Yes.** The [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) applies to _all_ spaces that the Forgejo project is responsible for.
+**Yes.** The [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) applies to **all** spaces that the Forgejo project is responsible for.
 
 The [Moderation Team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#moderation) is responsible for resolving conflicts.
 Its decisions [are documented publicly](https://codeberg.org/forgejo/governance/issues?q=&type=all&labels=106732), while respecting the privacy of everyone involved.
@@ -67,7 +68,7 @@ Forgejo relies on a mixture of volunteer contributions, grants, donations and em
 In summary:
 
 - [Codeberg e.V.](#what-is-codeberg-ev) owns Forgejo's domains, provides resources and cooperates closely with Forgejo.
-- Forgejo's governance structures remain independent of Codeberg's.
+- Forgejo's [governance structures](https://codeberg.org/forgejo/governance) remain independent of Codeberg's.
 - Forgejo applies for grants to [meet its goals](#is-there-a-roadmap-for-forgejo) more efficiently.
 - Contributors can independently accept [employment contracts](https://codeberg.org/forgejo/professional-services/issues).
 
@@ -89,14 +90,14 @@ The security team is available at `security@forgejo.org` (GPG public key [1B638B
 
 ## Is Forgejo licensed under AGPL?
 
-No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is
+**No.** The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is
 [MIT](https://spdx.org/licenses/MIT.html).
 
 In order to prevent a takeover from a for-profit company,
 it was suggested to change the license to [AGPL](https://spdx.org/licenses/MIT.html).
 However, no agreement was reached. Instead, Forgejo agreed to allow contributions compatible with
 [GNU General Public License v3.0 or later](https://spdx.org/licenses/GPL-3.0-or-later.html).
-**As of January 2024,** such a contribution has not been made yet.
+**As of January 2024,** such a contribution has **not** been made yet.
 
 ---
 
