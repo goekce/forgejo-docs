@@ -12,45 +12,95 @@ For a FAQ on how Forgejo and Gitea are related, see the [dedicated comparison pa
 
 ## Who owns the Forgejo domains and trademarks?
 
-The Forgejo domains are in the custody of [Codeberg e.V.](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F) a non-profit based in Germany and dedicated to [hosting Free Software projects](https://codeberg.org/) since 2019. It is ultimately in control of Forgejo and [its bylaws](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md) guarantee it will keep further the interest of the general public. No trademark was registered at this point in time.
+The Forgejo domains are in the custody of the non-profit [Codeberg e.V.](https://codeberg.org).
 
-## What is 'Codeberg e.V.'?
-
-[Codeberg e.V.](https://codeberg.org/Codeberg/org/src/branch/main/Imprint.md) is an association registered in Berlin, Germany. The **e.V.** abbreviation is for _eingetragener Verein_, which translates as 'registered association'. The link above is to the Impressum, which includes the required contact information, statements regarding non-profit status, and other helpful information. You may verify this information via the [German Federal Registration portal](https://www.handelsregister.de/rp_web/normalesuche.xhtml); just type in `Codeberg e.V.` as the company, click the Find button, and select the SI link for an xml structured report.
-
-## Is Forgejo sustainable? How is it funded?
-
-Sustaining Free Software projects developed in the interest of the general public is an ongoing challenge. Forgejo relies on a mixture of volunteer contributions, grants, donations and employee delegation to keep going. The details are documented transparently [in a repository dedicated to sustainability](https://codeberg.org/forgejo/sustainability).
-
-## Is there a roadmap for Forgejo?
-
-There is just one item on the roadmap: forge federation. [User research](https://codeberg.org/forgejo/user-research) is ongoing to build a roadmap that reflects actual user needs. If you are interested to participate, please [join the chat room](https://matrix.to/#/#forgejo-chat:matrix.org).
+At this point in time, Forgejo has **not** registered any trademarks.
 
 ## Who is using Forgejo?
 
-The largest known public instances are:
+The vast majority of Forgejo's users are developers of free and open source software.
+Forgejo maintains a [list of public instances](https://codeberg.org/forgejo-contrib/delightful-forgejo#public-instances).
 
-- [Codeberg](https://codeberg.org) with around 100,000 users and 80,000 projects as of November 2023
-- [Disroot](https://git.disroot.org/)
+### What is 'Codeberg e.V.'?
 
-See also the [list of instances](https://codeberg.org/forgejo-contrib/delightful-forgejo#public-instances) maintained in the page dedicated to Forgejo related resources.
+[Codeberg](https://codeberg.org/Codeberg/org/src/branch/main/Imprint.md) is a non-profit association registered in Berlin, Germany.
+The abbreviation **e.V.** stands for _eingetragener Verein_, which translates as 'registered association'.
+
+[As defined by its Bylaws](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md),
+its goal is to "guarantee the openness and continued availability of free software".
+
+Forgejo has to abide by Codeberg's goals.
+We believe that this arrangement reinforces the longevity of Forgejo,
+as far as the project's stability and financial security is concerned.
+
+For more information, see [Codeberg's Documentation](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.).
+
+## What is the difference between Forgejo and Gitea?
+
+See [Comparison with Gitea](/compare).
+
+### I'm sold. Are migrations from Gitea to Forgejo possible?
+
+Yes, because Forgejo includes all of Gitea. All commits made on [Gitea](https://github.com/go-gitea/gitea/) are also present in Forgejo.
+
+Upgrading to from Gitea [to Forgejo](/download/) is as easy as changing the URL from which you get your releases from.
 
 ## What is the governance of Forgejo?
 
-Forgejo is a collective of individuals who [define their own governance](https://codeberg.org/forgejo/governance/src/branch/main/README.md). Its evolution is discussed [in a dedicated forum](https://codeberg.org/forgejo/discussions/issues) until an [decision is made](https://codeberg.org/forgejo/governance/src/branch/main/DECISION-MAKING.md) and [documented](https://codeberg.org/forgejo/governance/pulls). Codeberg e.V. does not run the day to day operations of Forgejo nor does it require the members of the project to follow its governance. It is solely responsible for ensuring the domains and trademarks are ultimately used to further the interest of the general public in accordance to its bylaws.
+Forgejo's governance is [collectively defined by its contributors](https://codeberg.org/forgejo/governance/src/branch/main/README.md).
 
-## Does Forgejo have a Code of Conduct?
+Forgejo's repositories show [how it receives and allocates money](https://codeberg.org/forgejo/sustainability), [how it wants to evolve and what it needs to do next](https://codeberg.org/forgejo/discussions/issues), [as well as how it turns these ideas into decisions](https://codeberg.org/forgejo/governance).
 
-Yes. The [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) applies to all spaces that are under the responsibility of the Forgejo project. The [moderation team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#moderation) is available to resolve conflicts.
+For less urgent conversations and real-time discussions, there is a [Matrix Space](https://matrix.to/#/#forgejo:matrix.org) that is open to everyone.
 
-## Is Forgejo licensed under AGPL?
+### Does Forgejo have a Code of Conduct?
 
-No. The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is MIT. It was suggested to change the license to AGPL in order to prevent a takeover from a for-profit company. It was however decided that the best way to prevent such a takeover was to have the Forgejo domains and trademarks in the custody of the Codeberg e.V. non-profit.
+**Yes.** The [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct) applies to **all** spaces that the Forgejo project is responsible for.
 
-## How are security vulnerabilities handled?
+The [Moderation Team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#moderation) is responsible for resolving conflicts.
+Its decisions [are documented publicly](https://codeberg.org/forgejo/governance/issues?q=&type=all&labels=106732), while respecting the privacy of everyone involved.
+
+## Is Forgejo sustainable? How is it funded?
+
+Sustaining Free Software projects developed in the interest of the general public is an ongoing challenge.
+
+Forgejo relies on a mixture of volunteer contributions, grants, donations and employee delegation to keep going.
+
+In summary:
+
+- [Codeberg e.V.](#what-is-codeberg-ev) owns Forgejo's domains, provides resources and cooperates closely with Forgejo.
+- Forgejo's [governance structures](https://codeberg.org/forgejo/governance) remain independent of Codeberg's.
+- Forgejo applies for grants to [meet its goals](#is-there-a-roadmap-for-forgejo) more efficiently.
+- Contributors can independently accept [employment contracts](https://codeberg.org/forgejo/professional-services/issues).
+
+More details are available on [Forgejo's repository dedicated to sustainability](https://codeberg.org/forgejo/sustainability).
+
+## Is there a roadmap for Forgejo?
+
+One of Forgejo's primary goals is implementing **forge federation** using [ForgeFed](https://forgefed.org/).
+It is an extension of [ActivityPub](https://www.w3.org/TR/activitypub/).
+
+Apart from that, there are various contributors spend a lot of their time issuing improvements based on user feedback.
+Forgejo has a [user research project](https://codeberg.org/forgejo/user-research) with the goal of building a more concrete roadmap.
+If you are interested in participating, please [join the chat room](https://matrix.to/#/#forgejo-chat:matrix.org).
+
+## Where can I report a security vulnerability?
 
 Security issues are managed by [a team](/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
 The security team is available at `security@forgejo.org` (GPG public key [1B638BDF10969D627926B8D9F585D0F99E1FB56F](https://keyoxide.org/security@forgejo.org)) and is tasked to identify, define, and respond to vulnerabilities.
+
+## Is Forgejo licensed under AGPL?
+
+**No.** The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is
+[MIT](https://spdx.org/licenses/MIT.html).
+
+In order to prevent a takeover from a for-profit company,
+it was suggested to change the license to [AGPL](https://spdx.org/licenses/MIT.html).
+However, no agreement was reached. Instead, Forgejo agreed to allow contributions compatible with
+[GNU General Public License v3.0 or later](https://spdx.org/licenses/GPL-3.0-or-later.html).
+**As of January 2024,** such a contribution has **not** been made yet.
+
+---
 
 ## Why are container images published with the 1.19 tag?
 
