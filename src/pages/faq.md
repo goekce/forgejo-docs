@@ -26,7 +26,7 @@ Forgejo maintains a [list of public instances](https://codeberg.org/forgejo-cont
 [Codeberg](https://codeberg.org/Codeberg/org/src/branch/main/Imprint.md) is a non-profit association registered in Berlin, Germany.
 The abbreviation **e.V.** stands for _eingetragener Verein_, which translates as 'registered association'.
 
-[As defined by its Bylaws]](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md),
+[As defined by its Bylaws](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md),
 its goal is to "guarantee the openness and continued availability of free software".
 
 We believe that this arrangement reinforces the security of Forgejo,
