@@ -26,6 +26,30 @@ Google [topics are disabled](https://manual.uberspace.de/web-headers/#disable-go
 Set header "Permissions-Policy: browsing-topics=()" for /
 ```
 
+## Contributing
+
+### Format locally
+
+`docker run --rm -ti -v $(pwd):$(pwd) -w $(pwd) node:19 bash -c 'corepack enable ; pnpm install --frozen-lockfile ; pnpm run format'`
+
+### Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                  | Action                                             |
+| :----------------------- | :------------------------------------------------- |
+| `pnpm install`           | Installs dependencies                              |
+| `pnpm run prepare`       | Install git pre-commit hook                        |
+| `pnpm run dev`           | Starts local dev server at `localhost:3000`        |
+| `pnpm run build`         | Build your production site to `./dist/`            |
+| `pnpm run preview`       | Preview your build locally, before deploying       |
+| `pnpm run format`        | Format codes with Prettier                         |
+| `pnpm run format-staged` | Format staged files with Prettier                  |
+| `pnpm run lint:eslint`   | Run Eslint                                         |
+| `pnpm run astro ...`     | Run CLI commands like `astro add`, `astro preview` |
+
+See the [AstroWind docs](https://github.com/onwidget/astrowind) for more information.
+
 ### Project structure
 
 The following is the default structure of the AstroWind template:
@@ -80,25 +104,3 @@ Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page
 There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
 
 Any static assets, like images, can be placed in the `public/` directory if they do not require any transformation or in the `assets/` directory if they are imported directly.
-
-### Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                  | Action                                             |
-| :----------------------- | :------------------------------------------------- |
-| `pnpm install`           | Installs dependencies                              |
-| `pnpm run prepare`       | Install git pre-commit hook                        |
-| `pnpm run dev`           | Starts local dev server at `localhost:3000`        |
-| `pnpm run build`         | Build your production site to `./dist/`            |
-| `pnpm run preview`       | Preview your build locally, before deploying       |
-| `pnpm run format`        | Format codes with Prettier                         |
-| `pnpm run format-staged` | Format staged files with Prettier                  |
-| `pnpm run lint:eslint`   | Run Eslint                                         |
-| `pnpm run astro ...`     | Run CLI commands like `astro add`, `astro preview` |
-
-See the [AstroWind docs](https://github.com/onwidget/astrowind) for more information.
-
-### Format locally
-
-`docker run --rm -ti -v $(pwd):$(pwd) -w $(pwd) node:19 bash -c 'corepack enable ; pnpm install --frozen-lockfile ; pnpm run format'`
