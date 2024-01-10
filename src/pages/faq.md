@@ -16,11 +16,6 @@ The Forgejo domains are in the custody of the non-profit [Codeberg e.V.](https:/
 
 At this point in time, Forgejo has **not** registered any trademarks.
 
-## Who is using Forgejo?
-
-The vast majority of Forgejo's users are developers of free and open source software.
-Forgejo maintains a [list of public instances](https://codeberg.org/forgejo-contrib/delightful-forgejo#public-instances).
-
 ### What is 'Codeberg e.V.'?
 
 [Codeberg](https://codeberg.org/Codeberg/org/src/branch/main/Imprint.md) is a non-profit association registered in Berlin, Germany.
@@ -34,6 +29,11 @@ We believe that this arrangement reinforces the longevity of Forgejo,
 as far as the project's stability and financial security is concerned.
 
 For more information, see [Codeberg's Documentation](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.).
+
+## Who is using Forgejo?
+
+The vast majority of Forgejo's users are developers of free and open source software.
+Forgejo maintains a [list of public instances](https://codeberg.org/forgejo-contrib/delightful-forgejo#public-instances).
 
 ## What is the difference between Forgejo and Gitea?
 
