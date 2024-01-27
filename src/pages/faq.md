@@ -10,6 +10,20 @@ For a FAQ on how Forgejo and Gitea are related, see the [dedicated comparison pa
 
 **Forgejo** ([pronounced /forˈd͡ʒe.jo/](/static/forgejo.mp4)) is inspired by <i lang="eo">forĝejo</i>, the Esperanto word for forge.
 
+## Who is using Forgejo?
+
+The vast majority of Forgejo's users are developers of free and open source software.
+
+Forgejo maintains a [list of public instances](https://codeberg.org/forgejo-contrib/delightful-forgejo#public-instances).
+
+## What is the governance of Forgejo?
+
+Forgejo's governance is [collectively defined by its contributors](https://codeberg.org/forgejo/governance/src/branch/main/README.md).
+
+Forgejo's repositories show [how it receives and allocates money](https://codeberg.org/forgejo/sustainability), [how it wants to evolve and what it needs to do next](https://codeberg.org/forgejo/discussions/issues), [as well as how it turns these ideas into decisions](https://codeberg.org/forgejo/governance).
+
+For less urgent conversations and real-time discussions, there is a [Matrix Space](https://matrix.to/#/#forgejo:matrix.org) that is open to everyone.
+
 ## Who owns the Forgejo domains and trademarks?
 
 The Forgejo domains are in the custody of the non-profit [Codeberg e.V.](https://codeberg.org).
@@ -30,11 +44,6 @@ as far as the project's stability and financial security is concerned.
 
 For more information, see [Codeberg's Documentation](https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.).
 
-## Who is using Forgejo?
-
-The vast majority of Forgejo's users are developers of free and open source software.
-Forgejo maintains a [list of public instances](https://codeberg.org/forgejo-contrib/delightful-forgejo#public-instances).
-
 ## What is the difference between Forgejo and Gitea?
 
 See [Comparison with Gitea](/compare).
@@ -44,14 +53,6 @@ See [Comparison with Gitea](/compare).
 Yes, because Forgejo includes all of Gitea. All commits made on [Gitea](https://github.com/go-gitea/gitea/) are also present in Forgejo.
 
 Upgrading to from Gitea [to Forgejo](/download/) is as easy as changing the URL from which you get your releases from.
-
-## What is the governance of Forgejo?
-
-Forgejo's governance is [collectively defined by its contributors](https://codeberg.org/forgejo/governance/src/branch/main/README.md).
-
-Forgejo's repositories show [how it receives and allocates money](https://codeberg.org/forgejo/sustainability), [how it wants to evolve and what it needs to do next](https://codeberg.org/forgejo/discussions/issues), [as well as how it turns these ideas into decisions](https://codeberg.org/forgejo/governance).
-
-For less urgent conversations and real-time discussions, there is a [Matrix Space](https://matrix.to/#/#forgejo:matrix.org) that is open to everyone.
 
 ### Does Forgejo have a Code of Conduct?
 
