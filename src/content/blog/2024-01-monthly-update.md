@@ -35,7 +35,7 @@ Notable improvements and bug fixes:
 Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) are opened and closed within a week. But some of them take a longer time, either because they are more complex or because they are taken care of by volunteers who can only occasionally work on them in their free time. This is a list of those that were updated since the last monthly report. If they are of interest to you, reviewing the changes or providing solutions would be appreciated.
 
 - [Add intial layout support for right-to-left languages](https://codeberg.org/forgejo/forgejo/pulls/2223)
-- [Refactor webook logic in preparation for custom webhook](https://codeberg.org/forgejo/forgejo/pulls/2231)
+- [Refactor webhook logic in preparation for custom webhook](https://codeberg.org/forgejo/forgejo/pulls/2231)
 - [Federated repository stars](https://codeberg.org/forgejo/forgejo/pulls/1680)
 - [Add colorblind theme variants](https://codeberg.org/forgejo/forgejo/pulls/1746)
 
