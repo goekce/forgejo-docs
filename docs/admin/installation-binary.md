@@ -19,6 +19,8 @@ and make it executable:
 `# cp forgejo-1.20.5-0-linux-amd64 /usr/local/bin/forgejo`
 `# chmod 755 /usr/local/bin/forgejo`
 
+> **NOTE:** The forgejo binary must be owned by root. If you use `mv` instead of `cp`, you must run `# chown root /usr/local/bin/forgejo`.
+
 Make sure `git` and `git-lfs` are installed:
 `# apt install git git-lfs`
 
