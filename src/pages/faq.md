@@ -4,7 +4,7 @@ publishDate: 'May 2023'
 title: 'Forgejo FAQ'
 ---
 
-For a FAQ on how Forgejo and Gitea are related, see the [dedicated comparison page](../compare/#faq).
+For a FAQ on how Forgejo and Gitea are related, see the [dedicated comparison page](../compare-to-gitea/#faq).
 
 ## Where does the name come from?
 
@@ -46,7 +46,7 @@ For more information, see [Codeberg's Documentation](https://docs.codeberg.org/g
 
 ## What is the difference between Forgejo and Gitea?
 
-See [Comparison with Gitea](/compare).
+See [Comparison with Gitea](../compare-to-gitea/).
 
 ### I'm sold. Are migrations from Gitea to Forgejo possible?
 
