@@ -26,7 +26,6 @@ jobs:
           export DEBIAN_FRONTEND=noninteractive ; apt-get -qq update && apt-get install -y --quiet sshpass rsync
           SSHPASS="${{ secrets.SSHPASS }}" rsync --rsh='sshpass -e ssh -oStrictHostKeyChecking=no' -av --delete dist/ forgejo@atria.uberspace.de:html/
 
-      # push the resulting build to the main branch forgejo/pages for future diffs
       - name: preview
         if: ${{ secrets.WEBSITETOKEN != '' }}
         uses: https://code.forgejo.org/forgejo/action-website-preview@main
