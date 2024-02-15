@@ -4,7 +4,7 @@ publishDate: 'May 2023'
 title: 'Forgejo FAQ'
 ---
 
-For a FAQ on how Forgejo and Gitea are related, see the [dedicated comparison page](../compare/#faq).
+For a FAQ on how Forgejo and Gitea are related, see the [dedicated comparison page](../compare-to-gitea/#faq).
 
 ## Where does the name come from?
 
@@ -46,13 +46,13 @@ For more information, see [Codeberg's Documentation](https://docs.codeberg.org/g
 
 ## What is the difference between Forgejo and Gitea?
 
-See [Comparison with Gitea](/compare).
+See [Comparison with Gitea](../compare-to-gitea/).
 
 ### I'm sold. Are migrations from Gitea to Forgejo possible?
 
-Yes, because Forgejo includes all of Gitea. All commits made on [Gitea](https://github.com/go-gitea/gitea/) are also present in Forgejo.
+For the time being, yes. Up [until early 2024](../2024-02-forking-forward/), Forgejo used to include all of Gitea. All commits made on [Gitea](https://github.com/go-gitea/gitea/) were also present in Forgejo, and upgrading from Gitea [to Forgejo](/download/) was as easy as changing the URL from which you get your releases from.
 
-Upgrading to from Gitea [to Forgejo](/download/) is as easy as changing the URL from which you get your releases from.
+Upgrading from the latest Gitea version released before the hard fork ([v1.21.5](https://github.com/go-gitea/gitea/releases/tag/v1.21.5)) is still guaranteed to work. Upgrading from releases made after that, aren't. It may remain possible, but as the two projects naturally drift apart, migration will become more risky.
 
 ### Does Forgejo have a Code of Conduct?
 
