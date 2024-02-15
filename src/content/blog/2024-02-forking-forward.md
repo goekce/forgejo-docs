@@ -2,10 +2,10 @@
 title: Forgejo forks its own path forward
 publishDate: 2024-02-15
 tags: ['news']
-excerpt: Forgejo started as a soft-fork of Gitea, in reaction to governance changes within the project. Over time, it developed its own identity, adopted both development and governance practices - to ensure the stability, quality, and openness of the project - that made it more challenging to remain a soft fork. In early 2024, a decision was made to become a hard fork, and for Forgejo to forge its own path going forward. This post explains the consequences this decision will have.
+excerpt: Forgejo started as a soft fork of Gitea, in reaction to governance changes within the project. Over time, it developed its own identity, adopted both development and governance practices - to ensure the stability, quality, and openness of the project - that made it more challenging to remain a soft fork. In early 2024, a decision was made to become a hard fork, and for Forgejo to forge its own path going forward. This post explains the consequences this decision will have.
 ---
 
-Since its [inception](../2022-12-15-hello-forgejo/), Forgejo (a self-hosted git forge, like GitHub) has been a "soft-fork" of Gitea. Upgrading to it was - and for the time being, remains to be - as simple as [changing the URL from which the release is downloaded](../download/). Over time, the way Forgejo is governed and developed evolved. To be able to provide stable, secure, reliable releases, Forgejo requires a [reasonable effort made at writing tests](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md) for each change that goes into the code. This has worked out remarkably well, as it caught both regressions in imported code, and mistakes in proposed changes. Furthermore, Forgejo has accepted features and other changes that are not available in Gitea, and has [diverged](#the-hard-forking-process) in other ways already.
+Since its [inception](../2022-12-15-hello-forgejo/), Forgejo (a self-hosted git forge, like GitHub) has been a soft fork of Gitea. Upgrading to it was - and for the time being, remains to be - as simple as [changing the URL from which the release is downloaded](../download/). Over time, the way Forgejo is governed and developed evolved. To be able to provide stable, secure, reliable releases, Forgejo requires a [reasonable effort made at writing tests](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md) for each change that goes into the code. This has worked out remarkably well, as it caught both regressions in imported code, and mistakes in proposed changes. Furthermore, Forgejo has accepted features and other changes that are not available in Gitea, and has [diverged](#the-hard-forking-process) in other ways already.
 
 Today, Forgejo has a healthy number of people contributing to its main mission:
 
@@ -16,7 +16,7 @@ To continue living by that statement, a [decision was made](https://codeberg.org
 
 ## The hard forking process
 
-Forgejo has been, since its inception late 2022, a "soft-fork" of Gitea which means it contains all of Gitea, both good and bad, with Forgejo having little control over what it is built on. However, some parts of Gitea were already "hard-forked" before:
+Forgejo has been, since its inception late 2022, a soft fork of Gitea which means it contains all of Gitea, both good and bad, with Forgejo having little control over what it is built on. However, some parts of Gitea were already "hard-forked" before:
 
 - Forgejo used [Woodpecker](https://woodpecker-ci.org/) first, then [Forgejo Actions](../docs/v1.21/user/actions/) as its continuous integration system.
   - In addition, the [forgejo-runner](https://code.forgejo.org/forgejo/runner) is also a hard fork.
@@ -32,4 +32,4 @@ As of Forgejo v1.21, Forgejo contains all of Gitea, and that has the benefit of 
 
 As such, if you were considering upgrading to Forgejo, we encourage you to do that sooner rather than later, because as the projects naturally diverge further, doing so will become ever harder. It will not happen overnight, it may not even happen soon, but eventually, Forgejo will stop being a drop-in replacement.
 
-The Forgejo API will strive to remain compatible with the Gitea API going forward, after the hard fork. Existing APIs at the time of the fork are public, and changing them is a breaking change, which has to be evaluated very carefully, and not done lightly. Future APIs should similarly be evaluated, and Forgejo will try to remain compatible with Gitea. However, Forgejo shall also use their own judgement whether to implement an API or not, and how - with the previous goals in mind.
+The Forgejo API will strive to remain compatible with the Gitea API going forward, after the hard fork. Existing APIs at the time of the fork are public, and changing them is a breaking change, which has to be evaluated very carefully, and not done lightly. Future APIs should similarly be evaluated, and Forgejo will try to remain compatible with Gitea. However, Forgejo contributors shall also use their own judgement whether to implement an API or not, and how - with the previous goals in mind.
