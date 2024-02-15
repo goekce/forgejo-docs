@@ -86,7 +86,7 @@ Eventually, yes.
 
 ### Will Forgejo become a hard fork of Gitea?
 
-Forgejo became a hard fork in [early 2024](../2024-forking-forward/).
+Forgejo became a hard fork in [early 2024](../2024-02-forking-forward/).
 
 ### Why must I keep the binary name `gitea` on upgrade?
 
