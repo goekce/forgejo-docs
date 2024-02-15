@@ -96,7 +96,7 @@ The security team is available at `security@forgejo.org` (GPG public key [1B638B
 [MIT](https://spdx.org/licenses/MIT.html).
 
 In order to prevent a takeover from a for-profit company,
-it was suggested to change the license to [AGPL](https://spdx.org/licenses/MIT.html).
+it was suggested to change the license to [AGPL](https://spdx.org/licenses/AGPL-3.0-or-later.html).
 However, no agreement was reached. Instead, Forgejo agreed to allow contributions compatible with
 [GNU General Public License v3.0 or later](https://spdx.org/licenses/GPL-3.0-or-later.html).
 **As of January 2024,** such a contribution has **not** been made yet.
