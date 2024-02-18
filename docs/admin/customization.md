@@ -18,8 +18,20 @@ They are documented and supported to be backward compatible between versions.
 
 ## Serving custom resources, logos and pages
 
-If you would like to set a custom logo for your instance, serve custom files or modify pages shown by Forgejo (such as the homepage), please consult the [developer section on interface customization](../../developer/customization/) for more information.
+### A word of warning (Here be dragons!)
 
-When modifying `.tmpl` files, some basic knowledge on Forgejo's template syntax (as well as rudimentary knowledge of HTML/CSS) will be required.
+Setting a custom logo for your instance, serving custom public files or modifying pages shown by Forgejo (such as the homepage) is possible. However, they impose an additional maintenance burden on administrators and, most importantly, **are unsupported**.
 
-It is also possible to customize Forgejo by modifying its source code and [compiling the changes](../../developer/from-source). Or by extracting and modifying the relevant files with the `forgejo embedded extract` CLI. However, these methods are considered as an internal detail and are **unsupported**, as changes that are not backwards compatible will be introduced without prior warning.
+**Unsupported** means that future updates **are likely to break** your changes **without any warning**.
+
+#### Templates
+
+The most dangerous types of modifications are the ones concerning **template files** (`.tmpl`) served by Forgejo, as Forgejo issues backward incompatible updates to its templates very regularly.
+
+Before deploying your changes to production or upgrading a modified Forgejo instance, we urge that you test your custom modifications in a testing environment first.
+
+### Instructions
+
+For the reasons mentioned above, the instructions on performing such tasks can be found in the [developer section on interface customization](../../developer/customization/).
+
+At this stage, it is also worth mentioning that it is possible to customize Forgejo by [modifying its source code and compiling the changes](../../developer/from-source), or by extracting and modifying the files of your choice using the command `forgejo embedded extract`. However, these methods are, for the same reasons as mentioned above, also **unsupported**.
