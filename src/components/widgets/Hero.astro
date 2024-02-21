@@ -27,18 +27,18 @@ import mascot from '~/assets/images/mascot-dark.png';
 					<picture>
 						<source
 							srcset={`
-								${(await getImage({src:mascot, width: 407, format: 'webp' })).src} 407w,
-								${(await getImage({src:mascot, width: 814, format: 'webp' })).src} 814w,
-								${(await getImage({src:mascot, width: 1629, format: 'webp' })).src} 1629w,
+								${(await getImage({ src: mascot, width: 407, format: 'webp' })).src} 407w,
+								${(await getImage({ src: mascot, width: 814, format: 'webp' })).src} 814w,
+								${(await getImage({ src: mascot, width: 1629, format: 'webp' })).src} 1629w,
 							`}
 							type="image/webp"
 							sizes="(max-width: 767px) 407px, (max-width: 1479px) 814px, 1629px"
 						/>
 						<source
 							srcset={`
-								${(await getImage({src:mascot, width: 407, format: 'png' })).src} 407w,
-								${(await getImage({src:mascot, width: 814, format: 'png' })).src} 814w,
-								${(await getImage({src:mascot, width: 1629, format: 'png' })).src} 1629w,
+								${(await getImage({ src: mascot, width: 407, format: 'png' })).src} 407w,
+								${(await getImage({ src: mascot, width: 814, format: 'png' })).src} 814w,
+								${(await getImage({ src: mascot, width: 1629, format: 'png' })).src} 1629w,
 							`}
 							type="image/png"
 							sizes="(max-width: 767px) 407px, (max-width: 1479px) 814px, 1629px"
@@ -61,10 +61,16 @@ import mascot from '~/assets/images/mascot-dark.png';
 					</p>
 					<p class="text-l text-zinc-400 mb-8">
 						Brought to you by an inclusive community under the umbrella of
-						<a class="hover:text-primary-600 hover:decoration-current transition ease-in duration-200 underline" href="https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F"
+						<a
+							class="hover:text-primary-600 hover:decoration-current transition ease-in duration-200 underline"
+							href="https://docs.codeberg.org/getting-started/what-is-codeberg/#what-is-codeberg-e.v.%3F"
 							>Codeberg e.V.</a
-						>, a democratic non-profit organization, Forgejo can be trusted to be exclusively Free Software. It focuses on security, scaling, federation and privacy. Learn more about
-						<a class="hover:text-primary-600 hover:decoration-current transition ease-in duration-200 underline" href={getPermalink('compare', 'page')}>how it compares with other forges</a>.
+						>, a democratic non-profit organization, Forgejo can be trusted to be exclusively Free Software. It focuses
+						on security, scaling, federation and privacy. Learn more about
+						<a
+							class="hover:text-primary-600 hover:decoration-current transition ease-in duration-200 underline"
+							href={getPermalink('compare', 'page')}>how it compares with other forges</a
+						>.
 					</p>
 					<div class="m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4">
 						<a class="btn btn-dark btn-primary sm:mb-0 w-full sm:w-auto" href={getPermalink('download', 'page')}>

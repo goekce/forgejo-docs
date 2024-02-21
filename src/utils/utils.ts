@@ -5,5 +5,5 @@ export const getFormattedDate = (date: string | number | Date) =>
 				year: 'numeric',
 				month: 'long',
 				day: 'numeric',
-		  })
+			})
 		: '';

@@ -33,8 +33,8 @@ const image =
 	typeof _image === 'string'
 		? new URL(_image, Astro.site)
 		: _image && typeof _image['src'] !== 'undefined'
-		? new URL(getRelativeUrlByFilePath(_image.src) || '', Astro.site)
-		: null;
+			? new URL(getRelativeUrlByFilePath(_image.src) || '', Astro.site)
+			: null;
 ---
 
 <meta charset="UTF-8" />
@@ -57,7 +57,7 @@ const image =
 						url: image.toString(),
 						alt: ogTitle,
 					},
-			  ]
+				]
 			: undefined,
 		// site_name: 'SiteName',
 	}}
