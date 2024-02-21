@@ -28,11 +28,11 @@
     ]
   },
   "devDependencies": {
-    "@astrojs/check": "^0.2.0",
-    "@astrojs/mdx": "^1.0.0",
+    "@astrojs/check": "^0.2.1",
+    "@astrojs/mdx": "^1.1.5",
     "@astrojs/rss": "^3.0.0",
-    "@astrojs/sitemap": "^3.0.0",
-    "@astrojs/tailwind": "^5.0.0",
+    "@astrojs/sitemap": "^3.1.0",
+    "@astrojs/tailwind": "^5.1.0",
     "@astrolib/seo": "^0.6.0",
     "@tailwindcss/typography": "^0.5.9",
     "@types/sanitize-html": "^2.11.0",
