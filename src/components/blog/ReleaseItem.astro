@@ -23,14 +23,18 @@ const releasePostUrl = releaseBlogPost && getPermalink(releaseBlogPost.slug, 'po
 		<h2
 			class="text-xl font-bold leading-8 md:mb-1 font-heading underline underline-offset-4 decoration-steel-100 dark:decoration-steel-600 decoration-1"
 		>
-			{ releasePostUrl ?
-			<a
-				class="hover:text-primary-400 dark:text-steel-200 dark:hover:text-primary-600 hover:decoration-current transition ease-in duration-200"
-				href={releasePostUrl}
-			>
-				{release.name}
-			</a>
-			: release.name }
+			{
+				releasePostUrl ? (
+					<a
+						class="hover:text-primary-400 dark:text-steel-200 dark:hover:text-primary-600 hover:decoration-current transition ease-in duration-200"
+						href={releasePostUrl}
+					>
+						{release.name}
+					</a>
+				) : (
+					release.name
+				)
+			}
 		</h2>
 	</header>
 	<footer class="[grid-area:meta] text-sm md:text-right md:leading-8">
@@ -40,15 +44,20 @@ const releasePostUrl = releaseBlogPost && getPermalink(releaseBlogPost.slug, 'po
 		<ReleaseStatus release={release} class="inline md:block text-sm ml-2" />
 	</footer>
 	<div class="[grid-area:content] pb-10">
-		{ releasePostUrl && (
-			<Icon name="ic:baseline-bookmark-border" class="w-4 h-4 mr-1 -mt-1 inline-block" />
-			<a
-				class="text-primary-700 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"
-				href={releasePostUrl}
-			>
-				Blog post →
-			</a><br />
-		) }
+		{
+			releasePostUrl && (
+				<>
+					<Icon name="ic:baseline-bookmark-border" class="w-4 h-4 mr-1 -mt-1 inline-block" />
+					<a
+						class="text-primary-700 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"
+						href={releasePostUrl}
+					>
+						Blog post →
+					</a>
+					<br />
+				</>
+			)
+		}
 		<Icon name="mdi:file-document-outline" class="w-4 h-4 mr-1 -mt-1 inline-block" />
 		<a
 			class="text-primary-700 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-600 transition ease-in duration-200"
