@@ -30,7 +30,7 @@ Set header "Permissions-Policy: browsing-topics=()" for /
 
 ### Format locally
 
-`docker run --rm -ti -v $(pwd):$(pwd) -w $(pwd) node:19 bash -c 'corepack enable ; pnpm install --frozen-lockfile ; pnpm run format'`
+`docker run --rm -ti -v $(pwd):$(pwd) -w $(pwd) node:20 bash -c 'corepack enable ; pnpm install --frozen-lockfile ; pnpm run format'`
 
 ### Commands
 
