@@ -50,7 +50,7 @@
     "lint-staged": "^14.0.1",
     "marked": "^7.0.5",
     "prettier": "^3.0.3",
-    "prettier-plugin-astro": "^0.12.0",
+    "prettier-plugin-astro": "^0.12.3",
     "rehype-autolink-headings": "^6.1.1",
     "rehype-slug": "^5.1.0",
     "sanitize-html": "^2.11.0",
