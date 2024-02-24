@@ -7,9 +7,9 @@ Forgejo supports code search through an indexer and `git-grep` as a fallback whe
 
 # git-grep
 
-If `REPO_INDEXER_ENABLED: false`, a basic code search limited within a single repository and uses [`git-grep`](https://git-scm.com/docs/git-grep) under the hood.
+If `REPO_INDEXER_ENABLED` is set to `false`, the code search function will be limited to a single repository and will use [`git-grep`](https://git-scm.com/docs/git-grep).
 
-Currently, only fixed strings are supported and any case differences are ignored. The result contains the matched line along with a single line before and after the match and the query is executed at the `HEAD` of the repository.
+Currently, only fixed strings are supported and any case differences are ignored. The search results will include the matched line, as well as a single line before and after the match. The search query will be executed at the `HEAD` of the repository.
 
 # Indexer
 
