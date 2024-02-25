@@ -3,9 +3,9 @@ title: 'Code Search'
 license: 'CC-BY-SA-4.0'
 ---
 
-Forgejo supports code search through an indexer and `git-grep` as a fallback when [`REPO_INDEXER_ENABLED`](../../admin/config-cheatsheet#indexer-indexer) is disabled.
+Forgejo supports code search through an indexer and `git-grep` as a fallback when [`REPO_INDEXER_ENABLED`](../../admin/config-cheat-sheet#indexer-indexer) is disabled.
 
-# git-grep
+# Basic (git-grep)
 
 If `REPO_INDEXER_ENABLED` is set to `false`, the code search function will be limited to a single repository and will use [`git-grep`](https://git-scm.com/docs/git-grep).
 
