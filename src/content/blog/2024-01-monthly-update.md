@@ -133,7 +133,6 @@ References:
 
 Forgejo is a **community of people** who contribute in an inclusive environment. We forge on an equal footing, by reporting a bug, voicing an idea in the chatroom or implementing a new feature. The following list of contributors is meant to reflect this diversity and acknowledge all contributions since the last monthly report was published. If you are missing, please [ask for an update](https://codeberg.org/forgejo/website/issues/new).
 
-- https://codeberg.org/0eoc
 - https://codeberg.org/6543
 - https://codeberg.org/adz
 - https://codeberg.org/algernon
