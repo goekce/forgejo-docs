@@ -30,7 +30,7 @@ Notable improvements and bug fixes:
 - Improvement to the [Agit workflow](https://forgejo.org/docs/v1.22/user/agit-support/) (PRs [1](https://codeberg.org/forgejo/forgejo/pulls/2444), [2](https://codeberg.org/forgejo/forgejo/pulls/2386), [3](https://codeberg.org/forgejo/forgejo/pulls/2344)).
 - [Allow changing the repo Wiki branch to main](https://codeberg.org/forgejo/forgejo/pulls/2264)
 - [support .forgejo dir for issue and PR templates](https://codeberg.org/forgejo/forgejo/pulls/2290)
-- [split code conversations in diff tab](https://codeberg.org/forgejo/forgejo/pulls/2306)
+- Split code conversations in diff tab (PR [1](https://codeberg.org/forgejo/forgejo/pulls/2306), [2](https://codeberg.org/forgejo/forgejo/pulls/2306))
 
 [Read more](https://codeberg.org/forgejo/forgejo/pulls?q=&type=all&sort=&state=closed&labels=&milestone=0&project=0&assignee=0&poster=0) in the pull requests.
 
@@ -38,16 +38,16 @@ Notable improvements and bug fixes:
 
 Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) are opened and closed within a week. But some of them take a longer time, either because they are more complex or because they are taken care of by volunteers who can only occasionally work on them in their free time. This is a list of those that were updated since the last monthly report. If they are of interest to you, reviewing the changes or providing solutions would be appreciated.
 
-- [Add intial layout support for right-to-left languages](https://codeberg.org/forgejo/forgejo/pulls/2223)
-- [Refactor webhook logic in preparation for custom webhook](https://codeberg.org/forgejo/forgejo/pulls/2231)
+- [Add initial layout support for right-to-left languages](https://codeberg.org/forgejo/forgejo/pulls/2223)
 - [Federated repository stars](https://codeberg.org/forgejo/forgejo/pulls/1680)
 - [Implement external release assets](https://codeberg.org/forgejo/forgejo/pulls/1445)
 - [Add optional pronoun field in user settings](https://codeberg.org/forgejo/forgejo/pulls/1518)
+- [Implement remote user login source and promotion to regular user](https://codeberg.org/forgejo/forgejo/pulls/2465)
 
 ### Documentation
 
 - Updates cherry-picked from the [Codeberg](https://docs.codeberg.org/) and [Gitea](https://docs.gitea.com/) documentation.
-- Newer [user guid on the AGit workflow](https://forgejo.org/docs/v1.22/user/agit-support/).
+- Newer [user guide on the AGit workflow](https://forgejo.org/docs/v1.22/user/agit-support/).
 - New section in the developer guide for [testing strategies and requirements](https://forgejo.org/docs/v1.22/developer/testing/).
 
 ## FOSDEM 2024
@@ -56,7 +56,7 @@ Codeberg's stand at FOSDEM was a success and it appears to have [also been a suc
 
 ## Discussions
 
-A significant number of discussions revolved the hard fork decision and most of them are linked from the [governance tracker](https://codeberg.org/forgejo/governance/issues/58). A few long term discussions are also worth mentioning and participation would be welcome.
+A significant number of discussions revolved around the hard fork decision and most of them are linked from the [governance tracker](https://codeberg.org/forgejo/governance/issues/58). A few long term discussions are also worth mentioning and participation would be welcome.
 
 ### Monitoring forge features and its impact on forge federation
 
@@ -80,7 +80,7 @@ The F3 Forgejo driver [refactor is complete](https://codeberg.org/forgejo/forgej
 
 ## Localization
 
-The Forgejo translations [have been liberated](https://codeberg.org/forgejo/discussions/issues/104) and now [rely on a Free Software service](https://translate.codeberg.org/). A localization team was bootstraped and their work can be seen in the [test Forgejo instance](https://next.forgejo.org). If you are fluent in another language and would like to help, please [apply](https://forgejo.org/docs/v1.21/developer/localization/#joining-the-localization-team) or join the [localization chatroom](https://matrix.to/#/#forgejo-localization:matrix.org) to figure out what it entails.
+The Forgejo translations [have been liberated](https://codeberg.org/forgejo/discussions/issues/104) and now [rely on a Free Software service](https://translate.codeberg.org/). A localization team was bootstraped and their work can already be seen in the [experimental Forgejo instance](https://next.forgejo.org). A few new languages were added and will show when they are added to the Forgejo codebase. If you are fluent in another language and would like to help, please [apply](https://forgejo.org/docs/v1.21/developer/localization/#joining-the-localization-team) or join the [localization chatroom](https://matrix.to/#/#forgejo-localization:matrix.org) to figure out what it entails.
 
 ## Releases
 
