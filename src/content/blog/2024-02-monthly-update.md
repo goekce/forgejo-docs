@@ -82,6 +82,14 @@ The F3 Forgejo driver [refactor is complete](https://codeberg.org/forgejo/forgej
 
 The Forgejo translations [have been liberated](https://codeberg.org/forgejo/discussions/issues/104) and now [rely on a Free Software service](https://translate.codeberg.org/). A localization team was bootstraped and their work can already be seen in the [experimental Forgejo instance](https://next.forgejo.org). A few new languages were added and will show when they are added to the Forgejo codebase. If you are fluent in another language and would like to help, please [apply](https://forgejo.org/docs/v1.21/developer/localization/#joining-the-localization-team) or join the [localization chatroom](https://matrix.to/#/#forgejo-localization:matrix.org) to figure out what it entails.
 
+## Helm chart
+
+The Forgejo helm chart had [three major updates](https://codeberg.org/forgejo-contrib/forgejo-helm/releases). Two because of major bumps of the postgresql dependencies and one because of merging upstream changes from Gitea chart.
+
+References:
+
+- https://codeberg.org/forgejo-contrib/forgejo-helm/releases
+
 ## Releases
 
 There has been [one security release](https://forgejo.org/releases/) in February 2024. Forgejo admins are encouraged to [subscribe to security announcement](https://codeberg.org/forgejo/security-announcements) so they can better plan their upgrades.
