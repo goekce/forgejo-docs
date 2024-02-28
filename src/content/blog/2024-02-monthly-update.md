@@ -9,7 +9,7 @@ The monthly report is meant to provide a high level view of what happened in For
 
 Since its [inception](../2022-12-15-hello-forgejo/), Forgejo has been a soft fork of Gitea. Over time, it developed its own identity, adopted both development and governance practices - to ensure the stability, quality, and openness of the project - that made it more challenging to remain a soft fork. The decision was made to become a hard fork, and for Forgejo to forge its own path going forward. Read more in the [blog post announcing the decision](../2024-02-forking-forward/).
 
-Forgejo got [1,000 stars on Codeberg](https://codeberg.org/forgejo/forgejo/stars) and it is heartwarming to see so much support. Each of these stars are more valuable than those loaned by proprietary forges: they really belong to Forgejo and come from developers who made an effort to register on Codeberg.
+Forgejo reached [1,000 stars on Codeberg](https://codeberg.org/forgejo/forgejo/stars) and it is heartwarming to see so much support. Each of these stars are more valuable than those loaned by proprietary forges: they really belong to Forgejo and come from developers who made an effort to register on Codeberg.
 
 ## Implementation of the hard fork
 
@@ -30,9 +30,9 @@ Notable improvements and bug fixes:
 
 - [Add colorblind theme variants](https://codeberg.org/forgejo/forgejo/pulls/1746)
 - Improvement to the [Agit workflow](https://forgejo.org/docs/v1.22/user/agit-support/) (PRs [1](https://codeberg.org/forgejo/forgejo/pulls/2444), [2](https://codeberg.org/forgejo/forgejo/pulls/2386), [3](https://codeberg.org/forgejo/forgejo/pulls/2344)).
-- [Allow changing the repo Wiki branch to main](https://codeberg.org/forgejo/forgejo/pulls/2264)
-- [support .forgejo dir for issue and PR templates](https://codeberg.org/forgejo/forgejo/pulls/2290)
 - Split code conversations in diff tab (PR [1](https://codeberg.org/forgejo/forgejo/pulls/2306), [2](https://codeberg.org/forgejo/forgejo/pulls/2306))
+- [Allow instance-wide disabling of forking](https://codeberg.org/forgejo/forgejo/pulls/2445)
+- [Improve display of 404/500 error pages](https://codeberg.org/forgejo/forgejo/pulls/2466)
 
 [Read more](https://codeberg.org/forgejo/forgejo/pulls?q=&type=all&sort=&state=closed&labels=&milestone=0&project=0&assignee=0&poster=0) in the pull requests.
 
