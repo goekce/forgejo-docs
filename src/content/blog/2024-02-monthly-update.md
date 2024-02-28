@@ -9,6 +9,8 @@ The monthly report is meant to provide a high level view of what happened in For
 
 Since its [inception](../2022-12-15-hello-forgejo/), Forgejo has been a soft fork of Gitea. Over time, it developed its own identity, adopted both development and governance practices - to ensure the stability, quality, and openness of the project - that made it more challenging to remain a soft fork. The decision was made to become a hard fork, and for Forgejo to forge its own path going forward. Read more in the [blog post announcing the decision](../2024-02-forking-forward/).
 
+Forgejo got [1,000 stars on Codeberg](https://codeberg.org/forgejo/forgejo/stars) and it is heartwarming to see so much support. Each of these stars are more valuable than those loaned by proprietary forges: they really belong to Forgejo and come from developers who made an effort to register on Codeberg.
+
 ## Implementation of the hard fork
 
 The hard part was to make a decision, the implementation itself (as [laid out in the decision](https://codeberg.org/forgejo/governance/issues/58)) is
