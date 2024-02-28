@@ -78,7 +78,7 @@ The pull request to implement [federated stars](https://codeberg.org/forgejo/for
 
 The F3 Forgejo driver [refactor is complete](https://codeberg.org/forgejo/forgejo/pulls/2388): it is back where it was about six month ago. The representation of a remote user [was split out of the driver](https://codeberg.org/forgejo/forgejo/pulls/2465) as it is generally useful for both data portability and federation.
 
-??? The [federation implementation task list](https://codeberg.org/forgejo/forgejo/issues/59) was updated.
+The [federation implementation task list](https://codeberg.org/forgejo/forgejo/issues/59) was updated.
 
 ## Localization
 
