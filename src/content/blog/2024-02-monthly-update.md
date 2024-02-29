@@ -92,6 +92,14 @@ References:
 
 - https://codeberg.org/forgejo-contrib/forgejo-helm/releases
 
+## Alpine Package Registry
+
+The [Alpine Package Registry](https://forgejo.org/docs/v1.21/user/packages/alpine/) now properly supports `noarch` package files, maintaining compatibility with the official Alpine Linux package repositories.
+
+The logic for uploading a package to the Alpine Registry stored architecture independent packages (`noarch`) in their own architecture repository, instead of being available to all architectures available in the repository. Because of this, the Alpine Package Keeper wasn't able to locate the packages in the repository.
+
+The architecture independent packages are now copied to all available architectures in the repository, and a fallback to `x86-64` is used if the repository is brand new and doesn't contain any packages.
+
 ## Releases
 
 There has been [one security release](https://forgejo.org/releases/) in February 2024. Forgejo admins are encouraged to [subscribe to security announcement](https://codeberg.org/forgejo/security-announcements) so they can better plan their upgrades.
