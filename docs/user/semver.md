@@ -38,7 +38,7 @@ $ curl https://code.forgejo.org/api/forgejo/v1/version
 
 ## Understanding the Forgejo semantic version
 
-The structure of the version number is `<MAJOR>.<MINOR>.<PATCH>+<PRE-RELEASE>-gitea-<GITEA VERSION>` where:
+The structure of the version number is `<MAJOR>.<MINOR>.<PATCH>+<PRE-RELEASE>-gitea-<GITEA VERSION>`, where:
 
 - `<MAJOR>.<MINOR>.<PATCH>` is conformant to [Semantic Versioning 2.0.0](https://semver.org/#semantic-versioning-200)
 - `<PRE-RELEASE>` is the release build number of an otherwise identical source
