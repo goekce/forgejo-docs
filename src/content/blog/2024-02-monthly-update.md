@@ -29,6 +29,7 @@ https://codeberg.org/forgejo/forgejo
 Notable improvements and bug fixes:
 
 - [Add colorblind theme variants](https://codeberg.org/forgejo/forgejo/pulls/1746).
+- [Use `git grep`](https://codeberg.org/forgejo/forgejo/pulls/1594) to search repositories [when the repository indexer is not configured](https://forgejo.org/docs/v1.22/user/code-search/).
 - Improvement to the [Agit workflow](https://forgejo.org/docs/v1.22/user/agit-support/) (PRs [1](https://codeberg.org/forgejo/forgejo/pulls/2444), [2](https://codeberg.org/forgejo/forgejo/pulls/2386), [3](https://codeberg.org/forgejo/forgejo/pulls/2344)).
 - Fix error when marking outdated code reviews as resolved (PR [1](https://codeberg.org/forgejo/forgejo/pulls/2282), [2](https://codeberg.org/forgejo/forgejo/pulls/2306)).
 - [Allow instance-wide disabling of forking](https://codeberg.org/forgejo/forgejo/pulls/2445).
