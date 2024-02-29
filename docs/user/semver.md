@@ -42,4 +42,4 @@ The structure of the version number is `<MAJOR>.<MINOR>.<PATCH>-<PRE-RELEASE>+gi
 
 - `<MAJOR>.<MINOR>.<PATCH>` is conformant to [Semantic Versioning 2.0.0](https://semver.org/#semantic-versioning-200)
 - `<PRE-RELEASE>` is the pre-release version, such as a release candidate (`RC`)
-- `gitea-<GITEA VERSION>` is the Gitea version this Forgejo release depends on
+- `gitea-<GITEA VERSION>` is the Gitea version this Forgejo release depends on and is compatible with
