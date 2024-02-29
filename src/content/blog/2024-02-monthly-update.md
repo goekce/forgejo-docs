@@ -54,7 +54,7 @@ Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) ar
 
 ## FOSDEM 2024
 
-Codeberg's stand at FOSDEM was a success and it appears to have [also been a success for Forgejo](https://codeberg.org/forgejo/discussions/issues/115). There was a notable amount of people who were still looking for a self-hosted option and were curious to learn about Forgejo instead of GitLab or Gitea. The transparent stickers did not work out very well, because the colours do not cover enough, so the result was unreadable on dark background. Still, many people were interested in Forgejo stickers several hundred of them were distributed. The NLnet stand had a different Forgejo sticker (hex variant) and probably used up their whole budget with distributing them. [Read more in the FOSDEM 2024 discussion](https://codeberg.org/forgejo/discussions/issues/115).
+Codeberg's stand at FOSDEM was a success and it appears to have [also been a success for Forgejo](https://codeberg.org/forgejo/discussions/issues/115). There was a notable amount of people who were still looking for a self-hosted option and were curious to learn about Forgejo instead of GitLab or Gitea. The transparent stickers did not work out very well, because the colours do not cover enough, so the result was unreadable on dark background. Still, many people were interested in Forgejo stickers: several hundred of them were distributed. The NLnet stand had a [different Forgejo sticker](https://nlnet.nl/project/Forgejo/) (hex variant) and probably used up their whole budget with distributing them. [Read more in the FOSDEM 2024 discussion](https://codeberg.org/forgejo/discussions/issues/115).
 
 ## Discussions
 
@@ -82,7 +82,11 @@ The [federation implementation task list](https://codeberg.org/forgejo/forgejo/i
 
 ## Localization
 
-The Forgejo translations [have been liberated](https://codeberg.org/forgejo/discussions/issues/104) and now [rely on a Free Software service](https://translate.codeberg.org/). A localization team was bootstraped and their work can already be seen in the [experimental Forgejo instance](https://next.forgejo.org). A few new languages were added and will show when they are added to the Forgejo codebase. If you are fluent in another language and would like to help, please [apply](https://forgejo.org/docs/v1.21/developer/localization/#joining-the-localization-team) or join the [localization chatroom](https://matrix.to/#/#forgejo-localization:matrix.org) to figure out what it entails.
+The Forgejo translations [have been liberated](https://codeberg.org/forgejo/discussions/issues/104) and now [rely on a Free Software service](https://translate.codeberg.org/). A localization team was bootstraped and their work can already be seen in the [experimental Forgejo instance](https://next.forgejo.org). Transations for a few new languages began and will show when they are added to the Forgejo codebase. If you are fluent in another language and would like to help, please [apply](https://forgejo.org/docs/v1.21/developer/localization/#joining-the-localization-team) or join the [localization chatroom](https://matrix.to/#/#forgejo-localization:matrix.org) to figure out what it entails.
+
+References:
+
+- https://forgejo.org/docs/next/developer/localization/
 
 ## Helm chart
 
