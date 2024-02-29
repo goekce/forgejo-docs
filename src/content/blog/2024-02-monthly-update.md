@@ -28,11 +28,11 @@ https://codeberg.org/forgejo/forgejo
 
 Notable improvements and bug fixes:
 
-- [Add colorblind theme variants](https://codeberg.org/forgejo/forgejo/pulls/1746)
+- [Add colorblind theme variants](https://codeberg.org/forgejo/forgejo/pulls/1746).
 - Improvement to the [Agit workflow](https://forgejo.org/docs/v1.22/user/agit-support/) (PRs [1](https://codeberg.org/forgejo/forgejo/pulls/2444), [2](https://codeberg.org/forgejo/forgejo/pulls/2386), [3](https://codeberg.org/forgejo/forgejo/pulls/2344)).
-- Split code conversations in diff tab (PR [1](https://codeberg.org/forgejo/forgejo/pulls/2306), [2](https://codeberg.org/forgejo/forgejo/pulls/2306))
-- [Allow instance-wide disabling of forking](https://codeberg.org/forgejo/forgejo/pulls/2445)
-- [Improve display of 404/500 error pages](https://codeberg.org/forgejo/forgejo/pulls/2466)
+- Fix error when marking outdated code reviews as resolved (PR [1](https://codeberg.org/forgejo/forgejo/pulls/2282), [2](https://codeberg.org/forgejo/forgejo/pulls/2306)).
+- [Allow instance-wide disabling of forking](https://codeberg.org/forgejo/forgejo/pulls/2445).
+- [Improve display of 404/500 error pages](https://codeberg.org/forgejo/forgejo/pulls/2466).
 
 [Read more](https://codeberg.org/forgejo/forgejo/pulls?q=&type=all&sort=&state=closed&labels=&milestone=0&project=0&assignee=0&poster=0) in the pull requests.
 
