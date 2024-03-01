@@ -18,13 +18,13 @@ https://codeberg.org/forgejo/forgejo
 
 Notable improvements and bug fixes:
 
-- Repository administrators can [allow anyone to edit the wiki](https://forgejo.org/docs/v1.22/user/wiki/#activation-and-permissions) in the repository Settings. ([#2001](https://codeberg.org/forgejo/forgejo/pulls/2001))
+- Repository administrators can [allow anyone to edit the wiki](https://forgejo.org/docs/v7.0/user/wiki/#activation-and-permissions) in the repository Settings. ([#2001](https://codeberg.org/forgejo/forgejo/pulls/2001))
 - [nuget api support serving package manifest](https://codeberg.org/forgejo/forgejo/pulls/2222)
 - [Fix false positive in database migration](https://codeberg.org/forgejo/forgejo/pulls/2216)
 - [Log SQL queries when the database return error](https://codeberg.org/forgejo/forgejo/pulls/2140)
-- Instance administrators can enable [repository badges](https://forgejo.org/docs/v1.22/user/readme-badges/) in the [configuration file](https://forgejo.org/docs/v1.22/admin/config-cheat-sheet/#badges-badges). This feature depends on a shield generator service such as shields.io, and is disabled by default. ([#2070](https://codeberg.org/forgejo/forgejo/pulls/2070))
+- Instance administrators can enable [repository badges](https://forgejo.org/docs/v7.0/user/readme-badges/) in the [configuration file](https://forgejo.org/docs/v7.0/admin/config-cheat-sheet/#badges-badges). This feature depends on a shield generator service such as shields.io, and is disabled by default. ([#2070](https://codeberg.org/forgejo/forgejo/pulls/2070))
 - [Allow viewing the latest Action on the web](https://codeberg.org/forgejo/forgejo/pulls/1900): a tiny little convenience route that allows linking to the latest action of a repository. Useful for READMEs and CI badges.
-- Forgejo now recognizes more [linguist attributes](https://forgejo.org/docs/v1.22/user/language-detection/), making it possible to include documentation in the repository language statistics, for example. ([#2088](https://codeberg.org/forgejo/forgejo/pulls/2088))
+- Forgejo now recognizes more [linguist attributes](https://forgejo.org/docs/v7.0/user/language-detection/), making it possible to include documentation in the repository language statistics, for example. ([#2088](https://codeberg.org/forgejo/forgejo/pulls/2088))
 - Users who signed up, but have not activated their accounts yet, are now able to [change their email before activation](https://codeberg.org/forgejo/forgejo/pulls/1891). ([#1891](https://codeberg.org/forgejo/forgejo/pulls/1891))
 - The "You pushed on branch ...." banner user experience was improved ([#2141](https://codeberg.org/forgejo/forgejo/pulls/2141), [#2195](https://codeberg.org/forgejo/forgejo/pulls/2195), [#2196](https://codeberg.org/forgejo/forgejo/pulls/2196))
 
