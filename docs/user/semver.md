@@ -3,11 +3,11 @@ title: Semantic version
 license: 'CC-BY-SA-4.0'
 ---
 
-[SemVer](https://semver.org/spec/v2.0.0.html) allows users to understand the scope of a software update at first glance, based on the following :
+[SemVer](https://semver.org/spec/v2.0.0.html) allows users to understand the scope of a software update at first glance, based on the following:
 
 - `<MAJOR> is increased for breaking changes.
 - `<MINOR>` is increased for backwards-compatible new features.
-- `<PATCH>` is increased for backwards-compatible bugfixes.
+- `<PATCH>` is increased for backwards-compatible bug fixes.
 
 "_something_" could be :
 
