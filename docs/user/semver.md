@@ -1,5 +1,5 @@
 ---
-title: Semantic version
+title: Semantic Version
 license: 'CC-BY-SA-4.0'
 ---
 
