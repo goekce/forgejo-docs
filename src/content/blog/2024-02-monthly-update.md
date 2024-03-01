@@ -29,8 +29,8 @@ https://codeberg.org/forgejo/forgejo
 Notable improvements and bug fixes:
 
 - [Add colorblind theme variants](https://codeberg.org/forgejo/forgejo/pulls/1746).
-- [Use `git grep`](https://codeberg.org/forgejo/forgejo/pulls/1594) to search repositories [when the repository indexer is not configured](https://forgejo.org/docs/v1.22/user/code-search/).
-- Improvement to the [Agit workflow](https://forgejo.org/docs/v1.22/user/agit-support/) (PRs [1](https://codeberg.org/forgejo/forgejo/pulls/2444), [2](https://codeberg.org/forgejo/forgejo/pulls/2386), [3](https://codeberg.org/forgejo/forgejo/pulls/2344)).
+- [Use `git grep`](https://codeberg.org/forgejo/forgejo/pulls/1594) to search repositories [when the repository indexer is not configured](https://forgejo.org/docs/v7.0/user/code-search/).
+- Improvement to the [Agit workflow](https://forgejo.org/docs/v7.0/user/agit-support/) (PRs [1](https://codeberg.org/forgejo/forgejo/pulls/2444), [2](https://codeberg.org/forgejo/forgejo/pulls/2386), [3](https://codeberg.org/forgejo/forgejo/pulls/2344)).
 - Fix error when marking outdated code reviews as resolved (PR [1](https://codeberg.org/forgejo/forgejo/pulls/2282), [2](https://codeberg.org/forgejo/forgejo/pulls/2306)).
 - [Allow instance-wide disabling of forking](https://codeberg.org/forgejo/forgejo/pulls/2445).
 - [Improve display of 404/500 error pages](https://codeberg.org/forgejo/forgejo/pulls/2466).
@@ -50,8 +50,8 @@ Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) ar
 ### Documentation
 
 - Updates cherry-picked from the [Codeberg](https://docs.codeberg.org/) and [Gitea](https://docs.gitea.com/) documentation.
-- Newer [user guide on the AGit workflow](https://forgejo.org/docs/v1.22/user/agit-support/).
-- New section in the developer guide for [testing strategies and requirements](https://forgejo.org/docs/v1.22/developer/testing/).
+- Newer [user guide on the AGit workflow](https://forgejo.org/docs/v7.0/user/agit-support/).
+- New section in the developer guide for [testing strategies and requirements](https://forgejo.org/docs/v7.0/developer/testing/).
 
 ## FOSDEM 2024
 
@@ -109,7 +109,7 @@ The architecture independent packages are now copied to all available architectu
 
 There has been [one security release](https://forgejo.org/releases/) in February 2024. Forgejo admins are encouraged to [subscribe to security announcement](https://codeberg.org/forgejo/security-announcements) so they can better plan their upgrades.
 
-Test release were once published manually on a weekly basis and used to upgrade https://next.forgejo.org upgraded. This [process was automated](https://codeberg.org/forgejo/discussions/issues/116) and [documented](https://forgejo.org/docs/v1.22/developer/release/#experimental-releases) to happen daily. It runs the [end to end](https://code.forgejo.org/forgejo/end-to-end) test suite before being upgraded which helps detect regressions early.
+Test release were once published manually on a weekly basis and used to upgrade https://next.forgejo.org upgraded. This [process was automated](https://codeberg.org/forgejo/discussions/issues/116) and [documented](https://forgejo.org/docs/v7.0/developer/release/#experimental-releases) to happen daily. It runs the [end to end](https://code.forgejo.org/forgejo/end-to-end) test suite before being upgraded which helps detect regressions early.
 
 References
 
