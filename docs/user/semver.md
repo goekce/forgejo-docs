@@ -36,7 +36,7 @@ $ curl https://code.forgejo.org/api/forgejo/v1/version
 {"version":"3.0.0+0-gitea-1.19.0"}
 ```
 
-## Understanding the Forgejo semantic version
+## Understanding the Forgejo pre-release semantic version
 
 The structure of the version number is `<MAJOR>.<MINOR>.<PATCH>-<PRE-RELEASE>+gitea-<GITEA VERSION>`, where:
 
