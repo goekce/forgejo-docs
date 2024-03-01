@@ -103,7 +103,7 @@ The [Alpine Package Registry](https://forgejo.org/docs/v1.21/user/packages/alpin
 
 The logic for uploading a package to the Alpine Registry stored architecture independent packages (`noarch`) in their own architecture repository, instead of being available to all architectures available in the repository. Because of this, the Alpine Package Keeper wasn't able to locate the packages in the repository.
 
-The architecture independent packages are now copied to all available architectures in the repository, and a fallback to `x86-64` is used if the repository is brand new and doesn't contain any packages.
+The architecture independent packages are now copied to all available architectures in the repository, and a fallback to `x86_64` is used if the repository is brand new and doesn't contain any packages.
 
 ## Releases
 
