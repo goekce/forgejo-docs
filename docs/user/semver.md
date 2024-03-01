@@ -17,6 +17,21 @@ Changes could be:
 
 Since Forgejo has all of the above, changes to all of those components should be taken into consideration when creating a new version number.
 
+## Understanding the Forgejo stable semantic version
+
+The structure of the version number is `<MAJOR>.<MINOR>.<PATCH>+gitea-<GITEA VERSION>`, where:
+
+- `<MAJOR>.<MINOR>.<PATCH>` is conformant to [Semantic Versioning 2.0.0](https://semver.org/#semantic-versioning-200)
+- `gitea-<GITEA VERSION>` is the Gitea version this Forgejo release depends on and is compatible with
+
+## Understanding the Forgejo pre-release semantic version
+
+The structure of the version number is `<MAJOR>.<MINOR>.<PATCH>-<PRE-RELEASE>+gitea-<GITEA VERSION>`, where:
+
+- `<MAJOR>.<MINOR>.<PATCH>` is conformant to [Semantic Versioning 2.0.0](https://semver.org/#semantic-versioning-200)
+- `<PRE-RELEASE>` is the pre-release version, such as a release candidate (`RC`)
+- `gitea-<GITEA VERSION>` is the Gitea version this Forgejo release depends on and is compatible with
+
 ## Getting the Forgejo semantic version
 
 As of Forgejo v1.19, there are two version numbering schemes:
@@ -35,18 +50,3 @@ For instance, the semantic version for https://code.forgejo.org can be obtained 
 $ curl https://code.forgejo.org/api/forgejo/v1/version
 {"version":"3.0.0+0-gitea-1.19.0"}
 ```
-
-## Understanding the Forgejo stable semantic version
-
-The structure of the version number is `<MAJOR>.<MINOR>.<PATCH>+gitea-<GITEA VERSION>`, where:
-
-- `<MAJOR>.<MINOR>.<PATCH>` is conformant to [Semantic Versioning 2.0.0](https://semver.org/#semantic-versioning-200)
-- `gitea-<GITEA VERSION>` is the Gitea version this Forgejo release depends on and is compatible with
-
-## Understanding the Forgejo pre-release semantic version
-
-The structure of the version number is `<MAJOR>.<MINOR>.<PATCH>-<PRE-RELEASE>+gitea-<GITEA VERSION>`, where:
-
-- `<MAJOR>.<MINOR>.<PATCH>` is conformant to [Semantic Versioning 2.0.0](https://semver.org/#semantic-versioning-200)
-- `<PRE-RELEASE>` is the pre-release version, such as a release candidate (`RC`)
-- `gitea-<GITEA VERSION>` is the Gitea version this Forgejo release depends on and is compatible with
