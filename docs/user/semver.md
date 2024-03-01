@@ -11,9 +11,9 @@ license: 'CC-BY-SA-4.0'
 
 Changes could be:
 
-- a command, an option or an argument, for a CLI ;
-- a route path, a query parameter or a body property, for a REST API ;
-- a text node, a button or a field, for a GUI.
+- a command, an option or an argument, for a CLI
+- a route path, a query parameter or a body property, for a REST API
+- a text node, a button or a field, for a GUI
 
 Since Forgejo has all of the above, changes to all of those components should be taken into consideration when creating a new version number.
 
