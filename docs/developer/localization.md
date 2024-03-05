@@ -41,30 +41,43 @@ If your language is not available in the language list, you must add first it be
 
 To add a new language, go to the [page for starting new translation](https://translate.codeberg.org/new-lang/forgejo/forgejo/), select your language and click "Start new translation".
 
-### E-mail privacy
+### Email Privacy
 
-By default, Weblate will use your primary e-mail address for your contributions. If you want to adjust this behavior, go to [Weblate settings - Account](https://translate.codeberg.org/accounts/profile/#account) and select a different e-mail under "Commit e-mail" section. You can select `@users.noreply.translate.codeberg.org` address to avoid using any real e-mail address.
-
-## Joining the Localization team
-
-If you want to be more involved in maintaining the translation - consider becoming a part of the Localization team.
-
-In order to apply to the team you must open a new issue at [forgejo/governance](https://codeberg.org/forgejo/governance) repository. See [previous applications](https://codeberg.org/forgejo/governance/issues?q=application+to+the+localization+team&state=closed) for inspiration.
-
-In your application message, please include:
-
-- your motivation for becoming a member
-- your experience at translating other projects and using Weblate. e.g. link(s) to your public translation profile(s) or contributions
-
-Application process takes 2 weeks or more. However, it doesn't prevent you from working on the translation: you can add suggestions which you will be able accept later being a team member, translate new strings, add comments and discuss the translation.
-
-It is a good idea to work on the translation first for a bit, before applying to the Localization team, to see how the workflow looks like.
-
-Please apply to the team only if you want your actions as a team member to be beneficial to all translation users.
+By default, Weblate will use your primary email address for your contributions. If you want to adjust this behavior, go to [Weblate settings - Account](https://translate.codeberg.org/accounts/profile/#account) and select a different e-mail under "Commit e-mail" section. You can select `@users.noreply.translate.codeberg.org` address to avoid using any real e-mail address.
 
 ## Discussing the translation
 
 Ask questions, clarify string meaning, report vandalism and suggest changes to source strings in [Matrix room](https://matrix.to/#/#forgejo-localization:matrix.org) or [issues](https://codeberg.org/forgejo/forgejo/issues). For this you don't need to be a member of the Localization team.
+
+## Joining the Localization Team
+
+Any [Codeberg Translate](https://translate.codeberg.org) user is able to suggest translations, translate new strings, add comments and discuss existing translations with our **Localization Team**.
+
+If you would like to maintain the translation, you can join the **Localization Team** as a maintainer by sending us an application.
+
+However, before doing that, we recommend that you work on the translation on your own before applying. This will allow you to get used to the workflow and collaborating with other people. As a maintainer, you will be able to approve your own suggestions later.
+
+### Applying
+
+In order to become a member of the team, you must apply by opening a new issue at [forgejo/governance](https://codeberg.org/forgejo/governance) repository. See [previous applications](https://codeberg.org/forgejo/governance/issues?q=application+to+the+localization+team&state=closed) for inspiration.
+
+In your application message, please state the following:
+
+- your motivation for becoming a member
+- your experience at translating other projects and using Weblate. e.g. link(s) to your public translation profile(s) or contributions
+
+The application process will take approximately two weeks (or more) to complete.
+
+### Responsibilities
+
+Becoming a part of any of our teams comes with a couple of responsibilities:
+
+- You must act in accordance to our [Code of Conduct](https://codeberg.org/forgejo/code-of-conduct).
+- You must act in accordance to all other rules and process that Forgejo agrees on through [its decision making process](https://codeberg.org/forgejo-contrib/governance/src/branch/main/DECISION-MAKING.md). We explicitly invite to participate.
+
+Your translations should aim to target people of different backgrounds in your locale, and not just yourself.
+
+As text is subjective, this is simply a goal that you should strive for and not a requirement. However, we expect that you remain receptive to feedback from your fellow contributors.
 
 ## Troubleshooting
 
