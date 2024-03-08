@@ -171,7 +171,6 @@ services:
     user: 1001:1001
     volumes:
       - ./data:/data
-      - /var/run/docker.sock:/var/run/docker.sock:rw
     restart: 'unless-stopped'
 
     command: '/bin/sh -c "while : ; do sleep 1 ; done ;"'
