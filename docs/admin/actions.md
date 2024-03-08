@@ -513,7 +513,7 @@ Declaring a label means that the `Forgejo runner` will accept tasks that specify
 So, to mimick the GitHub runners, the `runs-on` field can be set to `ubuntu-22.04:docker://node:20-bullseye` for instance.
 With this, the Forgejo runner will respond to `runs-on: ubuntu-22.04` and will use the `node:20-bullseye` image from hub.docker.com.
 This image is quite capable of running many of the workflows that are designed for the GitHub runners.
-For a slightly bigger image, use `ghcr.io/catthehacker/ubuntu:act-22.04` which should be compatible with most actions while remaining relatively small.
+For a slightly bigger image, use `ghcr.io/catthehacker/ubuntu:act-22.04` instead of `node:20-bullseye` which should be compatible with most actions while remaining relatively small.
 Fully compatible images can go up to 20GB compressed.
 
 ### Docker or Podman
