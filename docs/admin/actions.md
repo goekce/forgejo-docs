@@ -297,7 +297,9 @@ The `Forgejo runner` needs to connect to a `Forgejo` instance and must be regist
   ```
   ubuntu-22.04:docker://node:20-bullseye
   ```
+
   or
+
   ```
   ubuntu-22.04:docker://ghcr.io/catthehacker/ubuntu:act-22.04
   ```
