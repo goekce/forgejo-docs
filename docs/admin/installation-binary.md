@@ -35,7 +35,7 @@ Make sure `git`, `git-lfs`, and `wget` are installed:
 # apt install git git-lfs wget
 ```
 
-###  Create user and directories
+### Create user and directories
 
 Create a user `git` on the system, which Forgejo will use to run.
 
