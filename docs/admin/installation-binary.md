@@ -85,7 +85,6 @@ is good enough for at least 10 users, and might even suffice for more).
 
 See [Forgejo's Database Preparation guide](../database-preparation/) for setup instructions.
 
-
 ## Install systemd service
 
 Forgejo provides a
@@ -108,7 +107,6 @@ Now enable and start the Forgejo service, so you can go on with the installation
 
 # systemctl start forgejo.service
 ```
-
 
 ## Web-based configuration
 
@@ -144,7 +142,6 @@ If it doesn't work:
   will print the last 100 lines logged by Forgejo.
 
 So far, so good, but we're not quite done yet - some manual configuration in the `app.ini` may be needed.
-
 
 ## Further configuration in `app.ini`
 
@@ -197,7 +194,6 @@ MAX_FILES = 20
 
 For issues and pull requests the maximum size of attachments is 2MB and the maximum number of files that
 can be attached is 5. This can be modified under the `[attachment]` section like:
-
 
 ```ini
 [attachment]
@@ -286,7 +282,6 @@ You can test sending a mail by clicking the user button on the upper right of th
 ("Profile and Settings"), then `Site Administration`, then `Configuration` and under
 `Mailer Configuration` type in your mail address and click `Send Testing Email`.
 
-
 ## General hints
 
 ### [Command line interface](../command-line/)
@@ -308,7 +303,6 @@ Sometimes you may want/need to use the Forgejo command line interface. Keep in m
      or
 
      `-w /var/lib/forgejo`
-
 
   2. Environment variable:
 
@@ -333,7 +327,6 @@ $ sudo -u git forgejo -w /var/lib/forgejo -c /etc/forgejo/app.ini admin user lis
 ### Shell script
 
 **_For convenience_**, you could create a `/usr/local/bin/forgejo.sh` with the following contents:
-
 
 ```bash
 #!/bin/sh
