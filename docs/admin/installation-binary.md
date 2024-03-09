@@ -241,16 +241,6 @@ GC      = 600  ; Git repository GC timeout seconds
 They are increased by a factor 10 (by adding a 0 at the end); probably not all these timeouts
 need to be increased (and if, then maybe not this much)... use your own judgement.
 
-### LFS Files
-
-By default LFS files are stored in the filesystem, in `/var/lib/forgejo/data/lfs`.
-In the `[lfs]` section you can change the `PATH = ...` line to store elsewhere, but you can also
-configure Forgejo to store the files in an S3-like Object-Storage like:
-
-```ini
-
-```
-
 ### Emailing
 
 If you want to use the systemwide sendmail, enable sending E-Mails by changing the `[mailer]` section like:
