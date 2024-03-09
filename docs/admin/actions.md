@@ -297,9 +297,15 @@ The `Forgejo runner` needs to connect to a `Forgejo` instance and must be regist
   ```
   ubuntu-22.04:docker://node:20-bullseye
   ```
+  or
+  ```
+  ubuntu-22.04:docker://ghcr.io/catthehacker/ubuntu:act-22.04
+  ```
 
-  as the label. See the [labels and `runs-on`](#labels-and-runs-on)
-  section for more information.
+  as the label. The `act` container image is much bigger than the
+  `node` image, but also more similar to the GitHub runners. See
+  the [labels and `runs-on`](#labels-and-runs-on) section for
+  more information.
 
 - Offline registration
 
@@ -588,7 +594,7 @@ So, to mimick the GitHub runners, the `runs-on` field can be set to `ubuntu-22.0
 With this, the Forgejo runner will respond to `runs-on: ubuntu-22.04` and will use the `node:20-bullseye` image from hub.docker.com.
 This image is quite capable of running many of the workflows that are designed for the GitHub runners.
 For a slightly bigger image, use `ghcr.io/catthehacker/ubuntu:act-22.04` instead of `node:20-bullseye` which should be compatible with most actions while remaining relatively small.
-Fully compatible images can go up to 20GB compressed.
+There exist larger images used that can go up to 20GB compressed with more software installed if needed.
 
 ### Docker or Podman
 
