@@ -25,7 +25,11 @@ When a string needs to be deleted, it should only be deleted for the base langua
 
 ## Localization style
 
-All strings should have regular capitalization. Headers, labels, buttons and such should start with a capital letter. Only names, product names and such should be capitalized after that. Forgejo-specific measurement units should not be capitalized.
+### Capitalization.
+
+- All strings should have regular capitalization. Headers, labels, buttons and such should start with a capital letter.
+- Only names, product names and such should be capitalized after that.
+- Forgejo-specific measurement units should not be capitalized.
 
 | Context | ❌ Bad                                 | ✅ Good                                |
 | ------- | -------------------------------------- | -------------------------------------- |
@@ -35,3 +39,5 @@ All strings should have regular capitalization. Headers, labels, buttons and suc
 | Button  | Add Cleanup Rule                       | Add cleanup rule                       |
 | Label   | Integrate matrix into your repository. | Integrate Matrix into your repository. |
 | Label   | %s Commits                             | %s commits                             |
+| Label   | git service                            | Git service                            |
+| Any     | forgejo                                | Forgejo                                |
