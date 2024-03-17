@@ -1,7 +1,7 @@
 ---
 title: 'Compiling from source'
 license: 'Apache-2.0'
-origin_url: 'https://github.com/go-gitea/gitea/blob/abe8fe352711601fbcd24bf4505f7e0b81a93c5d/docs/content/installation/from-source.en-us.md'
+origin_url: 'https://github.com/go-gitea/gitea/blob/d3982bcd814bac93e3cbce1c7eb749b17e413fbd/docs/content/installation/from-source.en-us.md'
 ---
 
 ## Installation from source
@@ -128,32 +128,12 @@ To build Forgejo's Docker image, you need to have Docker and the Docker Buildx p
 You can build the Docker image with:
 
 ```bash
-docker buildx build .
+docker buildx build --output type=docker --tag forgejo:mybuild .
 ```
 
 This will run the entire build process in a Docker container with the required dependencies.
 You can also supply a tag during the build process with the `-t` option, to make it easier to publish or run the image later.
 
-### Test
+### Testing
 
-After following the steps above, a `forgejo` binary will be available in the working directory.
-It can be tested from this directory or moved to a directory with test data. When Forgejo is
-launched manually from command line, it can be killed by pressing `Ctrl + C`.
-
-```bash
-./forgejo web
-```
-
-To run and continuously rebuild when the source files change:
-
-```bash
-TAGS='sqlite sqlite_unlock_notify' make watch
-```
-
-> **NOTE:** do not set the `bindata` tag such as in `TAGS="bindata" make watch` or the browser may fail to load pages with an error like `Failed to load asset`
-
-To run automated frontend and backend tests:
-
-```bash
-make test
-```
+See [the section dedicated to testing](./testing/).

@@ -6,12 +6,12 @@ license: 'CC-BY-SA-4.0'
 Forgejo provides [container images](https://codeberg.org/forgejo/-/packages/container/forgejo/versions) for use with Docker or other containerization tools.
 
 ```shell
-docker pull codeberg.org/forgejo/forgejo:1.20.5-0
+docker pull codeberg.org/forgejo/forgejo:7.0.0
 ```
 
-The **1.20** tag is set to be the latest patch release, starting with **1.20.1-0**. The **1.20** tag will then be equal to **1.20.2-0** when it is released and so on.
+The **7** tag is set to be the latest minor release, starting with **7.0.0**. The **7** tag will then be equal to **7.0.0** when it is released and so on.
 
-Upgrading from **1.X** to **1.X+1** (for instance from **1.19** to **1.20**) requires a [manual operation and human verification](../upgrade/). However it is possible to use the **X.Y** tag (for instance **1.20**) to get the latest point release automatically.
+Upgrading from **X** to **X+1** (for instance from **7** to **8**) requires a [manual operation and human verification](../upgrade/). However it is possible to use the **X** tag (for instance **7**) to get the latest minor release automatically.
 
 Here is a sample [docker-compose](https://docs.docker.com/compose/install/) file:
 
@@ -24,7 +24,7 @@ networks:
 
 services:
   server:
-    image: codeberg.org/forgejo/forgejo:1.20
+    image: codeberg.org/forgejo/forgejo:7
     container_name: forgejo
     environment:
       - USER_UID=1000
@@ -48,7 +48,7 @@ If you don't give the volume correct permissions, the container may not start.
 
 The Forgejo configuration is stored in the `app.ini` file as described
 in the [Configuration Cheat Sheet](../config-cheat-sheet). When using
-the Forgegjo container image, this file is automatically created if it
+the Forgejo container image, this file is automatically created if it
 does not exist already. In addition it is possible to add settings
 using configuration variables. For instance:
 
@@ -67,6 +67,88 @@ ENABLE_PUSH_CREATE_USER = true
 
 > **NOTE:** in case you are in a selinux environment check the audit logs if you are having issues with containers.
 
+## Rootless
+
+Forgejo also supports a rootless Docker image.
+With this image, the Docker container can run as an unprivileged user, which means that an attacker will not have root privileges on the server even when they gain access to the container.
+
+This configuration is slightly more involved because we need to prepare our data folders.
+To do so, we create a `data` folder with permissions for the user with `UID` and `GID` 1000.
+This is the user which should **not** have root privileges.
+
+```sh
+#!/usr/bin/env bash
+
+set -e
+
+mkdir -p work
+mkdir -p work/data
+
+chown -R 1000:1000 work/data
+chmod 775 work/data
+chmod g+s work/data
+```
+
+```yaml
+version: '3'
+
+networks:
+  forgejo:
+    external: false
+
+services:
+  gitea:
+    image: 'codeberg.org/forgejo/forgejo:1.21-rootless'
+    container_name: 'forgejo'
+    environment:
+      USER_UID: '1000'
+      USER_GID: '1000'
+      FORGEJO_WORK_DIR: '/var/lib/forge'
+    user: '1000:1000'
+    networks:
+      - forgejo
+    ports:
+      - '3000:3000'
+      - '222:22'
+    volumes:
+      - ./forgejo:/data:rw'
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      # Right side of this mount depends on the `FORGEJO_WORK_DIR` var above.
+      - ./work:/var/lib/forge:rw
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '10'
+    restart: 'unless-stopped'
+```
+
+To also mount a locally defined `app.ini`, add
+
+```yaml
+- ./app.ini:/etc/gitea/app.ini
+```
+
+to `volumes`.
+Next, run this with
+
+```sh
+docker compose up
+```
+
+To, for example, add an admin user from the command line, use:
+
+```sh
+docker exec -ti forgejo /bin/bash
+```
+
+and
+
+```sh
+forgejo admin user create --username <USERNAME> --password <PASSWORD> --email <EMAIL> --admin
+```
+
 ## Databases
 
 In the following each database is shown as part of a `docker-compose` example file, with a `diff like` presentation that highlights additions to the example above.
@@ -84,7 +166,7 @@ networks:
 
 services:
   server:
-    image: codeberg.org/forgejo/forgejo:1.20
+    image: codeberg.org/forgejo/forgejo:7
     container_name: forgejo
     environment:
       - USER_UID=1000
@@ -132,7 +214,7 @@ networks:
 
 services:
   server:
-    image: codeberg.org/forgejo/forgejo:1.20
+    image: codeberg.org/forgejo/forgejo:7
     container_name: forgejo
     environment:
       - USER_UID=1000
@@ -232,8 +314,8 @@ networks:
 
 services:
   server:
--    image: codeberg.org/forgejo/forgejo:1.20
-+    image: codeberg.org/forgejo/forgejo:1.20-rootless
+-    image: codeberg.org/forgejo/forgejo:7
++    image: codeberg.org/forgejo/forgejo:7-rootless
     container_name: forgejo
     environment:
 +      - USER_UID=1024

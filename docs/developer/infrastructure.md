@@ -3,20 +3,16 @@ title: Hardware infrastructure
 license: 'CC-BY-SA-4.0'
 ---
 
-## Codeberg
-
-Codeberg provides a LXC container with 48GB RAM, 24 threads and SSD drive to be used for the CI. A Forgejo Runner is installed in `/opt/runner` and registered with a token obtained from https://codeberg.org/forgejo. It does not allow running privileged containers or LXC containers for security reasons. The runner is intended to be used for pull requests, for instance in https://codeberg.org/forgejo/forgejo.
-
 ## Octopuce
 
-[Octopuce provides hardware](https://codeberg.org/forgejo/sustainability) managed by [the devops team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#devops). It can be accessed via a VPN.
+[Octopuce provides hardware](https://codeberg.org/forgejo/sustainability) managed by [the devops team](https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md#devops). It can only be accessed via SSH.
 
-The VPN is deployed and upgraded using the following [Enough command line](https://enough-community.readthedocs.io):
+To access the services hosted on the LXC containers, ssh port forwarding to the private IPs can be used. For instance:
 
-```shell
-$ mkdir -p ~/.enough
-$ git clone https://forgejo.octopuce.forgejo.org/forgejo/enough-octopuce ~/.enough/octopuce.forgejo.org
-$ enough --domain octopuce.forgejo.org service create openvpn
+```sh
+echo 127.0.0.1 private.forgejo.org >> /etc/hosts
+sudo ssh -i ~/.ssh/id_rsa -L 80:10.77.0.128:80 debian@forgejo01.octopuce.fr
+firefox http://private.forgejo.org
 ```
 
 ### Containers
@@ -25,7 +21,7 @@ It hosts LXC containers setup with [lxc-helpers](https://code.forgejo.org/forgej
 
 - `fogejo-host`
 
-  Dedicated to https://private.forgejo.org (`ssh -p 2222 debian@private.forgejo.org`)
+  Dedicated to http://private.forgejo.org
 
   - LXC creation
     ```sh
@@ -46,9 +42,7 @@ It hosts LXC containers setup with [lxc-helpers](https://code.forgejo.org/forgej
 
 - `fogejo-runner-host`
 
-  Dedicated to https://private-runner.forgejo.org (`ssh debian@private-runner.forgejo.org`)
-
-  Has runners installed as explained elsewhere in this document.
+  Has runners installed to run against private.forgejo.org
 
   - LXC creation
     ```sh
@@ -305,10 +299,10 @@ It hosts LXC containers setup with [lxc-helpers](https://code.forgejo.org/forgej
 
   - LXC creation
     ```sh
-    lxc-helpers.sh lxc_container_create --config "docker" forgejo-next
-    lxc-helpers.sh lxc_container_start forgejo-next
-    lxc-helpers.sh lxc_install_docker forgejo-next
-    lxc-helpers.sh lxc_container_user_install forgejo-next $(id -u) $USER
+    lxc-helpers.sh lxc_container_create --config "docker" forgejo-code
+    lxc-helpers.sh lxc_container_start forgejo-code
+    lxc-helpers.sh lxc_install_docker forgejo-code
+    lxc-helpers.sh lxc_container_user_install forgejo-code $(id -u) $USER
     ```
   - upgrades checklist:
     - `ssh -t debian@hetzner02.forgejo.org lxc-helpers.sh lxc_container_run forgejo-code -- sudo --user debian bash`
@@ -329,16 +323,9 @@ It hosts LXC containers setup with [lxc-helpers](https://code.forgejo.org/forgej
   Dedicated to https://next.forgejo.org
 
   - LXC creation same as code.forgejo.org
-  - upgrades checklist:
-    ```sh
-    docker stop forgejo
-    docker rm forgejo
-    docker rmi codeberg.org/forgejo-experimental/forgejo:1.22.0-test
-    docker pull codeberg.org/forgejo-experimental/forgejo:1.22.0-test
-    bash -x /home/debian/run-forgejo.sh
-    docker logs -n 200 -f forgejo
-    ```
-  - reset everything
+  - `/etc/cron.hourly/forgejo-upgrade` runs `/home/debian/run-forgejo.sh > /home/debian/run-forgejo-$(date +%d).log`
+  - When a new major version is published (8.0 for instance) `run-forgejo.sh` must be updated with it
+  - Reset everything
     ```sh
     docker stop forgejo
     docker rm forgejo
@@ -359,11 +346,11 @@ It hosts LXC containers setup with [lxc-helpers](https://code.forgejo.org/forgej
     ```
   - `/etc/nginx/sites-available/next.forgejo.org` same as `/etc/nginx/sites-available/code.forgejo.org`
 
-  Rotating 30 days backups happen daily /etc/cron.daily/forgejo-code-backup.sh
+  Rotating 30 days backups happen daily `/etc/cron.daily/forgejo-code-backup.sh`
 
 - `runner-forgejo-helm` on hetzner03
 
-  Dedicated to https://codeberg.org/forgejo-contrib/forgejo-helm and running from an ephemral disk
+  Dedicated to https://codeberg.org/forgejo-contrib/forgejo-helm and running from an ephemeral disk
 
 ## Uberspace
 

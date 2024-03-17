@@ -1,7 +1,7 @@
 ---
 title: 'Interface customization'
 license: 'Apache-2.0'
-origin_url: 'https://github.com/go-gitea/gitea/blob/abe8fe352711601fbcd24bf4505f7e0b81a93c5d/docs/content/administration/customizing-gitea.en-us.md'
+origin_url: 'https://github.com/go-gitea/gitea/blob/d3982bcd814bac93e3cbce1c7eb749b17e413fbd/docs/content/administration/customizing-gitea.en-us.md'
 ---
 
 This sections documents the Forgejo interface customization that requires an intimate knowledge of the underlying codebase. The user interface customization documented and supported for Forgejo admins to use [is found in the corresponding administrator guide section](../../admin/customization/).
@@ -36,7 +36,7 @@ At the moment, only the following files are served:
 - files in the `public/assets/` folder
 
 For example, a file `image.png` stored in `$FORGEJO_CUSTOM/public/assets/`, can be accessed with
-the url `http://forgejo.domain.tld/assets/image.png`.
+the url `http://forgejo.example.com/assets/image.png`.
 
 ## Changing the logo
 
@@ -64,7 +64,11 @@ which can be modified by placing replacements below the `$FORGEJO_CUSTOM/templat
 To obtain any embedded file (including templates), the `forgejo embedded` CLI can be used. Alternatively, they can be found in the [`templates`](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/templates) directory of Forgejo source.
 
 Be aware that any statement contained inside `{{` and `}}` are Forgejo's template syntax and
-shouldn't be touched without fully understanding these components.
+should **not** be touched without fully understanding these components.
+
+Forgejo regularly makes backward incompatible changes to its own templates, which makes templates **very likely to break when upgrading Forgejo**.
+
+Before deploying your changes to production or upgrading a modified Forgejo instance, we urge that you test your custom modifications in a testing environment first.
 
 ### Customizing startpage / homepage
 
