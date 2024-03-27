@@ -37,7 +37,9 @@ const asset_sig_lnk = [latest_dl, asset_sig?.name].join('/');
 				For other platforms and architectures, be sure to <a href="https://codeberg.org/forgejo/forgejo/releases"
 					>find the appropriate files</a
 				>
-				and modify the instructions below accordingly.
+				and modify the instructions below accordingly.<br />
+				A mirror of the releases is available in case <a href="https://codeberg.org">codeberg.org</a> can not be accessed.
+				To use it replace <code>codeberg.org</code> with <code>code.forgejo.org</code>
 			</p>
 			<pre>
 wget {asset_bin_lnk}
@@ -71,6 +73,8 @@ gpg --verify {asset_sig?.name} {asset_bin?.name}
 docker pull codeberg.org/forgejo/forgejo:{latest_v}
 </pre>
 
+			A mirror of the releases is available in case <a href="https://codeberg.org">codeberg.org</a> can not be accessed.
+			To use it replace <code>codeberg.org</code> with <code>code.forgejo.org</code>
 			<h2>Upgrade from Gitea</h2>
 			<p>Forgejo is a fully-compatible drop-in replacement for Gitea.</p>
 			<p>
