@@ -15,7 +15,7 @@ When a new string needs to be added to Forgejo, it must be added to the base lan
 
 Optionally, if the author knows other languages, string translations for other languages can be added so that they won't need to be translated for those languages after the pull request is merged. However, this is not necessary, as the translation of the new strings can be delegated to the translators at Weblate.
 
-### Modifying existing strings
+### Modifying keys of existing strings
 
 When a string key needs to be modified, it must be mass-changed for all languages into which the string has already been translated, so that existing translations aren't lost.
 
