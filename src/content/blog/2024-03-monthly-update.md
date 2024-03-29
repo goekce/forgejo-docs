@@ -104,7 +104,7 @@ The [federation implementation task list](https://codeberg.org/forgejo/forgejo/i
 
 ## Helm chart
 
-The Forgejo helm chart had [??? major updates](https://codeberg.org/forgejo-contrib/forgejo-helm/releases). ???
+The Forgejo helm chart had [one major updates](https://codeberg.org/forgejo-contrib/forgejo-helm/releases) because of a major bump of the postgresql dependencies.
 
 References:
 
