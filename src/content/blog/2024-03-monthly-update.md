@@ -59,7 +59,7 @@ Notable improvements and bug fixes:
 
 - [Webhook refactor and addition of SourceHut builds](https://codeberg.org/forgejo/forgejo/pulls/2717) is a series of 7 pull requests, 5 of which have been merged.
 - A number of localization improvements ([1](https://codeberg.org/forgejo/forgejo/pulls/2828), [2](https://codeberg.org/forgejo/forgejo/pulls/2756), [3](https://codeberg.org/forgejo/forgejo/pulls/2644), [4](https://codeberg.org/forgejo/forgejo/pulls/2612), [5](https://codeberg.org/forgejo/forgejo/pulls/2610), [6](https://codeberg.org/forgejo/forgejo/pulls/2584), [7](https://codeberg.org/forgejo/forgejo/pulls/2492), etc.)
-- Tests now [fail when log.Error is called](https://codeberg.org/forgejo/forgejo/pulls/2657) instead of just displaying a message that is not visible in the CI.
+- Tests [now fail instead of just displaying error logs](https://codeberg.org/forgejo/forgejo/pulls/2657). This should help catch missing translations and ensure that an error is logged only when an inconsistency is detected within Forgejo (which shouldn’t happen if the test is realistically setup).
 - [Recognize SSH signed tags in addition to OpenPGP](https://codeberg.org/forgejo/forgejo/pulls/2520).
 - [Add S3 bucket lookup type](https://codeberg.org/forgejo/forgejo/pulls/2482) and [documentation](https://codeberg.org/forgejo/docs/pulls/465).
 
