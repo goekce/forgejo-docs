@@ -11,9 +11,7 @@ Forgejo 7.0.0 release candidates are now available for testing at https://next.f
 
 The `7.0.0+LTS-gitea-1.22.0` version is the first Long Term Support (LTS) release and will receive critical bug and security fixes until July 2025. It is an additional burden on Forgejo contributors and members of the release team. Individuals and organizations who need that kind of stability are kindly invited to contribute to this effort so it can be sustained in the long run.
 
-New translations that reached the threshold for being made visible to the user [were added]
-
-New languages that got active translators and have reached a usable level of completion [were added](https://codeberg.org/forgejo/forgejo/pulls/2724) are now visible to users: Bulgarian, Esperanto, Filipino and Slovenian.
+New languages that got active translators and have reached a usable level of completion [were added](https://codeberg.org/forgejo/forgejo/pulls/2724) and are now visible to users: Bulgarian, Esperanto, Filipino and Slovenian.
 
 ## New release management
 
@@ -90,7 +88,7 @@ They can now all be run (they previously only covered the actions) by adding the
 
 ## Localization
 
-New languages that got active translators and have reached a usable level of completion [were added](https://codeberg.org/forgejo/forgejo/pulls/2724) are now visible to users: Bulgarian, Esperanto, Filipino and Slovenian.
+New languages that got active translators and have reached a usable level of completion [were added](https://codeberg.org/forgejo/forgejo/pulls/2724) and are now visible to users: Bulgarian, Esperanto, Filipino and Slovenian.
 
 New contributors were [onboarded](https://codeberg.org/forgejo/governance/pulls/98) in the localization team.
 
