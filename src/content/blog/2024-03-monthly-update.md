@@ -90,7 +90,7 @@ They can now all be run (they previously only covered the actions) by adding the
 
 New languages that got active translators and have reached a usable level of completion [were added](https://codeberg.org/forgejo/forgejo/pulls/2724) and are now visible to users: Bulgarian, Esperanto, Filipino and Slovenian.
 
-New contributors were [onboarded](https://codeberg.org/forgejo/governance/pulls/98) in the localization team.
+New contributors were onboarded ([1](https://codeberg.org/forgejo/governance/pulls/98), [2](https://codeberg.org/forgejo/governance/pulls/108)) in the localization team.
 
 The English source strings saw a lot of activity for unification and rewording. There was very little activity in Gitea translations and no notable conflict, There was one conflict that blocked translations during about half a day but they were caused by a change from a Forgejo pull request. Although Weblate owns all translated files and they are not to be modified in pull requests, there are exceptions. When mass modification can be automated, this can be done by a pull request and save valuable time from translators. But in this particular case, care must be taken to avoid conflicts and [this case was documented](https://forgejo.org/docs/v1.21/developer/localization-admin/#merging-a-pull-request-that-changes-translations).
 
