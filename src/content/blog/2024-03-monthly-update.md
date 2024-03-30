@@ -2,12 +2,12 @@
 title: Forgejo monthly update - March 2024
 publishDate: 2024-03-31
 tags: ['news', 'report']
-excerpt: Forgejo 7.0.0 release candidates are now available for testing at https://next.forgejo.org or by downloading OCI images and binaries, updated daily. It will be the first Long Term Support (LTS) release, supported until July 2025. Four new translations that were added are Filipino, Esperanto, Slovenian and Bulgarian and the localization team keeps growing.
+excerpt: Forgejo 7.0.0 release candidates are now available for testing at https://next.forgejo.org or by downloading OCI images and binaries, updated daily. It will be the first LTS release, supported until July 2025. Four new translations that were added are Filipino, Esperanto, Slovenian and Bulgarian and the localization team keeps growing.
 ---
 
 The monthly report is meant to provide a good overview of what has changed in Forgejo in the past month. If you would like to help, please get in touch in [the chatroom](https://matrix.to/#/#forgejo-chat:matrix.org) or participate in the [ongoing discussions](https://codeberg.org/forgejo/discussions).
 
-Forgejo 7.0.0 release candidates are now available for testing at https://next.forgejo.org or by downloading OCI images ([root](https://codeberg.org/forgejo-experimental/-/packages/container/forgejo/7.0-test) and [rootless](https://codeberg.org/forgejo-experimental/-/packages/container/forgejo/7.0-test-rootless)) or [binaries](https://codeberg.org/forgejo-experimental/forgejo/releases/tag/v7.0-test) updated daily.
+Forgejo 7.0.0 release candidates are now available for testing at https://next.forgejo.org or by downloading OCI images ([root](https://codeberg.org/forgejo-experimental/-/packages/container/forgejo/7.0-test) / [rootless](https://codeberg.org/forgejo-experimental/-/packages/container/forgejo/7.0-test-rootless)) and [binaries](https://codeberg.org/forgejo-experimental/forgejo/releases/tag/v7.0-test) that are updated updated daily.
 
 The `7.0.0+LTS-gitea-1.22.0` version is the first Long Term Support (LTS) release and will receive critical bug and security fixes until July 2025. It is an additional burden on Forgejo contributors and members of the release team. Individuals and organizations who need that kind of stability are kindly invited to contribute to this effort so it can be sustained in the long run.
 
