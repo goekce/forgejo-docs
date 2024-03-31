@@ -90,9 +90,9 @@ They can now all be run by adding the `run-end-to-end-test` label to a pull requ
 
 New languages that got active translators and have reached a usable level of completion [were added](https://codeberg.org/forgejo/forgejo/pulls/2724) and are now visible to users: Bulgarian, Esperanto, Filipino and Slovenian.
 
-New contributors were onboarded ([1](https://codeberg.org/forgejo/governance/pulls/98), [2](https://codeberg.org/forgejo/governance/pulls/108)) in the localization team.
+New contributors were onboarded ([1](https://codeberg.org/forgejo/governance/pulls/98), [2](https://codeberg.org/forgejo/governance/pulls/108)) to the localization team.
 
-The English source strings saw a lot of activity for unification and rewording. There was very little activity in Gitea translations and no notable conflict, There was one conflict that blocked translations during about half a day but they were caused by a change from a Forgejo pull request. Although Weblate owns all translated files and they are not to be modified in pull requests, there are exceptions. When mass modification can be automated, this can be done by a pull request and save valuable translators' time. But when it happens, care must be taken to avoid conflicts and [this required steps were documented](https://forgejo.org/docs/v1.21/developer/localization-admin/#merging-a-pull-request-that-changes-translations).
+The English source strings saw a lot of activity for unification and rewording. There were no notable conflicts with Gitea translations. There was one conflict caused by merged pull request in Forgejo that locked translations for about half of a day. Although Weblate owns all translated files and they are not to be modified in pull requests, there are exceptions. When mass modification can be automated, this can be done by a pull request and to save valuable translators' time. But when it happens, care must be taken to avoid conflicts and [the required steps were documented](https://forgejo.org/docs/v1.21/developer/localization-admin/#merging-a-pull-request-that-changes-translations).
 
 The upside of this incident was to show that resolving such conflicts is as simple as reverting the faulty commit and opening a new pull request. It is not the most efficient way to go about it, but it is simple.
 
