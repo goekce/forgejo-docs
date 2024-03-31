@@ -67,11 +67,11 @@ Notable improvements and bug fixes:
 
 When pull requests are merged, a [workflow will automatically open a backport](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/backport.yml). If the `backport/v1.21` label is found, it will [target the Forgejo v1.21 branch](https://codeberg.org/forgejo/forgejo/pulls/2827). If there are no conflicts and tests pass, it can be merged right away and saves valuable time.
 
-As Forgejo 7.0 enters the release candidate stage of its life cycle a significant number of backport are expected during the first few weeks and such an automation will have even more of an impact.
+As Forgejo 7.0 enters the release candidate stage of its life cycle a significant number of backports are expected during the first few weeks and such an automation will have even more of an impact.
 
 ## Dependency Management
 
-A [dependency update detection](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/renovate.yml) cron job has been setup to automatically [open pull request proposing updates](https://codeberg.org/forgejo/forgejo/pulls?state=closed&poster=165503) when new versions of Go or JavaScript packages, OCI images and more are available. It [finds the release notes](https://codeberg.org/forgejo/forgejo/pulls/2800), add them to the pull request description and Forgejo contributors can then conveniently decide whether an upgrade is necessary. This recurring observations of Forgejo dependencies is [fine tuned by a configuration file](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/renovate.json) that, among other things, ensure there are at most five pull requests proposed at all times.
+A [dependency update detection](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/renovate.yml) cron job has been setup to automatically [open pull request proposing updates](https://codeberg.org/forgejo/forgejo/pulls?state=closed&poster=165503) when new versions of Go or JavaScript packages, OCI images and more are available. It [finds the release notes](https://codeberg.org/forgejo/forgejo/pulls/2800), adds them to the pull request description and Forgejo contributors can then conveniently decide whether an upgrade is necessary. This recurring observations of Forgejo dependencies is [fine tuned by a configuration file](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/renovate.json) that, among other things, ensures there are at most five pull requests proposed at all times.
 
 The [weekly cherry-pick of commits from Gitea](https://codeberg.org/forgejo/forgejo/pulls?q=gitea%20week&state=closed) became a routine collectively managed by multiple Forgejo contributors. It is one of the improvements brought by the hard fork decision from last month. Rebasing was more involved and managed by a single person which was an undesirable single point of failure. A [tool](https://codeberg.org/forgejo/tools) was created to automate the most tedious and error prone tasks.
 
@@ -94,7 +94,7 @@ New contributors were onboarded ([1](https://codeberg.org/forgejo/governance/pul
 
 The English source strings saw a lot of activity for unification and rewording. There was very little activity in Gitea translations and no notable conflict, There was one conflict that blocked translations during about half a day but they were caused by a change from a Forgejo pull request. Although Weblate owns all translated files and they are not to be modified in pull requests, there are exceptions. When mass modification can be automated, this can be done by a pull request and save valuable time from translators. But in this particular case, care must be taken to avoid conflicts and [this case was documented](https://forgejo.org/docs/v1.21/developer/localization-admin/#merging-a-pull-request-that-changes-translations).
 
-A merit of this incident was to show that resolving such conflicts was as simple as reverting the faulty commit and propose a new pull request. It is not the most efficient way to go about it but it is simple.
+A merit of this incident was to show that resolving such conflicts is as simple as reverting the faulty commit and opening a new pull request. It is not the most efficient way to go about it, but it is simple.
 
 ## Federation
 
