@@ -19,7 +19,7 @@ Now that [Forgejo forked its own way forward](https://forgejo.org/2024-02-forkin
 
 ### Semantic versioning
 
-The first Forgejo version to published with its own release management will be `7.0.0+LTS-gitea-1.22.0` and the [documentation was updated](https://codeberg.org/forgejo/docs/pulls/463/files) to explain the new numbering scheme.
+The first Forgejo version to be published with its own release management will be `7.0.0+LTS-gitea-1.22.0` and the [documentation was updated](https://forgejo.org/docs/v7.0/user/versions/) to explain the new numbering scheme.
 
 ### Gitea API compatibility
 
@@ -27,7 +27,7 @@ Tools that are developed for the Gitea API will keep working with the new Forgej
 
 ### Forgejo 7.0 release candidates
 
-The [7.0/forgejo](https://codeberg.org/forgejo/forgejo/src/branch/v7.0/forgejo) branch was cut 31 March 2024 and the [v7.1.0-dev](https://codeberg.org/forgejo/forgejo/releases/tag/v7.1.0-dev) tag set to the development branch. While the release critical bugs are being fixed so that the version can be published, https://v7.next.forgejo.org will keep being updated daily with a build of the latest commit, acting as a release candidate where anyone can safely try and break it. It can also be installed locally with:
+The [7.0/forgejo](https://codeberg.org/forgejo/forgejo/src/branch/v7.0/forgejo) branch was cut 30 March 2024 and the [v8.0.0-dev](https://codeberg.org/forgejo/forgejo/releases/tag/v8.0.0-dev) tag set to the development branch. While the release-critical bugs are being fixed so that the version can be published, https://v7.next.forgejo.org will keep being updated daily with a build of the latest commit, acting as a release candidate where anyone can safely try and break it. It can also be installed locally with:
 
 - OCI images: [root](https://codeberg.org/forgejo-experimental/-/packages/container/forgejo/7.0-test) and [rootless](https://codeberg.org/forgejo-experimental/-/packages/container/forgejo/7.0-test-rootless)
 - [Binaries](https://codeberg.org/forgejo-experimental/forgejo/releases/tag/v7.0-test)
@@ -40,7 +40,7 @@ Now that Forgejo has given itself the mean to avoid most of the regressions that
 
 ### Time based release schedule
 
-The [time based release schedule](https://codeberg.org/forgejo/docs/pulls/497) was established to publish a minor release every three months. Patch releases are published more frequently, depending on the severity of a bug or security fix.
+The [time based release schedule](https://forgejo.org/docs/v7.0/developer/release/#release-cycle) was established to publish a release every three months. Patch releases will be published more frequently, depending on the severity of the bug or security fixes they contain. The exact number of the release cannot be known in advance because it will be determined by the features and breaking changes it contains, as specified by the [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) specifications.
 
 | **Date** | **Version**            | **Release date** | **End Of Life**  |
 | -------- | ---------------------- | ---------------- | ---------------- |
@@ -55,7 +55,7 @@ https://codeberg.org/forgejo/forgejo
 
 Notable improvements and bug fixes:
 
-- [Webhook refactor and addition of SourceHut builds](https://codeberg.org/forgejo/forgejo/pulls/2717) is a series of 7 pull requests, 5 of which have been merged.
+- [Webhook refactor and addition of SourceHut builds](https://codeberg.org/forgejo/forgejo/pulls/2717) is a series of 7 pull requests, 6 of which have been merged.
 - A number of localization improvements ([1](https://codeberg.org/forgejo/forgejo/pulls/2828), [2](https://codeberg.org/forgejo/forgejo/pulls/2756), [3](https://codeberg.org/forgejo/forgejo/pulls/2644), [4](https://codeberg.org/forgejo/forgejo/pulls/2612), [5](https://codeberg.org/forgejo/forgejo/pulls/2610), [6](https://codeberg.org/forgejo/forgejo/pulls/2584), [7](https://codeberg.org/forgejo/forgejo/pulls/2492), etc.)
 - Tests [now fail instead of just displaying error logs](https://codeberg.org/forgejo/forgejo/pulls/2657). This should help catch missing translations and ensure that an error is logged only when an inconsistency is detected within Forgejo (which shouldn’t happen if the test is realistically setup).
 - [Recognize SSH signed tags in addition to OpenPGP](https://codeberg.org/forgejo/forgejo/pulls/2520).
@@ -65,7 +65,7 @@ Notable improvements and bug fixes:
 
 ## Backport automation
 
-When pull requests are merged, a [workflow will automatically open a backport](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/backport.yml). If the `backport/v1.21` label is found, it will [target the Forgejo v1.21 branch](https://codeberg.org/forgejo/forgejo/pulls/2827). If there are no conflicts and tests pass, it can be merged right away and saves valuable time.
+When pull requests are merged, a [workflow will automatically open a backport](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/backport.yml). If the `backport/v1.21` label is found, it will [target the Forgejo v1.21 branch](https://codeberg.org/forgejo/forgejo/pulls/2827). If there are no conflicts and tests pass, it can be merged right away and save valuable time.
 
 As Forgejo 7.0 enters the release candidate stage of its life cycle a significant number of backports are expected during the first few weeks and such an automation will have even more of an impact.
 
@@ -73,18 +73,18 @@ As Forgejo 7.0 enters the release candidate stage of its life cycle a significan
 
 A [dependency update detection](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/renovate.yml) cron job has been setup to automatically [open pull request proposing updates](https://codeberg.org/forgejo/forgejo/pulls?state=closed&poster=165503) when new versions of Go or JavaScript packages, OCI images and more are available. It [finds the release notes](https://codeberg.org/forgejo/forgejo/pulls/2800), adds them to the pull request description and Forgejo contributors can then conveniently decide whether an upgrade is necessary. This recurring observations of Forgejo dependencies is [fine tuned by a configuration file](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/renovate.json) that, among other things, ensures there are at most five pull requests proposed at all times.
 
-The [weekly cherry-pick of commits from Gitea](https://codeberg.org/forgejo/forgejo/pulls?q=gitea%20week&state=closed) became a routine collectively managed by multiple Forgejo contributors. It is one of the improvements brought by the hard fork decision from last month. Rebasing was more involved and managed by a single person which was an undesirable single point of failure. A [tool](https://codeberg.org/forgejo/tools) was created to automate the most tedious and error prone tasks.
+The [weekly cherry-pick of commits from Gitea](https://codeberg.org/forgejo/forgejo/pulls?q=gitea%20week&state=closed) became a routine collectively managed by two Forgejo contributors. It is one of the improvements brought by the hard fork decision from last month. Rebasing was more involved and managed by a single person: an undesirable single point of failure. A [tool](https://codeberg.org/forgejo/tools) was created to automate the most tedious and error prone tasks.
 
 ## End to end tests
 
-The [end-to-end tests](https://code.forgejo.org/forgejo/end-to-end) were entirely refactored for unification and simplicity. The cover the following areas:
+The [end-to-end tests](https://code.forgejo.org/forgejo/end-to-end) were entirely refactored for unification and simplicity. They cover the following areas:
 
 - [actions](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions)
 - [packages](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/packages)
 - [upgrades](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/upgrade)
 - [storage](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/storage)
 
-They can now all be run (they previously only covered the actions) by adding the `run-end-to-end-test` label to a pull request (see [this example](https://codeberg.org/forgejo/forgejo/pulls/2465)).
+They can now all be run by adding the `run-end-to-end-test` label to a pull request (see [this example](https://codeberg.org/forgejo/forgejo/pulls/2465)). Before the refactor, only Forgejo Actions tests were run.
 
 ## Localization
 
@@ -92,9 +92,9 @@ New languages that got active translators and have reached a usable level of com
 
 New contributors were onboarded ([1](https://codeberg.org/forgejo/governance/pulls/98), [2](https://codeberg.org/forgejo/governance/pulls/108)) in the localization team.
 
-The English source strings saw a lot of activity for unification and rewording. There was very little activity in Gitea translations and no notable conflict, There was one conflict that blocked translations during about half a day but they were caused by a change from a Forgejo pull request. Although Weblate owns all translated files and they are not to be modified in pull requests, there are exceptions. When mass modification can be automated, this can be done by a pull request and save valuable time from translators. But in this particular case, care must be taken to avoid conflicts and [this case was documented](https://forgejo.org/docs/v1.21/developer/localization-admin/#merging-a-pull-request-that-changes-translations).
+The English source strings saw a lot of activity for unification and rewording. There was very little activity in Gitea translations and no notable conflict, There was one conflict that blocked translations during about half a day but they were caused by a change from a Forgejo pull request. Although Weblate owns all translated files and they are not to be modified in pull requests, there are exceptions. When mass modification can be automated, this can be done by a pull request and save valuable translators' time. But when it happens, care must be taken to avoid conflicts and [this required steps were documented](https://forgejo.org/docs/v1.21/developer/localization-admin/#merging-a-pull-request-that-changes-translations).
 
-A merit of this incident was to show that resolving such conflicts is as simple as reverting the faulty commit and opening a new pull request. It is not the most efficient way to go about it, but it is simple.
+The upside of this incident was to show that resolving such conflicts is as simple as reverting the faulty commit and opening a new pull request. It is not the most efficient way to go about it, but it is simple.
 
 ## Federation
 
@@ -114,7 +114,7 @@ References:
 
 The [Forgejo runner version 3.4.1](https://code.forgejo.org/forgejo/runner/src/branch/main/RELEASE-NOTES.md#3-4-0) was published and supports for the artifacts@v4 protocol when used with the development version of Forgejo 7.0, as [demonstrated by the end-to-end tests](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-artifacts-v4/.forgejo/workflows/test.yml).
 
-With a caveat that a forked version of the matching [download](https://code.forgejo.org/forgejo/download-artifact) and [upload](https://code.forgejo.org/forgejo/upload-artifact) actions has to be used because they both assume they are used in a GitHub environment. Chasing such features is high maintenance and casts a doubt on its long term maintenance. The Forgejo runner makes no promise of compatibility with GitHub and a compatible action implemented differently would be, for example, a more sustainable choice.
+With the caveat that a forked version of the matching [download](https://code.forgejo.org/forgejo/download-artifact) and [upload](https://code.forgejo.org/forgejo/upload-artifact) actions must be used because they both assume a GitHub environment. Chasing such features is high maintenance and casts a doubt on its long term viability. The Forgejo runner makes no promise of compatibility with GitHub and an alternative action with the same interface but implemented differently may be, for example, a more sustainable choice.
 
 References
 
@@ -127,7 +127,7 @@ References
 
 A [discussion started](https://codeberg.org/forgejo/discussions/issues/144) in an attempt to find an answer and make Forgejo durable for the next 10 years.
 
-A [grant proposal](https://codeberg.org/forgejo/sustainability/pulls/41) was drafted to further support the development of Forgejo.
+A [grant proposal](https://codeberg.org/forgejo/sustainability/pulls/41) was drafted to support the development of Forgejo.
 
 An additional [Request for Payment was sent](https://codeberg.org/forgejo/sustainability/pulls/42) to NLnet in the context of the [ongoing grant](https://codeberg.org/forgejo/sustainability/pulls?labels=123038) and the funds will go to Codeberg.
 
