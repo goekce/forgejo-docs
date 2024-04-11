@@ -153,7 +153,7 @@ services:
   docker-in-docker:
     image: docker:dind
     container_name: 'docker_dind'
-    privileged: true
+    privileged: 'true'
     command: ['dockerd', '-H', 'tcp://0.0.0.0:2375', '--tls=false']
     restart: 'unless-stopped'
 
