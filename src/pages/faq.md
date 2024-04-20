@@ -14,7 +14,7 @@ For a FAQ on how Forgejo and Gitea are related, see the [dedicated comparison pa
 
 The vast majority of Forgejo's users are developers of free and open source software.
 
-Forgejo maintains a [list of public instances](https://codeberg.org/forgejo-contrib/delightful-forgejo#public-instances).
+Forgejo maintains a [list of instances with open registration](https://codeberg.org/forgejo-contrib/delightful-forgejo#public-instances).
 
 ## What is the governance of Forgejo?
 
@@ -52,7 +52,7 @@ See [Comparison with Gitea](../compare-to-gitea/).
 
 For the time being, yes. Up [until early 2024](../2024-02-forking-forward/), Forgejo used to include all of Gitea. All commits made on [Gitea](https://github.com/go-gitea/gitea/) were also present in Forgejo, and upgrading from Gitea [to Forgejo](/download/) was as easy as changing the URL from which you get your releases from.
 
-Upgrading from the latest Gitea version released before the hard fork ([v1.21.5](https://github.com/go-gitea/gitea/releases/tag/v1.21.5)) is still guaranteed to work. Upgrading from releases made after that, aren't. It may remain possible, but as the two projects naturally drift apart, migration will become more risky.
+Upgrading from the latest Gitea version released before the hard fork ([v1.21.11](https://github.com/go-gitea/gitea/releases/tag/v1.21.11)) is still guaranteed to work. Upgrading from releases made after that, aren't. It may remain possible, but as the two projects naturally drift apart, migration will become more risky.
 
 ### Does Forgejo have a Code of Conduct?
 
@@ -103,13 +103,17 @@ However, no agreement was reached. Instead, Forgejo agreed to allow contribution
 
 ---
 
-## Why are container images published with the 1.19 tag?
+## Why are container images published with the 7.0 tag?
 
-The **1.19** tag is set to be the latest patch release, starting with [1.19.0-2](https://codeberg.org/forgejo/-/packages/container/forgejo/1.19.0-2). **1.19** will then be equal to **1.19.1-0** when it is released and so on. It can conveniently be used for automated upgrades to the latest stable release.
+The **7.0** tag is set to be the **latest [patch release](https://semver.org/spec/v2.0.0.html#spec-item-6)**, starting with [7.0.0](https://codeberg.org/forgejo/-/packages/container/forgejo/7.0.0). **7.0** will then be equal to **7.0.1** when it is released and so on. It can conveniently be used for automated upgrades to the latest patch release.
+
+## Why are container images published with the 7 tag?
+
+The **7** tag is set to be the **latest [minor release](https://semver.org/spec/v2.0.0.html#spec-item-7)**, starting with [7.0.0](https://codeberg.org/forgejo/-/packages/container/forgejo/7.0.0). **7** will then be equal to **7.0.1** when it is released, **7.1.0**, **7.2.1** and so on. It can conveniently be used for automated upgrades to the latest minor release.
 
 ## Why is there no latest tag for container images?
 
-Because upgrading from **1.X** to **1.X+1** (for instance from **1.18** to **1.19**) requires a [manual operation and human verification](/docs/latest/admin/upgrade). However it is possible to use the **X.Y** tag (for instance **1.19**) to get the latest point release automatically.
+Because upgrading from a [major version](https://semver.org/spec/v2.0.0.html#spec-item-8) (for instance from **7.0.0** to **8.0.0**) requires a [manual operation and human verification](/docs/latest/admin/upgrade). However it is possible to use the **X** or **X.Y** tags (for instance **7** or **7.0**) to get the latest minor or patch release automatically.
 
 ## What are the names of the built-in Forgejo themes?
 
@@ -127,11 +131,10 @@ the **forgejo-auto**, **forgejo-light** and **forgejo-dark** can be added as fol
 THEMES = forgejo-auto,forgejo-light,forgejo-dark,gitea-auto,gitea-light,gitea-dark
 ```
 
-## Why are there no mentions of mssql in the documentation? Or Windows binaries?
+## Why are there no mentions of Windows binaries?
 
-Although the Forgejo codebase is known to be easy to built for Windows
-and reliably run with a mssql database, there currently is no
-expertise on either of those in the Forgejo community. Maintaining a
-distribution targetting a given database and Operating System requires
-someone to build and maintain the release pipeline, figure out the
-root cause of bugs and fix them.
+Although the Forgejo codebase is known to be easy to built for
+Windows, there currently is no expertise on either of those in the
+Forgejo community. Maintaining a distribution targetting and Operating
+System requires someone to build and maintain the release pipeline,
+figure out the root cause of bugs and fix them.
