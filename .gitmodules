@@ -14,3 +14,7 @@
 	path = forgejo-docs/v1.21
 	url = https://codeberg.org/forgejo/docs.git
 	branch = v1.21
+[submodule "docs/v7.0"]
+	path = forgejo-docs/v7.0
+	url = https://codeberg.org/forgejo/docs.git
+	branch = v7.0
