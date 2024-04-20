@@ -156,7 +156,8 @@ function generate() {
 function cleanup() {
     sed \
 	-e 's/forgejo-dump-.*.zip/forgejo-dump-<timestamp>.zip/' \
-	-e '/^ *actions *$/d'
+	-e '/^ *actions *$/d' \
+	-e 's/ *$//'
 }
 
 function run() {
