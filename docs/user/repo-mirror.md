@@ -47,7 +47,7 @@ The repository now gets mirrored periodically to the remote repository. You can 
 
 To set up a mirror from Forgejo to GitHub, you need to follow these steps:
 
-1. Create a [GitHub personal access token](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) with the *public_repo* box checked. Also check the **workflow** checkbox in case your repo uses GitHub Actions for continuous integration.
+1. Create a [GitHub personal access token](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) with the _public_repo_ box checked. Also check the **workflow** checkbox in case your repo uses GitHub Actions for continuous integration.
 2. Create a repository with that name on GitHub. Unlike Forgejo, GitHub does not support creating repositories by pushing to the remote. You can also use an existing remote repo if it has the same commit history as your Forgejo repo.
 3. In the settings of your Forgejo repo, fill in the **Git Remote Repository URL**: `https://github.com/<your_github_group>/<your_github_project>.git`.
 4. Fill in the **Authorization** fields with your GitHub username and the personal access token as **Password**.
@@ -60,7 +60,7 @@ The repository pushes shortly thereafter. To force a push, select the **Synchron
 
 To set up a mirror from Forgejo to GitLab, you need to follow these steps:
 
-1. Create a [GitLab personal access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) with *write_repository* scope.
+1. Create a [GitLab personal access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) with _write_repository_ scope.
 2. Fill in the **Git Remote Repository URL**: `https://<destination host>/<your_gitlab_group_or_name>/<your_gitlab_project>.git`.
 3. Fill in the **Authorization** fields with `oauth2` as **Username** and your GitLab personal access token as **Password**.
 4. Select **Add Push Mirror** to save the configuration.
@@ -71,7 +71,7 @@ The repository pushes shortly thereafter. To force a push, select the **Synchron
 
 To set up a mirror from Forgejo to Bitbucket, you need to follow these steps:
 
-1. Create a [Bitbucket app password](https://support.atlassian.com/bitbucket-cloud/docs/app-passwords/) with the *Repository Write* box checked.
+1. Create a [Bitbucket app password](https://support.atlassian.com/bitbucket-cloud/docs/app-passwords/) with the _Repository Write_ box checked.
 2. Fill in the **Git Remote Repository URL**: `https://bitbucket.org/<your_bitbucket_group_or_name>/<your_bitbucket_project>.git`.
 3. Fill in the **Authorization** fields with your Bitbucket username and the app password as **Password**.
 4. Select **Add Push Mirror** to save the configuration.
