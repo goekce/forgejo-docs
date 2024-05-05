@@ -25,3 +25,11 @@ jobs:
       - name: Link Checker
         id: lychee
         run: ./lychee docs v7/docs --format markdown
+
+      - name: Update issue
+        if: failure()
+        uses: https://github.com/peter-evans/create-issue-from-file@v5.0.0
+        with:
+          title: Dead links report
+          issue-number: 583
+          content-filepath: ./report.md
