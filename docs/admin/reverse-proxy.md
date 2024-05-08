@@ -20,7 +20,7 @@ server {
     server_name git.example.com; # Change this to the server domain name.
 
     location / {
-        proxy_pass http://localhost:3000; # Port 3000 is the default Forgejo port
+        proxy_pass http://127.0.0.1:3000; # Port 3000 is the default Forgejo port
 
         proxy_set_header Connection $http_connection;
         proxy_set_header Upgrade $http_upgrade;
@@ -48,7 +48,10 @@ server {
     server_name git.example.com; # Change this to the server domain name.
 
     location /forgejo/ { # Replace forgejo here with your subpath
-        proxy_pass http://localhost:3000/;
+        rewrite ^ $request_uri;
+        rewrite ^/forgejo(/.*) $1 break;
+        return 400;
+        proxy_pass http://127.0.0.1:3000$uri;
 
         proxy_set_header Connection $http_connection;
         proxy_set_header Upgrade $http_upgrade;
@@ -130,7 +133,7 @@ To set up a basic HTTP proxy in Apache, create a file `100-forgejo.conf` in `/et
     ProxyPreserveHost On
     ProxyRequests off
     AllowEncodedSlashes NoDecode
-    ProxyPass / http://localhost:3000/ nocanon
+    ProxyPass / http://127.0.0.1:3000/ nocanon
 </VirtualHost>
 ```
 
@@ -147,7 +150,7 @@ If you want to serve Forgejo on a subpath, e.g. on `http://example.com/forgejo`,
     ProxyPreserveHost On
     ProxyRequests off
     AllowEncodedSlashes NoDecode
-    ProxyPass /forgejo http://localhost:3000/ nocanon # Change /forgejo here to your desired subpath.
+    ProxyPass /forgejo http://127.0.0.1:3000/ nocanon # Change /forgejo here to your desired subpath.
 </VirtualHost>
 ```
 
