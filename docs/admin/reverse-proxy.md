@@ -12,7 +12,7 @@ You may wish to place your Forgejo instance behind a reverse proxy. A reverse pr
 
 To set up a basic HTTP reverse proxy in nginx, create a file `forgejo.conf` in `/etc/nginx/conf.d` and add the following configuration:
 
-```conf
+```nginx
 server {
     listen 80; # Listen on IPv4 port 80
     listen [::]:80; # Listen on IPv6 port 80
@@ -34,18 +34,18 @@ server {
 }
 ```
 
-Make sure to reload/restart nginx after chaning the configuration.
+Make sure to reload/restart nginx after changing the configuration.
 
 ### HTTP with a subpath
 
 If you want to serve Forgejo on a subpath, e.g. on `http://example.com/forgejo`, use the following configuration:
 
-```conf
+```nginx
 server {
     listen 80; # Listen on IPv4 port 80
     listen [::]:80; # Listen on IPv6 port 80
 
-    server_name git.example.com; # Change this to the server domain name.
+    server_name example.com; # Change this to the server domain name.
 
     location /forgejo/ { # Replace forgejo here with your subpath
         rewrite ^ $request_uri;
@@ -87,14 +87,14 @@ If you have obtained certificates from elsewhere or have chosen not to let certb
 
 Change the lines
 
-```conf
+```nginx
 listen 80;
 listen [::]:80;
 ```
 
 to
 
-```conf
+```nginx
 listen 443 ssl http2;
 listen [::]:443 ssl http2;
 ```
@@ -107,7 +107,7 @@ Generate an SSL configuration at [mozilla](https://ssl-config.mozilla.org/#serve
 
 Outside the server block, add this redirection block:
 
-```conf
+```nginx
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
@@ -126,7 +126,7 @@ This will redirect anyone visiting the HTTP site to the HTTPS site.
 
 To set up a basic HTTP proxy in Apache, create a file `100-forgejo.conf` in `/etc/apache2/sites-available` and add the following configuration:
 
-```xml
+```apache
 <VirtualHost *:80>
     ServerName git.example.com
 
@@ -143,9 +143,9 @@ Next, enable the site with `a2ensite 100-forgejo.conf` and enable the proxy modu
 
 If you want to serve Forgejo on a subpath, e.g. on `http://example.com/forgejo`, use the following configuration:
 
-```xml
+```apache
 <VirtualHost *:80>
-    ServerName git.example.com
+    ServerName example.com
 
     ProxyPreserveHost On
     ProxyRequests off
@@ -184,7 +184,7 @@ Generate an SSL configuration at [mozilla](https://ssl-config.mozilla.org/#serve
 
 Outside the `VirtualHost *:443`, add this configuration:
 
-```conf
+```apache
 <VirtualHost *:80>
     ServerName git.example.com
 
