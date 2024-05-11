@@ -8,6 +8,8 @@ similar: 'https://github.com/go-gitea/gitea/blob/main/docs/content/usage/actions
 
 The following guide explains key **concepts** to help understand how `workflows` are interpreted, with a set of **examples** that can be copy/pasted and modified to fit particular use cases.
 
+In Forgejo a `workflow` is the `.yml` file in CI the repository. A `task` is the part of the `workflow` which is run by the Actions runner. So in Forgejo a `workflow` has `tasks` and `tasks` have `steps` to execute.
+
 ## Quick start
 
 - Verify that `Enable Repository Actions` is checked in the `Repository` tab of the `/{owner}/{repository}/settings` page. If the checkbox does not show it means the administrator of the Forgejo instance did not activate the feature.
