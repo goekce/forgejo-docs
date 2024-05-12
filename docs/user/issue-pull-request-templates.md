@@ -115,6 +115,10 @@ This example YAML configuration file defines an issue form using several inputs 
 name: Bug Report
 about: File a bug report
 title: '[Bug]: '
+ref: 'main'
+labels:
+  - bug
+  - 'help needed'
 body:
   - type: markdown
     attributes:
