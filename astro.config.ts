@@ -10,6 +10,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import type { Options as rehypeAutolinkOptions } from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
 import { toString } from 'hast-util-to-string';
+import icon from 'astro-icon';
 
 import { SITE } from './src/config.js';
 
@@ -44,6 +45,7 @@ export default defineConfig({
 		}),
 		sitemap(),
 		mdx(),
+		icon(),
 	],
 
 	markdown: {
