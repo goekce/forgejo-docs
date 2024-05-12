@@ -48,7 +48,7 @@
     "gitea-js": "^1.21.2",
     "husky": "^9.0.11",
     "lint-staged": "^15.2.2",
-    "marked": "^12.0.2",
+    "marked": "^7.0.5",
     "prettier": "^3.2.5",
     "prettier-plugin-astro": "^0.13.0",
     "rehype-autolink-headings": "^7.1.0",
