@@ -23,7 +23,8 @@
       "astro check"
     ],
     "*.{js,ts}": [
-      "eslint --cache"
+      "eslint --cache",
+      "tsc --noEmit"
     ]
   },
   "devDependencies": {
