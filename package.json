@@ -24,7 +24,7 @@
     ],
     "*.{js,ts}": [
       "eslint --cache",
-      "tsc --noEmit"
+      "bash -c tsc --noEmit"
     ]
   },
   "devDependencies": {

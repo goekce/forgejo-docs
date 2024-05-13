@@ -6,7 +6,7 @@ import { marked } from 'marked';
 import { SITE } from '~/config';
 import { getPermalink } from '~/utils/permalinks';
 
-export const get = async () => {
+export const GET = async () => {
 	const posts = await getCollection('blog');
 	posts.sort((a, b) => b.data.publishDate?.getTime() - a.data.publishDate?.getTime());
 
