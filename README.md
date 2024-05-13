@@ -24,7 +24,7 @@ Documentation content lives in the `docs` directory, and images in the `docs/_im
 
 There are many ways to contribute to improving the Forgejo documentation
 including reviewing the current information, making suggestions for
-improvement or reporting bugs. 
+improvement or reporting bugs.
 
 ### Tooling
 
