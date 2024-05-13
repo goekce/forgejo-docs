@@ -1,4 +1,5 @@
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 
 import { defineConfig } from 'astro/config';
@@ -15,6 +16,7 @@ import icon from 'astro-icon';
 import { SITE } from './src/config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const caddyFileLang = JSON.parse(fs.readFileSync('./caddyfile.tmLanguage.json', 'utf8'));
 
 const autolinkOptions: rehypeAutolinkOptions = {
 	behavior: 'append',
@@ -50,6 +52,9 @@ export default defineConfig({
 
 	markdown: {
 		rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, autolinkOptions]],
+		shikiConfig: {
+			langs: [caddyFileLang],
+		},
 	},
 
 	vite: {
