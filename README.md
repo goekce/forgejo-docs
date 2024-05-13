@@ -26,8 +26,6 @@ There are many ways to contribute to improving the Forgejo documentation
 including reviewing the current information, making suggestions for
 improvement or reporting bugs. 
 
-Additionally please [take a look at the Forgejo contribution guide.](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/CONTRIBUTING.md)
-
 ### Tooling
 
 It is possible to simply edit the documentation with a text editor and [send PRs](#pull-requests) without using any other tooling.
