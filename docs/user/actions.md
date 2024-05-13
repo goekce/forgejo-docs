@@ -8,6 +8,10 @@ similar: 'https://github.com/go-gitea/gitea/blob/main/docs/content/usage/actions
 
 The following guide explains key **concepts** to help understand how `workflows` are interpreted, with a set of **examples** that can be copy/pasted and modified to fit particular use cases.
 
+In Forgejo terminology a `workflow` is the `.yml` file in the CI repository and
+a `workflow` has `jobs` with `steps` to be executed by a Actions runner. See
+the [Glossary](#glossary) for more descriptions of key terms.
+
 ## Quick start
 
 - Verify that `Enable Repository Actions` is checked in the `Repository` tab of the `/{owner}/{repository}/settings` page. If the checkbox does not show it means the administrator of the Forgejo instance did not activate the feature.
@@ -1031,13 +1035,13 @@ test "KEY2=$KEY2" = "KEY2=value2"
 ## Glossary
 
 - **action:** a repository that can be used in a way similar to a function in any programming language to run a single **step**.
-- **artifact** is a file or collection of files produced during a **workflow** run.
-- **automatic token** is the token created at the beginning of each **workflow**.
-- **context** is a top level object available in an expression that contains information about the running workflow.
+- **artifact:** is a file or collection of files produced during a **workflow** run.
+- **automatic token:** is the token created at the beginning of each **workflow**.
+- **context:** is a top level object available in an expression that contains information about the running workflow.
 - **expression:** a string enclosed in `${{ ... }}` and evaluated at runtime.
 - **job:** a sequential set of **steps**.
-- **label** the kind of machine that is matched against the value of `runs-on` in a **workflow**.
+- **label:** the kind of machine that is matched against the value of `runs-on` in a **workflow**.
 - **runner:** the [Forgejo runner](https://code.forgejo.org/forgejo/runner) daemon tasked to execute the **workflows**.
 - **step:** a command the **runner** is required to carry out.
 - **workflow or task:** a file in the `.forgejo/workflows` directory that contains **jobs**.
-- **workspace** is the directory where the files of the **job** are stored and shared between all **step**s.
+- **workspace:** is the directory where the files of the **job** are stored and shared between all **step**s.
