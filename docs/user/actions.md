@@ -1040,5 +1040,4 @@ test "KEY2=$KEY2" = "KEY2=value2"
 - **runner:** the [Forgejo runner](https://code.forgejo.org/forgejo/runner) daemon tasked to execute the **workflows**.
 - **step:** a command the **runner** is required to carry out.
 - **workflow or task:** a file in the `.forgejo/workflows` directory that contains **jobs**.
-- **workspace** is the directory where the files of the **job** are stored and
-  shared between all **step**s.
+- **workspace** is the directory where the files of the **job** are stored and shared between all **step**s.
