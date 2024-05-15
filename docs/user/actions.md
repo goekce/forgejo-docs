@@ -9,9 +9,9 @@ similar: 'https://github.com/go-gitea/gitea/blob/main/docs/content/usage/actions
 The following guide explains key **concepts** to help understand how `workflows` are interpreted, with a set of **examples** that can be copy/pasted and modified to fit particular use cases.
 
 In Forgejo terminology a `workflow` is a `.yml` file in the
-`.forgejo/workflows` directory of the repository and a `workflow` has `jobs`
-with `steps` to be executed by a Action runner. See the [Glossary](#glossary)
-for more descriptions of key terms.
+`.forgejo/workflows` directory of the repository. A `workflow` has `jobs` with
+`steps` to be executed by a Action runner. See the [Glossary](#glossary) for
+more descriptions of key terms.
 
 ## Quick start
 
