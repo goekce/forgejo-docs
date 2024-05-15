@@ -8,9 +8,10 @@ similar: 'https://github.com/go-gitea/gitea/blob/main/docs/content/usage/actions
 
 The following guide explains key **concepts** to help understand how `workflows` are interpreted, with a set of **examples** that can be copy/pasted and modified to fit particular use cases.
 
-In Forgejo terminology a `workflow` is the `.yml` file in the CI repository and
-a `workflow` has `jobs` with `steps` to be executed by a Actions runner. See
-the [Glossary](#glossary) for more descriptions of key terms.
+In Forgejo terminology a `workflow` is a `.yml` file in the
+`.forgejo/workflows` directory of the repository and a `workflow` has `jobs`
+with `steps` to be executed by a Action runner. See the [Glossary](#glossary)
+for more descriptions of key terms.
 
 ## Quick start
 
@@ -1034,14 +1035,23 @@ test "KEY2=$KEY2" = "KEY2=value2"
 
 ## Glossary
 
-- **action:** a repository that can be used in a way similar to a function in any programming language to run a single **step**.
-- **artifact:** is a file or collection of files produced during a **workflow** run.
-- **automatic token:** is the token created at the beginning of each **workflow**.
-- **context:** is a top level object available in an expression that contains information about the running workflow.
+- **action:** a repository that can be used in a way similar to a function in
+  any programming language to run a single **step**.
+- **artifact:** is a file or collection of files produced by **job**s during a
+  **task** run in a **workflow**.
+- **automatic token:** is the unique **task** token created at the beginning of
+  each running of a **job** in a **workflow**.
+- **context:** top level objects available in an expression containing
+  information about the running of a **job**.
 - **expression:** a string enclosed in `${{ ... }}` and evaluated at runtime.
 - **job:** a sequential set of **steps**.
-- **label:** the kind of machine that is matched against the value of `runs-on` in a **workflow**.
-- **runner:** the [Forgejo runner](https://code.forgejo.org/forgejo/runner) daemon tasked to execute the **workflows**.
+- **label:** the kind of machine that is matched against the value of `runs-on`
+  in a **workflow**.
+- **runner:** the [Forgejo runner](https://code.forgejo.org/forgejo/runner)
+  daemon tasked to execute the **workflows**.
 - **step:** a command the **runner** is required to carry out.
-- **workflow or task:** a file in the `.forgejo/workflows` directory that contains **jobs**.
-- **workspace:** is the directory where the files of the **job** are stored and shared between all **step**s.
+- **task:** a run of jobs from a **workflow**.
+- **workflow:** a file in the `.forgejo/workflows` directory containing
+  **jobs**.
+- **workspace:** is the directory where the files of the **job** are stored and
+  shared between all **step**s.
