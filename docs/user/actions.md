@@ -27,7 +27,8 @@ more descriptions of key terms.
         - run: echo All Good
   ```
   ![demo.yaml file](../_images/user/actions/demo-yaml.png)
-- Go to the `Actions` tab of the `/{owner}/{repository}/actions` page of the repository to see the result of the run.
+- Go to the `Actions` tab of the `/{owner}/{repository}/actions` page of the
+  repository to see the result of the `run`.
   ![actions results](../_images/user/actions/actions-demo.png)
 - Click on the workflow link to see the details and the job execution logs.
   ![actions results](../_images/user/actions/workflow-demo.png)
@@ -37,11 +38,15 @@ more descriptions of key terms.
 An `Action` is a repository that contains the equivalent of a function in any programming language. It comes in two flavors, depending on the file found at the root of the repository:
 
 - **action.yml:** describes the inputs and outputs of the action and the implementation. See [this example](https://code.forgejo.org/actions/setup-forgejo/src/branch/main/action.yml).
-- **Dockerfile:** if no `action.yml` file is found, it is used to create an image with `docker build` and run a container from it to carry out the action. See [this example](https://code.forgejo.org/forgejo/test-setup-forgejo-docker) and [the workflow that uses it](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-docker-action). Note that files written outside of the **workspace** will be lost when the **step** using such an action terminates.
+- **Dockerfile:** if no `action.yml` file is found, it is used to create an image with `docker build` and `run` a container from it to carry out the action. See [this example](https://code.forgejo.org/forgejo/test-setup-forgejo-docker) and [the workflow that uses it](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-docker-action). Note that files written outside of the **workspace** will be lost when the **step** using such an action terminates.
 
 One of the most commonly used action is [checkout](https://code.forgejo.org/actions/checkout#usage) which clones the repository that triggered a `workflow`. Another one is [setup-go](https://code.forgejo.org/actions/setup-go#usage) that will install Go.
 
-Just as any other program of function, an `Action` has pre-requisites to successfully be installed and run. When looking at re-using an existing `Action`, this is an important consideration. For instance [setup-go](https://code.forgejo.org/actions/setup-go) depends on NodeJS during installation.
+Just as any other program of function, an `Action` has pre-requisites to
+successfully be installed and `run`. When looking at re-using an existing
+`Action`, this is an important consideration. For instance
+[setup-go](https://code.forgejo.org/actions/setup-go) depends on NodeJS during
+installation.
 
 ## Automatic token
 
@@ -114,10 +119,10 @@ In a `workflow` file strings that look like `${{ ... }}` are evaluated by the `F
 
 ## Sharing files between jobs
 
-Two `jobs`, even if they are part of the same `workflow`, may run on
-different machines. The files created on the file system of the host
-by one `job` cannot be re-used by the `job` that follows because it
-may run on a different machine.
+Two `jobs`, even if they are part of the same `workflow`, may `run` on
+different machines. The files created on the file system of the host by one
+`job` cannot be re-used by the `job` that follows because it may `run` on a
+different machine.
 
 There are three ways for a `job` to upload and download files,
 depending on the use case:
@@ -131,12 +136,12 @@ depending on the use case:
 
 ### Artifacts
 
-`Artifacts` allow you to persist data after a `job` has completed, and
-share that data with another `job` in the same `workflow`. An `artifact` is
-a file or collection of files produced during a `workflow` run. For
-example, you can use `artifacts` to save your build and test output
-after a workflow run has ended. All `actions` and `workflows` called
-within a run have write access to that run's `artifacts`.
+`Artifacts` allow you to persist data after a `job` has completed, and share
+that data with another `job` in the same `workflow`. An `artifact` is a file or
+collection of files produced during a `workflow` `run`. For example, you can
+use `artifacts` to save your build and test output after a workflow `run` has
+ended. All `actions` and `workflows` called within a `run` have write access to
+that `run`'s `artifacts`.
 
 The artifacts created by a `workflow` can be downloaded from the web
 interface that shows the the details of the jobs for a `workflow`.
@@ -359,7 +364,7 @@ In addition the following variables are defined by default:
 | GITHUB_REF_NAME          | The short git reference name of the branch or tag that triggered the workflow for `push` or `tag` events only.                                                   |
 | GITHUB_REPOSITORY        | The owner and repository name (e.g. forgejo/docs).                                                                                                               |
 | GITHUB_REPOSITORY_OWNER  | The repository owner's name (e.g. forgejo)                                                                                                                       |
-| GITHUB_RUN_NUMBER        | A unique id for the current workflow run in the Forgejo instance.                                                                                                |
+| GITHUB_RUN_NUMBER        | A unique id for the current workflow `run`in the Forgejo instance.                                                                                               |
 | GITHUB_SERVER_URL        | The URL of the Forgejo instance running the workflow (e.g. https://code.forgejo.org)                                                                             |
 | GITHUB_SHA               | The commit SHA that triggered the workflow. The value of this commit SHA depends on the event that triggered the workflow.                                       |
 | GITHUB_STEP_SUMMARY      | The path on the runner to the file that contains job summaries from workflow commands. This file is unique to the current step.                                  |
@@ -503,7 +508,7 @@ on:
     ...
 ```
 
-e.g. to run a workflow when branch `main` is pushed
+e.g. to `run`a workflow when branch `main` is pushed
 
 ```yaml
 on:
@@ -592,11 +597,10 @@ It is similar to the `on.pull_request` event, with the following exceptions:
 
 ### `on.schedule`
 
-The `schedule` event allows you to trigger a workflow at a scheduled
-time. When a workflow with a `schedule` event is present in the
-default branch, Forgejo will add a task to run it at the
-designated time. The scheduled workflows on other branches or pull
-requests are ignored.
+The `schedule` event allows you to trigger a workflow at a scheduled time. When
+a workflow with a `schedule` event is present in the default branch, Forgejo
+will add a job to `run`it at the designated time. The scheduled workflows on
+other branches or pull requests are ignored.
 
 The scheduled time is specified using
 the [POSIX cron syntax](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/crontab.html#tag_20_25_07).
@@ -636,7 +640,9 @@ All jobs run in parallel, unless they depend on each other as specified with `ne
 
 ### `jobs.<job_id>`
 
-Each `job` in a `workflow` must specify the kind of machine it needs to run its `steps` with `runs-on`. For instance `docker` in the following `workflow`:
+Each `job` in a `workflow` must specify the kind of machine it needs to
+`run`its `steps` with `runs-on`. For instance `docker` in the following
+`workflow`:
 
 ```yaml
 ---
@@ -657,7 +663,7 @@ The list of available `labels` for a given repository can be seen in the `/{owne
 
 By default the `docker` label will create a container from a [Node.js 16 Debian GNU/Linux bullseye image](https://hub.docker.com/_/node/tags?name=16-bullseye) and will run each `step` as root. Since an application container is used, the jobs will inherit the limitations imposed by the engine (Docker for instance). In particular they will not be able to run or install software that depends on `systemd`.
 
-The `runs-on: lxc` label will run the jobs in a [LXC](https://linuxcontainers.org/lxc/) container where software that rely on `systemd` can be installed. Nested containers can also be created recursively (see [the `end-to-end` tests](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/.forgejo/workflows/integration.yml) for an example). `Services` are not supported for jobs that run on LXC.
+The `runs-on: lxc` label will `run`the `job`s in a [LXC](https://linuxcontainers.org/lxc/) container where software that rely on `systemd` can be installed. Nested containers can also be created recursively (see [the `end-to-end` tests](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/.forgejo/workflows/integration.yml) for an example). `Services` are not supported for jobs that run on LXC.
 
 The `runs-on: self-hosted` label will run the jobs directly on the host, in a shell spawned from the runner. It provides no isolation at all.
 
@@ -702,7 +708,7 @@ steps:
 ### `jobs.<job_id>.container.image`
 
 - **Docker or Podman:**
-  If the default image is unsuitable, a job can specify an alternate container image with `container:`, [as shown in this example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-container/.forgejo/workflows/test.yml). For instance the following will ensure the job is run using [Alpine 3.18](https://hub.docker.com/_/alpine/tags?name=3.18).
+  If the default image is unsuitable, a job can specify an alternate container image with `container:`, [as shown in this example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-container/.forgejo/workflows/test.yml). For instance the following will ensure the `job` is `run` using [Alpine 3.18](https://hub.docker.com/_/alpine/tags?name=3.18).
 
   ```yaml
   runs-on: docker
@@ -747,7 +753,10 @@ container:
 
 Set the volumes for the container to use, as if provided with the `--volume` argument of the `docker run` command.
 
-> **NOTE:** the `--volume` option is restricted to a whitelist of volumes configured in the runner executing the task. See the [Forgejo Actions administrator guide](../../admin/actions/) for more information.
+> **NOTE:** the `--volume` option is restricted to a whitelist of volumes
+> configured in the runner executing the job. See the
+> [Forgejo Actions administrator guide](../../admin/actions/) for more
+> information.
 
 > **NOTE:** ignored if `jobs.<job_id>.runs-on` is an LXC container.
 
@@ -757,7 +766,10 @@ Set the volumes for the container to use, as if provided with the `--volume` arg
 
 A string of additional options, as documented in [docker run](https://docs.docker.com/engine/reference/commandline/run/). For instance: "--workdir /myworkdir --ulimit nofile=1024:1024".
 
-> **NOTE:** the `--volume` option is restricted to a whitelist of volumes configured in the runner executing the task. See the [Forgejo Actions administrator guide](../../admin/actions/) for more information.
+> **NOTE:** the `--volume` option is restricted to a whitelist of volumes
+> configured in the runner executing the job. See the
+> [Forgejo Actions administrator guide](../../admin/actions/) for more
+> information.
 
 > **NOTE:** ignored if `jobs.<job_id>.runs-on` is an LXC container.
 
@@ -765,8 +777,9 @@ A string of additional options, as documented in [docker run](https://docs.docke
 
 ### `jobs.<job_id>.services`
 
-The map of services to run before the job starts and terminate when it completes. The key determines the name of the host where the
-service runs. For instance:
+The map of services to `run` before the `job` starts and terminate when it
+completes. The key determines the name of the host where the service runs. For
+instance:
 
 ```yaml
 services:
@@ -802,7 +815,7 @@ See also `jobs.<job_id>.container.options`
 
 ### `jobs.<job_id>.steps.if`
 
-The steps are run if the **expression** evaluates to true.
+The steps are `run` if the **expression** evaluates to true.
 
 ### `jobs.<job_id>.steps`
 
@@ -839,7 +852,8 @@ The working directory from which the script specified with `jobs.<job_id>.step[*
 
 ### `jobs.<job_id>.steps[*].shell`
 
-The shell used to run the script specified with `jobs.<job_id>.step[*].run`. For instance:
+The shell used to `run` the script specified with `jobs.<job_id>.step[*].run`.
+For instance:
 
 ```yaml
 steps:
@@ -855,10 +869,13 @@ A unique identifier for the step.
 
 ### `jobs.<job_id>.steps[*].if`
 
-The step is run if the **expression** evaluates to true. The following additional boolean functions are supported:
+The step is `run` if the **expression** evaluates to true. The following
+additional boolean functions are supported:
 
 - `success()`. returns true when none of the previous steps have failed or been canceled.
-- `always()`. causes the step to always execute, and returns true, even when canceled. If you want to run a job or step regardless of its success or failure, use the recommended alternative: **!cancelled()**.
+- `always()`. causes the step to always execute, and returns true, even when
+  canceled. If you want to `run` a `job` or step regardless of its success or
+  failure, use the recommended alternative: **!cancelled()**.
 - `failure()`. returns true when any previous step of a job fails.
 
 Check out the workflows in [example-if](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-if/) and [example-if-fail](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-if-fail/).
@@ -946,11 +963,11 @@ Set environment variables like it's [top-level variant `env`](#env-2), but only 
 
 ### Errors in the YAML file
 
-When the YAML file describing the workflow contains an error that can
-be detected with static analysis, it is signaled by a warning sign in
-the actions task list of the repository, next to the file name that
-contains the workflow. Hovering on the file name will show a tooltip
-with a detailed error message.
+When the YAML file describing the workflow contains an error that can be
+detected with static analysis, it is signaled by a warning sign in the actions
+actions workflow list of the repository, next to the file name that contains
+the workflow. Hovering on the file name will show a tooltip with a detailed
+error message.
 
 ![actions results](../_images/user/actions/actions-syntax-error.png)
 
@@ -1037,20 +1054,20 @@ test "KEY2=$KEY2" = "KEY2=value2"
 
 - **action:** a repository that can be used in a way similar to a function in
   any programming language to run a single **step**.
-- **artifact:** is a file or collection of files produced by **job**s during a
-  **task** run in a **workflow**.
-- **automatic token:** is the unique **task** token created at the beginning of
-  each running of a **job** in a **workflow**.
-- **context:** top level objects available in an expression containing
-  information about the running of a **job**.
+- **artifact:** is a file or collection of files produced by the **runner**.
+- **automatic token:** is the unique token created during each **run** by the
+  **runner**.
+- **context:** top level objects containing the current state of a **run**
+  containing information about the **workflow** and **runner** handling the
+  **job**.
 - **expression:** a string enclosed in `${{ ... }}` and evaluated at runtime.
 - **job:** a sequential set of **steps**.
 - **label:** the kind of machine that is matched against the value of `runs-on`
   in a **workflow**.
+- **run:** is the execution of a **job**.
 - **runner:** the [Forgejo runner](https://code.forgejo.org/forgejo/runner)
-  daemon tasked to execute the **workflows**.
+  daemon created to execute the **workflows**.
 - **step:** a command the **runner** is required to carry out.
-- **task:** a run of jobs from a **workflow**.
 - **workflow:** a file in the `.forgejo/workflows` directory containing
   **jobs**.
 - **workspace:** is the directory where the files of the **job** are stored and
