@@ -1032,7 +1032,7 @@ test "KEY2=$KEY2" = "KEY2=value2"
 
 - **action:** a repository that can be used in a way similar to a function in
   any programming language to run a single **step**.
-- **artifact:** is a file or collection of files produced by the **runner**.
+- **artifact:** is a file or collection of files produced during a **workflow** **run**.
 - **automatic token:** is the unique token created during each **run** by the
   **runner**.
 - **context:** top level objects containing the current state of a **run**
