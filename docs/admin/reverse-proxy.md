@@ -54,7 +54,6 @@ server {
     location /forgejo/ { # Replace forgejo here with your subpath
         rewrite ^ $request_uri;
         rewrite ^/forgejo(/.*) $1 break;
-        return 400;
         proxy_pass http://127.0.0.1:3000$uri;
 
         proxy_set_header Connection $http_connection;
