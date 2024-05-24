@@ -3,7 +3,7 @@ title: Localization
 license: 'CC-BY-SA-4.0'
 ---
 
-Forgejo is translated via Weblate a libre web-based translation platform.
+Forgejo is translated via Weblate, a libre web-based translation platform.
 
 ## Translating via Weblate
 
@@ -13,7 +13,7 @@ The Forgejo project's localization project is publicly available via the [Codebe
 
 1. Only suggest changes benefiting all users of the translation. Please do not suggest changes that will only make the translation better in cases specific to any self-hosted Forgejo instance. Instead customize such instances separately from Forgejo upstream.
 2. Keep the translation as beginner-friendly as possible.
-3. Users are not obligated to complete any translation. If a proposed translation is questionable and not being readily accepted then consider simply leaving it to be translated later.
+3. Users are not obligated to complete any translation. When unsure about the translation, feel free to leave it for others to translate.
 
 ### Discovering the translation
 
@@ -23,8 +23,7 @@ From the language page it is possible to browse all translation strings, as well
 
 ### Suggesting changes
 
-Anonymous suggestions for changes and additions to the existing translation can
-be submitted by doing the following:
+Anonymous suggestions for changes and additions to the existing translation can be submitted by doing the following:
 
 - Finding the string for which to suggest a change,
 - typing the change in, and,
@@ -34,9 +33,9 @@ All suggested change will be checked before being accepted. Since most localizat
 
 ### Making direct changes, accepting suggestions
 
-Direct changes require a [Codeberg](https://codeberg.org/) account via the [Codeberg Translate](https://translate.codeberg.org/) login portal.
+Direct changes require a [Codeberg](https://codeberg.org/) account which can be used to access the [Codeberg Translate](https://translate.codeberg.org/) account.
 
-If the translation is not approved it is possible to edit the string again and use the "Save" button to save the change. Existing suggestions can either be applied or rejected by clicking the checkmark icon, or reject and optionally specifying the rejection reason.
+If the translation is not approved it is possible to edit the string again and use the "Save" button to save the change. Existing suggestions can either be applied, or rejected by optionally specifying the rejection reason.
 
 Once the string is translated and approved it can only be changed by a Forgejo Localization team member, though everyone else is still able suggest changes.
 
@@ -46,9 +45,9 @@ To protect the existing translations from vandalism, all strings imported from G
 
 If your language is not available in the language list it must be added first before translating.
 
-To add a new language go to the [page for starting new translation](https://translate.codeberg.org/new-lang/forgejo/forgejo/) then select a language and click "Start new translation".
+To add a new language, go to the [page for starting new translation](https://translate.codeberg.org/new-lang/forgejo/forgejo/), select a language and click "Start new translation".
 
-### E-mail Privacy
+### E-mail privacy
 
 By default, Weblate will use an accounts primary e-mail address for all contributions. If you want to adjust this behavior go to [Weblate settings - Account](https://translate.codeberg.org/accounts/profile/#account) and select a different e-mail under "Commit e-mail" section. Select `@users.noreply.translate.codeberg.org` address to avoid using a unmasked e-mail address.
 
@@ -91,6 +90,6 @@ Since text is highly subjective, this is simply a goal that should be striven fo
 When having problems using Weblate, there are multiple support channels available:
 
 - [Weblate documentation](https://docs.weblate.org)
-- [Weblate Issues](https://github.com/WeblateOrg/weblate/issues)
+- [Weblate issues](https://github.com/WeblateOrg/weblate/issues)
 - [Codeberg Translate chat room](https://matrix.to/#/#codeberg-translate:bubu1.eu)
-- [Codeberg community Issues](https://codeberg.org/Codeberg/Community/issues)
+- [Codeberg community issues](https://codeberg.org/Codeberg/Community/issues)
