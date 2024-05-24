@@ -11,7 +11,7 @@ The Forgejo project's localization project is publicly available via the [Codebe
 
 ### Translation guidelines
 
-1. Only suggest changes benefiting all users of the translation. Please do not suggest changes that will only make the translation better in cases specific to any self-hosted Forgejo instance. Instead customize such instances separately from Forgejo upstream.
+1. Only suggest changes that benefit all users of the translation. Please do not suggest changes that will only make the translation better in cases specific to any self-hosted Forgejo instance. Instead customize such instances separately from Forgejo upstream.
 2. Keep the translation as beginner-friendly as possible.
 3. Users are not obligated to complete any translation. When unsure about the translation, feel free to leave it for others to translate.
 
@@ -23,11 +23,7 @@ From the language page it is possible to browse all translation strings, as well
 
 ### Suggesting changes
 
-Anonymous suggestions for changes and additions to the existing translation can be submitted by doing the following:
-
-- Finding the string for which to suggest a change,
-- typing the change in, and,
-- clicking "Suggest".
+Anonymous suggestions for changes and additions to the existing translation can be submitted by finding the string for which to suggest a change, typing the change in, and then clicking "Suggest".
 
 All suggested change will be checked before being accepted. Since most localization members are likewise volunteers, this can take a while.
 
@@ -37,7 +33,7 @@ Direct changes require a [Codeberg](https://codeberg.org/) account which can be 
 
 If the translation is not approved it is possible to edit the string again and use the "Save" button to save the change. Existing suggestions can either be applied, or rejected by optionally specifying the rejection reason.
 
-Once the string is translated and approved it can only be changed by a Forgejo Localization team member, though everyone else is still able suggest changes.
+Once the string is translated and approved it can only be changed by a Forgejo **Localization Team** member, though everyone else is still able suggest changes.
 
 To protect the existing translations from vandalism, all strings imported from Gitea were automatically marked as approved.
 
@@ -53,7 +49,7 @@ By default, Weblate will use an accounts primary e-mail address for all contribu
 
 ## Discussing the translation
 
-To ask questions, clarify string meaning, report vandalism or suggest changes to source strings post in [Matrix room](https://matrix.to/#/#forgejo-localization:matrix.org) or [Issues](https://codeberg.org/forgejo/forgejo/issues). Doing this is not restricted to members of the Localization team.
+To ask questions, clarify string meaning, report vandalism or suggest changes to source strings post in [Matrix room](https://matrix.to/#/#forgejo-localization:matrix.org) or [issues](https://codeberg.org/forgejo/forgejo/issues). Doing this is not restricted to members of the **Localization Team**.
 
 ## Joining the Localization Team
 
@@ -65,7 +61,7 @@ However, before doing that, we recommend working on translations independently b
 
 ### Applying
 
-In order to become a member of the team apply by opening a new Issue at [forgejo/governance](https://codeberg.org/forgejo/governance) repository. See [previous applications](https://codeberg.org/forgejo/governance/issues?q=application+to+the+localization+team&state=closed) for inspiration.
+In order to become a member of the team apply by opening a new issue at [forgejo/governance](https://codeberg.org/forgejo/governance) repository. See [previous applications](https://codeberg.org/forgejo/governance/issues?q=application+to+the+localization+team&state=closed) for inspiration.
 
 In the application message, state the following:
 
