@@ -218,7 +218,7 @@ environment. They need to be installed and configured independently.
   (because it doesn't usually need one).
 
   If the Forgejo runner complains about "daemon Docker Engine socket not found", or "cannot ping the docker daemon",
-  you can use podman to provide a Docker compatible socket from an unprivileged user
+  you can use Podman to provide a Docker compatible socket from an unprivileged user
   and pass that socket on to the runner,
   e.g. by executing:
 
