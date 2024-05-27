@@ -26,7 +26,7 @@ In the section “Manage Email Addresses” select one of the following options 
 When finished, press the button “Set Email Preference” to confirm the selection.
 
 > **Note:**
-> Disabling email notifications doesn't mean the registered account will stop receiving important messages from the Forgejo organisation.
+> Disabling email notifications doesn't mean the registered account will stop receiving important messages from the Forgejo organization.
 
 ## Issue notifications
 
