@@ -269,3 +269,47 @@ Changing permissions will also not succeed through the chosen `all_squash` setup
 mechanic on the server. To resolve this, we consider the `rootless` image, which embeds the `ssh` server, circumventing the problem entirely.
 
 Note this setup is simple and does not necessarily reflect the reality of your network. User mapping and ownership could be streamlined better with Kerberos, but that is out of the scope of this guide.
+
+## SSH Container Passthrough
+
+Since SSH is running inside the container, SSH needs to be passed through from the host to the container if SSH support is desired. One option is to run the container SSH on a non-standard port (or moving the host port to a non-standard port). A more straightforward option is to forward SSH commands from the host to the container. This setup is explained in the following.
+
+This guide assumes a user has been created on the host called `git` with permission to run `docker exec` and that the Forgejo container is called `forgejo`. Also the user's shell needs to be modified to forward the commands to the `sh` executable inside the container using `docker exec`.
+
+Create the file `/usr/local/bin/forgejo-shell` on the host, with the following contents:
+
+```sh
+#!/bin/sh
+/usr/bin/docker exec -i --env SSH_ORIGINAL_COMMAND="$SSH_ORIGINAL_COMMAND" forgejo sh "$@"
+```
+
+Note that `forgejo` in the `docker` command above is the name of the container. If it's named differently, don't forget to change that!
+
+Also make the permissions of the shell wrapper is set correctly using `chmod`:
+
+```sh
+sudo chmod +x /usr/local/bin/forgejo-shell
+```
+
+Once the wrapper is in place, make it the shell for the `git` user using `usermod`:
+
+```sh
+sudo usermod -s /usr/local/bin/forgejo-shell git
+```
+
+Now that the SSH commands are forwarded to the container, set up the SSH authentication on the host. This is done by leveraging the SSH `AuthorizedKeysCommand` to match the keys against those accepted by Forgejo. Add the following block to `/etc/ssh/sshd_config` on the host:
+
+```sh
+Match User git
+  AuthorizedKeysCommandUser git
+  AuthorizedKeysCommand /usr/bin/docker exec -i forgejo /usr/local/bin/forgejo keys -c /etc/forgejo/app.ini -e git -u %u -t %t -k %k
+```
+
+Since `v1.16.0` setting the `-c /etc/forgejo/app.ini` option is not necessary.
+
+Now all that is left to do is restart the SSH server:
+
+```sh
+sudo systemctl restart sshd
+```
+Note that the process outlined above isn't actually using Docker's SSH - it is simply using the commands around it since running the internal SSH server is not strictly necessary.
