@@ -120,7 +120,7 @@ There are still countless improvements to be made for many languages and you can
 
 ## Federation
 
-The pull request to implement [federated stars](https://codeberg.org/forgejo/forgejo/pulls/1680) is passes tests and is ready for merging. It is a very large pull request and it was requested by reviewers to split it into smaller, more manageable pull requests. In the same way the large webhook refactor was done. The first pull request [was open and is its final stage](https://codeberg.org/forgejo/forgejo/pulls/3494) to validate ActivityPub messages.
+The pull request to implement [federated stars](https://codeberg.org/forgejo/forgejo/pulls/1680) passes tests and is ready for merging. It is a very large pull request and it was requested by reviewers to split it into smaller, more manageable pull requests. In the same way the large webhook refactor was done. The first pull request [was open and is its final stage](https://codeberg.org/forgejo/forgejo/pulls/3494) to validate ActivityPub messages.
 
 A new pull request to [implement federated search](https://codeberg.org/forgejo/forgejo/pulls/3128) was proposed with a demonstration searching for an actor on https://next.forgejo.org from a locally running Forgejo instance.
 
