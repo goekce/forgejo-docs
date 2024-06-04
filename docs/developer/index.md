@@ -17,7 +17,7 @@ their needs.
   - [Interface customization](./customization/)
   - [Architecture overview](./architecture/)
     - [Federation Architecture](./federation-architecture/)
-    - [Architectural Decision Records](./adr/)
+    - [Federation Architectural Decision Records](./adr/)
   - [Threat Analysis](./threat-analysis/)
   - [Developer Certificate of Origin (DCO)](./dco/)
   - [code.forgejo.org](./code-forgejo-org/)

@@ -1,5 +1,5 @@
 ---
-title: 'Architectural Decision Records'
+title: 'Federation Architectural Decision Records'
 ---
 
 - [ADR: Activity for Like](./adr-activity-for-like/)
