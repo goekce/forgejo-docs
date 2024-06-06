@@ -9,8 +9,6 @@ The monthly report is meant to provide a good overview of what has changed in Fo
 
 A [UI team](https://codeberg.org/forgejo/governance/pulls/128) was created by Forgejo contributors who have been at work for months on the necessary backports of bug fixes to the Forgejo v7.0 stable branch. More [ambitious discussions](https://codeberg.org/forgejo/discussions/issues/160) started on the long term strategies to refactor the codebase and improve the User eXperience.
 
-Forgejo needs help to triage [bug reports and feature requests](https://codeberg.org/forgejo/forgejo/issues). If you ever create a new issue, take a moment of your time to also look at a few others and help them get to the finish line.
-
 ### Call for help
 
 Forgejo needs help to [triage bug reports](https://codeberg.org/forgejo/discussions/issues/161) and feature requests. The growing backlog is [not a new problem](https://codeberg.org/forgejo/discussions/issues/53) and is actively worked on. If you ever create a new issue, take a moment of your time to also look at a few others and help them get to the finish line.
@@ -71,7 +69,7 @@ A new [machine](https://forgejo.org/docs/next/developer/infrastructure/#hetzner0
 
 The [forgefriends hosting request](https://codeberg.org/forgejo/discussions/issues/114) is partially complete. The https://code.forgejo.org/forgefriends/ and https://code.forgejo.org/f3/ organizations were created and allocated Forgejo Actions runners. The [F3](https://f3.forgefriends.org/) organization was migrated from the [GitLab instance](https://lab.forgefriends.org/friendlyforgeformat/). The [F3 forum](https://forum.forgefriends.org/) was migrated to [a dedicated LXC container](https://forgejo.org/docs/next/developer/infrastructure/#hetzner0104).
 
-A semi-manual [static page hosting service](https://forgejo.org/docs/next/developer/static-pages/) dedicated to code.forgejo.org was created. It is deployed to host the [F3](https://f3.forgefriends.org) and [forgefriends](https://f3.forgefriends.org) websites and could be used as an alternative to [Uberspace](https://forgejo.org/docs/v7.0/developer/infrastructure/#uberspace) for https://forgejo.org.
+A semi-manual [static page hosting service](https://forgejo.org/docs/next/developer/static-pages/) dedicated to code.forgejo.org was created. It is deployed to host the [F3](https://f3.forgefriends.org) and [forgefriends](https://forgefriends.org) websites and could be used as an alternative to [Uberspace](https://forgejo.org/docs/v7.0/developer/infrastructure/#uberspace) for https://forgejo.org.
 
 ## Releases
 
@@ -85,7 +83,7 @@ After a commit made its way to the v7.0 branch and was [reverted at the last min
 
 ### Tooling
 
-The [tool](https://codeberg.org/forgejo/tools/src/commit/52e2ded048ecb080a92bc957743fa35086ce37e0/scripts/weekly-cherry-pick.sh) developed to keep track of commits cherry-picked from related repositories is used for:
+The [cherry-picking tool](https://codeberg.org/forgejo/tools/src/commit/52e2ded048ecb080a92bc957743fa35086ce37e0/scripts/weekly-cherry-pick.sh) developed to keep track of commits cherry-picked from related repositories is used for:
 
 - [the Forgejo development branch](https://codeberg.org/forgejo/forgejo/pulls/3917)
 - [the Forgejo v7.0 stable branch](https://codeberg.org/forgejo/forgejo/pulls/3942)
@@ -113,7 +111,7 @@ There are still countless improvements to be made for many languages and you can
 
 ## Federation
 
-The pull request to implement [federated repository stars](https://codeberg.org/forgejo/forgejo/pulls/1680) was split into smaller ones, fiver of which were merged in the development branch.
+The pull request to implement [federated repository stars](https://codeberg.org/forgejo/forgejo/pulls/1680) was split into smaller ones, five of which were merged in the development branch.
 
 - [Federated staring of repositories](https://codeberg.org/forgejo/forgejo/pulls/1680) (in review)
 - [UI to define following repos](https://codeberg.org/forgejo/forgejo/pulls/3886) (merged)
