@@ -4,7 +4,14 @@ license: 'Apache-2.0'
 origin_url: 'https://github.com/go-gitea/gitea/blob/e865de1e9d65dc09797d165a51c8e705d2a86030/docs/content/usage/authentication.en-us.md'
 ---
 
-A reverse proxy is needed only for specific requirements; if you do not have any, you can run Forgejo standalone as it has full support for HTTPS.
+A reverse proxy accepts incoming web requests on behalf of Forgejo, possibly inspects or modifies them, and passes them on to Forgejo.  
+The response then goes to the reverse proxy, which passes it back to the client.
+
+The two most common proxy scenarios are:
+* Pass-through proxying: Requests are not modified.
+* Subpath modification: Forgejo serves its pages at `/`, the proxy presents this to the outside world as, say, `/code/`.
+
+## Forgejo configuration
 
 HTTP transport is used by default, to turn on HTTPS transport set in `SERVER` section of the configuration `PROTOCOL=https` and either set `CERT_FILE` and `KEY_FILE` or let Forgejo manage the certificates with `ENABLE_ACME=true`
 
