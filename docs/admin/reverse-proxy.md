@@ -11,6 +11,14 @@ The two most common proxy scenarios are:
 * Pass-through proxying: Requests are not modified.
 * Subpath modification: Forgejo serves its pages at `/`, the proxy presents this to the outside world as, say, `/code/`.
 
+## Security consideration: HTTPS
+
+Any server, whether it is Forgejo or the reverse proxy, should always use HTTPS, for security reasons.  
+The one exception is if the server accepts connections just from the local machine: Such a server can use HTTP.
+
+Accepting requests just from the LAN is no excuse for avoiding HTTPS; there are still scenarios where this gives an attacker a foothold.  
+It's not a common scenario, but it does happen, and why take the risk?
+
 ## Forgejo configuration
 
 HTTP transport is used by default, to turn on HTTPS transport set in `SERVER` section of the configuration `PROTOCOL=https` and either set `CERT_FILE` and `KEY_FILE` or let Forgejo manage the certificates with `ENABLE_ACME=true`
