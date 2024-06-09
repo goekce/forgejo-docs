@@ -34,7 +34,7 @@ Notable improvements and bug fixes:
 
 Most [pull requests](https://codeberg.org/forgejo/forgejo/pulls?state=closed) are opened and closed within a week. But some of them take a longer time, either because they are more complex or because they are taken care of by volunteers who can only occasionally work on them in their free time. This is a list of those that were updated since the last monthly report. If they are of interest to you, reviewing the changes or providing solutions would be appreciated.
 
-- [Add intial layout support for right-to-left languages](https://codeberg.org/forgejo/forgejo/pulls/2223)
+- [Add initial layout support for right-to-left languages](https://codeberg.org/forgejo/forgejo/pulls/2223)
 - [Refactor webhook logic in preparation for custom webhook](https://codeberg.org/forgejo/forgejo/pulls/2231)
 - [Federated repository stars](https://codeberg.org/forgejo/forgejo/pulls/1680)
 - [Add colorblind theme variants](https://codeberg.org/forgejo/forgejo/pulls/1746)
@@ -133,6 +133,7 @@ References:
 
 Forgejo is a **community of people** who contribute in an inclusive environment. We forge on an equal footing, by reporting a bug, voicing an idea in the chatroom or implementing a new feature. The following list of contributors is meant to reflect this diversity and acknowledge all contributions since the last monthly report was published. If you are missing, please [ask for an update](https://codeberg.org/forgejo/website/issues/new).
 
+- https://codeberg.org/0ko
 - https://codeberg.org/6543
 - https://codeberg.org/adz
 - https://codeberg.org/algernon
@@ -189,5 +190,6 @@ Forgejo is a **community of people** who contribute in an inclusive environment.
 - https://codeberg.org/wolftune
 - https://codeberg.org/Xinayder
 - https://codeberg.org/zareck
+- https://translate.codeberg.org/user/walpo
 
 A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) for the details.
