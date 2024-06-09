@@ -63,7 +63,7 @@ A significant number of discussions revolved around the hard fork decision and m
 
 ### Monitoring forge features and its impact on forge federation
 
-GitLab and GitHub releases are being analysed to [figure out which features are added to each release](https://codeberg.org/forgejo/discussions/issues/120). These projects are driven by gigantic corporations and the rythm at which features are added is intimidating. The idea is not for Forjego to compete on the same ground: this is a race that is already lost. However gaining and maintaining a good understanding of their features is key to the success of the implementation of federation in Forgejo.
+GitLab and GitHub releases are being analysed to [figure out which features are added to each release](https://codeberg.org/forgejo/discussions/issues/120). These projects are driven by gigantic corporations and the rhythm at which features are added is intimidating. The idea is not for Forjego to compete on the same ground: this is a race that is already lost. However gaining and maintaining a good understanding of their features is key to the success of the implementation of federation in Forgejo.
 
 ### Gathering user feedback on accessibility
 
@@ -83,7 +83,7 @@ The [federation implementation task list](https://codeberg.org/forgejo/forgejo/i
 
 ## Localization
 
-The Forgejo translations [have been liberated](https://codeberg.org/forgejo/discussions/issues/104) and now [rely on a Free Software service](https://translate.codeberg.org/). A localization team was bootstraped and their work can already be seen in the [experimental Forgejo instance](https://next.forgejo.org). Transations for a few new languages began and will show when they are added to the Forgejo codebase. If you are fluent in another language and would like to help, please [apply](https://forgejo.org/docs/v1.21/developer/localization/#joining-the-localization-team) or join the [localization chatroom](https://matrix.to/#/#forgejo-localization:matrix.org) to figure out what it entails.
+The Forgejo translations [have been liberated](https://codeberg.org/forgejo/discussions/issues/104) and now [rely on a Free Software service](https://translate.codeberg.org/). A localization team was bootstraped and their work can already be seen in the [experimental Forgejo instance](https://next.forgejo.org). Translations for a few new languages began and will show when they are added to the Forgejo codebase. If you are fluent in another language and would like to help, please [apply](https://forgejo.org/docs/v1.21/developer/localization/#joining-the-localization-team) or join the [localization chatroom](https://matrix.to/#/#forgejo-localization:matrix.org) to figure out what it entails.
 
 References:
 
@@ -225,5 +225,29 @@ Forgejo is a **community of people** who contribute in an inclusive environment.
 - https://codeberg.org/Xinayder
 - https://codeberg.org/zareck
 - https://codeberg.org/Zip
+- https://translate.codeberg.org/user/Application-Maker
+- https://translate.codeberg.org/user/b1nar10
+- https://translate.codeberg.org/user/bart
+- https://translate.codeberg.org/user/bizdelnick
+- https://translate.codeberg.org/user/Dirk
+- https://translate.codeberg.org/user/dobrvlskyi
+- https://translate.codeberg.org/user/esensar
+- https://translate.codeberg.org/user/ika
+- https://translate.codeberg.org/user/jadedctrl
+- https://translate.codeberg.org/user/kikocorreoso
+- https://translate.codeberg.org/user/meskobalazs
+- https://translate.codeberg.org/user/micash
+- https://translate.codeberg.org/user/mondstern
+- https://translate.codeberg.org/user/Mormegil
+- https://translate.codeberg.org/user/nebras
+- https://translate.codeberg.org/user/nightm4re
+- https://translate.codeberg.org/user/noureddin
+- https://translate.codeberg.org/user/rmorettibr
+- https://translate.codeberg.org/user/rohandebsarkar
+- https://translate.codeberg.org/user/sinsky
+- https://translate.codeberg.org/user/Squel
+- https://translate.codeberg.org/user/tranzystorekk
+- https://translate.codeberg.org/user/xtex
+- https://translate.codeberg.org/user/yeziruo
 
 A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) for the details.

@@ -248,5 +248,31 @@ Forgejo is a **community of people** who contribute in an inclusive environment.
 - https://codeberg.org/zotan
 - https://codeberg.org/Zottelchen
 - https://codeberg.org/zwanto
+- https://translate.codeberg.org/user/747
+- https://translate.codeberg.org/user/emansije
+- https://translate.codeberg.org/user/Eriwi
+- https://translate.codeberg.org/user/EssGeeEich
+- https://translate.codeberg.org/user/FedericoSchonborn
+- https://translate.codeberg.org/user/Fjuro
+- https://translate.codeberg.org/user/FunctionalHacker
+- https://translate.codeberg.org/user/furry
+- https://translate.codeberg.org/user/hankskyjames777
+- https://translate.codeberg.org/user/kdh8219
+- https://translate.codeberg.org/user/kecrily
+- https://translate.codeberg.org/user/leana8959
+- https://translate.codeberg.org/user/lucasmz
+- https://translate.codeberg.org/user/m0s
+- https://translate.codeberg.org/user/Mormegil
+- https://translate.codeberg.org/user/Mylloon
+- https://translate.codeberg.org/user/Quitaxd
+- https://translate.codeberg.org/user/rguards
+- https://translate.codeberg.org/user/salif
+- https://translate.codeberg.org/user/sinsky
+- https://translate.codeberg.org/user/SteffoSpieler
+- https://translate.codeberg.org/user/toasterbirb
+- https://translate.codeberg.org/user/WithLithum
+- https://translate.codeberg.org/user/yeziruo
+- https://translate.codeberg.org/user/ZilloweZ
+- https://translate.codeberg.org/user/Zughy
 
 A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) for the details.

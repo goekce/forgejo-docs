@@ -235,5 +235,25 @@ Forgejo is a **community of people** who contribute in an inclusive environment.
 - https://codeberg.org/zareck
 - https://codeberg.org/zbolo-wd
 - https://codeberg.org/zotan
+- https://translate.codeberg.org/user/acioustick
+- https://translate.codeberg.org/user/be4zad
+- https://translate.codeberg.org/user/cherryb
+- https://translate.codeberg.org/user/EOWNERDEAD
+- https://translate.codeberg.org/user/EssGeeEich
+- https://translate.codeberg.org/user/Fjuro
+- https://translate.codeberg.org/user/flactwin
+- https://translate.codeberg.org/user/jadedctrl
+- https://translate.codeberg.org/user/ledyba
+- https://translate.codeberg.org/user/MatseVH
+- https://translate.codeberg.org/user/maytha8
+- https://translate.codeberg.org/user/mondstern
+- https://translate.codeberg.org/user/mumulhl
+- https://translate.codeberg.org/user/ormai
+- https://translate.codeberg.org/user/salif
+- https://translate.codeberg.org/user/TheAwiteb
+- https://translate.codeberg.org/user/WithLithum
+- https://translate.codeberg.org/user/yeziruo
+- https://translate.codeberg.org/user/zenobit
+- https://translate.codeberg.org/user/Zughy
 
 A **minority of Forgejo contributors earn a living** by implementing the roadmap co-created by the Forgejo community, see [the sustainability repository](https://codeberg.org/forgejo/sustainability) for the details.
