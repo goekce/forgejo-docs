@@ -1,3 +1,5 @@
 *~
 node_modules
 .preview
+
+docs/_mermaid/**/*.svg

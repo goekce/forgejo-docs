@@ -27,7 +27,7 @@ While implementing the trigger of federated stars we have to handle the distribu
 
 This must be done consistently and without circularity, such that a repository starring by a user leads to exactly one added star in every federated repository.
 
-![diagram](../../_images/developer/adr/adr-how-to-trigger-activities-1.svg)
+![diagram](../../_mermaid/developer/adr/adr-how-to-trigger-activities-1.svg)
 
 ## Decision
 
@@ -44,7 +44,7 @@ In this case the star federation process would look like:
 
 Circular federation would lead to a infinite circular distribution of Like-Activities:
 
-![diagram](../../_images/developer/adr/adr-how-to-trigger-activities-2.svg)
+![diagram](../../_mermaid/developer/adr/adr-how-to-trigger-activities-2.svg)
 
 1. Given a repo on the 3 instances A, B, C.  
    Repo on instance A has set repo on instance B as federation repo.  
@@ -60,7 +60,7 @@ Circular federation would lead to a infinite circular distribution of Like-Activ
 
 ### 2. Direct Federation only
 
-![diagram](../../_images/developer/adr/adr-how-to-trigger-activities-3.svg)
+![diagram](../../_mermaid/developer/adr/adr-how-to-trigger-activities-3.svg)
 
 In this case the star federation process would look like:
 
