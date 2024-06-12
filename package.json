@@ -13,7 +13,8 @@
     "lint:prettier": "prettier --check .",
     "format:remark": "remark . --quiet --frail --output",
     "format:prettier": "prettier -w --cache .",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "mermaid": "./scripts/mermaid_image_generate.sh"
   },
   "lint-staged": {
     "*.md": "remark --quiet --frail",

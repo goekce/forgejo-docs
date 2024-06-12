@@ -4,7 +4,7 @@ current_branch=$(git branch --show-current)
 repo_path=$(pwd)
 
 # Generate svg files from mermaid
-./scripts/mermaid_convert.sh
+./scripts/mermaid_image_generate.sh
 
 # Clone the website repo, or make sure the current clone is up to date
 if [ ! -e "./.preview" ];then
