@@ -23,9 +23,6 @@ jobs:
         run: |
           scripts/cli-docs.sh run ${{ env.GITHUB_BASE_REF }} > docs/admin/command-line.md
           git diff --exit-code
-      - name: create svg images for mermaid files
-        run: |
-          scripts/mermaid_image_generate.sh
       - name: get forgejo.org and move the docs
         run: |
           git clone --recursive --depth 1 https://codeberg.org/forgejo/website/ /tmp/website
