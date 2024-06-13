@@ -6,6 +6,8 @@ origin_url: 'https://github.com/go-gitea/gitea/blob/e865de1e9d65dc09797d165a51c8
 
 Forgejo supports acting as an OAuth2 provider to allow third party applications to access its resources with the user's consent.
 
+> **NOTE:** scoped tokens or personal access tokens are entirely different from OAuth2, see the [Access Token scope](../token-scope/) section for more information.
+
 ## Endpoints
 
 | Endpoint                 | URL                                 |
@@ -24,10 +26,6 @@ At the moment Forgejo only supports the [**Authorization Code Grant**](https://t
 - [OpenID Connect (OIDC)](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth)
 
 To use the Authorization Code Grant as a third party application it is required to register a new application via the "Settings" (`/user/settings/applications`) section of the settings. To test or debug you can use the web-tool https://oauthdebugger.com/.
-
-## Scoped Tokens
-
-See the [Access Token scope](../token-scope/) section for more information.
 
 ## Client types
 
