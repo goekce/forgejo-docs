@@ -8,6 +8,10 @@ Forgejo supports acting as an OAuth2 provider to allow third party applications 
 
 > **NOTE:** scoped tokens or personal access tokens are entirely different from OAuth2, see the [Access Token scope](../token-scope/) section for more information.
 
+Forgejo can act as an instance wide OAuth2 provider. To achieve that, OAuth2 applications must be created in the `/admin/applications` page.
+
+> **NOTE:** Third party applications obtaining a token for a user via such an application will have administrative rights. OAuth2 scopes are not yet implemented.
+
 ## Endpoints
 
 | Endpoint                 | URL                                 |
