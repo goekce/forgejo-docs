@@ -71,7 +71,7 @@ Discussion can be found here: https://codeberg.org/forgejo/discussions/issues/10
 4. Understanding federated users entries being kind of cache would conflict with user table entries.
 5. LoginNames may be occupied by federated users. This may leak information and increase attack surface.
 
-![diagram](../../_images/developer/adr/adr-map-federated-person-1.svg)
+![diagram](../../_mermaid/_images/developer/adr/adr-map-federated-person-1.svg)
 
 ### 2. Map to User-&-ExternalLoginUser
 
@@ -104,7 +104,7 @@ Discussion can be found here: https://codeberg.org/forgejo/discussions/issues/10
 4. Understanding federated users entries being kind of cache would conflict with user table entries.
 5. LoginNames may be occupied by federated users. This may leak information and increase attack surface.
 
-![diagram](../../_images/developer/adr/adr-map-federated-person-2.svg)
+![diagram](../../_mermaid/_images/developer/adr/adr-map-federated-person-2.svg)
 
 ### 3. Map to User-&-FederatedUser
 
@@ -134,7 +134,7 @@ Discussion can be found here: https://codeberg.org/forgejo/discussions/issues/10
 5. Understanding federated users entries being kind of cache would conflict with user table entries.
 6. LoginNames may be occupied by federated users. This may leak information and increase attack surface.
 
-![diagram](../../_images/developer/adr/adr-map-federated-person-3.svg)
+![diagram](../../_mermaid/_images/developer/adr/adr-map-federated-person-3.svg)
 
 ### 4. Map to new FederatedPerson and introduce a common User interface
 
@@ -156,4 +156,4 @@ Discussion can be found here: https://codeberg.org/forgejo/discussions/issues/10
 2. At every place of interaction we have to enhance persistence (e.g. a find may have to query two tables now) & introduce a common User interface.
 3. We introduce new model & persistence.
 
-![diagram](../../_images/developer/adr/adr-map-federated-person-4.svg)
+![diagram](../../_mermaid/_images/developer/adr/adr-map-federated-person-4.svg)

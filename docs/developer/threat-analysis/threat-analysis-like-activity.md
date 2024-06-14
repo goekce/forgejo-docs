@@ -9,7 +9,7 @@ See also [blog: geballte sicherheit][1] for getting an idea about the analysis.
 
 ### Control Flow
 
-![diagram](../../_images/developer/threat-analysis/threat-analysis-like-activity-1.svg)
+![diagram](../../_mermaid/_images/developer/threat-analysis/threat-analysis-like-activity-1.svg)
 
 ### Data transferred
 
@@ -44,7 +44,7 @@ See also [blog: geballte sicherheit][1] for getting an idea about the analysis.
 
 ### Data Flow
 
-![diagram](../../_images/developer/threat-analysis/threat-analysis-like-activity-2.svg)
+![diagram](../../_mermaid/_images/developer/threat-analysis/threat-analysis-like-activity-2.svg)
 
 ## Analysis
 

@@ -14,7 +14,7 @@ Objects in forgefed package reflect Objects from ap or f3 lib but add some forge
 
 ## Federation Model
 
-![diagram](../_images/developer/federation-architecture-1.svg)
+![diagram](../_mermaid/_images/developer/federation-architecture-1.svg)
 
 ## Normalized URI used as ID
 
