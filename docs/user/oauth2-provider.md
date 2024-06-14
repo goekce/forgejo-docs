@@ -1,16 +1,18 @@
 ---
-title: 'OAuth2 provider'
+title: 'OAuth2/OpenID Connect Clients'
 license: 'Apache-2.0'
 origin_url: 'https://github.com/go-gitea/gitea/blob/e865de1e9d65dc09797d165a51c8e705d2a86030/docs/content/development/oauth2-provider.en-us.md'
 ---
 
-Forgejo supports acting as an OAuth2 provider to allow third party applications to access its resources with the user's consent.
+Forgejo supports acting as an OAuth2/OpenID Connect provider to allow third party applications to delegate authentication and access its resources with the user's consent.
 
-> **NOTE:** scoped tokens or personal access tokens are entirely different from OAuth2, see the [Access Token scope](../token-scope/) section for more information.
+Instance wide applications can be managed in the `/admin/applications` page.
 
-Forgejo can act as an instance wide OAuth2 provider. To achieve that, OAuth2 applications must be created in the `/admin/applications` page.
+> **OAuth2 scopes are not yet implemented**, so third party applications obtaining a token for a user via such an application will have the same rights as the user.
 
-> **NOTE:** Third party applications obtaining a token for a user via such an application will have administrative rights. OAuth2 scopes are not yet implemented.
+> **Scoped tokens** (or personal access tokens) are entirely different from OAuth2, see the [Access Token scope](../token-scope/) section for more information.
+
+To delegate authentication to another OpenID Connect provider, see the [admin guide for adding authentication source](../../admin/oauth2-provider/).
 
 ## Endpoints
 
@@ -37,24 +39,21 @@ Forgejo supports both confidential and public client types, [as defined by RFC 6
 
 For public clients, a redirect URI of a loopback IP address such as `http://127.0.0.1/` allows any port. Avoid using `localhost`, [as recommended by RFC 8252](https://datatracker.ietf.org/doc/html/rfc8252#section-8.3).
 
-## Git authentication
+## Pre-registered applications
 
-OAuth2 can be used as an alternative to a public SSH key or basic authentication (user/password) to obtain the required
-read or write access permissions. It relies on a Git [credential helpers](https://git-scm.com/docs/gitcredentials#_custom_helpers)
-such as:
+The following OAuth2 applications are pre-registered because it is generally useful for Forgejo to be an OAuth2 provider for the corresponding third party software.
+They are visible in the `/admin/applications` page and can be deactivated by adjusting the [`[oauth2].DEFAULT_APPLICATIONS`](../../admin/config-cheat-sheet/#oauth2-oauth2) setting.
 
-- [Git Credential Manager](https://github.com/git-ecosystem/git-credential-manager)
-- [git-credential-oauth](https://github.com/hickford/git-credential-oauth)
+![pre-registered Git credential applications](../_images/user/oauth2-provider/oauth-git-credential-server.png)
 
-They are both [pre-configured server
-side](../../admin/oauth2-provider/) but need to be installed and
-configured client side.
-The following example uses [git-credential-oauth](https://github.com/hickford/git-credential-oauth) on a Debian GNU/Linux machine
-to authenticate on https://code.forgejo.org:
+Both are Git [credential helpers](https://git-scm.com/docs/gitcredentials#_custom_helpers), to use OAuth2 as an alternative to a public SSH key or basic authentication (user/password) to obtain the required read or write access permissions. They need to be installed and configured by every user wishing to use them.
 
-- [download the binary tarball](https://github.com/hickford/git-credential-oauth/releases/download/v0.11.0/git-credential-oauth_0.11.0_linux_amd64.tar.gz)
-- extract the binary in `/usr/local/bin/git-credential-oauth`
-- verify it is found with `git credential-oauth`
+### [git-credential-oauth](https://github.com/hickford/git-credential-oauth)
+
+The following example authenticate against https://code.forgejo.org on a Debian GNU/Linux machine:
+
+- [follow the git-credential-oauth installation instruction](https://github.com/hickford/git-credential-oauth#installation)
+- verify it is correctly installed by running `git credential-oauth`
 - add the following to `~/gitconfig` (note that `a4792ccc-144e-407e-86c9-5e7d8d9c3269` is a hardcoded value that is identical for all Forgejo instances)
   ```ini
   [credential]
@@ -66,54 +65,19 @@ to authenticate on https://code.forgejo.org:
     oauthTokenURL = /login/oauth/access_token
   ```
 - `git clone https://code.forgejo.org/earl-warren/test`
-- `git push` will open new page on the default browser, looking like this:
+- `git push` should open new page on the default browser, looking like this:
   ![git-credential-oauth OAuth2 grant page](../_images/user/oauth2-provider/oauth-git-credential-client.png)
 - subsequent `git push` will reuse the token obtained from OAuth2 as long as it remains in the [git credential-cache](https://git-scm.com/docs/git-credential-cache) (i.e. 2h / 7200s)
 
 > **NOTE:** Scopes are not implemented for OAuth2 tokens and they can be used to execute any actions on behalf the user, not just git related actions. Scoped applications tokens or SSH keys limited to interactions with the repository should be preferred in environments where security is a concern.
 
-It is possible for any user to manually register a new OAuth2 application in the `/user/settings/applications` page for the purpose of using a Git [credential helpers](https://git-scm.com/docs/gitcredentials#_custom_helpers) different from the pre-registered ones. In that case the `~/gitconfig` setting (`oauthClientId` etc.) needs to be adapted accordingly
+It is possible for any user to manually register a new OAuth2 application in the `/user/settings/applications` page for the purpose of using a Git [credential helpers](https://git-scm.com/docs/gitcredentials#_custom_helpers) different from the pre-registered ones. In that case the `~/gitconfig` setting (`oauthClientId`) needs to be adapted accordingly
+
+### [Git Credential Manager](https://github.com/git-ecosystem/git-credential-manager)
+
+Follow the example of [git-credential-oauth](#git-credential-oauth) above, with `e90ee53c-94e2-48ac-9358-a874fb9e0662` as `oauthClientId`.
 
 ## Examples
-
-### Using a Codeberg as an authentication source
-
-In this example https://v7.next.forgejo.org will be configured to add the option to delegate user registration to https://codeberg.org.
-
-![Login page with Codeberg authentication source](../_images/user/oauth2-provider/authsource-intro-login-page.png)
-
-> **NOTE:** in the OAuth2 jargon, https://v7.next.forgejo.org is the OAuth2 client and Codeberg is the OAuth2 provider
-
-- Choose an arbitrary but distinctive name for the OAuth2 provider: (e.g. **Codeberg**).
-- Choose an existing Codeberg user to create the OAuth2 application. It does not need to be a user with elevated privileges. (e.g. **user-for-oauth-application**)
-- On https://codeberg.org, login as **user-for-oauth-application**
-  - Visit https://codeberg.org/user/settings/applications and create a new OAuth2 application. There needs to be only one redirect URI, composed with the abitrary name that was chosen above: https://v7.next.forgejo.org/user/oauth2/Codeberg/callback.
-    ![Create a new OAuth2 application](../_images/user/oauth2-provider/authsource-provider-create.png)
-  - When created, the OAuth2 application is given a **Client ID** and a **Client secret** that https://v7.next.forgejo.org will need to let https://codeberg.org know it is an authorized OAuth2 client.
-    ![Client ID and secret of a new OAuth2 application](../_images/user/oauth2-provider/authsource-provider-show.png)
-- On https://v7.next.forgejo.org, login as a user with admin privileges
-  - Create a new authentication source on https://v7.next.forgejo.org, the Forgejo instance that is going to act as the OAuth2 client, allowing its users to register using the account they have on https://codeberg.org.
-    - Visit https://v7.next.forgejo.org/admin/auths/new to create the authentication source with:
-      - **Authentication type:** OAuth2
-      - **Authentication name:** the abitrary name that was chosen above (e.g. **Codeberg**)
-      - **OAuth2 provider:** OpenID Connect
-      - **Client ID:** copy/pasted from the OAuth2 application created on Codebeg
-      - **Client Secret:** copy/pasted from the OAuth2 application created on Codebeg
-      - **Icon URL:** https://design.codeberg.org/logo-kit/icon.svg
-      - **OpenID Connect Auto Discovery URL:** https://codeberg.org/.well-known/openid-configuration
-      - Leave all other fields to their default values
-        ![Create a new OAuth2 authentication soure](../_images/user/oauth2-provider/authsource-client-create.png)
-    - It will show in the list of authentication sources at https://v7.next.forgejo.org/admin/auths.
-      ![List of OAuth2 authentication soure](../_images/user/oauth2-provider/authsource-client-list.png)
-- On https://v7.next.forgejo.org, not logged in
-  - Visit https://v7.next.forgejo.org/user/login
-    ![Login page with Codeberg authentication source](../_images/user/oauth2-provider/authsource-intro-login-page.png)
-  - Click on **Sign in with Codeberg** to be redirected to Codeberg and authorize https://v7.next.forgejo.org to obtain the details of your account (user name, email, etc.). If you are not already logged in Codeberg, you will need to before this authorization request is presented to you.
-    ![Authorizing v7.next.forgejo.org](../_images/user/oauth2-provider/authsource-intro-login-confirm.png)
-  - Review the pre-filled information that will be used to create your account on https://v7.next.forgejo.org.
-    ![Filling account information](../_images/user/oauth2-provider/authsource-intro-login-create.png)
-  - You are redirected to the home page of the newly created account.
-    ![User home page](../_images/user/oauth2-provider/authsource-intro-login-home.png)
 
 ### Confidential client
 
@@ -188,8 +152,6 @@ After you have generated this values, you can continue with your request.
    ```
 
    The `CLIENT_ID` can be obtained by registering an application in the settings. The `STATE` is a random string that will be sent back to your application after the user authorizes. The `state` parameter is optional, but should be used to prevent CSRF attacks.
-
-   ![Authorization Page](/authorize.png)
 
    The user will now be asked to authorize your application. If they authorize it, the user will be redirected to the `REDIRECT_URL`, for example:
 

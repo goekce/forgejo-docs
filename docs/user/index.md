@@ -42,7 +42,7 @@ involved in running it on their machines.
     - [Generating an Access Token](https://docs.codeberg.org/advanced/access-token/)
     - [Access Token scope](./token-scope/)
     - [LDAP, PAM, FreeIPA](./authentication/)
-    - [OAuth2, Client Types](./oauth2-provider/)
+    - [OAuth2/OpenID Connect Clients](./oauth2-provider/)
   - API
     - [Usage](./api-usage/)
     - [Forgejo versions](./versions/)
