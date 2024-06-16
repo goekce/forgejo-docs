@@ -4,7 +4,7 @@ license: 'CC-BY-SA-4.0'
 origin_url: 'https://codeberg.org/Codeberg/Documentation/src/commit/85d333f48badb27f8e4371263db3354f70836dfd/content/getting-started/email-settings.md'
 ---
 
-By default, Forgejo will send relevant notifications to registered email accounts.
+By default, Forgejo will send notifications to registered email accounts.
 
 Learn more about how to **configure name and email in Git** by looking at the ["Configuring Git" man page](https://git-scm.com/docs/git-config).
 
