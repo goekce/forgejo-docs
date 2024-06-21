@@ -38,3 +38,9 @@ Outlook what we can achieve with new architecture
 3. We can split up the (in future probable) huge federation service along the domain aggregates `FederationHost`, `User`. This will lead to packages `domain/FederationHost` having a `FederationService` or `domain/User` having a `UserService`. This will help to keep the services focussed around one domain.
 4. Refactorings of domain stays simple, as we have all paths under unit tests.
 5. Aggregates are way to model out meaningful submodules in terms of domain. We can improve & sharpen this model in a itterative way. Therefor are Aggregates also the point defining the shape of used repositories and apis.
+
+See also:
+
+1. Wiki: https://en.wikipedia.org/wiki/Domain-driven_design
+2. MartinFowler: https://martinfowler.com/bliki/DomainDrivenDesign.html
+3. Distilled eBook: https://dl.ebooksworld.ir/motoman/AW.Domain-Driven.Design.Distilled.www.EBooksWorld.ir.pdf
