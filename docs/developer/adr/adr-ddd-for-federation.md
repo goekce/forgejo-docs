@@ -30,3 +30,11 @@ Some Statements for this solution:
 3. Interfaces for infrastructure: infrastructure is encapsulated from domain logic by interfaces. This allows unit testing in combination with mocks.
 4. Service: services provide logic that does not belong to a single aggregate or entity, or is using infrastructure.
 5. Poor man's dependency injection: services contain infrastructure implementations. This allows to differentiate composition of used infrastructure between production or test usage. This also has room for improvement, because we do not have an application context singleton (as in Spring Boot).
+
+Outlook what we can achieve with new architecture
+
+1. We can unittest all paths in service. Integration test has only to cover the most important paths like Happy Path or Failure Path.
+2. We can decide to separate `domain` from `domain_test`
+3. We can split up the (in future probable) huge federation service along the domain aggregates `FederationHost`, `User`. This will lead to packages `domain/FederationHost` having a `FederationService` or `domain/User` having a `UserService`. This will help to keep the services focussed around one domain.
+4. Refactorings of domain stays simple, as we have all paths under unit tests.
+5. Aggregates are way to model out meaningful submodules in terms of domain. We can improve & sharpen this model in a itterative way. Therefor are Aggregates also the point defining the shape of used repositories and apis.
