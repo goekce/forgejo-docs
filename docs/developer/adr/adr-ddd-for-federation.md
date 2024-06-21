@@ -21,12 +21,12 @@ tbd
 
 ### 1. Do federation stuff following Domain Driven Design in combination with Dependency Injection
 
-Let's do federation related stuff following DDD as whole. But let's keep the existing codebase as is.
+**Let's do federation related stuff following DDD as whole. But let's keep the existing codebase as is.**
 
 Reason for this proposal are:
 
-1. Federation is new, so it might be possible to adjust the architecture for the new code. For existing f3 code we might find a way of migration and I offer help :-)
-2. Keep the existing functionality will in existing layout will keep compatibility gitea contributions - as long as we can use them.
+1. Federation is new, so it might be possible to adjust the architecture for the new code. For existing (f3 code) we might find a way of migration and I offer help :-)
+2. Keep the existing functionality in existing layout will keep compatibility for gitea contributions - as long as we can use them.
 
 Code-Example can be found here: https://codeberg.org/forgejo/forgejo/pulls/4193
 
