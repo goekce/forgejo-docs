@@ -74,6 +74,16 @@ name of the current branch from which the preview is run.
 
 Modifications can be made to the docs while the dev server is running, and the preview will live-reload.
 
+#### Mermaid image generation
+
+```shell
+pnpm run mermaid
+```
+
+This command generates svg images from [Mermaid](https://github.com/mermaid-js/mermaid) code.
+Mermaid code should be stored in `docs/_mermaid/` with their path being relative to the markdown files where the diagrams are used.
+The images are generated in `docs/_mermaid/_images/` in their respective relative paths, from where they can be referenced.
+
 #### Linting and formatting
 
 We use two linters to check that all content is formatted in a consistent way.
