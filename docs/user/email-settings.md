@@ -10,7 +10,7 @@ Learn more about how to **configure name and email in Git** by looking at the ["
 
 ## Configuring all notifications
 
-By default, Forgejo will send notifications to the registered email addresses of any user account.
+By default, Forgejo will send notifications to registered email addresses.
 
 To change account notification preferences, go to [User settings](https://codeberg.org/user/settings/account) or manually access "User settings" by clicking on the menu button “Profile and Settings...” in the top-right corner of Forgejo. From this dropdown, click on Settings, then click on the Account tab.
 
