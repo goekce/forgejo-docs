@@ -10,7 +10,7 @@ license: 'CC-BY-SA-4.0'
   - [Context](#context)
   - [Decision](#decision)
   - [Choices](#choices)
-    - [1. Map to plain forgejo User](#1-map-to-plain-forgejo-user)
+    - [1. Map to plain Forgejo User](#1-map-to-plain-forgejo-user)
       - [1. Pro](#1-pro)
       - [1. Con](#1-con)
     - [2. Map to User-\&-ExternalLoginUser](#2-map-to-user--externalloginuser)
@@ -45,7 +45,7 @@ Discussion can be found here: https://codeberg.org/forgejo/discussions/issues/10
 
 ## Choices
 
-### 1. Map to plain forgejo User
+### 1. Map to plain Forgejo User
 
 1. We map PersonId AsLoginName() (e.g. 13-some.instan.ce) to User.LoginName. Due to limitations of User.LoginName validation mapping may be affected by invalid characters.
 2. Created User is limited:
@@ -57,7 +57,7 @@ Discussion can be found here: https://codeberg.org/forgejo/discussions/issues/10
 
 #### 1. Pro
 
-1. We can use forgejo code (like star / unstar fkt.) without changes.
+1. We can use Forgejo code (like star / unstar fkt.) without changes.
 2. No new model & persistence is introduced, architectural change is small.
 
 #### 1. Con
@@ -87,7 +87,7 @@ Discussion can be found here: https://codeberg.org/forgejo/discussions/issues/10
 
 #### 2. Pro
 
-1. We can use forgejo code (like star / unstar fkt.) without changes.
+1. We can use Forgejo code (like star / unstar fkt.) without changes.
 2. No new model & persistence is introduced, architectural change is small. Comparable to option 1.
 3. This option was taken by the F3-Export/Import-Feature
 4. Mapping may be more reliable compared to option 1.
@@ -118,7 +118,7 @@ Discussion can be found here: https://codeberg.org/forgejo/discussions/issues/10
 
 #### 3. Pro
 
-1. We can use forgejo code (like star / unstar fkt.) without changes.
+1. We can use Forgejo code (like star / unstar fkt.) without changes.
 2. Introduce FederatedUser as new model & persistence, architectural change is medium.
 3. We will be able to have a reliable mapping. Better than option 1 & 2.
 
@@ -152,7 +152,7 @@ Discussion can be found here: https://codeberg.org/forgejo/discussions/issues/10
 
 #### 4. Con
 
-1. We can use forgejo code (like star / unstar fkt.) after refactorings only.
+1. We can use Forgejo code (like star / unstar fkt.) after refactorings only.
 2. At every place of interaction we have to enhance persistence (e.g. a find may have to query two tables now) & introduce a common User interface.
 3. We introduce new model & persistence.
 
