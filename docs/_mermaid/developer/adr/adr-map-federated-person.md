@@ -18,7 +18,7 @@ classDiagram
       PublicKey PublicKey
     }
   }
-  namespace forgfed {
+  namespace forgefed {
     class ForgePerson {
     }
     class ForgeLike {
@@ -83,7 +83,7 @@ classDiagram
     }
   }
 
-  namespace forgfed {
+  namespace forgefed {
     class ForgePerson {
     }
     class ForgeLike {
@@ -169,7 +169,7 @@ classDiagram
     }
   }
 
-  namespace forgfed {
+  namespace forgefed {
     class ForgePerson {
     }
     class ForgeLike {
@@ -255,7 +255,7 @@ classDiagram
     }
   }
 
-  namespace forgfed {
+  namespace forgefed {
     class ForgePerson {
     }
     class ForgeLike {

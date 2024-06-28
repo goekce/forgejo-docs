@@ -18,7 +18,7 @@ classDiagram
     }
   }
 
-  namespace forgfed {
+  namespace forgefed {
     class ForgePerson {
         Validate() []string
     }
