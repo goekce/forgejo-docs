@@ -394,6 +394,7 @@ lxc-helpers.sh lxc_install_lxc_inside 10.41.13 fc29
   Dedicated to https://v8.next.forgejo.org
 
   - K8S enabled
+  - The [Forgejo helm chart](https://code.forgejo.org/forgejo-helm) runs from [a values file](https://code.forgejo.org/infrastructure/k8s/src/branch/main/v8.next.forgejo.org/values.yml)
   - `/home/debian/v8.nftables`
     ```
     add table ip v8;
