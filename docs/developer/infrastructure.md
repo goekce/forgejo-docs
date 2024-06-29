@@ -401,7 +401,7 @@ lxc-helpers.sh lxc_install_lxc_inside 10.41.13 fc29
     add chain ip v8 prerouting {
       type nat hook prerouting priority 0;
       policy accept;
-      ip daddr 213.239.194.17 tcp dport { 2080 } dnat to 10.41.13.27;
+      dnat ip addr . port to tcp dport map { 2080 : 10.41.13.27 . 2222 };
     };
     ```
   - Add to `iface enp4s0 inet static` in `/etc/network/interfaces`
