@@ -3,6 +3,9 @@ title: Hardware infrastructure
 license: 'CC-BY-SA-4.0'
 ---
 
+The resources used by the infrastructure are in the https://code.forgejo.org/infrastructure/ organization.
+There is a [dedicated chatroom](https://matrix.to/#/#forgejo-ci:matrix.org).
+
 ## LXC Hosts
 
 All LXC hosts are setup with [lxc-helpers](https://code.forgejo.org/forgejo/lxc-helpers/).
