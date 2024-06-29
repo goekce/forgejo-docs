@@ -272,7 +272,7 @@ Note this setup is simple and does not necessarily reflect the reality of your n
 
 ## SSH Container Passthrough
 
-Since SSH is running inside the container, SSH needs to be passed through from the host to the container if SSH support is desired. One option is to run the container SSH on a non-standard port (or moving the host port to a non-standard port). A more straightforward option is to forward SSH commands from the host to the container. This setup is explained in the following.
+Since SSH is running inside the container, SSH needs to be passed through from the host to the container if SSH support is desired. One option is to run the container SSH on a non-standard port (or moving the host port to a non-standard port). A more convential option is to forward SSH commands from the host to the container. This setup is explained in the following.
 
 This guide assumes a user has been created on the host called `git` with permission to run `docker exec` and that the Forgejo container is called `forgejo`. Also the user's shell needs to be modified to forward the commands to the `sh` executable inside the container using `docker exec`.
 
@@ -304,8 +304,6 @@ Match User git
   AuthorizedKeysCommandUser git
   AuthorizedKeysCommand /usr/bin/docker exec -i forgejo /usr/local/bin/forgejo keys -c /etc/forgejo/app.ini -e git -u %u -t %t -k %k
 ```
-
-Since `v1.16.0` setting the `-c /etc/forgejo/app.ini` option is not necessary.
 
 Now all that is left to do is restart the SSH server:
 
