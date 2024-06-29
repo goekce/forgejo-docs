@@ -16,8 +16,7 @@ You may want this for scenarios like:
   Using an external login service.  
   _Forgejo usually does not need a proxy for this, as it can be configured to talk to many login services directly._
 
-Forgejo does not need the help of a proxy to do HTTPS, it can do it directly.  
-Set in `SERVER` section of the configuration `PROTOCOL=https` and either set `CERT_FILE` and `KEY_FILE` or let Forgejo manage the certificates with `ENABLE_ACME=true`
+Some web services need a reverse proxy to handle HTTPS, but Forgejo does not: In [`app.ini`](../config-cheat-sheet/), you can set up all kinds of HTTPS schemes, from elaborate ones to simple ( [`PROTOCOL=https`](../config-cheat-sheet#PROTOCOL) and [`ENABLE_ACME=true`](../config-cheat-sheet#ENABLE_ACME)).
 
 ## nginx
 
