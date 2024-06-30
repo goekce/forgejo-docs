@@ -46,7 +46,7 @@ Other discussions happened on integrating Forgejo with third party software or s
 
 ## Data portability
 
-The [Friendly Forgejo Format (F3)](https://f3.forgefriends.org/) is designed to improve data portability and make it possible to mirror software projects from one forge to another using a standard format. The [v2.0.0](https://f3.forgefriends.org/compliance.html) was published in June 2024 and is the first stable version. It is implemented in [a Go package](https://code.forgejo.org/f3/gof3) that can be used as a reference. A native driver for Forgejo [was merged](https://codeberg.org/forgejo/forgejo/pulls/3590) so that it can be used, for instance, to transport data when an ActivityPub message is received. Or as an alternate implementation for the migration code.
+The [Friendly Forge Format (F3)](https://f3.forgefriends.org/) is designed to improve data portability and make it possible to mirror software projects from one forge to another using a standard format. The [v2.0.0](https://f3.forgefriends.org/compliance.html) was published in June 2024 and is the first stable version. It is implemented in [a Go package](https://code.forgejo.org/f3/gof3) that can be used as a reference. A native driver for Forgejo [was merged](https://codeberg.org/forgejo/forgejo/pulls/3590) so that it can be used, for instance, to transport data when an ActivityPub message is received. Or as an alternate implementation for the migration code.
 
 Read more in F3 related [issues](https://codeberg.org/forgejo/forgejo/issues?labels=114735) and [pull requests](https://codeberg.org/forgejo/forgejo/pulls?labels=114735).
 
