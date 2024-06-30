@@ -33,6 +33,16 @@ lxc-helpers.sh lxc_install_docker $name
 lxc-helpers.sh lxc_container_user_install $name $(id -u) $USER
 ```
 
+### K8S enabled
+
+```sh
+name=forgejo-host
+lxc-helpers.sh lxc_container_create --config "k8s" $name
+echo "lxc.start.auto = 1" | sudo tee -a /var/lib/lxc/$name/config
+lxc-helpers.sh lxc_container_start $name
+lxc-helpers.sh lxc_container_user_install $name $(id -u) $USER
+```
+
 ### Docker and LXC enabled
 
 ```sh
@@ -43,8 +53,14 @@ lxc-helpers.sh lxc_container_create --config "docker lxc" $name
 echo "lxc.start.auto = 1" | sudo tee -a /var/lib/lxc/$name/config
 lxc-helpers.sh lxc_container_start $name
 lxc-helpers.sh lxc_install_docker $name
-lxc-helpers.sh lxc_install_lxc forgejo-runner-host $ipv4 $ipv6
+lxc-helpers.sh lxc_install_lxc $name $ipv4 $ipv6
 lxc-helpers.sh lxc_container_user_install $name $(id -u) $USER
+```
+
+## nftables
+
+```sh
+sudo nft list ruleset
 ```
 
 ## Host reverse proxy
@@ -83,20 +99,12 @@ server {
     server_name example.com;
 
     location / {
-        deny 47.76.209.138; # crawler that does not obey robots.txt
-        deny 47.76.99.127; # crawler that does not obey robots.txt
         proxy_pass http://A.B.C.D:8080;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto https;
         client_max_body_size 2G;
-	#
-	# http://nginx.org/en/docs/http/websocket.html
-	#
-        proxy_set_header Connection $http_connection;
-        proxy_set_header Upgrade $http_upgrade;
-        include proxy_params;
     }
 }
 ```
@@ -166,7 +174,7 @@ The runners it contains are not started at boot, it must be done manually. The b
 ### Installation
 
 ```shell
-version=3.4.1
+version=3.5.0
 sudo wget -O /usr/local/bin/forgejo-runner-$version https://code.forgejo.org/forgejo/runner/releases/download/v$version/forgejo-runner-$version-linux-amd64
 sudo chmod +x /usr/local/bin/forgejo-runner-$version
 echo 'export TERM=xterm-256color' >> .bashrc
@@ -355,6 +363,13 @@ lxc-helpers.sh lxc_install_lxc_inside 10.41.13 fc29
 
 #### LXC containers
 
+- `runner-lxc-helpers` (hetzner01)
+
+  Dedicated to Forgejo runners for the https://code.forgejo.org/forgejo/lxc-helpers project.
+
+  - K8S enabled
+  - code.forgejo.org/forgejo/lxc-helpers/config\*.yml
+
 - `forgejo-runners` (hetzner01)
 
   Dedicated to Forgejo runners for the https://codeberg.org/forgejo organization.
@@ -373,6 +388,26 @@ lxc-helpers.sh lxc_install_lxc_inside 10.41.13 fc29
   - code.forgejo.org/forgejo-contrib/config\*.yml
   - code.forgejo.org/f3/config\*.yml
   - code.forgejo.org/forgefriends/config\*.yml
+
+- `forgejo-v8` (hetzner04)
+
+  Dedicated to https://v8.next.forgejo.org
+
+  - K8S enabled
+  - `/home/debian/v8.nftables`
+    ```
+    add table ip v8;
+    flush table ip v8;
+    add chain ip v8 prerouting {
+      type nat hook prerouting priority 0;
+      policy accept;
+      ip daddr 213.239.194.17 tcp dport { 2080 } dnat to 10.41.13.27;
+    };
+    ```
+  - Add to `iface enp4s0 inet static` in `/etc/network/interfaces`
+    ```
+    up nft -f /home/debian/v8.nftables
+    ```
 
 - `forgefriends-forum` (hetzner04)
 
