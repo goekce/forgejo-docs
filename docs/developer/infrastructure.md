@@ -92,6 +92,35 @@ When removing a configuration, the certificate can also be removed with:
 sudo certbot delete --cert-name example.com
 ```
 
+## Host wakeup-on-logs
+
+https://code.forgejo.org/infrastructure/wakeup-on-logs
+
+### K8S wakeup-on-logs script
+
+```
+$ cat /etc/wakeup-on-logs/forgejo-v8
+#!/bin/bash
+
+set -x
+
+self="${BASH_SOURCE[0]}"
+name=$(basename $self)
+# keep it lower than https://code.forgejo.org/infrastructure/wakeup-on-logs
+# otherwise it will get killed by it
+timeout=4m
+
+function lxc_run() {
+    lxc-attach $name -- sudo --user debian KUBECONFIG=/etc/rancher/k3s/k3s.yaml "$@" |& tee -a /var/log/$name.log
+}
+
+image=codeberg.org/forgejo-experimental/forgejo
+major=${name##*v}
+digest=$(skopeo inspect --format "{{.Digest}}" docker://$image:$major-rootless)
+values=https://code.forgejo.org/infrastructure/k8s/raw/branch/main/forgejo-v$major/values.yml
+lxc_run helm upgrade forgejo -f $values -f /home/debian/secrets.yml oci://code.forgejo.org/forgejo-helm/forgejo --atomic --wait --timeout $timeout --install --set image.digest=$digest
+```
+
 ### Forgejo example
 
 ```
@@ -397,7 +426,8 @@ lxc-helpers.sh lxc_install_lxc_inside 10.41.13 fc29
   Dedicated to https://v8.next.forgejo.org
 
   - K8S enabled
-  - The [Forgejo helm chart](https://code.forgejo.org/forgejo-helm) runs from [a values file](https://code.forgejo.org/infrastructure/k8s/src/branch/main/v8.next.forgejo.org/values.yml)
+  - K8S wakeup-on-logs script
+  - [Values file](https://code.forgejo.org/infrastructure/k8s/src/branch/main/forgejo-v8/values.yml)
   - `/home/debian/v8.nftables`
     ```
     add table ip v8;
