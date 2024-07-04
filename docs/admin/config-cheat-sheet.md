@@ -1111,11 +1111,11 @@ This section only does "set" config, a removed config key from this section won'
 - `SERVICE_NAME`: **forgejo**: Service name for the application
 - `RESOURCE_ATTRIBUTES`: **\<empty\>**: Comma separated custom attributes for the application
 - `ENABLE_DECODERS`: **all**: Active decoders for attributes, available values:
-  - `sdk` - adds information about opentelemetry sdk used
+  - `sdk` - adds information about opentelemetry sdk used by Forgejo
   - `process` - adds information about the process
-  - `os` - adds information about the OS forgejo is running on
-  - `host` - adds information about the host forgejo is running on
-  - `all` - adds all attributes from those
+  - `os` - adds information about the OS Forgejo is running on
+  - `host` - adds information about the host Forgejo is running on
+  - `all` - equivalent to setting `sdk,process,os,host`
 
 ## OpenTelemetry Traces (`opentelemetry.traces`)
 
@@ -1130,7 +1130,7 @@ This section only does "set" config, a removed config key from this section won'
   - `parentbased_always_off` - samples based on parent span, never samples spans without parent spans
   - `parentbased_always_on` - samples based on parent span, always samples spans without parent spans
   - `parentbased_traceidratio` - samples based on parent span, samples spans without parent spans on given ratio given in SAMPLER_ARG
-- `SAMPLER_ARG`: **\<empty\>**: Argument for the sampler, only applies to traceidratio based samplers. `traceidratio` expects a value between 0-1 based on which it samples (`0` it acts like `always_off`, `1` like `always_on`).
+- `SAMPLER_ARG`: **\<empty\>**: Argument for the sampler, only applies to traceidratio based samplers. `traceidratio` expects a value between 0-1, based on which it samples (`0` it acts like `always_off`, `1` like `always_on`).
 - `HEADERS`: **\<empty\>**: Comma separated additional headers for the trace exporter, accepts headers in `key=value` format. Overwrites general `opentelemetry.HEADERS` on conflicts.
 - `CERTIFICATE`: **\<empty\>**: Path to certificate for gRPC
 - `CLIENT_CERTIFICATE`: **\<empty\>**: Path to client certificate for gRPC
