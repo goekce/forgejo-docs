@@ -351,7 +351,7 @@ The `Forgejo runner` needs to connect to a `Forgejo` instance and must be regist
   ```sh
   $ forgejo forgejo-cli actions register --name runner-name --scope myorganization \
   	  --secret 7c31591e8b67225a84e8e06633b9578e793664c3
-  #            ^^^^^^^^^^^^^^^^ This part is identical
+  #              ^^^^^^^^^^^^^^^^ This part is identical
   ```
 
   The registration command on the Forgejo side is mostly idempotent, with the
