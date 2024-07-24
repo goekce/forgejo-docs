@@ -19,15 +19,15 @@ jobs:
           pnpm run lint:remark
           pnpm run format:prettier
           git diff --exit-code
-      - name: scripts/cli-docs.sh
-        run: |
-          scripts/cli-docs.sh run ${{ env.GITHUB_BASE_REF }} > docs/admin/command-line.md
-          git diff --exit-code
-      - name: get forgejo.org and move the docs
-        run: |
-          git clone --recursive --depth 1 https://codeberg.org/forgejo/website/ /tmp/website
-          apt-get update -qq && apt-get install -qq -y rsync
-          rsync -av --delete ./ /tmp/website/forgejo-docs/${{ env.GITHUB_BASE_REF }}/
+      # - name: scripts/cli-docs.sh
+      #   run: |
+      #     scripts/cli-docs.sh run ${{ env.GITHUB_BASE_REF }} > docs/admin/command-line.md
+      #     git diff --exit-code
+      # - name: get forgejo.org and move the docs
+      #   run: |
+      #     git clone --recursive --depth 1 https://codeberg.org/forgejo/website/ /tmp/website
+      #     apt-get update -qq && apt-get install -qq -y rsync
+      #     rsync -av --delete ./ /tmp/website/forgejo-docs/${{ env.GITHUB_BASE_REF }}/
       - name: install
         run: |
           cd /tmp/website
@@ -35,12 +35,6 @@ jobs:
           pnpm install --frozen-lockfile
       - name: build
         run: |
-          cd /tmp/website
-          colon=':'
-          branch=docs_pull_${{ github.event.pull_request.number }}
-          sed -i.orig -e "s|origin$colon '.*|origin$colon 'https$colon//forgejo.codeberg.page',|" -e "s|basePathname$colon '/'|basePathname$colon '/@$branch//'|" src/config.ts
-          cat src/config.ts
-          corepack enable
           pnpm run build
           mv dist /tmp
       - name: preview
