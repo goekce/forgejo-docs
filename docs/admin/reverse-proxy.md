@@ -322,16 +322,18 @@ backend forgejo_443
   server forgejo /forgejo/forgejo.sock tfo
 ```
 
-:bulb: the unix socket path is relative to the path of the chroot environment.
+_**note:** The Unix socket path is relative to the path of the chroot environment_
 
 #### HAProxy with UNIX socket using Puppet
 
 This configuration relies on [Puppetlabs HAProxy](https://forge.puppet.com/modules/puppetlabs/haproxy/readme) module.
-This code sample is a compromise for the sake of the brevity. The Forgejo backend will be available only at the second execution of Puppet, unless you add a statement to create a user in advance, and you don't need to set the dependency for the 2 directories against the HAProxy class. This goes far beyond the scope of this documentation.
+This code sample is a compromise for the sake of the conciseness.  
+The Forgejo backend will be available only at the second execution of Puppet, unless you add a statement to create a user in advance, and you don't need to set the dependency for the 2 directories against the HAProxy class. You also need to push the SSL certificate, but all this goes far beyond the scope of this documentation.
 
 ```puppet
   file {
     default:
+      notify  => Service['haproxy'],
       require => [Class['haproxy'], User['git']];
     '/etc/haproxy_certs':
       ensure  => directory,
@@ -344,7 +346,7 @@ This code sample is a compromise for the sake of the brevity. The Forgejo backen
       ensure => directory,
       mode   => '0770',
       owner  => git,
-      group  => haproxy,
+      group  => haproxy;
   }
 
   class { 'haproxy':
