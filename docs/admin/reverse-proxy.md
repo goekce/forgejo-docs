@@ -7,19 +7,19 @@ origin_url: 'https://github.com/go-gitea/gitea/blob/e865de1e9d65dc09797d165a51c8
 Forgejo can live standalone, or behind a [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy).  
 You may want this for scenarios like:
 
-- Subpath mapping.
+- Subpath mapping.  
   If you want Forgejo at something like `https://example.com/code/` or `https://example.com/repositories/` instead of the default `https://example.com`.
-- Port mapping.
+- Port mapping.  
   If you want to run Forgejo on the standard port, and that port is already taken by another web server.  
   I.e. as `https://example.com` instead of as `https://example.com:3000`.
 - Proxy authentication.  
   Using an external login service.  
   _Forgejo usually does not need a proxy for this, as it can be configured to talk to many login services directly._
-- rate limiting.
+- rate limiting.  
   Fail2ban allows to rate-limit TCP connections, but with a load-balancer you can inspect the headers, perform User-Agent detection, match the information provided by an ACL
-- advanced security settings.
+- advanced security settings.  
   Using a load balancer you can apply [Content Security policies](https://en.wikipedia.org/wiki/Content_Security_Policy), tweak your SSL ciphers, and configure a [Web Application Firewall](https://en.wikipedia.org/wiki/Web_application_firewall).
-- caching and resilience.
+- caching and resilience.  
   load-balancers offer both caching and robustness. For instance, Haproxy can handle millions of contemporary connections, and caching alleviates the load on the application.
 
 Forgejo does not need the help of a proxy to do HTTPS, it can do it directly.  
