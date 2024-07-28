@@ -15,11 +15,11 @@ You may want this for scenarios like:
 - Proxy authentication.  
   Using an external login service.  
   _Forgejo usually does not need a proxy for this, as it can be configured to talk to many login services directly._
-- rate limiting
+- rate limiting.
   Fail2ban allows to rate-limit TCP connections, but with a load-balancer you can inspect the headers, perform User-Agent detection, match the information provided by an ACL
-- advanced security settings
+- advanced security settings.
   Using a load balancer you can apply [Content Security policies](https://en.wikipedia.org/wiki/Content_Security_Policy), tweak your SSL ciphers, and configure a [Web Application Firewall](https://en.wikipedia.org/wiki/Web_application_firewall).
-- caching and resilience
+- caching and resilience.
   load-balancers offer both caching and robustness. For instance, Haproxy can handle millions of contemporary connections, and caching alleviates the load on the application.
 
 Forgejo does not need the help of a proxy to do HTTPS, it can do it directly.  
