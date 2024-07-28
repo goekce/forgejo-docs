@@ -324,6 +324,85 @@ backend forgejo_443
 
 :bulb: the unix socket path is relative to the path of the chroot environment.
 
+#### HAProxy with UNIX socket using Puppet
+
+This configuration relies on [Puppetlabs HAProxy](https://forge.puppet.com/modules/puppetlabs/haproxy/readme) module.
+This code sample is a compromise for the sake of the brevity. HAProxy will start only at the second executin of Puppet, unless you add a statement to create a user in advance, and you don't need to set the dependency against the HAProxy class. This goes far beyond the scope of this documentation.
+
+```puppet
+  file {
+    default:
+      require => [Class['haproxy'], User['git']];
+    '/etc/haproxy_certs':
+      ensure  => directory,
+      purge   => true,
+      mode    => '0700',
+      owner   => haproxy,
+      group   => haproxy,
+      recurse => true;
+    '/var/lib/haproxy/forgejo':
+      ensure => directory,
+      mode   => '0700',
+      owner  => git,
+      group  => haproxy,
+  }
+
+  class { 'haproxy':
+    package_ensure   => $haproxy_version,
+    global_options   => {
+      'log'                       => "/dev/log local0\n  log  /dev/log local1 notice",
+      'chroot'                    => '/var/lib/haproxy',
+      'maxconn'                   => '150000',
+      'user'                      => 'haproxy',
+      'group'                     => 'haproxy',
+      'stats'                     => 'socket /var/run/haproxy.sock user root group sensu mode 660 level admin',
+      'tune.ssl.default-dh-param' => '2048',
+    },
+    defaults_options => {
+      'default-server' => 'init-addr libc,none',
+      'log'            => 'global',
+      'retries'        => '5',
+      'option'         => ['redispatch', 'http-server-close', 'logasap'],
+      'timeout'        => ['http-request 7s', 'connect 5s', 'check 9s'],
+      'maxconn'        => '5000',
+    };
+  }
+
+  haproxy::listen { 'forgejo_80':
+    bind    => { ':::80' => ['v4v6'] },
+    mode    => 'http',
+    options => [
+      { 'timeout' => 'connect 10s' },
+      { 'timeout' => 'client 1m' },
+      { 'timeout' => 'server 1m' },
+      { 'redirect' => 'scheme https code 301' },
+    ];
+  }
+
+  haproxy::frontend { 'forgejo_socket':
+    bind    => { ':::443' => ['v4v6', 'ssl', 'crt', '/etc/haproxy_certs/forgejo.example.com.pem'] },
+    options => [
+      {
+        mode   => 'http',
+        option => ['httplog', 'forwardfor'],
+      },
+      { 'timeout' => 'client 1m' },
+      { 'use_backend' => "forgejo if { ssl_fc_sni ${servername} }" },
+    ];
+  }
+
+  haproxy::backend { 'forgejo_socket':
+    options => [
+      { 'mode' => 'http' },
+      { 'timeout' => 'connect 10s' },
+      { 'timeout' => 'server 1m' },
+      { 'retry-on' => 'all-retryable-errors' },
+      { 'server' => 'forgejo /forgejo/forgejo.sock tfo' },
+    ];
+  }
+
+```
+
 ## Caddy
 
 ### HTTPS
