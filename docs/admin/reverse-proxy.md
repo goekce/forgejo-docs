@@ -20,14 +20,12 @@ You may want this for scenarios like:
 - advanced security settings.  
   Using a load balancer you can apply [Content Security policies](https://en.wikipedia.org/wiki/Content_Security_Policy), tweak your SSL ciphers, and configure a [Web Application Firewall](https://en.wikipedia.org/wiki/Web_application_firewall).
 - caching and resilience.  
-  load-balancers offer both caching and robustness. For instance, Haproxy can handle millions of contemporary connections, and caching alleviates the load on the application.
+  load-balancers offer both caching and robustness. For instance, Haproxy can handle millions of simultaneous connections, and caching alleviates the load on the application.
 
 Forgejo does not need the help of a proxy to do HTTPS, it can do it directly.  
 Set in `SERVER` section of the configuration `PROTOCOL=https` and either set `CERT_FILE` and `KEY_FILE` or let Forgejo manage the certificates with `ENABLE_ACME=true`
 
 ## NGINX
-
-:radioactive: NGINX is distributed under a license that permits binary distribution without requiring the redistribution of the source code.
 
 ### Basic HTTP
 
