@@ -221,7 +221,7 @@ This will redirect anyone visiting the HTTP site to the HTTPS site.
 
 To setup HAProxy on port 80, without a virtualhost, you can add the following stanza to your `haproxy.cfg`:
 
-```haproxy
+```txt
 listen forgejo_80
   bind :::80 v4v6
   mode http
@@ -237,7 +237,7 @@ To setup basic HTTPS proxying with HAProxy, you can add these blocks to your hap
 
 #### Redirection to SSL
 
-```haproxy
+```txt
 listen forgejo_80
   bind :::80 v4v6
   mode http
@@ -249,7 +249,7 @@ listen forgejo_80
 
 #### SSL frontend
 
-```haproxy
+```txt
 frontend forgejo_443
   bind :::443 v4v6 ssl crt /etc/haproxy_certs/forgejo.example.org.pem
   mode http
@@ -261,7 +261,7 @@ frontend forgejo_443
 
 #### SSL backend
 
-```haproxy
+```txt
 backend forgejo_443
   mode http
   timeout connect 10s
@@ -301,7 +301,7 @@ Finally you can add these blocks into your `haproxy.cfg`
 
 you include these lines in the `global` section of your haproxy configuration
 
-```haproxy
+```txt
 global
   chroot  /var/lib/haproxy
   user    haproxy
@@ -313,7 +313,7 @@ global
 
 The backend configuration will be as follows:
 
-```haproxy
+```txt
 backend forgejo_443
   mode http
   timeout connect 10s
