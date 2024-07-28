@@ -15,11 +15,19 @@ You may want this for scenarios like:
 - Proxy authentication.  
   Using an external login service.  
   _Forgejo usually does not need a proxy for this, as it can be configured to talk to many login services directly._
+- rate limiting
+  Fail2ban allows to rate-limit TCP connections, but with a load-balancer you can inspect the headers, perform User-Agent detection, match the information provided by an ACL
+- advanced security settings
+  Using a load balancer you can apply [Content Security policies](https://en.wikipedia.org/wiki/Content_Security_Policy), tweak your SSL ciphers, and configure a [Web Application Firewall](https://en.wikipedia.org/wiki/Web_application_firewall).
+- caching and resilience
+  load-balancers offer both caching and robustness. For instance, Haproxy can handle millions of contemporary connections, and caching alleviates the load on the application.
 
 Forgejo does not need the help of a proxy to do HTTPS, it can do it directly.  
 Set in `SERVER` section of the configuration `PROTOCOL=https` and either set `CERT_FILE` and `KEY_FILE` or let Forgejo manage the certificates with `ENABLE_ACME=true`
 
-## nginx
+## NGINX
+
+:radioactive: NGINX is distributed under a license that permits binary distribution without requiring the redistribution of the source code.
 
 ### Basic HTTP
 
@@ -208,6 +216,115 @@ Outside the `VirtualHost *:443`, add this configuration:
 ```
 
 This will redirect anyone visiting the HTTP site to the HTTPS site.
+
+## HAProxy
+
+### Basic HTTP
+
+To setup HAProxy on port 80, without a virtualhost, you can add the following stanza to your `haproxy.cfg`:
+
+```haproxy
+listen forgejo_80
+  bind :::80 v4v6
+  mode http
+  timeout connect 10s
+  timeout client 30s
+  timeout server 30s
+  server frogejo 127.0.0.1:3000
+```
+
+### HTTPS
+
+To setup basic HTTPS proxying with HAProxy, you can add these blocks to your haproxy configuration:
+
+#### Redirection to SSL
+
+```haproxy
+listen forgejo_80
+  bind :::80 v4v6
+  mode http
+  timeout connect 10s
+  timeout client 30s
+  timeout server 30s
+  redirect scheme https code 301
+```
+
+#### SSL frontend
+
+```haproxy
+frontend forgejo_443
+  bind :::443 v4v6 ssl crt /etc/haproxy_certs/forgejo.example.org.pem
+  mode http
+  option httplog
+  option forwardfor
+  timeout client 1m
+  use_backend forgejo_443 if { ssl_fc_sni forgejo.example.org }
+```
+
+#### SSL backend
+
+```haproxy
+backend forgejo_443
+  mode http
+  timeout connect 10s
+  timeout server 30s
+  retry-on all-retryable-errors
+  server frogejo 127.0.0.1:3000
+```
+
+### HTTPS with UNIX Socket
+
+A Unix socket has lower latency compared to TCP. When combined with HAProxy, it provides a highly responsive and excellent user interface experience.
+
+We assume that:
+
+- Redirection to SSL and the SSL frontend configuration remain unchanged from the TCP setup
+- you are running Forgejo as `git` user and HAProxy as `haproxy` user
+- the chroot environment is set to the directory `/var/lib/haproxy`
+- you have included the following settings in the `server` stanza of Forgejo:
+
+```ini
+[server]
+PROTOCOL = http+unix
+HTTP_ADDR = /var/lib/haproxy/forgejo/forgejo.sock
+UNIX_SOCKET_PERMISSION = 660
+...
+```
+
+Now you need to create a directory which can be acceessed either by the chroot environment used by HAProxy, and by Forgejo.
+
+```bash
+install -o git -g haproxy -m 0770 -d /var/lib/haproxy/forgejo
+```
+
+Finally you can add these blocks into your `haproxy.cfg`
+
+#### chroot
+
+you include these lines in the `global` section of your haproxy configuration
+
+```haproxy
+global
+  chroot  /var/lib/haproxy
+  user    haproxy
+  group   haprox
+  ...
+```
+
+#### SSL Backend
+
+The backend configuration will be as follows:
+
+```haproxy
+backend forgejo_443
+  mode http
+  timeout connect 10s
+  timeout server 30s
+  retry-on all-retryable-errors
+  server forgejo /forgejo/forgejo.sock tfo
+  ```
+
+:bulb: the unix socket path is relative to the path of the chroot environment.
 
 ## Caddy
 
