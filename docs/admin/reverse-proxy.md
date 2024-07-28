@@ -322,7 +322,7 @@ backend forgejo_443
   timeout server 30s
   retry-on all-retryable-errors
   server forgejo /forgejo/forgejo.sock tfo
-  ```
+```
 
 :bulb: the unix socket path is relative to the path of the chroot environment.
 
