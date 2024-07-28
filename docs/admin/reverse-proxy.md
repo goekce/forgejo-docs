@@ -327,7 +327,7 @@ backend forgejo_443
 #### HAProxy with UNIX socket using Puppet
 
 This configuration relies on [Puppetlabs HAProxy](https://forge.puppet.com/modules/puppetlabs/haproxy/readme) module.
-This code sample is a compromise for the sake of the brevity. HAProxy will start only at the second executin of Puppet, unless you add a statement to create a user in advance, and you don't need to set the dependency against the HAProxy class. This goes far beyond the scope of this documentation.
+This code sample is a compromise for the sake of the brevity. The Forgejo backend will be available only at the second execution of Puppet, unless you add a statement to create a user in advance, and you don't need to set the dependency for the 2 directories against the HAProxy class. This goes far beyond the scope of this documentation.
 
 ```puppet
   file {
@@ -342,7 +342,7 @@ This code sample is a compromise for the sake of the brevity. HAProxy will start
       recurse => true;
     '/var/lib/haproxy/forgejo':
       ensure => directory,
-      mode   => '0700',
+      mode   => '0770',
       owner  => git,
       group  => haproxy,
   }
@@ -387,7 +387,7 @@ This code sample is a compromise for the sake of the brevity. HAProxy will start
         option => ['httplog', 'forwardfor'],
       },
       { 'timeout' => 'client 1m' },
-      { 'use_backend' => "forgejo if { ssl_fc_sni ${servername} }" },
+      { 'use_backend' => "forgejo if { ssl_fc_sni forgejo.example.com }" },
     ];
   }
 
