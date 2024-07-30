@@ -36,7 +36,7 @@ export const BLOG = {
 };
 
 export const forgejoVersions = {
-	latest: '7.0',
+	latest: '8.0',
 };
 
 export const DOCS = {
