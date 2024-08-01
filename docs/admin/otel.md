@@ -9,27 +9,33 @@ and act on them before they become unmanagable or just for debugging performance
 
 Forgejo currently implements only tracing part of the specification, with metrics handled by Prometheus.
 
-## General options
+## Quick Setup
 
-Administrator can enable the feature by setting the global variable `[opentelemetry].ENDPOINT` to a valid URL such as `http://example.com:4317`. Setting `unix` or `http` will also set `[opentelemetry].INSECURE` to `true` by default to ensure that exporter will send data.
-
-While data is sent with protobuf, `[opentelemetry].COMPRESSION` can be set to `gzip` to further compress it.
-
-`[opentelemetry].TIMEOUT` controls timeout of the exporters and it's set to `10s` by default.
-`[opentelemetry].HEADERS` can be set to add custom headers to the exports.
-
-`[opentelemetry].CERTIFICATE` can be set to enable TLS while exporting data and can be further complimented by `[opentelemetry].CLIENT_CERTIFICATE` and `[opentelemetry].CLIENT_KEY` to also ensure client validation by the collector.
-
-All the general options have their own overrides in more specific sections.
+Administrator can enable the feature by setting the feature flag `[opentelemetry].ENABLED` to `true`. The predefined exporter configuration will try to send data to `localhost:4318` via `http/protobuf` protocol.
 
 ## Resources
 
-Administrator can set the name and custom attributes to enrich the exported items with more metadata. By default Forgejo sets `service.name` to `forgejo`, but this can be changed with `[opentelemetry.resources].SERVICE_NAME` setting. Additionally more metadata is added using resource discovery controllable with `[opentelemetry.resources].ENABLE_DECODERS`. Available options can be found in [config cheat sheet](../config-cheat-sheet/#opentelemetry-resources-opentelemetryresources).
+Administrator can set the name and custom attributes to enrich the exported items with more metadata. By default Forgejo sets `service.name` to `forgejo`, but this can be changed with `[opentelemetry].SERVICE_NAME` setting. 
+Custom resource attributes can be set with `[opentelemetry].RESOURCE_ATTRIBUTES` in format `key=value,key2=value2`. It's best to follow the [Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/resource/) for resource while adding custom attributes as collection stores may visualize them better or handle in a more specific way.
 
-Custom resource attributes can be set with `[opentelemetry.resources].RESOURCE_ATTRIBUTES` in format `key=value,key2=value2`. It's best to follow the [Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/resource/) for resource while adding custom attributes as collection stores may visualize them better.
+Additionally more metadata can be automatically added using resource detectors controllable with `[opentelemetry].RESOURCE_DETECTORS`. Available options can be found in [config cheat sheet](../config-cheat-sheet/#opentelemetry-resources-opentelemetryresources). The detectors aren't a stable Open Telemetry specification and can be removed or added later releases.
 
-## Traces
+## Tracing
 
-`[opentelemetry.traces]` section contains every key from the general options as well as couple specific to traces.
+Traces are one of signals in Open Telemetry specification. Gathering of them can be turned off and on individually by setting `[opentelemetry].TRACES_EXPORTER=none` to disable exporter and therefore traces. Alternatively it can be set to `otlp`, which is the default and only other supported value, to enable the OTLP exporter.
 
-`[opentelemetry.traces].SAMPLER` and `[opentelemetry.traces].SAMPLER_ARG` can be used to pick a sampling system for traces. More details can be found in the [config cheat sheet](../config-cheat-sheet/#opentelemetry-traces-opentelemetrytraces).
+Which spans will be sent can be infuenced with `[opentelemetry].TRACES_SAMPLER` and  `[opentelemetry].TRACES_SAMPLER_ARG` options. Not all samplers support the argument. More details can be found in the [config cheat sheet](../config-cheat-sheet/#opentelemetry-traces-opentelemetrytraces).
+
+## OTLP Exporter
+
+The default exporter is configurable in `[opentelemetry.exporter.otlp]` section and it's subsections if needed. It follows naming of the [opentelemetry exporter configuration options](https://opentelemetry.io/docs/specs/otel/protocol/exporter/#configuration-options) all of which are listed below:
+- `ENDPOINT=http://localhost:4318` - urlf for the collector
+- `CERTIFICATE=` - path to certificate for TLS
+- `CLIENT_CERTIFICATE=` - path to client certificate for TLS
+- `CLIENT_KEY=` - path to client key for TLS
+- `COMPRESSION=` - compression switch, can be set to gzip
+- `HEADERS=` - key value list of headers to use
+- `PROTOCOL=http/protobuf` - which protocol to use for exports, supports `grpc` and `http/protobuf`
+- `TIMEOUT=10s` - controls the timeout of the export
+  
+If `ENDPOINT` contains `unix` or `http` the insecure flag is transparently set.
