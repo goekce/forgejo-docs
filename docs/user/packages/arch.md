@@ -42,7 +42,7 @@ You can also copy content from the Forgejo package page.
 | `group`        | Everything, e.g. `os`, `extras`                  |
 | `architecture` | System architecture, such as `x86_64`, `aarch64` |
 
-Then, use the following command to import the signature certificate.
+Then, Import the server's public key.
 
 ```bash
 # Download the public key from the remote server.
