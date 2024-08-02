@@ -5,22 +5,6 @@ license: 'Apache-2.0'
 
 Forgejo has a Arch Linux package registry, which can act as a fully working [Arch linux mirror](https://wiki.archlinux.org/title/mirrors) and connected directly in `/etc/pacman.conf`. Forgejo automatically creates pacman database for packages in user/organization space when a new Arch package is uploaded.
 
-## Install packages
-
-First, you need to update your pacman configuration, adding following lines:
-
-```conf
-[{owner}.{domain}]
-SigLevel = Optional TrustAll
-Server = https://{domain}/api/packages/{owner}/arch/{distribution}/{architecture}
-```
-
-Then, you can run pacman sync command (with -y flag to load connected database file), to install your package:
-
-```sh
-pacman -Sy package
-```
-
 ## Upload packages
 
 When uploading the package to Forgejo, you have to prepare package file with the `.pkg.tar.zst` extension 。You can use [curl](https://curl.se/) or any other HTTP client, Forgejo supports multiple [authentication schemes](https://docs.Forgejo.com/usage/authentication). The upload command will create 3 files: package, signature and desc file for the pacman database (which will be created automatically on request).
@@ -35,15 +19,51 @@ curl -X PUT \
   --data-binary '@/path/to/package/file/package-1-1-x86_64.pkg.tar.zst'
 ```
 
+| Placeholder | Description                     |
+| ----------- | ------------------------------- |
+| `owner`     | The owner of the package        |
+| `group`     | Everything, e.g. `os`, `extras` |
+
+## Install packages
+
+First, you need to update your pacman configuration, adding following lines :
+
+```conf
+[{owner}.{group}.{domain}]
+SigLevel = Required
+Server = https://{domain}/api/packages/{owner}/arch/{group}/{architecture}
+```
+
+You can also copy content from the Forgejo package page.
+
+| Placeholder    | Description                                      |
+| -------------- | ------------------------------------------------ |
+| `owner`        | The owner of the package                         |
+| `group`        | Everything, e.g. `os`, `extras`                  |
+| `architecture` | System architecture, such as `x86_64`, `aarch64` |
+
+Then, you can run pacman sync command (with -y flag to load connected database file), to install your package:
+
+```sh
+pacman -Sy package
+```
+
 ## Remove packages
 
 The `DELETE` method will remove specific package version, and all package files related to that version:
 
 ```sh
 curl -X DELETE \
-  https://{domain}/api/packages/{user}/arch/{group}/{package}/{version} \
+  https://{domain}/api/packages/{owner}/arch/{group}/{package}/{version} \
   --user your_username:your_token_or_password
 ```
+
+| Placeholder | Description                     |
+| ----------- | ------------------------------- |
+| `owner`     | The owner of the package        |
+| `group`     | Everything, e.g. `os`, `extras` |
+| `package`   | Package name                    |
+| `version`   | Package version                 |
 
 ## Clients
 
