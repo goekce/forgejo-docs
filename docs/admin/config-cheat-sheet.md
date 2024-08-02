@@ -1096,6 +1096,7 @@ This section only does "set" config, a removed config key from this section won'
 - `TOKEN`: **\<empty\>**: You need to specify the token, if you want to include in the authorization the metrics . The same token need to be used in prometheus parameters `bearer_token` or `bearer_token_file`.
 
 ## OpenTelemetry (`opentelemetry`)
+
 - `ENABLED`: **false**: Feature flag toggle.
 - `SERVICE_NAME`: **forgejo**: Service name for the application
 - `RESOURCE_ATTRIBUTES`: **\<empty\>**: Comma separated custom attributes for the application
