@@ -3,8 +3,6 @@ title: 'Arch Package Registry'
 license: 'Apache-2.0'
 ---
 
-# Arch package registry
-
 Gitea has a Arch Linux package registry, which can act as a fully working [Arch linux mirror](https://wiki.archlinux.org/title/mirrors) and connected directly in `/etc/pacman.conf`. Gitea automatically creates pacman database for packages in user/organization space when a new Arch package is uploaded.
 
 ## Install packages
