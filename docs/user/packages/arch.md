@@ -42,10 +42,28 @@ You can also copy content from the Forgejo package page.
 | `group`        | Everything, e.g. `os`, `extras`                  |
 | `architecture` | System architecture, such as `x86_64`, `aarch64` |
 
-Then, you can run pacman sync command (with -y flag to load connected database file), to install your package:
+Then, use the following command to import the signature certificate.
+
+```bash
+# Download the public key from the remote server.
+wget -O sign.gpg https://{domain}/api/packages/{owner}/arch/repository.key
+
+# Import the public key for pacman.
+pacman-key --add sign.gpg
+
+# Trust the certificate with the specified email
+pacman-key --lsign-key '{owner}@noreply.{domain}'
+```
+
+| Placeholder | Description                                      |
+| ----------- | ------------------------------------------------ |
+| `domain`    | Your Forgejo domain, such as `code.forgejo.org`. |
+| `owner`     | The owner of the package                         |
+
+Finally, you can run pacman sync command (with -y flag to load connected database file), to install your package:
 
 ```sh
-pacman -Sy package
+pacman -Sy {package}
 ```
 
 ## Remove packages
