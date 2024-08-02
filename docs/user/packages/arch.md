@@ -19,10 +19,10 @@ curl -X PUT \
   --data-binary '@/path/to/package/file/package-1-1-x86_64.pkg.tar.zst'
 ```
 
-| Placeholder | Description                     |
-| ----------- | ------------------------------- |
-| `owner`     | The owner of the package        |
-| `group`     | Everything, e.g. `os`, `extras` |
+| Placeholder | Description                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------- |
+| `owner`     | The owner of the package                                                                    |
+| `group`     | [Repository](https://wiki.archlinux.org/title/Official_repositories), e.g. `os`, `extras` . |
 
 ## Install packages
 
@@ -36,11 +36,11 @@ Server = https://{domain}/api/packages/{owner}/arch/{group}/{architecture}
 
 You can also copy content from the Forgejo package page.
 
-| Placeholder    | Description                                      |
-| -------------- | ------------------------------------------------ |
-| `owner`        | The owner of the package                         |
-| `group`        | Everything, e.g. `os`, `extras`                  |
-| `architecture` | System architecture, such as `x86_64`, `aarch64` |
+| Placeholder    | Description                                                                               |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| `owner`        | The owner of the package                                                                  |
+| `group`        | [Repository](https://wiki.archlinux.org/title/Official_repositories), e.g. `os`, `extras` |
+| `architecture` | System architecture, such as `x86_64`, `aarch64`                                          |
 
 Then, Import the server's public key.
 
@@ -76,12 +76,12 @@ curl -X DELETE \
   --user your_username:your_token_or_password
 ```
 
-| Placeholder | Description                     |
-| ----------- | ------------------------------- |
-| `owner`     | The owner of the package        |
-| `group`     | Everything, e.g. `os`, `extras` |
-| `package`   | Package name                    |
-| `version`   | Package version                 |
+| Placeholder | Description                                                                               |
+| ----------- | ----------------------------------------------------------------------------------------- |
+| `owner`     | The owner of the package                                                                  |
+| `group`     | [Repository](https://wiki.archlinux.org/title/Official_repositories), e.g. `os`, `extras` |
+| `package`   | Package name                                                                              |
+| `version`   | Package version                                                                           |
 
 ## Clients
 
