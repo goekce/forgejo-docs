@@ -66,7 +66,7 @@ Finally, you can run pacman sync command (with -y flag to load connected databas
 pacman -Sy {package}
 ```
 
-## Remove packages
+## Delete packages
 
 The `DELETE` method will remove specific package version, and all package files related to that version:
 
