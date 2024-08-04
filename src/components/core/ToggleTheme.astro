@@ -53,7 +53,7 @@ const {
 
 		return function toggleTheme() {
 			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-			let currentTheme = localStorage.getItem('theme');
+			const currentTheme = localStorage.getItem('theme');
 
 			// If the new theme matches the preferred theme, unset the preference so
 			// that the browser will toggle the theme natively.
