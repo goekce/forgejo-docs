@@ -20,7 +20,7 @@ export const GET = async () => {
 			title: post.data.title,
 			description: post.data.excerpt,
 			pubDate: post.data.publishDate,
-			content: sanitizeHtml(marked.parse(post.body)),
+			content: sanitizeHtml(marked.parse(post.body) as string),
 		})),
 
 		stylesheet: import.meta.env.BASE_URL + 'pretty-feed-v3.xsl',
