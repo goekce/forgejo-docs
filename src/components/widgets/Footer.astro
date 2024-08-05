@@ -1,23 +1,16 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { getBlogPermalink, getHomePermalink, getPermalink, getRelativeLink } from '~/utils/permalinks';
+import { getBlogPermalink, getPermalink, getRelativeLink } from '~/utils/permalinks';
 
 const links = [
 	{
 		title: 'Forgejo',
 		items: [
-			{ title: 'Documentation', href: getRelativeLink('/docs/latest') },
 			{ title: 'Releases', href: getPermalink('releases', 'page') },
 			{ title: 'News', href: getBlogPermalink() },
+			{ title: 'Fediverse (Mastodon)', href: 'https://floss.social/@forgejo' },
+			{ title: 'Chat room (Matrix)', href: 'https://matrix.to/#/#forgejo:matrix.org' },
 			{ title: 'RSS feed', href: '/rss.xml' },
-		],
-	},
-	{
-		title: 'Legal',
-		items: [
-			{ title: 'Imprint', href: getPermalink('imprint', 'page') },
-			{ title: 'Privacy Policy', href: getPermalink('privacy-policy', 'page') },
-			{ title: 'Code of Conduct', href: getPermalink('code-of-conduct', 'page') },
 		],
 	},
 	{
@@ -27,6 +20,32 @@ const links = [
 			{ title: 'Governance', href: 'https://codeberg.org/forgejo/governance#meta' },
 			{ title: 'Teams', href: 'https://codeberg.org/forgejo/governance/src/branch/main/TEAMS.md' },
 			{ title: 'Identity proofs', href: 'https://keyoxide.org/contact@forgejo.org' },
+		],
+	},
+	{
+		title: 'Contribute',
+		items: [
+			{ title: 'Issue tracker', href: 'https://codeberg.org/forgejo/forgejo/issues' },
+			{ title: 'Developer Matrix room', href: 'https://matrix.to/#/#forgejo-development:matrix.org' },
+			{ title: 'Developer guide', href: getRelativeLink('/docs/next/developer') },
+			{ title: 'Localization guide', href: getRelativeLink('/docs/next/developer/localization') },
+			{ title: 'Donate via Liberapay', href: 'https://liberapay.com/forgejo' },
+		],
+	},
+	{
+		title: 'Resources',
+		items: [
+			{ title: 'Documentation', href: getRelativeLink('/docs/latest') },
+			{ title: 'Delightful Forgejo', href: 'https://codeberg.org/forgejo-contrib/delightful-forgejo' },
+			{ title: 'Professional services', href: 'https://codeberg.org/forgejo/professional-services' },
+		],
+	},
+	{
+		title: 'Legal',
+		items: [
+			{ title: 'Imprint', href: getPermalink('imprint', 'page') },
+			{ title: 'Privacy Policy', href: getPermalink('privacy-policy', 'page') },
+			{ title: 'Code of Conduct', href: getPermalink('code-of-conduct', 'page') },
 		],
 	},
 ];
@@ -41,29 +60,12 @@ const social = [
 ---
 
 <footer class="border-t border-gray-200 dark:border-steel-700 dark:bg-steel-900">
-	<div class="max-w-6xl mx-auto px-4 sm:px-6">
-		<div class="grid grid-cols-12 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12">
-			<div class="col-span-12 lg:col-span-6">
-				<div class="mb-2">
-					<a class="inline-block font-bold text-xl text-zinc-900 dark:text-zinc-100" href={getHomePermalink()}
-						>Forgejo</a
-					>
-				</div>
-				<div class="text-sm text-zinc-600 dark:text-zinc-400">
-					<a
-						class="text-zinc-600 dark:text-zinc-300 hover:text-primary-600 dark:hover:text-primary-400 hover:underline decoration-steel-200 dark:decoration-steel-500 hover:decoration-current transition duration-150 ease-in-out"
-						href={getPermalink('imprint', 'page')}>Imprint</a
-					> ·
-					<a
-						class="text-zinc-600 dark:text-zinc-300 hover:text-primary-600 dark:hover:text-primary-400 hover:underline decoration-steel-200 dark:decoration-steel-500 hover:decoration-current transition duration-150 ease-in-out"
-						href={getPermalink('privacy-policy', 'page')}>Privacy Policy</a
-					>
-				</div>
-			</div>
+	<div class="max-w-6xl mx-auto pl-12 pr-6">
+		<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-10 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12">
 			{
 				links.map(({ title, items }) => (
-					<div class="col-span-6 md:col-span-3 lg:col-span-2">
-						<div class="text-zinc-800 dark:text-zinc-100 font-medium mb-2">{title}</div>
+					<div class="col-span-2">
+						<h5 class="text-zinc-800 dark:text-zinc-100 font-semibold mb-2">{title}</h5>
 						{items && Array.isArray(items) && items.length > 0 && (
 							<ul class="text-sm">
 								{items.map(({ title, href }) => (
@@ -93,7 +95,7 @@ const social = [
 					social.map(({ label, href, icon }) => (
 						<li>
 							<a
-								class="text-zinc-500 dark:text-zinc-400 hover:bg-steel-100 dark:hover:bg-steel-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+								class="text-zinc-500 dark:text-zinc-400 hover:bg-primary-100 dark:hover:bg-steel-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
 								aria-label={label}
 								href={href}
 								rel="me"
