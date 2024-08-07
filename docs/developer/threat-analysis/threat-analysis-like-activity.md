@@ -54,16 +54,16 @@ license: 'CC-BY-SA-4.0'
 
 ### Actors
 
-1. **Script Kiddies**: Boored teens, willing to do some illegal stuff without deep knowledge of tech details but broad knowledge across internet discussions. Able to do some bash / python scripting.
+1. **Script Kiddies**: Bored teens, willing to do some illegal stuff without deep knowledge of tech details but broad knowledge across internet discussions. Able to do some Bash / Python scripting.
 2. **Experienced Hacker**: Hacker with deep knowledge.
 3. **Hacker**: Hacker with some knowledge.
-4. **Malicious Fediverse Member**: Malicious Members of the fediverse, able to operate malicious forge instances.
-5. **Malicious Forge Admin**: Admin of good reputation forge instance in the fediverse.
-6. **Federated User**: Members of good reputation forge instance in the fediverse.
+4. **Malicious Fediverse Member**: Malicious members of the Fediverse, able to operate malicious forge instances.
+5. **Malicious Forge Admin**: Admin of good reputation forge instance in the Fediverse.
+6. **Federated User**: Members of good reputation forge instance in the Fediverse.
 
 ### Threat
 
-1. **Knock foreign http server**: Script Kiddi sends a Like Activity containing an attack actor url `http://attacked.target/very/special/path` in place of actor. Our repository server sends a `get Person Actor` request to this url. The target receives a DenialdOfService attack. We loose CPU & instance reputation.
+1. **Knock foreign http server**: Script Kiddie sends a Like Activity containing an attack actor url `http://attacked.target/very/special/path` in place of actor. Our repository server sends a `get Person Actor` request to this url. The target receives a DenialdOfService attack. We loose CPU & instance reputation.
 2. **Sql injection**: Experienced hacker sends a Like Activity containing an actor url pointing to an evil forgejo instance. Our repository server sends an `get Person Actor` request to this instance and gets a person having sth. like `; drop database;` in its name. If our server tries to create a new user out of this person, the db might be dropped.
 3. **Malicious Activities**: Malicious Fediverse Member sends Star Activities containing non authorized Person Actors. The Actors listed as stargazer might get angry about this. The project may loose project reputation.
 4. **DOS by Rate**: Experienced Hacker records activities sent and replays some of them. Without order of activities (i.e. timestamp) we can not decide wether we should execute the activity again. If the replayed activities are UnLike Activity we might loose stars.

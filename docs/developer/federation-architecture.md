@@ -3,14 +3,14 @@ title: Federation Architecture
 license: 'CC-BY-SA-4.0'
 ---
 
-While implementing federation in Forgejo we introduced some concepts from DomainDrivenDesign:
+While implementing federation in Forgejo we introduced some concepts from Domain Driven Design:
 
-1. **Aggregate**: Aggregates are clusters of objects (entities or values) which are handled atomic when it comes to persistence.
-2. **Validation**: Every object should express it's own validity, whenever someone is interested in
-   1. we collect as many invalidity information as possible in one shoot - so we return a list of validation issues if there are some.
+1. **Aggregate**: Aggregates are atomics consisting of clusters of objects (entities or values).
+2. **Validation**: Every object should express its own validity including:
+   1. Invalidity information - return a list of validation issues if there are some.
    2. Objects entering the lifetime are checked for validity on the borders (after loaded from and before stored to DB, after being newly created (New\* functions) or after loaded via web / REST).
 
-Objects in forgefed package reflect Objects from ap or f3 lib but add some Forgejo specific enhancements like more specific validation.
+Objects in the ForgeFed package reflect objects from the `ap` or `f3` libs with Forgejo specific enhancements like more specific validation.
 
 ## Federation Model
 
@@ -18,11 +18,9 @@ Objects in forgefed package reflect Objects from ap or f3 lib but add some Forge
 
 ## Normalized URI used as ID
 
-In order to use URIs as ID we've to normalize URIs.
+To use URIs as ID they are normalized: `https://federated-repo.prod.meissa.de/api/v1/activitypub/user-id/1`
 
-A normalized user URI looks like: `https://federated-repo.prod.meissa.de/api/v1/activitypub/user-id/1`
-
-In order to normalize URIs we care:
+In order to normalize URIs we consider the following:
 
 1. Case (all to lower case): `https://federated-REPO.prod.meissa.de/api/v1/activitypub/user-id/1`
 2. No relative path: `https://federated-repo.prod.meissa.de/api/v1/activitypub/user-id/../user-id/1`

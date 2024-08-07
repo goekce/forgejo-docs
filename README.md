@@ -83,9 +83,9 @@ pnpm run mermaid
 
 This command generates svg images from [Mermaid](https://github.com/mermaid-js/mermaid) code.
 
-Mermaid code should be stored in `docs/_mermaid/` with their path being relative to the markdown files where the diagrams are used.
+Mermaid code should be stored in `docs/_mermaid/` with their path being relative to the Markdown files where the diagrams are used.
 
-The images are generated in `docs/_mermaid/_images/` in their respective relative paths, from where they can be referenced. The mermaid generator generates .svg out of [mermaid].md files. The generated .svg get a -[n].svg postfix, more than one diagram can be described in one [mermaid].md file.
+The images are generated in `docs/_mermaid/_images/` in their respective relative paths, from where they can be referenced. The Mermaid generator generates .svg out of [mermaid].md files. The generated .svg get a -[n].svg postfix, more than one diagram can be described in one [mermaid].md file.
 
 Example:
 
@@ -104,13 +104,12 @@ To run both linters and display any warnings in the terminal, use the following 
 pnpm run lint
 ```
 
-Prettier is also able to automatically format the code according to its rules.
-To do so, use the following command.
-Be aware that it can occasionally break things, so be sure to check what it changes.
+Prettier automatically formats the code according to its rule set.
 
 ```shell
 pnpm run format:prettier
 ```
+Be aware that Prettier can occasionally break things, so be sure to review changes.
 
 There is currently no way to automatically format the code to according to the rules configured for `remark-lint`,
 however the pre-commit hook should prevent badly-formatted content from being committed.
