@@ -75,16 +75,31 @@ docker pull codeberg.org/forgejo/forgejo:{latest_v}
 
 			A mirror of the releases is available in case <a href="https://codeberg.org">codeberg.org</a> can not be accessed.
 			To use it replace <code>codeberg.org</code> with <code>code.forgejo.org</code>
+
 			<h2>Upgrade from Gitea</h2>
-			<p>Forgejo is a fully-compatible drop-in replacement for Gitea.</p>
 			<p>
-				When migrating from Gitea to the Forgejo release with the same release number (eg from Gitea v1.19 to Forgejo
-				v1.19), all that is necessary is to replace the Gitea binary with the Forgejo binary (or change the container
-				image).
+				Forgejo is
+				<a href="/2024-02-forking-forward/#consequences-of-becoming-a-hard-fork">
+					no longer guaranteed to be compatible with Gitea
+				</a>, but upgrades should usually be possible. We'll link you some things to be aware of. Feel free to reach out
+				if you encounter any issues.
 			</p>
 			<p>
-				When upgrading to Forgejo from an older version of Gitea, please follow
-				<a href="../docs/latest/admin/upgrade/">the upgrade instructions in the Forgejo documentation</a>.
+				The Forgejo and Gitea release cycles are no longer synchronized. We test upgrades from an older Gitea instance
+				to the most recent Forgejo version automatically, and expect such upgrades to work out-of-the-box. Forgejo will
+				perform all necessary database migrations necessary (even if you skip releases).
+			</p>
+			<p>
+				If your instance uses a Gitea version that is lower or equal to the advertised compatible version of Forgejo,
+				you should follow
+				<a href="../docs/latest/admin/upgrade/">the upgrade instructions in the Forgejo documentation</a>, and ensure
+				that you have a working backup! Do not upgrade Gitea, immediately upgrade to Forgejo versions.
+			</p>
+			<p>
+				If your instance uses a newer Gitea version than known to be compatible, you can either stop doing major Gitea
+				upgrades and wait for the next Forgejo release, or you can run the latest Forgejo development version from
+				source. They often lag behind Gitea database migrations only for a few days, but are not otherwise tested to be
+				compatible.
 			</p>
 
 			<h2>Documentation</h2>
