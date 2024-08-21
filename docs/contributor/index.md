@@ -9,7 +9,7 @@ their needs.
   - [Code of Conduct](./coc/)
   - [Bugs, features, security and others discussions](./discussions/)
   - [Governance](./governance/)
-  - [Sustainability and funding](https://codeberg.org/forgejo/sustainability)
+  - [Sustainability and funding repository](https://codeberg.org/forgejo/sustainability)
 - For translators
   - [Localization](./localization/)
   - [Base localization](./localization-english/)
@@ -25,7 +25,7 @@ their needs.
   - [Threat Analysis](./threat-analysis/)
   - [Developer Certificate of Origin (DCO)](./dco/)
   - [code.forgejo.org](./code-forgejo-org/)
-  - [next.forgejo.org](https://code.forgejo.org/infrastructure/k8s)
+  - [next.forgejo.org kubernetes infrastructure](https://code.forgejo.org/infrastructure/k8s)
   - [static pages](./static-pages/)
   - [Forgejo runner implementation notes](https://code.forgejo.org/forgejo/runner/#hacking)
   - [Dependency management](./dependencies/)
