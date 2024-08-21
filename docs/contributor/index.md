@@ -10,7 +10,11 @@ their needs.
   - [Bugs, features, security and others discussions](./discussions/)
   - [Governance](./governance/)
   - [Sustainability and funding](https://codeberg.org/forgejo/sustainability)
-- For contributors
+- For translators
+  - [Localization](./localization/)
+  - [Base localization](./localization-english/)
+  - [Localization admin duties](./localization-admin/)
+- For developers
   - [Compiling from source](./from-source/)
   - [Testing](./testing/)
   - [Development environment](./development-environment/)
@@ -24,9 +28,6 @@ their needs.
   - [next.forgejo.org](https://code.forgejo.org/infrastructure/k8s)
   - [static pages](./static-pages/)
   - [Forgejo runner implementation notes](https://code.forgejo.org/forgejo/runner/#hacking)
-  - [Localization](./localization/)
-  - [Base localization](./localization-english/)
-  - [Localization admin duties](./localization-admin/)
   - [Dependency management](./dependencies/)
 - For maintainers
   - [Hardware infrastructure](./infrastructure/)
