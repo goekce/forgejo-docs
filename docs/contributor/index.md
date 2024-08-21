@@ -1,8 +1,8 @@
 ---
-title: 'Forgejo Developer Guide'
+title: 'Forgejo Contributor Guide'
 ---
 
-This area will be targeted to people who want to hack Forgejo and adjust it to
+This area will be targeted to people who want to improve Forgejo and adjust it to
 their needs.
 
 - For everyone involved
