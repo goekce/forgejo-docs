@@ -7,7 +7,8 @@ their needs.
 
 - For everyone involved
   - [Code of Conduct](./coc/)
-  - [Bugs, features, security and others discussions](./discussions/)
+  - [Bugs, enhancement ideas and development roadmap](https://codeberg.org/forgejo/forgejo/issues)
+  - [General discussions related to Forgejo (tips & tricks, news, ideas, questions)](./discussions/)
   - [Governance](./governance/)
   - [Sustainability and funding repository](https://codeberg.org/forgejo/sustainability)
 - For translators
