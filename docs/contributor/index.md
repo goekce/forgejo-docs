@@ -2,8 +2,10 @@
 title: 'Forgejo Contributor Guide'
 ---
 
-This area will be targeted to people who want to improve Forgejo and adjust it to
+This area is targeted to people who want to improve Forgejo and adjust it to
 their needs.
+
+We encourage you to [read our warm welcome first](./welcome/), then get involved.
 
 - For everyone involved
   - [Code of Conduct](./coc/)
