@@ -14,6 +14,9 @@ their needs.
   - [Localization](./localization/)
   - [Base localization](./localization-english/)
   - [Localization admin duties](./localization-admin/)
+- For UI/UX designers and user researchers
+  - [Design repository](https://codeberg.org/forgejo/design/)
+  - [User Research repository](https://codeberg.org/forgejo/user-research/)
 - For developers
   - [Compiling from source](./from-source/)
   - [Testing](./testing/)
