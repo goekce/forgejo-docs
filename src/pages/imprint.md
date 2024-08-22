@@ -8,7 +8,7 @@ title: 'Legal'
 
 The copyright of the software and content in Forgejo is held by their respective authors and subject to a [Developer Certificate of Origin](https://forgejo.org/docs/latest/developer/dco/).
 
-The [Forgejo website](https://codeberg.org/forgejo/website) is published under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license. The [Forgejo software](https://codeberg.org/forgejo/forgejo) is [published](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) under the [MIT license](https://directory.fsf.org/wiki/License:Expat).
+The [Forgejo website](https://codeberg.org/forgejo/website) is published under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license. The [Forgejo software](https://codeberg.org/forgejo/forgejo) is [published](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) under the [GPL v3+ license](https://spdx.org/licenses/GPL-3.0-or-later.html).
 
 ## Limitation of Liability
 

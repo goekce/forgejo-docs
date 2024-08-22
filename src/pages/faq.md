@@ -90,16 +90,20 @@ If you are interested in participating, please [join the chat room](https://matr
 Security issues are managed by [a team](/.well-known/security.txt) sharing the effort between Codeberg and Forgejo.
 The security team is available at `security@forgejo.org` (GPG public key [1B638BDF10969D627926B8D9F585D0F99E1FB56F](https://keyoxide.org/security@forgejo.org)) and is tasked to identify, define, and respond to vulnerabilities.
 
+## Is Forgejo licensed under GPL?
+
+[Forgejo versions v9.0 and later](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/forgejo/LICENSE) are distributed under the terms of the [GPL v3+](https://spdx.org/licenses/GPL-3.0-or-later.html).
+
+[Forgejo versions up to v8.0](https://codeberg.org/forgejo/forgejo/src/branch/v8.0/forgejo/LICENSE) inclusive are distributed under the terms of the [MIT license](https://spdx.org/licenses/MIT.html).
+
 ## Is Forgejo licensed under AGPL?
 
 **No.** The [license of Forgejo](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/LICENSE) is
-[MIT](https://spdx.org/licenses/MIT.html).
+[GPL v3+](https://spdx.org/licenses/GPL-3.0-or-later.html).
 
 In order to prevent a takeover from a for-profit company,
 it was suggested to change the license to [AGPL](https://spdx.org/licenses/AGPL-3.0-or-later.html).
-However, no agreement was reached. Instead, Forgejo agreed to allow contributions compatible with
-[GNU General Public License v3.0 or later](https://spdx.org/licenses/GPL-3.0-or-later.html).
-**As of January 2024,** such a contribution has **not** been made yet.
+However, no agreement has been reached.
 
 ---
 
