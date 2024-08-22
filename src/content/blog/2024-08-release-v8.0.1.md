@@ -6,7 +6,7 @@ release: 8.0.1
 excerpt: 'The Forgejo v8.0.1 & v7.0.7 releases contain a security fix for a cross-site scripting (XSS) vulnerability that allowed repository owners to create links that executed javascript when clicking on them.'
 ---
 
-Forgejo [v8.0.1](https://codeberg.org/forgejo/forgejo/releases/tag/v8.0.1) & [v7.0.7](https://codeberg.org/forgejo/forgejo/releases/tag/v8.0.1) was released 9 August 2024.
+Forgejo [v8.0.1](https://codeberg.org/forgejo/forgejo/releases/tag/v8.0.1) & [v7.0.7](https://codeberg.org/forgejo/forgejo/releases/tag/v7.0.7) was released 9 August 2024.
 
 These releases contain a fix for a security issue, which can be exploited by registered Forgejo users who can change the description of a repository. A [change introduced in Forgejo v1.21](https://codeberg.org/forgejo/forgejo/pulls/1433) allows a Forgejo user with write permission on a repository description [to inject a client-side script into the web page viewed by the visitor](https://en.wikipedia.org/wiki/Cross-site_scripting). This XSS vulnerability allows for `href` in anchor elements to be set to a `javascript:` URI in the repository description, which will execute the specified script upon clicking (and not upon loading). [`AllowStandardURLs`](https://pkg.go.dev/github.com/microcosm-cc/bluemonday#Policy.AllowStandardURLs) is now called for the repository description policy, which ensures that URIs in anchor elements are `mailto:`, `http://` or `https://` thereby disallowing the `javascript:` URI.
 
