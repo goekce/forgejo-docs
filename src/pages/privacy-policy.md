@@ -14,7 +14,7 @@ This website does not track information about its visitors. We do however host t
 
 For all data you contribute to Forgejo (for example code, page content, people profile), you have full responsibility and control to add, modify and create this data. If some of your data cannot be modified by you, this is considered a technical bug that needs urgent fixing. Please report all issues to the Forgejo [Issue Tracker](https://codeberg.org/forgejo/discussions/issues).
 
-Contributions are subject to a [Developer Certificate of Origin](/docs/next/developer/DCO).
+Contributions are subject to a [Developer Certificate of Origin](/docs/next/contributor/dco/).
 
 #### Cookies and Ads
 

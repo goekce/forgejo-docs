@@ -8,11 +8,11 @@ Forgejo was [created in October 2022](https://forgejo.org/2022-12-15-hello-forge
 
 ## Free software
 
-Forgejo is [developed](https://codeberg.org/forgejo/forgejo) using Forgejo, [tested](https://codeberg.org/forgejo/forgejo/actions) and [released](../docs/latest/developer/release/#stable-release-process) using Forgejo Actions.
+Forgejo is [developed](https://codeberg.org/forgejo/forgejo) using Forgejo, [tested](https://codeberg.org/forgejo/forgejo/actions) and [released](/docs/next/contributor/release/#stable-release-process) using Forgejo Actions.
 
 Gitea is developed on GitHub, tested and released using GitHub Actions.
 
-Forgejo's localization is done using [Weblate](../docs/v1.21/developer/localization/).
+[Forgejo's localization](/docs/next/contributor/localization/) is done using Weblate.
 
 Gitea's localization is done using Crowdin.
 
