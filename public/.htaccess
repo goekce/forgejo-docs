@@ -15,3 +15,4 @@ RedirectMatch ^/docs/(.*)/developer/GOVERNANCE/?$ /docs/$1/developer/governance/
 RedirectMatch ^/docs/(.*)/developer/RELEASE/?$ /docs/$1/developer/release/
 RedirectMatch ^/docs/(.*)/developer/SECRETS/?$ /docs/$1/developer/secrets/
 RedirectMatch ^/docs/(.*)/developer/WORKFLOW/?$ /docs/$1/developer/workflow/
+RedirectMatch ^/docs/(.*)/developer/(.*) /docs/next/contributor/$2 
