@@ -556,6 +556,28 @@ on:
 
 > **NOTE:** combining `tags` with `paths` or `branches` is unspecified.
 
+### `on.issues`
+
+Trigger the workflow when an event happens on an issue or a pull request, as
+specified with the `types` event parameter. It defaults to `[opened, edited]` if not specified.
+
+- `opened` the issue or pull request was created.
+- `reopened` the closed issue or pull request was reopened.
+- `closed` the issue or pull request was closed or merged.
+- `labeled` a label was added.
+- `unlabeled` a label was removed.
+- `assigned` an assignee was added.
+- `unassigned` an assignee was removed.
+- `edited` the body, title or comments of the issue or pull request were modified.
+
+```yaml
+on:
+  issues:
+    types: [opened, edited]
+```
+
+[Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-issue/.forgejo/workflows/test.yml).
+
 ### `on.pull_request`
 
 Trigger the workflow when an event happens on a pull request, as
@@ -605,7 +627,7 @@ requests are ignored.
 
 The scheduled time is specified using
 the [POSIX cron syntax](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/crontab.html#tag_20_25_07).
-See also the [crontab(5)](https://linux.die.net/man/5/crontab) manual page for a more information and some examples.
+See also the [crontab(5)](https://man.archlinux.org/man/crontab.5) manual page for a more information and some examples.
 
 ```yaml
 on:
@@ -614,6 +636,58 @@ on:
 ```
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-cron/.forgejo/workflows/test.yml).
+
+### `on.workflow_dispatch`
+
+The `workflow_dispatch` events allows for manual triggering a workflow by either using the Forgejo UI, or the API with the `POST /repos/{owner}/{repo}/actions/workflows/{workflowname}/dispatches` endpoint. This event allows for inputs to be defined, which will get rendered in the Forgejo UI or read from the body of the API request.
+
+Inputs are declared in the `inputs` sub-key, where each sub-key itself is an input. Each of those inputs need to have an `type`. These types can be:
+
+- `choice`: A dropdown where the available options are defined as a list of strings with `options`
+- `boolean`: A checkbox with the values of `true` or `false`
+- `number`
+- `string`
+
+Additionally, every input can be made `required`, given an human-readable `description`, and an `default` value.
+
+```yaml
+on:
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        description: 'Log Level'
+        required: true
+        default: 'warning'
+        type: choice
+        options:
+          - info
+          - warning
+          - debug
+      boolean:
+        description: 'Boolean'
+        required: false
+        type: boolean
+      number:
+        description: 'Number'
+        default: '100'
+        type: number
+      string:
+        description: 'String'
+        required: true
+        type: string
+```
+
+Inputs then can be used inside the jobs with the `inputs` context:
+
+```yaml
+jobs:
+  test:
+    runs-on: docker
+    steps:
+      - run: echo ${{ inputs.logLevel }}
+```
+
+[Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-workflow-dispatch/.forgejo/workflows/test.yml).
 
 ### `env`
 
