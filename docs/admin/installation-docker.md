@@ -15,11 +15,11 @@ The **7** tag is set to be the latest minor release, starting with **7.0.x**. Th
 
 Upgrading from **X** to **X+1** (for instance from **7** to **8**) requires a [manual operation and human verification](../upgrade/). However it is possible to use the **X** tag (for instance **7**) to get the latest minor release automatically.
 
+### Docker:
+
 Here is a sample [docker-compose](https://docs.docker.com/compose/install/) file:
 
 ```yaml
-version: '3'
-
 networks:
   forgejo:
     external: false
@@ -45,6 +45,62 @@ services:
 
 Note that the volume should be owned by the user/group with the UID/GID specified in the config file.
 If you don't give the volume correct permissions, the container may not start.
+
+### Podman:
+
+Currently tested on the following specifications:
+
+- Podman v5.2.1
+- Fedora 40, Alma Linux 9.4, Rocky Linux 9
+
+Save the following files in /etc/containers/systemd, as port 222 requires elevated privileges:
+
+```
+# forgejo.container
+[Container]
+ContainerName=forgejo
+Environment=USER_UID=1000
+Environment=USER_GID=1000
+Image=codeberg.org/forgejo/forgejo:7
+Network=forgejo.network
+PublishPort=3000:3000
+PublishPort=222:22
+Volume=forgejo-data:/data
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
+
+---
+
+# forgejo.network
+[Network]
+NetworkName=forgejo
+
+---
+
+#forgejo-data.volume
+[Volume]
+VolumeName=forgejo-data
+```
+
+Once saved, run:
+
+```bash
+sudo systemctl daemon-reload
+
+sudo systemctl start forgejo
+```
+
+On a browser, go to `http://localhost:3000` to initialize Onboarding
+
+Note: SSH will be accessible to the container via port 222 on `localhost`. Once SSH keys have been verified on Forgejo, to confirm functionality, run:
+
+```bash
+ssh -F /dev/null git@<address> -p 222
+```
 
 ## Configuration
 
@@ -78,8 +134,6 @@ If no database is configured, it will default to using SQLite.
 ### MySQL database
 
 ```yaml
-version: "3"
-
 networks:
   forgejo:
     external: false
@@ -126,8 +180,6 @@ services:
 ### PostgreSQL database
 
 ```yaml
-version: "3"
-
 networks:
   forgejo:
     external: false
@@ -226,8 +278,6 @@ We will use the `rootless` image, which hosts the `ssh` server for Forgejo embed
 would look like this (shown as a `diff like` view to the example shown [in our initial example](#installation-with-docker)):
 
 ```yaml
-version: "3"
-
 networks:
   forgejo:
     external: false
