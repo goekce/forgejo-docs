@@ -348,7 +348,7 @@ A special kind of token is needed and can be obtained from the `Create new runne
 - in `/user/settings/actions/runners` to accept workflows from all repositories of the logged in user
 - in `/{owner}/{repository}/settings/actions/runners` to accept workflows from a single repository.
 
-![add a runner](../_images/user/actions/runners-add.png)
+![Screenshot showing runner registration popup](../_images/user/actions/runners-add.png)
 
 To register the runner, excecute `forgejo-runner register` and fill in the prompts. For example:
 

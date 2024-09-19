@@ -71,10 +71,8 @@ the `storage.artifacts` section of `app.ini` as [explained in in the
 storage documentation](../storage/).
 
 The `admin/monitor/cron` administration web interface can be used to
-manually trigger the expiration of artifacts instead of waiting for
-the scheduled task to happen.
-
-![cleanup logs and artifacts](../_images/user/actions/actions-cleanup.png)
+manually trigger the `Cleanup actions expired logs and artifacts` task
+instead of waiting for the scheduled task to happen.
 
 ## Forgejo runner
 
