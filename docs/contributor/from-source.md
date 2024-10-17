@@ -61,7 +61,7 @@ git checkout v7.0.3
 
 To build from source, the following programs must be present on the system:
 
-- `go` v1.22 or higher, see [here](https://golang.org/dl/)
+- `go` v1.23 or higher, see [here](https://golang.org/dl/)
 - `node` 20 or higher with `npm`, see [here](https://nodejs.org/en/download/current)
 - `make`
 
