@@ -54,8 +54,8 @@ Note: Forgejo installations using Docker requires [docker >= 20.10.6](https://wi
 
 ## Performing the upgrade
 
-- read the [list of things to know when upgrading from a specific version](#when-upgrading-from--known-problematic-versions-or-upgrade-paths) and either verify that your current version is not affected; or apply the notes appropriately
-- otherwise, upgrade straight to the latest released Forgejo version (the upgrade procedure will take care of migrations)
+- Read the [list of things to know when upgrading from a specific version](#when-upgrading-from--known-problematic-versions-or-upgrade-paths) and either verify that your current version is not affected; or apply the notes appropriately
+- Otherwise, upgrade straight to the latest released Forgejo version (the upgrade procedure will take care of migrations)
 - Verify Forgejo works
 
 ## Troubleshooting
