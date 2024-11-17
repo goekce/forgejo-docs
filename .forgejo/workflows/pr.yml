@@ -28,6 +28,7 @@ jobs:
           git clone --recursive --depth 1 https://codeberg.org/forgejo/website/ /tmp/website
           apt-get update -qq && apt-get install -qq -y rsync
           rsync -av --delete ./ /tmp/website/forgejo-docs/${{ env.GITHUB_BASE_REF }}/
+      - run: pnpm run update-schedule
       - name: install
         run: |
           cd /tmp/website
