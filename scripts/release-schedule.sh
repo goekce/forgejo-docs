@@ -19,5 +19,5 @@ $tag
 | **LTS** | **Version** | **Cut branch** | **Release date** | **End Of Life** |
 | ------- | ----------- | -------------- | ---------------- | --------------- |
 EOF
-	jq --raw-output '.[] | "| \(.lts) | \(.major).\(.minor) | \(.cut) | \(.release) | \(.eol) |"' <release-schedule.json
+	jq --raw-output '.[] | "| \(.lts) | \(.major).\(.minor) | \(.cut) | \(.release) | \(if .lts then "**" + .eol + "**" else .eol end) |"' <release-schedule.json
 ) >$dir/release-schedule.md
