@@ -228,6 +228,7 @@ The following configuration set `Content-Type: application/vnd.android.package-a
   A repo is considered irrelevant if it's a fork or if it has no metadata (no description, no icon, no topic).
 - `AMBIGUOUS_UNICODE_DETECTION`: **true**: Detect ambiguous unicode characters in files and show warnings for it.
 - `SKIP_ESCAPE_CONTEXTS`: **\<empty\>**: \[diff, file-view, wiki\]: Comma separated list of which escape context the ambiguous unicode detection shouldn't be run in. `wiki` is for content on the wiki pages, `file-view` is for (rendered) file content and `diff` is for the diff of an commit and pull request.
+- `PREFERRED_TIMESTAMP_TENSE`: **mixed**: The tense all timestamps should be rendered in. Possible values are `absolute` time (i.e. 1970-01-01, 11:59) and `mixed`. `mixed` means most timestamps are rendered in relative time (i.e. 2 days ago).
 
 ### UI - Admin (`ui.admin`)
 
@@ -671,6 +672,7 @@ And the following unique queues:
 - `DEFAULT_ALLOW_ONLY_CONTRIBUTORS_TO_TRACK_TIME`: **true**: Only allow users with write permissions to track time.
 - `EMAIL_DOMAIN_ALLOWLIST`: **\<empty\>**: If non-empty, comma separated list of domain names that can only be used to register on this instance, wildcard is supported.
 - `EMAIL_DOMAIN_BLOCKLIST`: **\<empty\>**: If non-empty, comma separated list of domain names that cannot be used to register on this instance, wildcard is supported.
+- `EMAIL_DOMAIN_BLOCK_DISPOSABLE`: **false**: Enable this to append a list of known temporary/disposable email domains as compiled by [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains) to the block list.
 - `SHOW_REGISTRATION_BUTTON`: **! DISABLE_REGISTRATION**: Show Registration Button
 - `SHOW_MILESTONES_DASHBOARD_PAGE`: **true** Enable this to show the milestones dashboard page - a view of all the user's milestones
 - `AUTO_WATCH_NEW_REPOS`: **true**: Enable this to let all organisation users watch new repos when they are created
@@ -959,7 +961,7 @@ The defaults of the console change if Forgejo detects that stdout and/or stderr 
 - `SCHEDULE`: **@midnight** : Interval as a duration between each synchronization, it will always attempt synchronization when the instance starts.
 - `UPDATE_EXISTING`: **true**: Create new users, update existing user data and disable users that are not in external source anymore (default) or only create new users if UPDATE_EXISTING is set to false.
 
-## Cron - Cleanup Expired Actions Assets (`cron.cleanup_actions`)
+#### Cron - Cleanup Expired Actions Assets (`cron.cleanup_actions`)
 
 - `ENABLED`: **true**: Enable cleanup expired actions assets job.
 - `RUN_AT_START`: **true**: Run job at start time (if ENABLED).
@@ -1011,7 +1013,7 @@ The defaults of the console change if Forgejo detects that stdout and/or stderr 
 - `NOTICE_ON_SUCCESS`: **false**: Set to true to switch on success notices.
 - `SCHEDULE`: **@every 72h**: Cron syntax for scheduling generated repository avatars cleanup, e.g. `@every 1h`.
 
-#### Cron - Delete all old actions from database (`cron.delete_old_actions`)
+#### Cron - Delete all old activities from database (`cron.delete_old_actions`)
 
 - `ENABLED`: **false**: Enable service.
 - `RUN_AT_START`: **false**: Run tasks at start up time (if ENABLED).
@@ -1124,9 +1126,9 @@ This section only does "set" config, a removed config key from this section won'
 
 ## i18n (`i18n`)
 
-- `LANGS`: **en-US,zh-CN,zh-HK,zh-TW,de-DE,fr-FR,nl-NL,lv-LV,ru-RU,uk-UA,ja-JP,es-ES,pt-BR,pt-PT,pl-PL,bg,it-IT,fi-FI,fil,eo,tr-TR,cs-CZ,sl,sv-SE,ko-KR,el-GR,fa-IR,hu-HU,id-ID**:
+- `LANGS`: **en-US,zh-CN,zh-HK,zh-TW,de-DE,nds,fr-FR,nl-NL,lv-LV,ru-RU,uk-UA,ja-JP,es-ES,pt-BR,pt-PT,pl-PL,bg,it-IT,fi-FI,fil,eo,tr-TR,cs-CZ,sl,sv-SE,ko-KR,el-GR,fa-IR,hu-HU,id-ID**:
   List of locales shown in language selector. The first locale will be used as the default if user browser's language doesn't match any locale in the list.
-- `NAMES`: **English,简体中文,繁體中文（香港）,繁體中文（台灣）,Deutsch,Français,Nederlands,Latviešu,Русский,Українська,日本語,Español,Português do Brasil,Português de Portugal,Polski,Български,Italiano,Suomi,Filipino,Esperanto,Türkçe,Čeština,Slovenščina,Svenska,한국어,Ελληνικά,فارسی,Magyar nyelv,Bahasa Indonesia**: Visible names corresponding to the locales
+- `NAMES`: **English,简体中文,繁體中文（香港）,繁體中文（台灣）,Deutsch,Plattdüütsch,Français,Nederlands,Latviešu,Русский,Українська,日本語,Español,Português do Brasil,Português de Portugal,Polski,Български,Italiano,Suomi,Filipino,Esperanto,Türkçe,Čeština,Slovenščina,Svenska,한국어,Ελληνικά,فارسی,Magyar nyelv,Bahasa Indonesia**: Visible names corresponding to the locales
 
 ## Markup (`markup`)
 
@@ -1287,6 +1289,35 @@ Settings can be included in this section to specify where the actions artifacts 
 | Actions Artifacts   | actions_artifacts/ | [actions.artifacts]   |
 
 The settings for all these sections are [explained in detail in the storage documentation](../storage/).
+
+## Quota (`quota`)
+
+Also see the [dedicated docs about the quota feature](../quota/).
+
+- `ENABLED`: **false**: Enable quota feature.
+- `DEFAULT_GROUPS`: **\<empty\>**: Comma-separated list of groups that apply by default to users. These groups can be configured via the API.
+
+### Default Quota (`quota.default`)
+
+- `TOTAL`: **-1**: Size for the default quota group. `-1` means unlimited storage. Can be suffixed with units, e.g. `500M` or `2G`.
+
+### Quota subjects (list)
+
+The available subjects for the quota feature are:
+
+- `size:all`: The total size of everything Forgejo tracks.
+- `size:git:all`: The total size of all Git data (including all repositories, and LFS).
+  - `size:git:lfs`: The size of all Git LFS data (either in private or public repos).
+  - `size:repos:all`: The total size of all repositories (not including LFS).
+    - **NOT YET AVAILABLE** `size:repos:public`: The total size of all public repositories (not including LFS).
+    - **NOT YET AVAILABLE** `size:repos:private`: The total size of all private repositories (not including LFS).
+- `size:assets:all`: The size of all assets tracked by Forgejo.
+  - `size:assets:attachments:all`: The size of all kinds of attachments tracked by Forgejo.
+    - `size:assets:attachments:issues`: Size of all attachments attached to issues, including issue comments.
+    - `size:assets:attachments:releases`: Size of all attachments attached to releases. This does _not_ include automatically generated archives.
+  - `size:assets:artifacts`: Size of all Action artifacts.
+  - `size:assets:packages:all`: Size of all Packages.
+- `size:wiki`: Wiki size
 
 ## Proxy (`proxy`)
 
