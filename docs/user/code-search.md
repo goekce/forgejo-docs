@@ -38,6 +38,6 @@ The following options are currently available for code search while using an ind
   - **edit distance of 0**: `hello`
   - **edit distance of 1**: For example, `hllo` (delete), `helloo` (add), `hallo` (modify).
 
-# Scope
+## Scope
 
 Please note that when using the repository indexer, search results are limited to the contents of the HEAD branch of each repository.
