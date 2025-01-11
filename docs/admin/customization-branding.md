@@ -13,7 +13,6 @@ The main one is `APP_NAME` which can be used to change the name of the instance.
 APP_NAME = Instance name
 ```
 
-
 Additionally, `APP_SLOGAN` can be used to add a slogan which will be displayed on some pages, and `APP_DISPLAY_NAME_FORMAT` can be used to tweak how the full name looks like:
 
 ```ini
