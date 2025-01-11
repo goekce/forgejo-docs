@@ -29,7 +29,8 @@ These documents are targeted to people who run Forgejo on their machines.
 - [OAuth2 provider](./oauth2-provider/)
 - [Soft-Quota](./quota/)
 - Interface customization
-  - [Instance name and logo](./customization-branding/)
+  - [Instance name and slogan](./customization-name-slogan/)
+  - [Instance logo](./customization-logo/)
   - [Default theme, custom themes](./customization-themes/)
   - [Custom emojies and reactions](./customization-emoji-reactions/)
   - [Other ways of customization](./customization-other/)

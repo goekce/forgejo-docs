@@ -1,9 +1,9 @@
 ---
-title: 'Instance branding'
+title: 'Instance name and slogan'
 license: 'CC-BY-SA-4.0'
 ---
 
-The name and the logo of a Forgejo instance can be changed, making it easier to identify among other instances.
+The name of a Forgejo instance can be easily changed to be more unique, making it easier for others to understand it's purpose.
 
 The [Overall config section](../config-cheat-sheet/#overall-default) lists configuration options related to the name and slogan of the instance:
 
@@ -30,7 +30,7 @@ _Note_: for compatibility reasons by default `APP_NAME` contains the full name w
 
 _Idea_: display name format can be used for more than just changing the character between the name and the slogan. Have fun!
 
-```
+```ini
 APP_DISPLAY_NAME_FORMAT = <!-- {APP_NAME} :: {APP_SLOGAN} -->
 APP_DISPLAY_NAME_FORMAT = { '{APP_NAME}': "{APP_SLOGAN}" }
 ```
