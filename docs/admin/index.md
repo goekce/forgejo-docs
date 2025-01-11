@@ -32,5 +32,5 @@ These documents are targeted to people who run Forgejo on their machines.
   - [Instance name and logo](./customization-branding/)
   - [Default theme, custom themes](./customization-themes/)
   - [Custom emojies and reactions](./customization-emoji-reactions/)
-  - [Changing page layouts](./customization-templates/)
+  - [Other ways of customization](./customization-other/)
   - [Old page](./customization/)
