@@ -26,6 +26,10 @@ These documents are targeted to people who run Forgejo on their machines.
 - [GPG Commit Signatures](./signing/)
 - [Moderation tools](./moderation/)
 - [Adopt existing git directories](./adopt/)
-- [Interface customization](./customization/)
 - [OAuth2 provider](./oauth2-provider/)
 - [Soft-Quota](./quota/)
+- Interface customization
+  - [Instance name and logo](./customization-branding/)
+  - [Default theme, custom themes](./customization-themes/)
+  - [Custom emojies and reactions](./customization-emoji/)
+  - [Old page](./customization/)
