@@ -614,11 +614,11 @@ Now, `Forgejo runner` will create networks with IPv6 enabled, and workflow conta
 
 Because creation of real networks is limited to the root user, rootless podman cannot create actual networks.  
 To work around this issue, podman creates so-called tap-networks which come with [their own limitations](https://github.com/containers/podman/blob/main/rootless.md).  
-At the time of writing, only Podman version 5.3 and later have been observed to have proper IPv6 support in rootless networks.  
+At the time of writing, only Podman version 5.3 and later have been observed to have proper IPv6 support in rootless bridge networks.  
 Podman 5 switched to [`passt`](https://passt.top/passt/about/) for rootless networking and 5.3 includes fixes like host-service reachability.
 (Earlier versions appear to cause "host unreachable" or "network unreachable" issues with bridge networks - which is the type Forgejo runners create.)
 
-- As of 12.01.2025, Ubuntu 24 still ships Podman 4 and thus, does not support proper IPv6 in rootless mode.  
+- As of 12.01.2025, Ubuntu 24 still ships Podman 4 and thus, does not support proper IPv6 bridging in rootless mode.  
   Building podman v5.3.1 [from sources](https://podman.io/docs/installation#building-from-source) and installing the required packages has been observed to fix this issue.
 
 ## Packaging
