@@ -29,6 +29,7 @@ The following package managers are currently supported:
 | [Pub](./pub/)             | Dart       | `dart`, `flutter`          |
 | [PyPI](./pypi/)           | Python     | `pip`, `twine`             |
 | [RPM](./rpm/)             | -          | `yum`, `dnf`               |
+| [Alt](./alt/)             | -          | `apt-get`                  |
 | [RubyGems](./rubygems/)   | Ruby       | `gem`, `Bundler`           |
 | [Swift](./swift/)         | Swift      | `swift`                    |
 | [Vagrant](./vagrant/)     | -          | `vagrant`                  |
