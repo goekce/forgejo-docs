@@ -1,6 +1,6 @@
 ---
 title: 'Alt Package Registry'
-license: 'CC-BY-4.0'
+license: 'Apache-2.0'
 origin_url: 'https://codeberg.org/forgejo/docs/src/commit/8f46649aa9864b075c136c3a1eb86dc1d3579829/docs/user/packages/rpm.md'
 ---
 
