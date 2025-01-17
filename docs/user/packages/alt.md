@@ -48,7 +48,7 @@ You have to add the credentials to the urls in the created `.repo` file in `/etc
 
 To publish a RPM package (`*.rpm`), perform a HTTP PUT operation with the package content in the request body.
 
-```
+```http
 PUT https://forgejo.example.com/api/packages/{owner}/alt/{group}/upload
 ```
 
@@ -85,7 +85,7 @@ The server responds with the following HTTP Status codes.
 
 To delete a RPM package perform a HTTP DELETE operation. This will delete the package version too if there is no file left.
 
-```
+```http
 DELETE https://forgejo.example.com/api/packages/{owner}/alt/{group}.repo/{architecture}/RPMS.classic/{package_file_name.rpm}
 ```
 
