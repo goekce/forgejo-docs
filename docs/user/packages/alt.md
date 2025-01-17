@@ -1,7 +1,7 @@
 ---
 title: 'Alt Package Registry'
-license: 'Apache-2.0'
-origin_url: 'https://github.com/go-gitea/gitea/blob/e865de1e9d65dc09797d165a51c8e705d2a86030/docs/content/usage/packages/alt.en-us.md'
+license: 'CC-BY-4.0'
+origin_url: 'https://codeberg.org/forgejo/docs/src/commit/8f46649aa9864b075c136c3a1eb86dc1d3579829/docs/user/packages/rpm.md'
 ---
 
 Publish [Alt](https://www.altlinux.org/Репозитории_ALT_Linux) packages for your user or organization.
@@ -25,8 +25,6 @@ apt-repo add rpm https://forgejo.example.com/api/packages/{owner}/alt/{group}.re
 | `owner`     | The owner of the package.                                          |
 | `group`     | Optional: Everything, e.g. empty, `el7`, `rocky/el9`, `test/fc38`. |
 | `arch`      | Architecture.                                                      |
-
-If there is no group, use "alt".
 
 Example:
 
@@ -58,8 +56,6 @@ PUT https://forgejo.example.com/api/packages/{owner}/alt/{group}/upload
 | --------- | ------------------------------------------------------------------ |
 | `owner`   | The owner of the package.                                          |
 | `group`   | Optional: Everything, e.g. empty, `el7`, `rocky/el9`, `test/fc38`. |
-
-If there is no group, use "alt".
 
 Example request using HTTP Basic authentication:
 
@@ -99,8 +95,6 @@ DELETE https://forgejo.example.com/api/packages/{owner}/alt/{group}.repo/{archit
 | `group`                 | Optional: The package group. |
 | `package_file_name.rpm` | The package file name.       |
 | `architecture`          | The package architecture.    |
-
-If there is no group, use "alt".
 
 Example request using HTTP Basic authentication:
 
