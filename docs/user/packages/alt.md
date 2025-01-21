@@ -4,7 +4,7 @@ license: 'Apache-2.0'
 origin_url: 'https://codeberg.org/forgejo/docs/src/commit/8f46649aa9864b075c136c3a1eb86dc1d3579829/docs/user/packages/rpm.md'
 ---
 
-Publish [Alt](https://www.altlinux.org/Репозитории_ALT_Linux) packages for your user or organization.
+Publish [Alt](https://www.altlinux.org/APT_в_ALT_Linux/CreateRepository) packages for your user or organization.
 
 ## Requirements
 
