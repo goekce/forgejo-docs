@@ -10,7 +10,7 @@ Publish [Alt](https://www.altlinux.org/Репозитории_ALT_Linux) package
 
 To work with the Alt registry, you need to use the APT-RPM package manager to consume packages.
 
-The following examples use `apt-get`.
+The following examples use `apt-rpm`.
 
 ## Configuring the package registry
 
