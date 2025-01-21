@@ -14,10 +14,10 @@ The following examples use `apt-rpm`.
 
 ## Configuring the package registry
 
-To register the RPM registry add the url to the list of known sources:
+To register the RPM registry add the url to the list of known sources to the config file in the `/etc/apt/sources.list.d/` directory:
 
 ```shell
-apt-repo add rpm https://forgejo.example.com/api/packages/{owner}/alt/{group}.repo {arch} classic
+rpm https://forgejo.example.com/api/packages/{owner}/alt/{group}.repo {arch} classic
 ```
 
 | Placeholder | Description                                                        |
@@ -30,16 +30,16 @@ Example:
 
 ```shell
 # without a group and architecture x86_64
-apt-repo add rpm https://forgejo.example.com/api/packages/testuser/alt/alt.repo x86_64 classic
+rpm https://forgejo.example.com/api/packages/testuser/alt/alt.repo x86_64 classic
 
 # with the group 'centos/el7' and architectire noarch
-apt-repo add rpm https://forgejo.example.com/api/packages/testuser/alt/group/example1.repo noarch classic
+rpm https://forgejo.example.com/api/packages/testuser/alt/group/example1.repo noarch classic
 ```
 
 If the registry is private, provide credentials in the url. You can use a password or a personal access token:
 
 ```shell
-apt-repo add rpm https://{username}:{your_password_or_token}@forgejo.example.com/api/packages/{owner}/alt/{group}.repo {arch} classic
+rpm https://{username}:{your_password_or_token}@forgejo.example.com/api/packages/{owner}/alt/{group}.repo {arch} classic
 ```
 
 You have to add the credentials to the urls in the created `.repo` file in `/etc/apt/sources.list.d/` too.
