@@ -27,7 +27,7 @@ We encourage you to [read our warm welcome first](./welcome/), then get involved
   - [Interface customization](./customization/)
   - [Architecture overview](./architecture/)
     - [Federation Architecture](./federation-architecture/)
-    - [Federation Architectural Decision Records](./adr/)
+    - [Federation Architectural Decision Records](https://codeberg.org/forgejo-contrib/federation/src/branch/main/architecture/adr)
   - [Threat Analysis](./threat-analysis/)
   - [Developer Certificate of Origin (DCO)](./dco/)
   - [code.forgejo.org](./code-forgejo-org/)
