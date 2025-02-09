@@ -257,7 +257,7 @@ If the machine on which the `Forgejo runner` is running has a slow
 disk and plenty of CPU and bandwidth, it may be better to not activate
 the cache as it can slow down the execution time.
 
-##### Configuring cache when starting a Runner using docker image
+#### Cache configuration when starting a Runner using docker image
 
 If you do not intend to use `actions/cache` in workflow, you can ignore this section.
 
