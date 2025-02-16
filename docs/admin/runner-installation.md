@@ -280,11 +280,11 @@ Use `journalctl -u forgejo-runner.service` to read the runner logs.
 
 ## Autoescaling runners with KEDA
 
-Another type of configuration for the runners is to create a ScaledJob on KEDA that polls the job endpoints on your Forgejo instance. When it detects a job to be executed, it spawns a runner with the --one-job flag.
+Another type of configuration for the runners is to create a ScaledJob on [KEDA](https://keda.sh) that polls the job endpoints on your Forgejo instance. When it detects a job to be executed, it spawns a runner with the `--one-job` flag.
 
 ### Registering runners and binding config with autoscalers
 
-To match job endpoints with job execution, we need to pre-register a runner, save the generated JSON file as a ConfigMap, and share it with the autoscaler. On register select the desired scope (user, repository or global) and create the corresponding JSON file. 
+To match job endpoints with job execution, we need to pre-register a runner (see [registering a runner section](#standard-registration)), save the generated JSON file as a ConfigMap, and share it with the autoscaler. On register select the desired scope (user, repository or global) and create the corresponding JSON file. 
 
 Autoscaler definition and runner registration should match to work as expected.
 
@@ -324,13 +324,17 @@ data:
 
 ### Create a token on forgejo
 
-The autoscaler will continuously fetch new waiting jobs from Forgejo, so it requires a properly configured token with the appropriate permissions. Navigate to **Forgejo > User settings > Applications > Access Tokens** and generate a new token. This token will be used by the autoscaler
+The autoscaler will continuously fetch new waiting jobs from Forgejo, so it requires a properly configured token with the appropriate permissions (read access) on the corresponding section. Navigate to **Forgejo > User settings > Applications > Access Tokens** and generate a new token. This token will be used by the autoscaler
+For example, to register a global runner, you will need an admin user with read access to the admin section. For a repository-level runner, you will need to grant read permissions to the repository.
 
 ### Configuring KEDA Autoscaler
 
-Create a new custom resource with the required parameters and custom fields based on the scope chosen during runner registration. For example, set `global="true"` for global runners or specify `repo=xxx` and `owner=xxx` for repository level runners.
+Create a new custom resource with the required parameters and custom fields based on where the runner is registered:
+- `global="true"` for global runners or,
+- `repo=xxx` and `owner=xxx` for repository level runners.
 
-Choose the runner image you want to use (>6.1 of forgejo runner releases) or a custom one with `--one-job` command. 
+
+Choose the runner image you want to use (>6.1 of forgejo runner releases) or a custom one with `--one-job` command or similar feature. 
 
 Apply the new custom resource to your cluster.
 
@@ -351,15 +355,15 @@ spec:
       spec:
         volumes:
         - name: runner-data
-          persistentVolumeClaim:
-            claimName: runner-pvc-claim
+          hostPath:
+            path: /data # directory location on host
         - name: runner-config
           configMap:
             name: runner-config
         containers:
         - name: runner
           image: forgejo:5001/runner:latest
-          command: ["sh", "-c", "stackit-git-runner job"]
+          command: ["sh", "-c", "runner -one-job"]
           volumeMounts:
           - name: runner-data
             mountPath: /data
