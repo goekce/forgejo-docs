@@ -7,7 +7,7 @@ license: 'CC-BY-SA-4.0'
 
 ## Quick start
 
-If you want a quick way to get started with some examples, check out the [quick start guide](./quick-start.md).
+If you want a quick way to get started with some examples, check out the [quick start guide](./quick-start/).
 
 ## About GitHub Actions
 
@@ -23,7 +23,7 @@ Workflows are not executed by the Forgejo instance itself. Instead, they are han
 
 In order for a workflow to run, an appropriate runner needs to be available to the repository. You can view the available runners in the repository settings, under Actions > Runners.
 
-If the instance does not provide runners, or if you wish to use your own runners, check out the [Forgejo Runner installation guide](../../admin/runner-installation.md) to see how to set up and connect your own runner.
+If the instance does not provide runners, or if you wish to use your own runners, check out the [Forgejo Runner installation guide](../../admin/runner-installation/) to see how to set up and connect your own runner.
 
 ## Alternative CI options
 

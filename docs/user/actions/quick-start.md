@@ -61,5 +61,5 @@ An action is a reusable procedure for doing something in your CI workflow. In ma
 
    Commit these changes and push them to the main branch of the repository.
 
-6. Go to the actions tab and view the output the most recent run. You should see two new steps.
+6. Go to the actions tab and view the output the most recent run. You should see the two new steps.
    ![workflow run with checkout](../../_images/user/actions/actions-demo-checkout.png)

@@ -29,8 +29,8 @@ involved in running it on their machines.
   - [Tags and Releases](./releases/)
   - [Branch and tag protection](./protection/)
   - Actions
-    - [Overview](./actions/overview.md)
-    - [Quick start guide](./actions/quick-start.md)
+    - [Overview](./actions/overview/)
+    - [Quick start guide](./actions/quick-start/)
   - [Git blame](./blame/)
   - [README badges](./readme-badges/)
 - Advanced Usage
