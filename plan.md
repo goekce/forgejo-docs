@@ -8,29 +8,28 @@ Each header is a page, the bullet points are items on the page.
 ### User-side actions main page
 
 - [x] Info about what Actions is, why it exists.
-- [ ] Quick Start
-- [ ] Warning about GitHub actions compatibility. Link to [page with details](#github-actions-differences).
-- [ ] Explanation about runners, link to [runner instructions](#forgejo-runner-installation-guide).
-- [ ] Explanation about workflow files, link to [workflow syntax](#basic-concepts).
+- [x] Quick Start
+- [x] Explanation about workflow files, link to [workflow syntax](#basic-concepts).
+- [x] Explanation about runners, link to [runner instructions](#forgejo-runner-installation-guide).
+- [x] Warning about GitHub actions compatibility. Link to [page with details](#github-actions-differences).
 - [ ] List alternate CI/CD systems, link to examples.
 
 ### Quick Start Guide
 
-Quick start guide going through adding a runner and setting up a basic
-workflow, with links to all the more advanced pages to easily learn more.
+- [x] Quick start guide going through adding a runner and setting up a basic workflow, with links to all the more advanced pages to easily learn more.
 
 ### Basic Concepts
 
 Big page with all the basic concepts of workflows
 
-- [ ] Basic syntax of workflow file, with example
-- [ ] Actions
-  - [ ] How to use
-  - [ ] Different Types
-- [ ] Automatic Token
-- [ ] Expressions
-- [ ] Secrets
-- [ ] Variables
+- [x] Basic syntax of workflow file, with example
+- [x] Expressions
+- [x] Secrets
+- [x] Variables
+- [x] Automatic Token
+- [x] Actions
+  - [x] How to use
+  - [x] Different Types
 
 ### Advanced Features
 
@@ -48,10 +47,10 @@ Page with all the more advanced concepts, for specific use-cases
 - [ ] Pull request actions require moderating
 - [ ] Secrets sharing
 
-### Reference
+### Workflow reference
 
-- [ ] Context reference
 - [ ] Workflow syntax reference
+- [ ] Context reference
 
 ### GitHub Actions Differences
 
@@ -60,7 +59,7 @@ Page with all the more advanced concepts, for specific use-cases
 
 ### Glossary
 
-A glossary.
+- [ ] A glossary.
 
 ## Admin
 
@@ -78,4 +77,4 @@ Instructions for enabling Actions and other instance-wide settings.
 
 ### Forgejo Runner installation guide
 
-Instructions for setting up a runner and connecting it to an instance.
+- [x] Instructions for setting up a runner and connecting it to an instance.

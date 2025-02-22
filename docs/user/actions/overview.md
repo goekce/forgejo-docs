@@ -7,13 +7,13 @@ license: 'CC-BY-SA-4.0'
 
 ## Quick start
 
-If you want a quick way to get started with an example, check out the [quick start guide](./quick-start/).
+If you want a quick way to get started with an example, check out the [quick start guide](../quick-start/).
 
 ## Workflows
 
 Forgejo Actions workflows are defined using `.yaml` files in the `.forgejo/workflows` directory of the repository. The workflow file describes the events that should trigger the workflow, and which jobs need to be executed.
 
-For more information about how to write workflow files, check out the [basic concepts](TODO).
+For more information about how to write workflow files, check out the [basic concepts](../basic-concepts/).
 
 ## Runners
 
