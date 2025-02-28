@@ -128,7 +128,7 @@ As per default OpenSSH will search in _$HOME/.ssh/authorized_keys_ and as this f
 command="/usr/local/bin/forgejo --config=/etc/forgejo/app.ini serv key-1",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty,no-user-rc,restrict ssh-ed25519 AAAAC[...]
 ```
 
-So every SSH connecion as user _git_ to the host systems OpenSSH server will be wrapped by the forgejo binary for each allowed/configured SSH pubic key. Synchronisation and intervals are critical at this point!
+So every SSH connection as user _git_ to the host systems OpenSSH server will be wrapped by the forgejo binary for each allowed/configured SSH pubic key. Synchronisation and intervals are critical at this point!
 
 ### Database performance
 
