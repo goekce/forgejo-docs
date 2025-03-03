@@ -35,6 +35,7 @@ We encourage you to [read our warm welcome first](./welcome/), then get involved
   - [static pages](./static-pages/)
   - [Forgejo runner implementation notes](https://code.forgejo.org/forgejo/runner/#hacking)
   - [Dependency management](./dependencies/)
+  - [Style guide](./style-guide/)
 - For maintainers
   - [Hardware infrastructure](https://code.forgejo.org/infrastructure/documentation#readme)
   - [Release management](./release/)
