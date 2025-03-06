@@ -49,6 +49,8 @@ such as:
 They are both [pre-configured server
 side](../../admin/oauth2-provider/) but need to be installed and
 configured client side.
+
+### Linux example
 The following example uses [git-credential-oauth](https://github.com/hickford/git-credential-oauth) on a Debian GNU/Linux machine
 to authenticate on https://code.forgejo.org:
 
@@ -56,20 +58,42 @@ to authenticate on https://code.forgejo.org:
 - extract the binary in `/usr/local/bin/git-credential-oauth`
 - verify it is found with `git credential-oauth`
 - add the following to `~/.gitconfig` (note that `a4792ccc-144e-407e-86c9-5e7d8d9c3269` is a hardcoded value that is identical for all Forgejo instances)
-  ```ini
-  [credential]
-    helper = cache --timeout 7200
-    helper = oauth
-  [credential "https://code.forgejo.org"]
-    oauthClientId = a4792ccc-144e-407e-86c9-5e7d8d9c3269
-    oauthAuthURL = /login/oauth/authorize
-    oauthTokenURL = /login/oauth/access_token
-  ```
-- `git clone https://code.forgejo.org/earl-warren/test`
-- `git push` will open new page on the default browser, looking like this:
-  ![git-credential-oauth OAuth2 grant page](../_images/user/oauth2-provider/oauth-git-credential-client.png)
-- subsequent `git push` will reuse the token obtained from OAuth2 as long as it remains in the [git credential-cache](https://git-scm.com/docs/git-credential-cache) (i.e. 2h / 7200s)
+```ini
+[credential]
+  helper = cache --timeout 7200
+  helper = oauth
+[credential "https://code.forgejo.org"]
+  oauthClientId = a4792ccc-144e-407e-86c9-5e7d8d9c3269
+  oauthAuthURL = /login/oauth/authorize
+  oauthTokenURL = /login/oauth/access_token
+```
 
+### WSL example
+The following example uses [git-credential-manager](https://github.com/git-ecosystem/git-credential-manager) on a WSL instance to authenticate on https://code.forgejo.org:
+
+- [download the the latest Git for Windows](https://github.com/git-for-windows/git/releases/latest) as explained in the [documentation](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/wsl.md).
+- Install it in the Windows side.
+- add the following to `~/.gitconfig` (note that `e90ee53c-94e2-48ac-9358-a874fb9e0662` is a hardcoded value that is identical for all Forgejo instances).
+```ini
+[credential]
+  helper = /mnt/c/Program\\ Files/Git/mingw64/bin/git-credential-manager.exe
+[credential "https://code.forgejo.org"]
+  oauthClientId = e90ee53c-94e2-48ac-9358-a874fb9e0662
+  oauthAuthorizeEndpoint = "/login/oauth/authorize"
+  oauthTokenEndpoint = "/login/oauth/access_token"
+```
+### Demonstration of OAuth2
+You can test above configuration by the following sequence:
+
+1. `git clone https://code.forgejo.org/earl-warren/test`
+1. `git push` will open new page on the default browser, looking like this figure below. 
+    - In the case of the Linux example, subsequent `git push` will reuse the token obtained as long as it remains in the [git credential-cache](https://git-scm.com/docs/git-credential-cache) (i.e. 2h / 7200s)
+    - In the case of the WSL example, subsequent `git push` will reuse the token obtained forever because the Windows credential mechanism doesn't have the expiration period. 
+
+  ![git-credential-oauth OAuth2 grant page](../_images/user/oauth2-provider/oauth-git-credential-client.png)
+
+
+### Note and cusstom client 
 > **NOTE:** Scopes are not implemented for OAuth2 tokens and they can be used to execute any actions on behalf the user, not just git related actions. Scoped applications tokens or SSH keys limited to interactions with the repository should be preferred in environments where security is a concern.
 
 It is possible for any user to manually register a new OAuth2 application in the `/user/settings/applications` page for the purpose of using a Git [credential helpers](https://git-scm.com/docs/gitcredentials#_custom_helpers) different from the pre-registered ones. In that case the `~/.gitconfig` setting (`oauthClientId` etc.) needs to be adapted accordingly
