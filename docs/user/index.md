@@ -32,6 +32,7 @@ involved in running it on their machines.
     - [Overview](./actions/overview/)
     - [Quick start guide](./actions/quick-start/)
     - [Basic concepts](./actions/basic-concepts/)
+    - [Advanced features](./actions/advanced-features/)
   - [Git blame](./blame/)
   - [README badges](./readme-badges/)
 - Advanced Usage

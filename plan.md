@@ -35,11 +35,10 @@ Big page with all the basic concepts of workflows
 
 Page with all the more advanced concepts, for specific use-cases
 
-- [ ] Publishing Artifacts
-  - [ ] Using the Artifacts feature
-  - [ ] Uploading to the package registry
-- [ ] Caching
-- [ ] Services
+- [x] Publishing Artifacts
+- [x] Uploading to the package registry
+- [x] Caching
+- [x] Services
 
 ### Actions security features
 
