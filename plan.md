@@ -46,10 +46,16 @@ Page with all the more advanced concepts, for specific use-cases
 - [ ] Pull request actions require moderating
 - [ ] Secrets sharing
 
+### Actions guide
+
+- [ ] How do actions work
+  - [ ] Which kinds
+- [ ] How do you make your own
+
 ### Workflow reference
 
-- [ ] Workflow syntax reference
-- [ ] Context reference
+- [x] Workflow syntax reference
+- [x] Context reference
 
 ### GitHub Actions Differences
 
