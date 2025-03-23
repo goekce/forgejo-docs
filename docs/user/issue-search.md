@@ -44,7 +44,7 @@ Denotes that the provided keyword MUST be present. This is done by prefixing the
 
 For example,
 
-- `+foo +bar` will return results that contain both `foo` and `bar` (or it's fuzzy derivatives)
+- `+foo +bar` will return results that contain both `foo` and `bar` (or its fuzzy derivatives)
 - `+"foo" +"bar"` will return results that contain exactly both `foo` and `bar`
 - `+"foo bar" +"baz"` will return results that contain exactly both `foo bar` and `baz`
 
