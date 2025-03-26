@@ -1,5 +1,5 @@
 ---
-title: 'Forgejo prerelease documentation'
+title: 'Forgejo v11.0 documentation'
 ---
 
 - [What is Forgejo?](/)
