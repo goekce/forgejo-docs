@@ -151,7 +151,7 @@ Here are a few notions that help understand how it works:
 - mkdir /tmp/secrets && pushd /tmp/secrets
 - gopass list openpgp
 - gopass fscopy openpgp/20??-release-team.gpg 20??-release-team.gpg # for all years
-- docker run -v ${PWD}:/tmp/secrets -ti --rm data.forgejo.org/oci/debian:bookworm bash
+- docker run -v ${PWD}:/tmp/secrets -ti --rm code.forgejo.org/oci/debian:bookworm bash
 - apt update && apt install -y gnupg2
 - gpg --import 20\*-release-team.gpg
 - gpg --expert --edit-key EB114F5E6C0DC2BCDD183550A4B61A2DC5923710
@@ -169,7 +169,7 @@ Here are a few notions that help understand how it works:
 - mkdir /tmp/secrets && pushd /tmp/secrets
 - gopass fscopy openpgp/release-team.gpg.pub release-team.gpg.pub
 - gopass fscopy openpgp/20??-release-team.gpg 20??-release-team.gpg # year of the new subkey
-- docker run -v ${PWD}:/tmp/secrets -ti --rm data.forgejo.org/oci/debian:bookworm bash
+- docker run -v ${PWD}:/tmp/secrets -ti --rm code.forgejo.org/oci/debian:bookworm bash
 - apt update && apt install -y gnupg2
 - cd /tmp/secrets
 - export GNUPGHOME=/tmp/signrelease ; mkdir $GNUPGHOME ; chmod 700 $GNUPGHOME
