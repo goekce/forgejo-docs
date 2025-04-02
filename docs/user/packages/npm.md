@@ -51,7 +51,7 @@ When publishing a package, npm uses configs and defaults if the arguments are no
 
 ```shell
 npm publish
-npm publish --registry={SERVER_URL}/api/packages/{owner}/npm/ 
+npm publish --registry={SERVER_URL}/api/packages/{owner}/npm/
 npm publish --scope=@{scope} --registry={SERVER_URL}/api/packages/{owner}/npm/
 ```
 
