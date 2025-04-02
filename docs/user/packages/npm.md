@@ -53,6 +53,7 @@ Publish a package by running the following command in your project:
 npm publish
 npm publish --scope=@{scope} --registry=${{github.SERVER_URL}}/api/packages/{owner}/npm/
 ```
+
 You cannot publish a package if a package of the same name and version already exists. First, you must delete that version of the existing package, either in UI at `SERVER_URL/OWNER/-/packages/npm/PACKAGE_NAME/PACKAGE_VERSION/settings` or `unpublish` in CLI.
 
 ## Unpublish a package
@@ -76,7 +77,7 @@ npm unpublish @test/test_package@1.0.0
 npm unpublish @test/test_package --force    #After npm error code EUSAGE:Refusing to delete entire project.
 ```
 
-Note: This behavior is different than the public npm repository.  Once you delete or unpublish a package, you can re-publish a package with the same name and version immediately.
+Note: This behavior is different than the public npm repository. Once you delete or unpublish a package, you can re-publish a package with the same name and version immediately.
 
 ## Install a package
 
@@ -137,11 +138,13 @@ npm search
 ## When commands fail
 
 Run these commands before the command that fails:
+
 ```shell
 npm config set loglevel verbose   #The default log level is notice
 npm config ls -l                  #Lists the full config, including defaults.  User config is at the bottom.
 ```
-The [npm CLI Docs](https://docs.npmjs.com/cli) provide hints when something goes wrong.  There's probably a config setting you need to use before running the failing one.  Incorrect [Auth-related config](https://docs.npmjs.com/cli/configuring-npm/npmrc#auth-related-configuration) can silently/cryptically fail at the default log level. 
+
+The [npm CLI Docs](https://docs.npmjs.com/cli) provide hints when something goes wrong. There's probably a config setting you need to use before running the failing one. Incorrect [Auth-related config](https://docs.npmjs.com/cli/configuring-npm/npmrc#auth-related-configuration) can silently/cryptically fail at the default log level.
 
 ## Forgejo Actions Example
 
@@ -156,7 +159,7 @@ jobs:
     steps:
       - name: set npm config
         # See note above about using {server_uri_fragment}, i.e. '//code.forgejo.org'
-        # DO NOT USE ${{secrets.FORGEJO_TOKEN}}, use the owner's token! 
+        # DO NOT USE ${{secrets.FORGEJO_TOKEN}}, use the owner's token!
         run: |
           npm config set @{scope}:registry ${{github.SERVER_URL}}/api/packages/{owner}/npm/
           npm config set "{server_uri_fragment}/api/packages/{owner}/npm/:_authToken=${{secrets.OWNER_TOKEN}}"
@@ -168,10 +171,11 @@ jobs:
         run: npm run build
       - name: Only if using a self-signed cert
         #WARNING: This will override the default CA settings (null == only use known CAs) and prevent npm from communicating with the public npm registry
-        # To reverse this, use: npm config set cafile= 
+        # To reverse this, use: npm config set cafile=
         run: npm config set cafile {location of ca-cert.pem}
-      - name: Publish to registry
-            #   if --access=restricted: Error: Can't restrict access to unscoped packages
+      - name:
+          Publish to registry
+          #   if --access=restricted: Error: Can't restrict access to unscoped packages
         run: |
           npm publish --scope=@{scope} --registry=${{github.SERVER_URL}}/api/packages/{owner}/npm/
 ```
