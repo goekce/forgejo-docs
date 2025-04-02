@@ -176,4 +176,3 @@ jobs:
       - name: Publish to registry
         run: npm publish --scope=@{scope} --registry=${{github.SERVER_URL}}/api/packages/{owner}/npm/
 ```
-
