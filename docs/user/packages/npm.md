@@ -23,7 +23,7 @@ npm config set {scope}:registry https://forgejo.example.com/api/packages/{owner}
 npm config set -- '//forgejo.example.com/api/packages/{owner}/npm/:_authToken' "{owner_token}"
 ```
 
-**NOTE:** in the example below (`npm config set -- '//forgejo...`) the leading scheme, `https:`, is intentionally missing. It must not be included. The following is **incorrect**: `npm config set -- 'https://forgejo...` as the npm config only uses a URI fragment in the config. [Examples](https://docs.npmjs.com/cli/configuring-npm/npmrc#auth-related-configuration)
+**NOTE:** in the example below (`npm config set -- '//forgejo...`) the leading scheme, `https:`, is intentionally missing. It must not be included. The following is **incorrect**: `npm config set -- 'https://forgejo...` as the npm config only uses a URI fragment in the config. [Examples](https://docs.npmjs.com/cli/v11/configuring-npm/npmrc#auth-related-configuration)
 
 | Parameter | Description                                                           |
 | --------- | --------------------------------------------------------------------- |
@@ -144,7 +144,7 @@ npm config set loglevel verbose   #The default log level is notice
 npm config ls -l                  #Lists the full config, including defaults.  User config is at the bottom.
 ```
 
-The [npm CLI Docs](https://docs.npmjs.com/cli) may help you find missing config settings required prior to the failing command. Incorrect [Auth-related config](https://docs.npmjs.com/cli/configuring-npm/npmrc#auth-related-configuration) can silently/cryptically fail at the default log level.
+The [npm CLI Docs](https://docs.npmjs.com/cli) may help you find missing config settings required to be set prior to the failing command. Incorrect [Auth-related config](https://docs.npmjs.com/cli/v11/configuring-npm/npmrc#auth-related-configuration) can silently/cryptically fail at the default log level.
 
 ## Forgejo Actions Example
 
@@ -153,9 +153,6 @@ jobs:
   publish:
     name: Publish to Forgejo NPM registry
     runs-on: docker
-    permissions:
-      contents: read
-      packages: write
     steps:
       - name: set npm config
         # See note above about using {server_uri_fragment}, i.e. '//code.forgejo.org'
