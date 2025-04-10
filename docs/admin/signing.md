@@ -52,8 +52,8 @@ MERGES = pubkey, twofa, basesigned, commitssigned
 
 There are three main options:
 
-- `none` - this prevents Forgejo from signing any commits
-- `default` - Forgejo will default to the key configured within `git config`
+- `none` - this prevents Forgejo from signing any commits.
+- `default` - Forgejo will default to the key configured within `git config`.
 - `KEYID` - Forgejo will sign commits with the GPG key with the ID
   `KEYID`. In this case you should provide a `SIGNING_NAME` and
   `SIGNING_EMAIL` to be displayed for this key.
