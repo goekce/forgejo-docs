@@ -59,12 +59,8 @@ Page with all the more advanced concepts, for specific use-cases
 
 ### GitHub Actions Differences
 
-- [ ] Explanation that we strive for familiarity, not compatibility.
-- [ ] List of differences.
-
-### Glossary
-
-- [ ] A glossary.
+- [x] Explanation that we strive for familiarity, not compatibility.
+- [x] List of differences.
 
 ## Admin
 
