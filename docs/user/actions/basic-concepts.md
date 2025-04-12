@@ -1,5 +1,5 @@
 ---
-title: 'Forgejo Actions basic concepts'
+title: 'Forgejo Actions | Basic concepts'
 license: 'CC-BY-SA-4.0'
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 'Forgejo Actions user guide'
+title: 'Forgejo Actions | User guide'
 license: 'CC-BY-SA-4.0'
 ---
 

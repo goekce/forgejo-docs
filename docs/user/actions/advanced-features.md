@@ -1,5 +1,5 @@
 ---
-title: Forgejo Actions advanced features
+title: Forgejo Actions | Advanced features
 license: 'CC-BY-SA-4.0'
 ---
 

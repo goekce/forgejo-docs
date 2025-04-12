@@ -48,9 +48,9 @@ Page with all the more advanced concepts, for specific use-cases
 
 ### Actions guide
 
-- [ ] How do actions work
-  - [ ] Which kinds
-- [ ] How do you make your own
+- [x] How do actions work
+  - [x] Which kinds
+- [x] How do you make your own
 
 ### Workflow reference
 
