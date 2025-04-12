@@ -33,6 +33,4 @@ For a more detailed description of the differences between GitHub Actions and Fo
 
 ## Alternative CI options
 
-Forgejo Actions is a CI system built into Forgejo. There are also other CI systems available, which may be more suitable for certain use-cases.
-
-TODO: Make a list
+Forgejo Actions is a CI system built into Forgejo. There are also other CI systems available, which may be more suitable for certain use-cases. A list of these is available [in the forgejo-contrib repository](https://codeberg.org/forgejo-contrib/delightful-forgejo#ci-cd).

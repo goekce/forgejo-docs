@@ -12,7 +12,7 @@ Each header is a page, the bullet points are items on the page.
 - [x] Explanation about workflow files, link to [workflow syntax](#basic-concepts).
 - [x] Explanation about runners, link to [runner instructions](#forgejo-runner-installation-guide).
 - [x] Warning about GitHub actions compatibility. Link to [page with details](#github-actions-differences).
-- [ ] List alternate CI/CD systems, link to examples.
+- [x] List alternate CI/CD systems, link to examples.
 
 ### Quick Start Guide
 
