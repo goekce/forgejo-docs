@@ -21,11 +21,11 @@ Workflows triggered by the `pull_request` event are an exception. The token gene
 
 The first time a user proposes a pull request, the `on.pull_request` workflows are blocked.
 
-![blocked action](../_images/user/actions/action-blocked.png)
+![blocked action](../../_images/user/actions/action-blocked.png)
 
 They can be approved by a maintainer of the project and there will be no need to unblock future pull requests.
 
-![button to approve an action](../_images/user/actions/action-approve.png)
+![button to approve an action](../../_images/user/actions/action-approve.png)
 
 If a trusted user attempts to abuse the actions system, they can be blocked. This will revoke the user's ability to run `pull_request` workflows.
 

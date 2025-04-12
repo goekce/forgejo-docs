@@ -19,7 +19,7 @@ Artifacts expire after a delay of 90 days by default, but this may be changed by
 The artifacts created by a workflow` can be downloaded from the web
 interface that shows the the details of the jobs for a workflow.
 
-![download artifacts](../_images/user/actions/actions-download-artifact.png)
+![download artifacts](../../_images/user/actions/actions-download-artifact.png)
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-artifacts/.forgejo/workflows)
 based on the [upload-artifact](https://code.forgejo.org/actions/upload-artifact) action and
