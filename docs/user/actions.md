@@ -10,7 +10,7 @@ The following guide explains key **concepts** to help understand how `workflows`
 
 ## Quick start
 
-- Verify that `Enable Repository Actions` is checked in the `Repository` tab of the `/{owner}/{repository}/settings` page. If the checkbox does not show it means the administrator of the Forgejo instance did not activate the feature.
+- Verify that `Enable Repository Actions` is checked in the `Repository` tab of the `/{owner}/{repository}/settings/units#overview` page. If the checkbox does not show it means the administrator of the Forgejo instance did not activate the feature.
   ![enable actions](../_images/user/actions/enable-repository.png)
 - Add the following to the `.forgejo/workflows/demo.yaml` file in the repository.
   ```yaml
@@ -642,6 +642,7 @@ requests are ignored.
 The scheduled time is specified using
 the [POSIX cron syntax](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/crontab.html#tag_20_25_07).
 See also the [crontab(5)](https://man.archlinux.org/man/crontab.5) manual page for a more information and some examples.
+The scheduled time will use the UTC timezone.
 
 ```yaml
 on:
@@ -806,6 +807,8 @@ jobs:
         variant: ['bookworm', 'bullseye']
         node: ['18', '20']
 ```
+
+> **NOTE:** dynamic matrix objects, e.g. using `fromJSON`, are not supported - this is a [known caveat](https://code.forgejo.org/forgejo/runner/issues/525).
 
 Will create four jobs where:
 
