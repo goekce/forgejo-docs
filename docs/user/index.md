@@ -35,6 +35,7 @@ involved in running it on their machines.
     - [Advanced features](./actions/advanced-features/)
     - [Using Actions](./actions/actions/)
     - [Security](./actions/security/)
+    - [GitHub Actions Differences](./actions/github-actions/)
     - [References](./actions/reference/)
   - [Git blame](./blame/)
   - [README badges](./readme-badges/)

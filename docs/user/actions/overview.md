@@ -29,7 +29,7 @@ If you are familiar with GitHub Actions, you'll likely recognize many things in 
 
 If you wish to migrate a workflow from GitHub Actions to Forgejo Actions, some minimal tweaking will most likely be necessary.
 
-For a more detailed description of the differences between GitHub Actions and Forgejo Actions, check out the [GitHub Actions differences](TODO) page.
+For a more detailed description of the differences between GitHub Actions and Forgejo Actions, check out the [GitHub Actions differences](../github-actions/) page.
 
 ## Alternative CI options
 
