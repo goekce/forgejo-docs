@@ -5,9 +5,13 @@ license: 'CC-BY-SA-4.0'
 
 This page contains the complete reference for Forgejo Actions workflow files. For a more information on what the different parts of these files mean and how to use the syntax, check the [basic concepts](../basic-concepts/).
 
+---
+
+Jump to the [context reference](#contexts).
+
 ## Workflow Syntax
 
-The syntax and semantics of the YAML file describing a `workflow` are _partially_ explained here. When an entry is missing the [GitHub Actions](https://docs.github.com/en/actions) documentation may be helpful because there are similarities. But there also are significant differences that require testing.
+The syntax and semantics of the YAML file describing a `workflow` are _partially_ explained here. If something is not documented here, the [GitHub Actions documentation](https://docs.github.com/en/actions) may be helpful. However, GitHub Actions and Forgejo Actions _are not the same_ and things might not work right away.
 
 The name of each chapter is the name of a YAML key, with user defined
 values are in `<>`. For instance `jobs.<job_id>.runs-on` documents the following YAML equivalent where `job-id` is `myjob`:
@@ -245,7 +249,7 @@ The actual machine provided by the runner **entirely depends on how the runner w
 
 The list of available `labels` for a given repository can be seen in the `/{owner}/{repo}/settings/actions/runners` page.
 
-![a list of runners, with their associated labels](../_images/user/actions/list-of-runners.png)
+![a list of runners, with their associated labels](../../_images/user/actions/list-of-runners.png)
 
 If your job specifies a labal for which no runner is online, the job cannot be executed and your pipeline will halt until a runner with a matching label comes online. You will be able to see this in the Actions tab of your repository.
 
@@ -532,7 +536,7 @@ Check out the workflows in [example-if](https://code.forgejo.org/forgejo/end-to-
 
 Specifies the repository from which the `Action` will be cloned or a directory where it can be found.
 
-- Remote actions
+- **Remote actions**  
   A relative `Action` such as `uses: actions/checkout@v3` will clone the repository at the URL composed by prepending the default actions URL which is https://data.forgejo.org/. It is the equivalent of providing the fully qualified URL `uses: https://data.forgejo.org/actions/checkout@v3`. In other words the following:
 
   ```yaml
@@ -562,8 +566,7 @@ Specifies the repository from which the `Action` will be cloned or a directory w
   instead. Or even a repository that does not contain the intended
   action.
 
-- Local actions
-
+- **Local actions**  
   An action that begins with a `./` will be loaded from a directory
   instead of being cloned from a repository. The structure of the
   directory is otherwise the same as if it was located in a remote

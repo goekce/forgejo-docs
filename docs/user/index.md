@@ -28,11 +28,12 @@ involved in running it on their machines.
   - [Clone & Commit via Web](https://docs.codeberg.org/git/clone-commit-via-web/)
   - [Tags and Releases](./releases/)
   - [Branch and tag protection](./protection/)
-  - Actions
+  - Actions CI
     - [Overview](./actions/overview/)
     - [Quick start guide](./actions/quick-start/)
     - [Basic concepts](./actions/basic-concepts/)
     - [Advanced features](./actions/advanced-features/)
+    - [Using Actions](./actions/actions/)
     - [References](./actions/reference/)
   - [Git blame](./blame/)
   - [README badges](./readme-badges/)
