@@ -34,6 +34,7 @@ involved in running it on their machines.
     - [Basic concepts](./actions/basic-concepts/)
     - [Advanced features](./actions/advanced-features/)
     - [Using Actions](./actions/actions/)
+    - [Security](./actions/security/)
     - [References](./actions/reference/)
   - [Git blame](./blame/)
   - [README badges](./readme-badges/)

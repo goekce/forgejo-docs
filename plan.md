@@ -42,9 +42,9 @@ Page with all the more advanced concepts, for specific use-cases
 
 ### Actions security features
 
-- [ ] Explanation about the way workflows are/aren't trusted
-- [ ] Pull request actions require moderating
-- [ ] Secrets sharing
+- [x] Explanation about the way workflows are/aren't trusted
+- [x] Pull request actions require moderating
+- [x] Secrets sharing
 
 ### Actions guide
 

@@ -27,7 +27,7 @@ The `jobs` key contains the jobs that are part of this workflow. A `job` is one 
 
 This workflow contains one job, called `print-content`. The `runs-on` key specifies the label of the runner the workflow will run on. This job will only run on runners with the `docker` label.
 
-A job consists of one or more steps. The steps are excecuted in order. If one step fails, the job will clean up and no further steps will be run.
+A job consists of one or more steps. The steps are executed in order. If one step fails, the job will clean up and no further steps will be run.
 
 The first step, `checkout code`, `uses` an action to check out the contents of the repository into the working directory. Actions are reusable procedures for doing something in your CI workflow. [Read more about actions](#actions).
 
