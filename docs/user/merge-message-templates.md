@@ -32,7 +32,7 @@ You can use the following variables enclosed in `${}` inside these templates, wh
 - PullRequestPosterName: Pull request's poster name
 - PullRequestIndex: Pull request's index number
 - PullRequestReference: Pull request's reference character with index number, i.e., #1, !2
-- ClosingIssues: Returns a string containing all issues that will be closed by this pull request, i.e., `close #1, close #2`
+- ClosingIssues: A string containing all issues that will be closed by this pull request, i.e., `close #1, close #2`
 
 ## Rebase
 
