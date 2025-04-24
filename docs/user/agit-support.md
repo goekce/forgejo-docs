@@ -76,9 +76,14 @@ git push origin local-branch:refs/for/remote-branch/topic
 
 ### Parameters
 
+```sh
+git push <remote-name> <local-ref>:refs/for[draft|for-review]/<branch>/<session> [-o <topic|title|description|force-push>]
+```
+
 The following parameters are available:
 
-- `HEAD`: The local reference being pushed (e.g., `HEAD`, `my-branch`, a commit hash) **(required)**
+- `<remote-name>`: The name of the remote repository (e.g., `origin`) **(required)**
+- `<local-ref>`: The local reference being pushed (e.g., `HEAD`, `my-branch`, a commit hash) **(required)**
 - `refs/<for|draft|for-review>/<branch>/<session>`: Refspec **(required)**
   - `for`/`draft`/`for-review`: This parameter describes the Pull Request type. **for** opens a normal Pull Request. **draft** and **for-review** are currently silently ignored.
   - `<branch>`: The target branch that a Pull Request should be merged against **(required)**

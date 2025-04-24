@@ -1,5 +1,5 @@
 ---
-title: Blocking a User
+title: Blocking a user
 license: 'CC-BY-SA-4.0'
 ---
 

@@ -53,7 +53,7 @@ This button is automatically shown if:
 
 - You are the pusher on a branch that still exists and that is not the default branch.
 - The push must have occurred within the last 6 hours.
-- There is no open PR for this branch.
+- There is no open pull request for this branch.
 
 ## Reviews
 
@@ -125,7 +125,7 @@ That's it. You can now push your changes and create the pull request as usual by
 
 Please keep in mind that project owners can do _everything_, including editing and rewriting the history using `force-push`. In some cases, this is a useful feature
 (for example, to undo accidental commits or clean up PRs),
-but in most cases, a transparent history based on a pull request-based workflow is surely preferable,
+but in most cases, a transparent history based on a pull-request-based workflow is surely preferable,
 especially for the default branches of your project where other people rely on intact history.
 
 **Warning** If you accidentally leaked sensitive data, say, leaked credentials,

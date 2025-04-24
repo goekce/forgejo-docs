@@ -173,8 +173,8 @@ the `!` marker to identify pull requests. For example:
 > This is pull request [!1234](#), and links to a pull request in Forgejo.
 
 The `!` and `#` can be used interchangeably for issues and pull requests _except_
-for this case, where a distinction is required. If the repository uses an external
-tracker, the commit message for a squash merge will use `!` as a reference by default.
+for the case, where a distinction is required. If the repository uses an external
+tracker, the commit message for a squash merge will use `!` as a reference marker by default.
 
 ## Issues and Pull Requests References Summary
 
