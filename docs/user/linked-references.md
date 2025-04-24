@@ -13,8 +13,7 @@ can be triggered when they are pushed.
 
 To prevent the creation of unintended references, there are certain rules
 for them to be recognized. For example, they should not be included inside code
-text. They should also be reasonably clear from their surrounding text
-(for example, using spaces).
+text. They should also be seperated from the surrounding text with spaces.
 
 ## User, Team, and Organization Mentions
 
