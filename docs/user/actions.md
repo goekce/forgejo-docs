@@ -736,13 +736,13 @@ defaults:
 
 Sets the default [`jobs.<job_id>.steps[*].shell`](#jobsjob_idstepsshell) for all jobs.
 
-Can also be overridden per job: [`defaults.run.shell`](#jobsjob_iddefaultsrunshell)
+Can also be overridden per job: [`jobs.<job_id>.defaults.run.shell`](#jobsjob_iddefaultsrunshell)
 
 ### `defaults.run.working-directory`
 
 Sets the default [`jobs.<job_id>.steps[*].working-directory`](#jobsjob_idstepsworking-directory) for all jobs.
 
-Can also be overridden per job: [`defaults.run.working-directory`](#jobsjob_iddefaultsworking-directory)
+Can also be overridden per job: [`jobs.<job_id>.defaults.run.working-directory`](#jobsjob_iddefaultsrunworking-directory)
 
 ### `jobs`
 
