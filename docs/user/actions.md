@@ -10,7 +10,7 @@ The following guide explains key **concepts** to help understand how `workflows`
 
 ## Quick start
 
-- Verify that `Enable Repository Actions` is checked in the `Repository` tab of the `/{owner}/{repository}/settings` page. If the checkbox does not show it means the administrator of the Forgejo instance did not activate the feature.
+- Verify that `Enable Repository Actions` is checked in the `Repository` tab of the `/{owner}/{repository}/settings/units#overview` page. If the checkbox does not show it means the administrator of the Forgejo instance did not activate the feature.
   ![enable actions](../_images/user/actions/enable-repository.png)
 - Add the following to the `.forgejo/workflows/demo.yaml` file in the repository.
   ```yaml
@@ -166,7 +166,7 @@ the [download-artifact](https://code.forgejo.org/actions/download-artifact) acti
 
 When a `job` starts, it can communicate with the `Forgejo runner` to
 fetch commonly used files that were saved by previous runs. For
-instance the https://code.forgejo.org/actions/setup-go action will do
+instance, the https://code.forgejo.org/actions/setup-go action will do
 that by default to save downloading and compiling packages found in
 `go.mod`.
 
@@ -624,10 +624,33 @@ are not available and the automatic token only has read permissions.
 It is similar to the `on.pull_request` event, with the following exceptions:
 
 - secrets stored in the base repository are available in the `secrets` `context`, (e.g. `${{ secrets.KEY }}`).
+- the automatic token has write permission to the repository.
 - the workflow runs in the context of the default branch of the base repository, meaning that:
   - changes to the workflow in the pull request will be ignored
   - the [actions/checkout](https://code.forgejo.org/actions/checkout) action will checkout the default branch instead
     of the content of the pull request
+
+Care must be taken to unset the `GITHUB_TOKEN` environment variable
+when a job runs scripts from a checkout of the pull request so that it
+does not leak. For instance:
+
+```yaml
+on:
+  pull_request_target:
+
+jobs:
+  preview:
+    runs-on: docker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+            - name: lint
+      - run: |
+          ./script-from-the-pull-request
+        env:
+          GITHUB_TOKEN: override
+```
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-pull-request/.forgejo/workflows/test.yml).
 
@@ -642,6 +665,7 @@ requests are ignored.
 The scheduled time is specified using
 the [POSIX cron syntax](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/crontab.html#tag_20_25_07).
 See also the [crontab(5)](https://man.archlinux.org/man/crontab.5) manual page for a more information and some examples.
+The scheduled time will use the UTC timezone.
 
 ```yaml
 on:
@@ -806,6 +830,8 @@ jobs:
         variant: ['bookworm', 'bullseye']
         node: ['18', '20']
 ```
+
+> **NOTE:** dynamic matrix objects, e.g. using `fromJSON`, are not supported - this is a [known caveat](https://code.forgejo.org/forgejo/runner/issues/525).
 
 Will create four jobs where:
 

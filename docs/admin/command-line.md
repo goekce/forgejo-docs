@@ -207,7 +207,7 @@ OPTIONS:
    --file value, -f value         Name of the dump file which will be created. Supply '-' for stdout. See type for available types. (default: "forgejo-dump-<timestamp>.zip")
    --verbose, -V                  Show process details (default: false)
    --quiet, -q                    Only display warnings and errors (default: false)
-   --tempdir value, -t value      Temporary dir path (default: "/tmp")
+   --tempdir value, -t value      Temporary dir path
    --database value, -d value     Specify the database SQL syntax: sqlite3, mysql, postgres
    --skip-repository, -R          Skip repositories (default: false)
    --skip-log, -L                 Skip logs (default: false)
@@ -295,6 +295,8 @@ OPTIONS:
    --must-change-password          Set this option to false to prevent forcing the user to change their password after initial login
    --random-password-length value  Length of the random password to be generated (default: 12)
    --access-token                  Generate access token for the user (default: false)
+   --access-token-name value       Name of the generated access token (default: "gitea-admin")
+   --access-token-scopes value     Scopes of the generated access token, comma separated. Examples: "all", "public-only,read:issue", "write:repository,write:user" (default: "all")
    --restricted                    Make a restricted user account (default: false)
 ```
 
@@ -383,7 +385,7 @@ OPTIONS:
    --username value, -u value     Username
    --token-name value, -t value   Token name (default: "gitea-admin")
    --raw                          Display only the token value (default: false)
-   --scopes value                 Comma separated list of scopes to apply to access token
+   --scopes value                 Comma separated list of scopes to apply to access token, examples: "all", "public-only,read:issue", "write:repository,write:user" (default: "all")
 ```
 
 ### admin user must-change-password
