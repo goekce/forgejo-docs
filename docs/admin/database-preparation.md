@@ -320,7 +320,7 @@ In one-way TLS, the database client verifies the certificate sent from server du
 
 ### Dedicated Primary/Replica Connection Pools
 
-Starting with v11, Forgejo supports connecting to a dedicated primary/replica database setup.
+Starting with v12, Forgejo supports connecting to a dedicated primary/replica database setup.
 This allows scaling the database horizontally by adding more replicas which process all "read" queries, effectively offloading read operations from the primary database.
 This setup is particularly useful for high-traffic instances where read operations can significantly impact performance.
 It might not be needed for low-traffic/small instances.
