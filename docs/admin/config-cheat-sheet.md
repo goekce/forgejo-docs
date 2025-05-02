@@ -427,7 +427,7 @@ The following configuration set `Content-Type: application/vnd.android.package-a
 - `HOST`: **127.0.0.1:3306**: Database host address and port or absolute path for unix socket \[mysql, postgres\] (ex: /var/run/mysqld/mysqld.sock).
 - `HOST_PRIMARY`: **\<empty\>**: Database host address and port for the primary database node. Only applies for high availability setups which use a primary/secondary architecture. Must be coupled with `HOST_REPLICAS`.
 - `HOST_REPLICAS`: **\<empty\>**: Database host address(es) and port(s) for the replica database node(s). Only applies for high availability setups which use a primary/secondary architecture. Must be coupled with `HOST_PRIMARY`. Multiple hosts definitions should be supplied as comma-separated values.
-- `LOAD_BALANCE_POLICY`: **xorm.RandomPolicy()**: XORM Load Balancing Policy for EngineGroup connections. Only applies if `HOST_PRIMARY` and `HOST_REPLICAS` are provided.
+- `LOAD_BALANCE_POLICY`: **xorm.RandomPolicy()**: XORM Load Balancing Policy for EngineGroup connections. Only applies if `HOST_PRIMARY` and `HOST_REPLICAS` are provided. List of all possible values: <https://xorm.io/docs/chapter-01/3.policy/#load-balance-policy>
 - `LOAD_BALANCE_WEIGHTS`: **\<empty\>**: XORM Load Balancing Weights for EngineGroup connections. Only applies if `HOST_PRIMARY` and `HOST_REPLICAS` are provided and `LOAD_BALANCE_POLICY` is set to `"WeightRandom"` or `WeightRoundRobin`.
 - `NAME`: **forgejo**: Database name.
 - `USER`: **root**: Database username.
