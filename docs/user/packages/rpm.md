@@ -12,7 +12,38 @@ To work with the RPM registry, you need to use a package manager like `yum` or `
 
 The following examples use `dnf`.
 
-## Configuring the package registry
+## Configuring the package registry using dnf5
+
+To register the RPM registry add the url to the list of known sources:
+
+```shell
+dnf config-manager addrepo --from-repofile=https://forgejo.example.com/api/packages/{owner}/{group}.repo
+```
+
+| Placeholder | Description                                                        |
+| ----------- | ------------------------------------------------------------------ |
+| `owner`     | The owner of the package.                                          |
+| `group`     | Optional: Everything, e.g. empty, `el7`, `rocky/el9`, `test/fc38`. |
+
+Example:
+
+```shell
+# without a group
+dnf config-manager addrepo --from-repofile=https://forgejo.example.com/api/packages/testuser/rpm.repo
+
+# with the group 'centos/el7'
+dnf config-manager addrepo --from-repofile=https://forgejo.example.com/api/packages/testuser/rpm/centos/el7.repo
+```
+
+If the registry is private, provide credentials in the url. You can use a password or a personal access token:
+
+```shell
+dnf config-manager addrepo --from-repofile=https://{username}:{your_password_or_token}@forgejo.example.com/api/packages/{owner}/{group}.repo
+```
+You have to add the credentials to the urls in the created `.repo` file in `/etc/yum.repos.d` too.
+
+<details>
+<summary>Configuring the package registry using dnf4</summary>
 
 To register the RPM registry add the url to the list of known sources:
 
@@ -40,8 +71,8 @@ If the registry is private, provide credentials in the url. You can use a passwo
 ```shell
 dnf config-manager --add-repo https://{username}:{your_password_or_token}@forgejo.example.com/api/packages/{owner}/{group}.repo
 ```
-
 You have to add the credentials to the urls in the created `.repo` file in `/etc/yum.repos.d` too.
+</details>
 
 ## Publish a package
 
