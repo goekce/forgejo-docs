@@ -40,6 +40,7 @@ If the registry is private, provide credentials in the url. You can use a passwo
 ```shell
 dnf config-manager addrepo --from-repofile=https://{username}:{your_password_or_token}@forgejo.example.com/api/packages/{owner}/{group}.repo
 ```
+
 You have to add the credentials to the urls in the created `.repo` file in `/etc/yum.repos.d` too.
 
 <details>
@@ -71,7 +72,9 @@ If the registry is private, provide credentials in the url. You can use a passwo
 ```shell
 dnf config-manager --add-repo https://{username}:{your_password_or_token}@forgejo.example.com/api/packages/{owner}/{group}.repo
 ```
+
 You have to add the credentials to the urls in the created `.repo` file in `/etc/yum.repos.d` too.
+
 </details>
 
 ## Publish a package
