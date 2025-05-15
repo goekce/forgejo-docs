@@ -21,4 +21,6 @@ If there is a feature you are missing, you are welcome to [discuss it](https://c
 
 > This list may be incomplete. If you find a notable difference, you can [edit this page](https://codeberg.org/forgejo/docs/src/branch/next/docs/user/actions/github-actions.md).
 
-- TODO
+- The default environment is very different. Most Forgejo Runners use a Debian bookworm image with just node.js by default, while GitHub uses a larger `ubuntu` image.
+- Some keys in the `github` context are missing.
+- Certain subkeys on the `job` key in workflow files are ignored, like `permissions`, `timeout-minutes` and `continue-on-error`.
