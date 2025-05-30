@@ -35,7 +35,7 @@ services:
     networks:
       - forgejo
     volumes:
-      - ./forgejo:/data
+      - ./forgejo:/data #if using rootless image use this bind instead: ./forgejo:/var/lib/gitea
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
@@ -45,6 +45,7 @@ services:
 
 Note that the volume should be owned by the user/group with the UID/GID specified in the config file.
 If you don't set the volume correct permissions, the container may not start.
+
 
 ### Podman:
 
@@ -153,7 +154,7 @@ services:
     networks:
       - forgejo
     volumes:
-      - ./forgejo:/data
+      - ./forgejo:/data #if using rootless image use this bind instead: ./forgejo:/var/lib/gitea
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
@@ -199,7 +200,7 @@ services:
     networks:
       - forgejo
     volumes:
-      - ./forgejo:/data
+      - ./forgejo:/data #if using rootless image use this bind instead: ./forgejo:/var/lib/gitea
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
