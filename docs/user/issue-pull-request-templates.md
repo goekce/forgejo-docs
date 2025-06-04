@@ -30,6 +30,7 @@ Forgejo will look for template files in the following directories:
 - `.github/issue_template`
 - `.gitlab/ISSUE_TEMPLATE`
 - `.gitlab/issue_template`
+- `.forgejo` (only for pull request template files)
 
 Inside the directory can be multiple markdown (`.md`) or yaml (`.yaml`/`.yml`) issue templates of the form.
 
