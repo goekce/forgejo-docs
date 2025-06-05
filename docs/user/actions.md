@@ -656,6 +656,21 @@ jobs:
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-pull-request/.forgejo/workflows/test.yml).
 
+### `on.release`
+
+Trigger the workflow when an event happens on release, as
+specified with the `types` event parameter.
+
+- `published` the release was created.
+- `edited` the body, title or comments of the release were modified.
+- `deleted` the release was deleted.
+
+```yaml
+on:
+  release:
+    types: [published, edited, deleted]
+```
+
 ### `on.schedule`
 
 The `schedule` event allows you to trigger a workflow at a scheduled
