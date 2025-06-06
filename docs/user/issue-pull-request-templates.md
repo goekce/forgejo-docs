@@ -15,28 +15,25 @@ Additionally, the New Issue page URL can be suffixed with `?title=Issue+Title&bo
 
 ## Directory names
 
-Users can create multiple issue templates inside a special directory and allow users to choose one that more specifically
-addresses their problem.
+Users can create multiple template files inside a special directory and this allow users to choose one that more specifically
+addresses their problem. Please note that there can be multiple issue templates. However, there may only be a single pull request template in one repository.
 
-Forgejo will look for template files in the following directories:
+Since Forgejo integrates with different services, Forgejo will check for template files in the following `.<service_name>` directories:
 
-- `ISSUE_TEMPLATE`
-- `issue_template`
-- `.forgejo/ISSUE_TEMPLATE`
-- `.forgejo/issue_template`
-- `.gitea/ISSUE_TEMPLATE`
-- `.gitea/issue_template`
-- `.github/ISSUE_TEMPLATE`
-- `.github/issue_template`
-- `.gitlab/ISSUE_TEMPLATE`
-- `.gitlab/issue_template`
-- `.forgejo` (only for pull request template files)
+- `.forgejo`
+- `.gitea`
+- `.github`
+- `.gitlab`
 
-Inside the directory can be multiple markdown (`.md`) or yaml (`.yaml`/`.yml`) issue templates of the form.
+Inside the directory can be multiple markdown (`.md`) or yaml (`.yaml`/`.yml`) files for templates of the form.
 
 ## File names
 
-Possible file names for issue templates:
+There are various possible file names that may be used in the directories listed above.
+
+Issue templates are arbitrarily named files with any of the file extensions given below, and there may be any number of them, so they each get their dedicated subdirectory.
+
+Possible file names for **issue templates**:
 
 - `ISSUE_TEMPLATE.md`
 - `ISSUE_TEMPLATE.yaml`
@@ -45,12 +42,14 @@ Possible file names for issue templates:
 - `issue_template.yaml`
 - `issue_template.yml`
 
-Possible file names for issue config:
+Possible file names for **issue config**:
 
 - `config.yaml`
 - `config.yml`
 
-Possible file names for PR templates:
+In contrast, there may only be a single pull request template per repository, so there is no extra subdirectory for it. It can reside in any of the `.<service_name>` directories listed in the previous section. A pull request template has a fixed name (see options below) and can end with any of the file extensions given below.
+
+Possible file names for **PR templates**:
 
 - `PULL_REQUEST_TEMPLATE.md`
 - `PULL_REQUEST_TEMPLATE.yaml`
