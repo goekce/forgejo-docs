@@ -94,6 +94,7 @@ function generate() {
 	section "###" "admin user delete"
 	section "###" "admin user generate-access-token"
 	section "###" "admin user must-change-password"
+	section "###" "admin user reset-mfa"
 
 	section "###" "admin repo-sync-releases"
 
