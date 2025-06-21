@@ -35,7 +35,7 @@ services:
     networks:
       - forgejo
     volumes:
-      - ./forgejo:/data #if using rootless image use this bind instead: ./forgejo:/var/lib/gitea
+      - ./forgejo:/data
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
@@ -45,7 +45,6 @@ services:
 
 Note that the volume should be owned by the user/group with the UID/GID specified in the config file.
 If you don't set the volume correct permissions, the container may not start.
-
 
 ### Podman:
 
@@ -154,7 +153,7 @@ services:
     networks:
       - forgejo
     volumes:
-      - ./forgejo:/data #if using rootless image use this bind instead: ./forgejo:/var/lib/gitea
+      - ./forgejo:/data
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
@@ -200,7 +199,7 @@ services:
     networks:
       - forgejo
     volumes:
-      - ./forgejo:/data #if using rootless image use this bind instead: ./forgejo:/var/lib/gitea
+      - ./forgejo:/data
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
@@ -222,6 +221,54 @@ services:
 +      - ./postgres:/var/lib/postgresql/data
 ```
 
+## Using rootless image
+
+Rootless image uses a different path for the data folder for Forgejo, here is an example of a `docker-compose.yaml` adapted  from the previous PostrgreSQL:
+
+```yaml
+networks:
+  forgejo:
+    external: false
+
+services:
+  server:
+    image: codeberg.org/forgejo/forgejo:11
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO__database__DB_TYPE=postgres
+      - FORGEJO__database__HOST=db:5432
+      - FORGEJO__database__NAME=forgejo
+      - FORGEJO__database__USER=forgejo
+      - FORGEJO__database__PASSWD=forgejo
+    restart: always
+    networks:
+      - forgejo
+    volumes:
+-      - ./forgejo:/data
++      - ./forgejo:/var/lib/gitea
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "3000:3000"
+      - "222:22"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:14
+    restart: always
+    environment:
+      - POSTGRES_USER=forgejo
+      - POSTGRES_PASSWORD=forgejo
+      - POSTGRES_DB=forgejo
+    networks:
+      - forgejo
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+```
+
 ## Hosting repository data on remote storage systems
 
 You might also mount the data and repository folders on a remote drive such as a
@@ -241,7 +288,7 @@ shared via NFS. Append an entry to your `/etc/exports` like
 
 ```shell
 [...]
-/repositories	*(rw,sync,all_squash,sec=sys,anonuid=1024,anongid=100)
+/repositories    *(rw,sync,all_squash,sec=sys,anonuid=1024,anongid=100)
 ```
 
 Four aspects to consider:
