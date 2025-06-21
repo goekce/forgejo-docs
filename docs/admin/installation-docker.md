@@ -234,7 +234,7 @@ mkdir -p ./conf
 sudo chown -R 1000:1000 ./conf
 ```
 
- here is an example of a `docker-compose.yaml` adapted from the previous PostgreSQL:
+Here is an example of a `docker-compose.yaml` adapted from the previous PostgreSQL:
 
 ```yaml
 networks:
