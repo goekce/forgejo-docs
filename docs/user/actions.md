@@ -204,19 +204,19 @@ A container with the specified `image:` is run before the `job` starts and is te
 
 The IP address of `pgsql` is on the same [network](https://docs.docker.com/engine/reference/commandline/network/) as the container running the **steps** and there is no need for port binding (see the [docker run --publish](https://docs.docker.com/engine/reference/commandline/run/) option for more information). The `postgres:15` image exposes the PostgreSQL port 5432 and a client will be able to connect as [shown in this example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-service/.forgejo/workflows/test.yml)
 
-### image
+### services.<service_name>.image
 
 The location of the container image to run.
 
-### env
+### services.<service_name>.env
 
 Key/value pairs injected in the environment when running the container, equivalent to [--env](https://docs.docker.com/engine/reference/commandline/run/).
 
-### cmd
+### services.<service_name>.cmd
 
 A list of command and arguments, equivalent to [[COMMAND] [ARG...]](https://docs.docker.com/engine/reference/commandline/run/).
 
-### options
+### services.<service_name>.options
 
 A string of the following additional options, as documented [docker run](https://docs.docker.com/engine/reference/commandline/run/).
 
@@ -226,11 +226,13 @@ A string of the following additional options, as documented [docker run](https:/
 
 > **NOTE:** the `--volume` option is restricted to a allowlist of volumes configured in the runner executing the task. See the [Forgejo runner installation guide](../../admin/runner-installation/#configuration) for more information.
 
-### username
+### services.<service_name>.credentials
+
+#### services.<service_name>.credentials.username
 
 The username to authenticate with the registry where the image is located.
 
-### password
+#### services.<service_name>.credentials.password
 
 The password to authenticate with the registry where the image is located.
 
@@ -654,6 +656,21 @@ jobs:
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-pull-request/.forgejo/workflows/test.yml).
 
+### `on.release`
+
+Trigger the workflow when an event happens on release, as
+specified with the `types` event parameter.
+
+- `published` the release was created.
+- `edited` the body, title or comments of the release were modified.
+- `deleted` the release was deleted.
+
+```yaml
+on:
+  release:
+    types: [published, edited, deleted]
+```
+
 ### `on.schedule`
 
 The `schedule` event allows you to trigger a workflow at a scheduled
@@ -727,6 +744,21 @@ jobs:
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-workflow-dispatch/.forgejo/workflows/test.yml).
 
+### `enable-email-notifications`
+
+Send an email notification when a workflow run fails or when it recovers from a failure (i.e. it succeeds and the previous run failed).
+
+```yaml
+enable-email-notifications: true
+```
+
+The email notification is sent to the user who triggered the workflow run (e.g. the author of a pull request, the user who pushed a commit, etc.), unless they disabled email notifications in their settings.
+
+If a workflow run is not associated with a user (e.g. a run scheduled every day), the notification will be sent to:
+
+- The user who owns the repository unless they disabled email notifications in their settings.
+- The organization that owns the repository unless there is no contact email in its settings.
+
 ### `env`
 
 Set environment variables that are available in the workflow in the `env` `context` and as regular environment variables.
@@ -741,6 +773,31 @@ env:
 - The environment variable `KEY1` will be set to `value1`
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-expression/.forgejo/workflows/test.yml).
+
+### `defaults`
+
+Set some defaults for all jobs in the workflow.
+
+These global defaults can be overridden with the [per-job `defaults` block](#jobsjob_iddefaults), which in turn can be overridden by the corresponding option in each step.
+
+```yaml
+defaults:
+  run:
+    shell: bash
+    working-directory: ./scripts
+```
+
+### `defaults.run.shell`
+
+Sets the default [`jobs.<job_id>.steps[*].shell`](#jobsjob_idstepsshell) for all jobs.
+
+Can also be overridden per job: [`jobs.<job_id>.defaults.run.shell`](#jobsjob_iddefaultsrunshell)
+
+### `defaults.run.working-directory`
+
+Sets the default [`jobs.<job_id>.steps[*].working-directory`](#jobsjob_idstepsworking-directory) for all jobs.
+
+Can also be overridden per job: [`jobs.<job_id>.defaults.run.working-directory`](#jobsjob_iddefaultsrunworking-directory)
 
 ### `jobs`
 
@@ -921,6 +978,32 @@ A string of the following additional options, as documented [docker run](https:/
 > **NOTE:** ignored if `jobs.<job_id>.runs-on` is an LXC container.
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-service/.forgejo/workflows/test.yml)
+
+### `jobs.<job_id>.defaults`
+
+Specify some defaults for all steps in a job.
+Can be used to set the default shell to something else than `sh` when running in a custom container.
+
+There's also a [global `defaults` block](#defaults).
+
+```yaml
+defaults:
+  run:
+    shell: bash
+    working-directory: ./scripts
+```
+
+### `jobs.<job_id>.defaults.run.shell`
+
+Sets the default [`jobs.<job_id>.steps[*].shell`](#jobsjob_idstepsshell) for all steps of this job.
+
+Corresponding global option: [`defaults.run.shell`](#defaultsrunshell)
+
+### `jobs.<job_id>.defaults.run.working-directory`
+
+Sets the default [`jobs.<job_id>.steps[*].working-directory`](#jobsjob_idstepsworking-directory) for all steps of this job.
+
+Corresponding global option: [`defaults.run.working-directory`](#defaultsrunworking-directory)
 
 ### `jobs.<job_id>.services`
 
