@@ -223,7 +223,18 @@ services:
 
 ## Using rootless image
 
-Rootless image uses a different path for the data folder for Forgejo, here is an example of a `docker-compose.yaml` adapted  from the previous PostrgreSQL:
+Rootless image uses a different path for the data folder for Forgejo.
+
+Also, the correct permissions must be set for binded folders, here, we will keep the user 1000 and groupid from before :
+
+```bash
+mkdir -p ./forgejo
+sudo chown -R 1000:1000 ./forgejo
+mkdir -p ./conf
+sudo chown -R 1000:1000 ./conf
+```
+
+ here is an example of a `docker-compose.yaml` adapted from the previous PostgreSQL:
 
 ```yaml
 networks:
@@ -232,8 +243,9 @@ networks:
 
 services:
   server:
-    image: codeberg.org/forgejo/forgejo:11
+    image: codeberg.org/forgejo/forgejo:11-rootless
     container_name: forgejo
++    user: 1000:1000
     environment:
       - USER_UID=1000
       - USER_GID=1000
@@ -248,11 +260,13 @@ services:
     volumes:
 -      - ./forgejo:/data
 +      - ./forgejo:/var/lib/gitea
++      - ./conf:/etc/gitea
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
-      - "222:22"
+-      - "222:22"
++      - "222:2222"
     depends_on:
       - db
 
