@@ -225,7 +225,7 @@ services:
 
 Rootless image uses a different path for the data folder for Forgejo.
 
-Also, the correct permissions must be set for binded folders, here, we will keep the user 1000 and groupid from before :
+Also, the correct permissions must be set for bound folders, here, we will keep the user 1000 and groupid from before:
 
 ```bash
 mkdir -p ./forgejo
