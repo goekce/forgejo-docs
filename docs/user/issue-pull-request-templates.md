@@ -15,10 +15,9 @@ Additionally, the New Issue page URL can be suffixed with `?title=Issue+Title&bo
 
 ## Directory names
 
-Users can create multiple template files inside a special directory and this allow users to choose one that more specifically
-addresses their problem. Please note that there can be multiple issue templates. However, there may only be a single pull request template in one repository.
+Users can create multiple template files inside a special directory and this allows different use cases: users can choose to use the template that is suited to address their specific problem. Please note that there can be multiple issue templates. However, there may only be a single pull request template in one repository.
 
-Since Forgejo integrates with different services, Forgejo will check for template files in the following `.<service_name>` directories:
+Forgejo will check for template files in the following directories, since Forgejo checks these services to make migration from them easier:
 
 - `.forgejo`
 - `.gitea`
@@ -31,13 +30,9 @@ Inside the directory can be multiple markdown (`.md`) or yaml (`.yaml`/`.yml`) f
 
 There are various possible file names that may be used in the directories listed above.
 
-Issue templates are arbitrarily named files with any of the file extensions given below, and there may be any number of them, so they each get their dedicated subdirectory.
+Issue templates are arbitrarily named files with any of the file extensions given below, and there may be any number of them, so they each get their dedicated subdirectory: `issue_template` and `ISSUE_TEMPLATE` are the possible names for the subdirectory that the issue templates go into.
+Possible file extensions for **issue templates**:
 
-Possible file names for **issue templates**:
-
-- `ISSUE_TEMPLATE.md`
-- `ISSUE_TEMPLATE.yaml`
-- `ISSUE_TEMPLATE.yml`
 - `issue_template.md`
 - `issue_template.yaml`
 - `issue_template.yml`
