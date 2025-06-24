@@ -14,7 +14,7 @@ There is a fully functional log output by default, so it is not necessary to def
 
 ## The `[log]` section
 
-Configuration of logging facilities in Forgejo happen in the `[log]` section and its subsections.
+Configuration of logging facilities in Forgejo happens in the `[log]` section and its subsections.
 
 In the top level `[log]` section the following configurations can be placed:
 
