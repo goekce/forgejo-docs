@@ -16,21 +16,21 @@ There is a fully functional log output by default, so it is not necessary to def
 
 Configuration of logging facilities in Forgejo happens in the `[log]` section and its subsections.
 
-In the top level `[log]` section the following configurations can be placed:
+Top level section `[log]` has the following properties:
 
 - `ROOT_PATH`: (Default: **%(GITEA_WORK_DIR)/log**): Base path for log files.
-- `MODE`: (Default: **console**) List of log outputs to use for the Default logger.
-- `LEVEL`: (Default: **Info**) Least severe log events to persist, case-insensitive. Possible values are: `Trace`, `Debug`, `Info`, `Warn`, `Error`, `Fatal`.
-- `STACKTRACE_LEVEL`: (Default: **None**) For this and more severe events the stacktrace will be printed upon getting logged.
+- `MODE`: (Default: **console**): List of log outputs to use for the Default logger.
+- `LEVEL`: (Default: **Info**): Least severe log events to persist, case-insensitive. Possible values, sorted by increasing severity: `Trace`, `Debug`, `Info`, `Warn`, `Error`, `Fatal`.
+- `STACKTRACE_LEVEL`: (Default: **None**): Least severe events to print stacktrace for.
 
-And it can contain the following sub-loggers:
+`[log]` section can contain sub-logger modes as well:
 
 - `logger.default.MODE`: (Default: **,**): List of log outputs to use for the default logger.
 - `logger.router.MODE`: (Default: **,**): List of log outputs to use for the Router logger.
-- `logger.access.MODE`: (Default: **\<empty\>**) List of log outputs to use for the Access logger. By default, the access logger is disabled.
-- `logger.xorm.MODE`: (Default: **,**) List of log outputs to use for the XORM logger.
+- `logger.access.MODE`: (Default: **\<empty\>**): List of log outputs to use for the Access logger. By default, the access logger is disabled.
+- `logger.xorm.MODE`: (Default: **,**): List of log outputs to use for the XORM logger.
 
-Setting a comma (`,`) to sub-logger's mode means making it use the default global `MODE`.
+Setting sub-logger's mode to a comma (`,`) makes it use the global `MODE`.
 
 ## Quick samples
 
