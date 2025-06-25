@@ -23,7 +23,7 @@ Forgejo will check for template files in the following directories, since Forgej
 - `.forgejo`
 - `.gitea`
 - `.github`
-- `.gitlab`
+- `.gitlab` 
 
 Inside the directory can be multiple markdown (`.md`) or yaml (`.yaml`/`.yml`) files for templates of the form - these are the three allowed file extensions.
 
@@ -33,7 +33,7 @@ For the three file types - issue templates, pull request templates, and issue co
 
 **Issue templates** are arbitrarily named files with any of the three file extensions mentioned above, and there may be any number of them, so they each get their dedicated subdirectory: `issue_template` and `ISSUE_TEMPLATE` are the possible names for the subdirectory that the issue templates go into.
 
-In contrast, there may only be a single pull request template per repository, so there is no extra subdirectory for it. It can reside in any of the `.<service_name>` directories listed in the previous section. A pull request template has a fixed name (see options below) and can end with any of the three file extensions mentioned above.
+In contrast, there may only be a single pull request template per repository, so there is no extra subdirectory for it. It can reside in any of the `.<service_name>` directories (with the exception of the `.gitlab` directory, this is not supported!) listed in the previous section. A pull request template has a fixed name (see options below) and can end with any of the three file extensions mentioned above.
 
 Possible file names and file extensions for **PR templates**:
 
@@ -44,22 +44,22 @@ Possible file names and file extensions for **PR templates**:
 - `pull_request_template.yaml`
 - `pull_request_template.yml`
 
-Possible file names and file extensions for **issue config**:
+Issue config template files need to go into the same subdirectory as issue template files (see above section). Possible file names and file extensions for **issue config**:
 
 - `config.yaml`
 - `config.yml`
 
 An example setup for a single issue template file together with a single pull request template file could look like this:
- 
+
 ```
 .forgejo/
   ISSUE_TEMPLATE/
     issue_template.yaml
   pull_request_template.yml
 ```
- 
+
 Another example setup but with multiple issue template files instead could look like this:
- 
+
 ```
 .forgejo/
   issue_template/
