@@ -50,7 +50,7 @@ Possible file names and file extensions for **issue config**:
 - `config.yml`
 
  An example setup for a single issue template file together with a single pull request template file could look like this:
-```
+```md
 .forgejo/
  ISSUE_TEMPLATE/
   issue_template.yaml
@@ -58,7 +58,7 @@ Possible file names and file extensions for **issue config**:
  ```
  
  Another example setup but with multiple issue template files instead could look like this:
- ```
+ ```md
  .forgejo/
   issue_template/
     bug.yaml
