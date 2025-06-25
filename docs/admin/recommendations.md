@@ -7,7 +7,7 @@ Although the default settings are appropriate for a generic Forgejo instance, no
 
 ## Recommended Settings
 
-In this document, configuration parameters are described as `[section.part].ENABLE_FEATURE_XY`, with `section` and `.part` indicating the section and subsection accordingly, and `ENABLE_FEATURE_XY` reflecting the key. As an example, here's how it would look in the `app.ini` file:
+In this document, configuration parameters are described as `[section.part].ENABLE_FEATURE_XY`, with `section` and `.part` indicating the section and subsection accordingly, and `ENABLE_FEATURE_XY` reflecting the key. As an example, here's how it would look like in the `app.ini` file:
 
 ```ini
 [section.part]
