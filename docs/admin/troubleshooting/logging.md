@@ -16,7 +16,7 @@ There is a fully functional log output by default, so it is not necessary to def
 
 Configuration of logging facilities in Forgejo happens in the `[log]` section and its subsections.
 
-Top level section `[log]` has the following properties:
+The top level section `[log]` has the following properties:
 
 - `ROOT_PATH`: (Default: **_[AppWorkPath](https:                                                                                                    //forgejo.org/docs/latest/admin/config-cheat-sheet/#default-configuration-non-appini-configuration)_/log**): Base path for log files.
 - `MODE`: (Default: **console**): List of log outputs to use for the Default logger.
@@ -30,7 +30,7 @@ The `[log]` section can contain sub-logger modes as well:
 - `LOGGER_ACCESS_MODE`: (Default: **\<empty\>**): List of log outputs to use for the Access logger. By default, the access logger is disabled.
 - `LOGGER_XORM_MODE`: (Default: **,**): List of log outputs to use for the XORM logger.
 
-Setting sub-logger's mode to a comma (`,`) makes it use the global `MODE`.
+Setting a sub-logger's mode to a comma (`,`) makes it use the global `MODE`.
 
 ## Quick samples
 
