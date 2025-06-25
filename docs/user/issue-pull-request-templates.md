@@ -14,7 +14,6 @@ In general, there is the choice of using either multiple or a single issue templ
 
 Additionally, the New Issue page URL can be suffixed with `?title=Issue+Title&body=Issue+Text` and the form will be populated with those strings. Those strings will be used instead of the template if there is one.
 
-
 ## Directory names
 
 Users can create multiple template files inside a special directory and this allows different use cases: users can choose to use the template that is suited to address their specific problem. Please note that there can be multiple issue templates. However, there may only be a single pull request template in one repository.
@@ -50,6 +49,7 @@ Possible file names and file extensions for **issue config**:
 - `config.yml`
 
  An example setup for a single issue template file together with a single pull request template file could look like this:
+ 
 ```md
 .forgejo/
  ISSUE_TEMPLATE/
@@ -58,6 +58,7 @@ Possible file names and file extensions for **issue config**:
  ```
  
  Another example setup but with multiple issue template files instead could look like this:
+ 
  ```md
  .forgejo/
   issue_template/
