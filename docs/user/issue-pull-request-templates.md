@@ -45,6 +45,7 @@ Possible file names and file extensions for **PR templates**:
 - `pull_request_template.yml`
 
 Possible file names and file extensions for **issue config**:
+
 - `config.yaml`
 - `config.yml`
 
@@ -55,18 +56,18 @@ Possible file names and file extensions for **issue config**:
  ISSUE_TEMPLATE/
   issue_template.yaml
  pull_request_template.yml
- ```
+```
  
  Another example setup but with multiple issue template files instead could look like this:
  
- ```md
+```md
  .forgejo/
   issue_template/
     bug.yaml
     config.yml
     feature.yaml
   pull_request_template.md
-  ```
+```
 
 ## Syntax for markdown template
 
