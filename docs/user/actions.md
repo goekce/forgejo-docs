@@ -746,7 +746,7 @@ jobs:
 
 ### `enable-email-notifications`
 
-Send an email notification when a workflow run fails or when it recovers from a failure (i.e. it succeeds and the previous run failed).
+Send an email notification when a workflow run fails or when it recovers from a failure (i.e. it succeeds and the previous run failed). As an exception, when a re-run is manually triggered from the web interface, notifications are not sent when they complete.
 
 ```yaml
 enable-email-notifications: true
