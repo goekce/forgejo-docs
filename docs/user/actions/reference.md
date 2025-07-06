@@ -13,14 +13,15 @@ Jump to the [context reference](#contexts).
 
 The syntax and semantics of the YAML file describing a `workflow` are _partially_ explained here. If something is not documented here, the [GitHub Actions documentation](https://docs.github.com/en/actions) may be helpful. However, GitHub Actions and Forgejo Actions _are not the same_ and things might not work right away.
 
-The name of each chapter is the name of a YAML key, with user defined
-values are in `< >`. For instance `jobs.<job_id>.runs-on` documents the following YAML equivalent where `job-id` is `myjob`:
+Each chapter documents the function of one key in a workflow YAML file. Below is an example of the structure of a workflow file, with links to the related chapters:
 
 ```yaml
-jobs:
-  myjob:
-    runs-on: docker
+[name](#name): 'my workflow'
 ```
+
+### `name`
+
+An optional name for the workflow. This name is displayed in the actions tab. If omitted, the name of the workflow file will be used.
 
 ### `on`
 
