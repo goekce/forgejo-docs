@@ -123,6 +123,9 @@ Can be used in `if:` conditionals on jobs and steps.
 - `join( array, optionalSeparator )`. The value for `array` can be an array or a string. All values in `array` are concatenated into a string. If you provide `optionalSeparator`, it is inserted between the concatenated values. Otherwise, the default separator `,` is used. Casts values to a string.
 - `toJSON(value)`. Returns a pretty-print JSON representation of `value`.
 - `fromJSON(value)`. Returns a JSON object or JSON data type for `value`. You can use this function to provide a JSON object as an evaluated expression or to convert environment variables from a string.
+- `hashFile(filePattern[, filePattern...])`. Returns a hash of the concatenated content of the files that match the given pattern(s) in the argument(s). A file may be a pattern such as `directory/*.yml` or `**/some.go`. The files are read from the container running the step, immediately before it is evaluated and run. For instance, if the previous step is `uses: actions/checkout@v4`, files checked out from the repository can be given in argument to `hashFile`.
+
+[Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-expression/.forgejo/workflows/test.yml).
 
 ## Sharing files between jobs
 
@@ -204,19 +207,19 @@ A container with the specified `image:` is run before the `job` starts and is te
 
 The IP address of `pgsql` is on the same [network](https://docs.docker.com/engine/reference/commandline/network/) as the container running the **steps** and there is no need for port binding (see the [docker run --publish](https://docs.docker.com/engine/reference/commandline/run/) option for more information). The `postgres:15` image exposes the PostgreSQL port 5432 and a client will be able to connect as [shown in this example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-service/.forgejo/workflows/test.yml)
 
-### image
+### services.<service_name>.image
 
 The location of the container image to run.
 
-### env
+### services.<service_name>.env
 
 Key/value pairs injected in the environment when running the container, equivalent to [--env](https://docs.docker.com/engine/reference/commandline/run/).
 
-### cmd
+### services.<service_name>.cmd
 
 A list of command and arguments, equivalent to [[COMMAND] [ARG...]](https://docs.docker.com/engine/reference/commandline/run/).
 
-### options
+### services.<service_name>.options
 
 A string of the following additional options, as documented [docker run](https://docs.docker.com/engine/reference/commandline/run/).
 
@@ -226,11 +229,13 @@ A string of the following additional options, as documented [docker run](https:/
 
 > **NOTE:** the `--volume` option is restricted to a allowlist of volumes configured in the runner executing the task. See the [Forgejo runner installation guide](../../admin/runner-installation/#configuration) for more information.
 
-### username
+### services.<service_name>.credentials
+
+#### services.<service_name>.credentials.username
 
 The username to authenticate with the registry where the image is located.
 
-### password
+#### services.<service_name>.credentials.password
 
 The password to authenticate with the registry where the image is located.
 
@@ -627,8 +632,7 @@ It is similar to the `on.pull_request` event, with the following exceptions:
 - the automatic token has write permission to the repository.
 - the workflow runs in the context of the default branch of the base repository, meaning that:
   - changes to the workflow in the pull request will be ignored
-  - the [actions/checkout](https://code.forgejo.org/actions/checkout) action will checkout the default branch instead
-    of the content of the pull request
+  - the [actions/checkout](https://code.forgejo.org/actions/checkout) action will checkout the default branch instead of the content of the pull request
 
 Care must be taken to unset the `GITHUB_TOKEN` environment variable
 when a job runs scripts from a checkout of the pull request so that it
@@ -653,6 +657,21 @@ jobs:
 ```
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-pull-request/.forgejo/workflows/test.yml).
+
+### `on.release`
+
+Trigger the workflow when an event happens on release, as
+specified with the `types` event parameter.
+
+- `published` the release was created.
+- `edited` the body, title or comments of the release were modified.
+- `deleted` the release was deleted.
+
+```yaml
+on:
+  release:
+    types: [published, edited, deleted]
+```
 
 ### `on.schedule`
 
@@ -727,6 +746,23 @@ jobs:
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-workflow-dispatch/.forgejo/workflows/test.yml).
 
+### `enable-email-notifications`
+
+Send an email notification when a workflow run fails.
+
+```yaml
+enable-email-notifications: true
+```
+
+The email notification is sent to the user who triggered the workflow run (e.g. the author of a pull request, the user who pushed a commit, etc.), unless they disabled email notifications in their settings.
+
+If a workflow run is not associated with a user (e.g. a run scheduled every day), the notification will be sent to:
+
+- The user who owns the repository unless they disabled email notifications in their settings.
+- The organization that owns the repository unless there is no contact email in its settings.
+
+> **NOTE:** This setting has no effect on the actions webhooks.
+
 ### `env`
 
 Set environment variables that are available in the workflow in the `env` `context` and as regular environment variables.
@@ -741,6 +777,31 @@ env:
 - The environment variable `KEY1` will be set to `value1`
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-expression/.forgejo/workflows/test.yml).
+
+### `defaults`
+
+Set some defaults for all jobs in the workflow.
+
+These global defaults can be overridden with the [per-job `defaults` block](#jobsjob_iddefaults), which in turn can be overridden by the corresponding option in each step.
+
+```yaml
+defaults:
+  run:
+    shell: bash
+    working-directory: ./scripts
+```
+
+### `defaults.run.shell`
+
+Sets the default [`jobs.<job_id>.steps[*].shell`](#jobsjob_idstepsshell) for all jobs.
+
+Can also be overridden per job: [`jobs.<job_id>.defaults.run.shell`](#jobsjob_iddefaultsrunshell)
+
+### `defaults.run.working-directory`
+
+Sets the default [`jobs.<job_id>.steps[*].working-directory`](#jobsjob_idstepsworking-directory) for all jobs.
+
+Can also be overridden per job: [`jobs.<job_id>.defaults.run.working-directory`](#jobsjob_iddefaultsrunworking-directory)
 
 ### `jobs`
 
@@ -847,7 +908,7 @@ jobs:
   test:
 ---
 steps:
-  - uses: https://code.forgejo.org/actions/setup-node@v4
+  - uses: actions/setup-node@v4
     with:
       node-version: '${{ matrix.node }}'
 ```
@@ -921,6 +982,32 @@ A string of the following additional options, as documented [docker run](https:/
 > **NOTE:** ignored if `jobs.<job_id>.runs-on` is an LXC container.
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-service/.forgejo/workflows/test.yml)
+
+### `jobs.<job_id>.defaults`
+
+Specify some defaults for all steps in a job.
+Can be used to set the default shell to something else than `sh` when running in a custom container.
+
+There's also a [global `defaults` block](#defaults).
+
+```yaml
+defaults:
+  run:
+    shell: bash
+    working-directory: ./scripts
+```
+
+### `jobs.<job_id>.defaults.run.shell`
+
+Sets the default [`jobs.<job_id>.steps[*].shell`](#jobsjob_idstepsshell) for all steps of this job.
+
+Corresponding global option: [`defaults.run.shell`](#defaultsrunshell)
+
+### `jobs.<job_id>.defaults.run.working-directory`
+
+Sets the default [`jobs.<job_id>.steps[*].working-directory`](#jobsjob_idstepsworking-directory) for all steps of this job.
+
+Corresponding global option: [`defaults.run.working-directory`](#defaultsrunworking-directory)
 
 ### `jobs.<job_id>.services`
 
@@ -1062,7 +1149,7 @@ Check out the workflows in [example-if](https://code.forgejo.org/forgejo/end-to-
 Specifies the repository from which the `Action` will be cloned or a directory where it can be found.
 
 - Remote actions
-  A relative `Action` such as `uses: actions/checkout@v3` will clone the repository at the URL composed by prepending the default actions URL which is https://code.forgejo.org/. It is the equivalent of providing the fully qualified URL `uses: https://code.forgejo.org/actions/checkout@v3`. In other words the following:
+  A relative `Action` such as `uses: actions/checkout@v4` will clone the repository at the URL composed by prepending the default actions URL which is https://data.forgejo.org/. It is the equivalent of providing the fully qualified URL `uses: https://data.forgejo.org/actions/checkout@v4`. In other words the following:
 
   ```yaml
   on: [push]
@@ -1070,7 +1157,7 @@ Specifies the repository from which the `Action` will be cloned or a directory w
     test:
       runs-on: docker
       steps:
-        - uses: actions/checkout@v3
+        - uses: actions/checkout@v4
   ```
 
   is the same as:
@@ -1081,7 +1168,7 @@ Specifies the repository from which the `Action` will be cloned or a directory w
     test:
       runs-on: docker
       steps:
-        - uses: https://code.forgejo.org/actions/checkout@v3
+        - uses: https://data.forgejo.org/actions/checkout@v4
   ```
 
   When possible **it is strongly recommended to choose fully qualified
@@ -1098,7 +1185,7 @@ Specifies the repository from which the `Action` will be cloned or a directory w
   directory is otherwise the same as if it was located in a remote
   repository.
 
-  > **NOTE:** the most common mistake when using an action included in the repository under test is to forget to checkout the repository with `uses: actions/checkout@v3`.
+  > **NOTE:** the most common mistake when using an action included in the repository under test is to forget to checkout the repository with `uses: actions/checkout@v4`.
 
   [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-local-action/).
 
@@ -1149,6 +1236,12 @@ steps:
 
 ## Debugging workflows
 
+### Enabling debug logging
+
+Certain reusable actions can provide more verbose logging, which can be enabled by creating a action
+secret with the name `ACTIONS_STEP_DEBUG` and setting it to `true`. See also [Action Debugging in
+`@actions/toolkit`](https://github.com/actions/toolkit/blob/main/docs/action-debugging.md).
+
 ### Errors in the YAML file
 
 When the YAML file describing the workflow contains an error that can
@@ -1177,7 +1270,7 @@ INFO[0000] Start server on http://192.168.1.20:34567
 [checks/check and test]   🐳  docker pull image=node:16-bullseye platform= username= forcePull=false
 [checks/check and test]   🐳  docker create image=node:16-bullseye platform= entrypoint=["/bin/sleep" "10800"] cmd=[]
 [checks/check and test]   🐳  docker run image=node:16-bullseye platform= entrypoint=["/bin/sleep" "10800"] cmd=[]
-[checks/check and test]   ☁  git clone 'https://code.forgejo.org/actions/setup-go' # ref=v3
+[checks/check and test]   ☁  git clone 'https://data.forgejo.org/actions/setup-go' # ref=v3
 [checks/check and test] ⭐ Run Main actions/setup-go@v3
 [checks/check and test]   🐳  docker cp src=/home/loic/.cache/act/actions-setup-go@v3/ dst=/var/run/act/actions/actions-setup-go@v3/
 ...

@@ -30,6 +30,10 @@ The currently supported webhook types are:
 - Feishu / Lark Suite
 - WeCom (Wechat Work)
 
+These channels don't implement all webhook types.
+Those types that are implemented have to be manually tested.
+Try them and open an [issue](https://codeberg.org/forgejo/forgejo/issues/new/choose) if they do not work for your use case.
+
 ### Event information
 
 The following is an example of event information that will be sent by Forgejo to
@@ -48,7 +52,6 @@ X-Gitea-Event: push
 
 ```json
 {
-  "secret": "3gEsCfjlV2ugRwgpU#w1*WaW*wa4NXgGmpCfkbG3",
   "ref": "refs/heads/develop",
   "before": "28e1879d029cb852e4844d9c718537df08844e03",
   "after": "bffeb74224043ba2feb48d137756c8a9331c449a",

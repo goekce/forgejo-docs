@@ -94,6 +94,7 @@ In addition, there is _`StaticRootPath`_, which can be set as a built-in at buil
 - `DISABLED_REPO_UNITS`: **_empty_**: Comma-separated list of globally disabled repo units. Allowed values: \[repo.issues, repo.ext_issues, repo.pulls, repo.wiki, repo.ext_wiki, repo.projects, repo.packages, repo.actions\]
 - `DEFAULT_REPO_UNITS`: **repo.code,repo.releases,repo.issues,repo.pulls,repo.wiki,repo.projects,repo.packages,repo.actions**: Comma-separated list of default new repo units. Allowed values: \[repo.code, repo.releases, repo.issues, repo.pulls, repo.wiki, repo.projects, repo.packages, repo.actions\]. Note: Code and Releases can currently not be deactivated. If you specify default repo units, you should still list them for future compatibility. External wiki and issue tracker can't be enabled by default as it requires additional settings. Disabled repo units will not be added to new repositories regardless of whether they are in the default list.
 - `DEFAULT_FORK_REPO_UNITS`: **repo.code,repo.pulls**: Comma-separated list of default forked repo units. The set of allowed values and rules is the same as `DEFAULT_REPO_UNITS`.
+- `DEFAULT_MIRROR_REPO_UNITS`: **repo.code,repo.releases,repo.issues,repo.wiki,repo.projects,repo.packages**: Comma-separated list of default units that migrated mirror repositories will have. The set of allowed values and rules is the same as `DEFAULT_REPO_UNITS`.
 - `PREFIX_ARCHIVE_FILES`: **true**: Prefix archive files by placing them in a directory named after the repository.
 - `DISABLE_MIGRATIONS`: **false**: Disable migrating feature.
 - `DISABLE_STARS`: **false**: Disable stars feature.
@@ -125,7 +126,6 @@ In addition, there is _`StaticRootPath`_, which can be set as a built-in at buil
 - `DEFAULT_UPDATE_STYLE`: **merge**: Set default PR branch update style for repository creation; valid options: `merge`, `rebase`.
 - `POPULATE_SQUASH_COMMENT_WITH_COMMIT_MESSAGES`: **false**: In default squash-merge messages, include the commit message of all commits comprising the pull request.
 - `ADD_CO_COMMITTER_TRAILERS`: **true**: Add `Co-authored-by` and `Co-committed-by` trailers to merge commit messages if the committer does not match the author.
-- `TEST_CONFLICTING_PATCHES_WITH_GIT_APPLY`: **false**: PR patches are tested using a three-way merge method to discover if there are conflicts. If this setting is set to **true**, conflicting patches will be retested using `git apply`. This was the previous behaviour in 1.18 (and earlier) but is somewhat inefficient. Please report if you find that this setting is required.
 - `RETARGET_CHILDREN_ON_MERGE`: **true**: Retarget child pull requests to the parent pull request branch target on merge of the parent pull request. It only works on merged PRs where the head and base branch target the same repo.
 
 ### Repository - Issue (`repository.issue`)
@@ -429,6 +429,12 @@ The following configuration sets the `Content-Type: application/vnd.android.pack
 
 - `DB_TYPE`: **sqlite3**: The database type in use \[mysql, postgres, sqlite3\].
 - `HOST`: **127.0.0.1:3306**: Database host address and port or absolute path for a Unix socket \[mysql, postgres\] (e.g. /var/run/mysqld/mysqld.sock).
+- `HOST_PRIMARY`: **\<empty\>**: Database host address and port for the primary database node. Only applies for high availability setups which use a primary/secondary architecture. If defined, alongside with `HOST_REPLICAS`, `HOST` will be ignored.
+- `HOST_REPLICAS`: **\<empty\>**: Database host address(es) and port(s) for the replica database node(s). Only applies for high availability setups which use a primary/secondary architecture. Must be coupled with `HOST_PRIMARY`. Multiple connection strings should be supplied as comma-separated values.
+- `LOAD_BALANCE_POLICY`: **Random**: XORM Load Balancing Policy for `EngineGroup` connections. Only applies if `HOST_PRIMARY` and `HOST_REPLICAS` are provided.
+  Other possible values are: `RoundRobin`, `WeightRandom`, `WeightRoundRobin`, and `LeastConn`.
+  Note that `"WeightRandom"` and `"WeightRoundRobin"` also require setting `LOAD_BALANCE_WEIGHTS`.
+- `LOAD_BALANCE_WEIGHTS`: **\<empty\>**: XORM Load Balancing Weights for `EngineGroup` connections. Only applies if `HOST_PRIMARY` and `HOST_REPLICAS` are provided and `LOAD_BALANCE_POLICY` is set to `"WeightRandom"` or `WeightRoundRobin`.
 - `NAME`: **forgejo**: Database name.
 - `USER`: **root**: Database username.
 - `PASSWD`: **\<empty\>**: Database user password. Use \`your password\` or """your password""" for quoting if you use special characters in the password.
@@ -535,7 +541,7 @@ And the following unique queues:
 - `SECRET_KEY_URI`: **\<empty\>**: Instead of defining `SECRET_KEY`, this option can be used to use the key stored in a file (example value: `file:/etc/forgejo/secret_key`). It shouldn't be lost, like `SECRET_KEY`.
 - `LOGIN_REMEMBER_DAYS`: **31**: Cookie lifetime, in days.
 - `COOKIE_REMEMBER_NAME`: **gitea_incredible**: Name of the cookie used to store authentication
-  information.
+  information. Must not be the same as `[session].COOKIE_NAME`.
 - `REVERSE_PROXY_AUTHENTICATION_USER`: **X-WEBAUTH-USER**: Header name for reverse proxy
   authentication.
 - `REVERSE_PROXY_AUTHENTICATION_EMAIL`: **X-WEBAUTH-EMAIL**: Header name for reverse proxy
@@ -800,7 +806,7 @@ Define allowed algorithms and their minimum key length (use -1 to disable a type
 - `PROVIDER`: **memory**: Session engine provider \[memory, file, redis, redis-cluster, db, mysql, couchbase, memcache, postgres\]. Setting `db` will reuse the configuration in `[database]`.
 - `PROVIDER_CONFIG`: **data/sessions**: For `file`, the root path; for `db`, empty (database config will be used); for others, the connection string. Relative paths will be made absolute against _`AppWorkPath`_.
 - `COOKIE_SECURE`:**empty**: `true` or `false`. Enable this to force using HTTPS for all session access. If not set, it defaults to `true` if the `ROOT_URL` is an HTTPS URL.
-- `COOKIE_NAME`: **i_like_gitea**: The name of the cookie used for the session ID.
+- `COOKIE_NAME`: **i_like_gitea**: The name of the cookie used for the session ID. Must not be the same as `[security].COOKIE_REMEMBER_NAME`.
 - `GC_INTERVAL_TIME`: **86400**: GC interval in seconds.
 - `SESSION_LIFE_TIME`: **86400**: Session life time in seconds, default is 86400 (1 day).
 - `DOMAIN`: **\<empty\>**: Sets the cookie Domain.
@@ -982,6 +988,14 @@ The defaults of the console change if Forgejo detects that stdout and/or stderr 
 - `ENABLED`: **true**: Enable cleanup expired actions assets job.
 - `RUN_AT_START`: **true**: Run job at start time (if ENABLED).
 - `SCHEDULE`: **@midnight**: Cron syntax for the job.
+
+#### Cron - Cleanup Offline Runners (`cron.cleanup_offline_runners`)
+
+- `ENABLED`: **false**: Enable cleanup offline runners job.
+- `RUN_AT_START`: **false**: Run the job immediately on start (if ENABLED).
+- `SCHEDULE`: **@midnight**: Cron syntax for when to run the job.
+- `GLOBAL_SCOPE_ONLY`:**true**: Only delete runners in the global scope
+- `OLDER_THAN`: **24h** Only delete runners that have been offline or unused for at least this duration. Minimum duration is "1m"
 
 ### Extended cron tasks (not enabled by default)
 

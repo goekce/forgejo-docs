@@ -21,7 +21,7 @@ version is 20.
 necessary. To be able to use these, you must have the `"$GOPATH/bin"` directory
 on the executable path.
 
-**Note 2**: Go version 1.23 or higher is required. However, it is recommended to
+**Note 2**: Go version 1.24 or higher is required. However, it is recommended to
 obtain the same version as the [continuous integration](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows/testing.yml).
 
 **Note 3**: If you want to avoid installing build dependencies manually,
@@ -61,9 +61,26 @@ git checkout v7.0.3
 
 To build from source, the following programs must be present on the system:
 
-- `go` v1.23 or higher, see [here](https://golang.org/dl/)
-- `node` 20 or higher with `npm`, see [here](https://nodejs.org/en/download/current)
+- `git`
+- `coreutils` (sed, grep, find, echo, ...)
+- `tar`
+- `gzip`
+- `go` see the `go.mod` file in the root of the repository for the minimum
+  required version
+- `node` needs to include `npm`, the latest LTS should generally build fine. In
+  doubt, the `package-lock.json` contains node version constrains for every
+  dependency.
 - `make`
+
+For testing, linting and other build configuration, the following dependencies
+are also required:
+
+- `git` with lfs support
+- `sqlite`
+- `openssh`
+
+Also see the `shell.nix` and `manifest.scm` in the root of the forgejo
+repositories for Nix and Guix definitions of all dependencies.
 
 There are a number of useful `make` targets, only some of which are documented here.
 They can all be displayed with:
@@ -133,6 +150,34 @@ docker buildx build --output=type=docker --tag forgejo:mybuild .
 
 This will run the entire build process in a Docker container with the required dependencies.
 You can also supply a tag during the build process with the `-t` option, to make it easier to publish or run the image later.
+
+### Build using GNU Guix
+
+A [GNU Guix package manager](https://guix.gnu.org/) `manifest.scm`
+file is also provided. It can be used to create a containerized
+environment that has all the needed build and test dependencies, via a
+single command:
+
+```sh
+guix shell -CNF --share=$HOME -m manifest.scm
+```
+
+It's important to set a few environment variables inside the `guix
+shell` environment for proper operation:
+
+```
+export GOTOOLCHAIN=local CC=gcc CGO_ENABLED=1
+```
+
+The `GOTOOLCHAIN=local` environment variable tells the Go build
+machinery to prefer the Go binary provided by Guix instead of an
+external copy fetched from the Go package server, which would fail to
+load needed libraries with messages like `error while loading shared
+libraries: libgcc_s.so.1`.
+
+A few sample commands for building and testing in the Guix container
+are included in a comment in the `manifest.scm` file, for your
+convenience.
 
 ### Testing
 
