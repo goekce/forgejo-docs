@@ -9,6 +9,16 @@ Forgejo Actions is a very flexible CI/CD system. It lets you write workflows tha
 
 Forgejo Actions consists of two main parts: The Forgejo server, which contains the repository and hands out workflow runs; and the Forgejo runner, which receives workflow runs and executes them. One server may have many different runner attached, which are registered to different users or organizations.
 
+### Runner selection
+
+When a workflow is triggered, the Forgejo instance will try to find a runner to run the workflow. The runner will be selected from a pool of runners that consists of the following groups:
+
+- Runners registered to the Forgejo instance by the instance administrators
+- Runners registered to the user account or organization account that the repository belongs to
+- Runners registered to the specific repository
+
+Your workflow will never be executed by a runner that does not belong to one of these groups.
+
 ### Automatic token
 
 When a workflow is started, a unique authentication token is automatically created. It can be used to read the repositories associated with the workflow, even when they are private. This token is automatically destroyed when the workflow finishes.
@@ -29,7 +39,11 @@ They can be approved by a maintainer of the project and there will be no need to
 
 If a trusted user attempts to abuse the actions system, they can be blocked. This will revoke the user's ability to run `pull_request` workflows.
 
-The `on.pull_request_target` workflows are not subject to the same restriction and will always run.
+#### pull_request_target
+
+As an alternative to `pull_request` there is `pull_request_target`. Workflows with this event will run in the context of the `base` of the Pull Request, instead of the incoming commits. This means that the changes proposed in the PR are _not_ available in the workflow. You cannot use this event to perform workflows that would check the incoming changes.
+
+Because no untrusted code is available to the runner in this context, the restrictions on the token are lifted. That means you can use this event type to write to the repository, for example to change labels or place comments.
 
 ### Runner
 
@@ -45,7 +59,7 @@ However, if the container environment is misconfigured it may be possible for a 
 
 Host runners have no real isolation. When a workflow finishes the appropriate folders are cleaned up, so any workflows that stay within the intended bounds shouldn't have any effect on each other.
 
-It is _trivially_ easy to 'escape' on a host runner, and all sorts of malicious things can be done.
+It is _trivial_ to 'escape' on a host runner, and all sorts of malicious things can be done.
 
 ### Secrets
 
@@ -67,7 +81,6 @@ When using Actions, keep in mind the following considerations:
 
 - Carefully review changes to the workflows, and only approve workflows from trusted users.
 - Prefer `on.pull_request_target` over `on.pull_request` whenever possible.
-- Block users that aren't trusted to prevent them from running malicious workflows through PRs.
 
 ### Secrets
 

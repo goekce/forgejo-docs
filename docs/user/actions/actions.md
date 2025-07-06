@@ -11,14 +11,12 @@ For example, to check out the contents of the repository you can use the [`actio
 
 ```yaml
 - name: Check out the repository
-  uses: actions/checkout@v4
+  uses: https://data.forgejo.org/actions/checkout@v4
 ```
 
-This specifies that this step `uses` the action `actions/checkout`, version `v4`.
+This specifies that this step `uses` the action `https://data.forgejo.org/actions/checkout`, version `v4`.
 
-An action like `actions/checkout@v4` will be prefixed with the `DEFAULT_ACTIONS_URL` ([https://data.forgejo.org/] by default) and checked out like a git repository. `v4` is the branch that will be checked out. You can also manually specify the fully qualified URL like this: `uses: https://data.forgejo.org/actions/checkout@v4`.
-
-The `DEFAULT_ACTIONS_URL` is set by your instance administrator. Because it may change at any time, **it is strongly recommended to use fully qualified URLs**.
+You can also specify an action like `uses: actions/checkout@v4`. In this case the runner will prefix it with the `DEFAULT_ACTIONS_URL` and proceed like normal. The `DEFAULT_ACTIONS_URL` is `https://data.forgejo.org/` by default, but it can be changed by the instance administrator. For this reason **it is strongly recommended to use fully qualified URLs**. In this guide we will use the shorter notation for brevity.
 
 You can also load an action from a local directory instead of a remote repository. This is called a [local action](#local-actions).
 
@@ -113,9 +111,9 @@ runs:
     - ${{ inputs.message }} # This also needs to be defined in the inputs section above.
 ```
 
-The `image` key points at the containerfile that should be used to build the image that will be run. The containerfile contains the configuration for the base image, as well as an entrypoint. Arguments can be passed with the `args` key.
+The `image` key points at the `Containerfile` that should be used to build the image that will be run. The Containerfile contains the configuration for the base image, as well as an entrypoint. Arguments can be passed with the `args` key.
 
-For more information about writing docker actions, check [the GitHub documentation](https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-docker-container-action). Keep in mind that certain details differ between GitHub and Forgejo.
+For more information about writing Docker actions, check [the GitHub documentation](https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-docker-container-action). Keep in mind that certain details differ between GitHub and Forgejo.
 
 ### `composite` actions
 

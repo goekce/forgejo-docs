@@ -16,7 +16,7 @@ This has two main uses:
 
 Artifacts expire after a delay of 90 days by default, but this may be changed by the instance admin.
 
-The artifacts created by a workflow` can be downloaded from the web
+The artifacts created by a workflow can be downloaded from the web
 interface that shows the the details of the jobs for a workflow.
 
 ![download artifacts](../../_images/user/actions/actions-download-artifact.png)
@@ -38,12 +38,13 @@ instance the [setup-go](https://code.forgejo.org/actions/setup-go) action will d
 
 It is also possible to explicitly control what is cached (and when)
 by using the [actions/cache](https://code.forgejo.org/actions/cache) action.
-There is no guarantee that the cache is populated, even when two `jobs`
-run in sequence. It is not a substitute for `artifacts`.
+Caching makes no guarantees that a cache will be populated, even when two
+`jobs` are run in sequence. If you want to reliably exchange information
+between `jobs`, see [`artifacts`](#artifacts).
 
 See also the [set of examples](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-cache/.forgejo/workflows/).
 
-> **NOTE:** [actions/cache](https://code.forgejo.org/actions/cache) will use `zstd` if present when compressing files to be sent to the cache. It is faster than the default compression.
+> **NOTE:** [actions/cache](https://code.forgejo.org/actions/cache) will use `zstd` if present when compressing files to be sent to the cache. It is faster than the default compression. A container which does not have `zstd` installed _will not_ be able to decompress the cache and will continue without. In general it is recommended to ensure that if you're using `zstd` in one place in your project, you use it everywhere.
 
 > **NOTE:** if the runner is not configured to provide a cache, [actions/cache](https://code.forgejo.org/actions/cache) will fail with the following error: `Cache action is only supported on GHES version >= 3.5`.
 
@@ -52,17 +53,21 @@ See also the [set of examples](https://code.forgejo.org/forgejo/end-to-end/src/b
 PostgreSQL, Redis and other services can be run from container images with something similar to the following. See also the [set of examples](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-service/.forgejo/workflows/).
 
 ```yaml
-services:
-  pgsql:
-    image: postgres:15
-    env:
-      POSTGRES_DB: test
-      POSTGRES_PASSWORD: postgres
+job:
+  my-job:
+    runs-on: docker
+    services:
+      pgsql:
+        image: postgres:15
+        env:
+          POSTGRES_DB: test
+          POSTGRES_PASSWORD: postgres
+    ...
 ```
 
 A container with the specified `image:` is run before the job starts and is terminated when it completes. The job can address the service using its name, in this case `pgsql`.
 
-The IP address of `pgsql` is on the same [network](https://docs.docker.com/engine/reference/commandline/network/) as the container running the **steps** and there is no need for port binding (see the [docker run --publish](https://docs.docker.com/engine/reference/commandline/run/) option for more information). The `postgres:15` image exposes the PostgreSQL port 5432 and a client will be able to connect as [shown in this example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-service/.forgejo/workflows/test.yml)
+The IP address of `pgsql` is on the same [network](https://docs.docker.com/engine/reference/commandline/network/) as the container running the **steps** and there is no need for port binding. The `postgres:15` image exposes the PostgreSQL port 5432 and a client will be able to connect as [shown in this example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-service/.forgejo/workflows/test.yml)
 
 ### image
 
@@ -92,4 +97,4 @@ The username to authenticate with the registry where the image is located.
 
 ### password
 
-The password to authenticate with the registry where the image is located.
+The password or access token to authenticate with the registry where the image is located.

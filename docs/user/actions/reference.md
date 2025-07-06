@@ -305,6 +305,10 @@ jobs:
       matrix:
         variant: ['bookworm', 'bullseye']
         node: ['18', '20']
+    steps:
+      - uses: https://code.forgejo.org/actions/setup-node@v4
+        with:
+          node-version: '${{ matrix.node }}'
 ```
 
 Will create four jobs where:
@@ -314,24 +318,14 @@ Will create four jobs where:
 - `matrix.variant` = "bullseye" & `matrix.node` = "18"
 - `matrix.variant` = "bullseye" & `matrix.node` = "20"
 
-They each run independently and can use the `matrix` context to access these values. For instance:
-
-```yaml
-jobs:
-  test:
----
-steps:
-  - uses: https://code.forgejo.org/actions/setup-node@v4
-    with:
-      node-version: '${{ matrix.node }}'
-```
+They each run independently and can use the `matrix` context to access these values, like in the `node-version` key in the snippet.
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/commit/b6591e2f71196b12f6e0851774f0bd6e2148ec18/.forgejo/workflows/actions.yml#L22-L37).
 
 ### `jobs.<job_id>.container.image`
 
 - **Docker or Podman:**
-  If the default image is unsuitable, a job can specify an alternate container image with `container:`, [as shown in this example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-container/.forgejo/workflows/test.yml). If not specified, the shell defaults to `sh`. For instance the following will ensure the job is run using [Alpine 3.20](https://hub.docker.com/_/alpine/tags?name=3.20).
+  If the default image is unsuitable, a job can specify an alternate container image with `container:`, [as shown in this example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-container/.forgejo/workflows/test.yml). For instance the following will ensure the job is run using [Alpine 3.20](https://hub.docker.com/_/alpine/tags?name=3.20).
 
   > **Note:** Many `Actions` require node to run. Using a custom container image that does not contain node may cause these actions to break.
 
@@ -342,7 +336,7 @@ steps:
   ```
 
 - **LXC:**
-  If the default [template and release](https://images.linuxcontainers.org/) are unsuitable, a job can specify an alternate template and release as follows.
+  If the default [template and release](https://images.linuxcontainers.org/) specified by the runner are unsuitable, a job can specify an alternate template and release as follows.
 
   ```yaml
   runs-on: lxc
@@ -443,6 +437,20 @@ An array of steps executed sequentially on the host specified by `runs-on`.
 
 The steps are run if the **expression** evaluates to true.
 
+For instance:
+
+```yaml
+jobs:
+  my-job:
+    steps:
+      - name: some-step
+        # This step runs when the event that triggerend the workflow was the opening of a pull request
+        if: ${{ github.event_name == 'pull_request' && github.event.action == 'opened' }}
+      - name: another-step
+        # This step runs when the event that triggered the workflow was the closing of a pull request
+        if: ${{ github.event_name == 'pull_request' && github.event.action == 'closed' }}
+```
+
 ### `jobs.<job_id>.steps[*].run`
 
 A shell script to run in the environment specified with
@@ -511,7 +519,7 @@ jobs:
       - run: echo using sh here
 ```
 
-Available values:
+Example values:
 
 - `bash`
 - `pwsh`
@@ -525,7 +533,7 @@ Available values:
 
 ### `jobs.<job_id>.steps[*].id`
 
-A unique identifier for the step.
+A unique identifier for the step. You will only need this if you want to refer to inputs or outputs from this step, for example using the `steps.<step_id>.outputs` context.
 
 ### `jobs.<job_id>.steps[*].if`
 
@@ -538,7 +546,7 @@ Check out the workflows in [example-if](https://code.forgejo.org/forgejo/end-to-
 Specifies the repository from which the `Action` will be cloned or a directory where it can be found.
 
 - **Remote actions**  
-  A relative `Action` such as `uses: actions/checkout@v3` will clone the repository at the URL composed by prepending the default actions URL which is https://data.forgejo.org/. It is the equivalent of providing the fully qualified URL `uses: https://data.forgejo.org/actions/checkout@v3`. In other words the following:
+  A relative `Action` such as `uses: actions/checkout@v4` will clone the repository at the URL composed by prepending the `DEFAULT_ACTIONS_URL` (`https://data.forgejo.org` by default, see note below). It is the equivalent of providing the fully qualified URL `uses: https://data.forgejo.org/actions/checkout@v4`. In other words the following:
 
   ```yaml
   on: [push]
@@ -546,7 +554,7 @@ Specifies the repository from which the `Action` will be cloned or a directory w
     test:
       runs-on: docker
       steps:
-        - uses: actions/checkout@v3
+        - uses: actions/checkout@v4
   ```
 
   is the same as:
@@ -557,15 +565,37 @@ Specifies the repository from which the `Action` will be cloned or a directory w
     test:
       runs-on: docker
       steps:
-        - uses: https://data.forgejo.org/actions/checkout@v3
+        - uses: https://data.forgejo.org/actions/checkout@v4
   ```
 
-  When possible **it is strongly recommended to choose fully qualified
-  URLs** to avoid ambiguities. During installation, the `Forgejo'
-  instance may use another default URL and a workflow could fail because
-  it gets an outdated version from https://tooold.org/actions/checkout
-  instead. Or even a repository that does not contain the intended
-  action.
+  > **NOTE:** When possible **it is strongly recommended to choose fully qualified URLs** to avoid ambiguities. During installation, the instance administrator may change the `DEFAULT_ACTIONS_URL`. This can cause your workflow to break if the actions you want to use are not available on the specified instance.
+
+  The string after the `@` specifies the version of the action. There are various ways of specifying a version:
+
+  ```yaml
+  steps:
+    # Using the commit SHA of a specific commit.
+    - uses: actions/checkout@09d2acae674a48949e3602304ab46fd20ae0c42f
+    # Using the full name of a tag.
+    - uses: actions/checkout@v4.2.0
+    # Using part of the name of a tag to match the newest version of that tag.
+    - uses: actions/checkout@v4
+    # Using the name of a branch
+    - uses: actions/checkout@main
+  ```
+
+  Because it is possible to [compromise tags](https://nvd.nist.gov/vuln/detail/cve-2025-30066), it is recommended to use commit SHAs for security reasons.
+
+- **Remote container actions**
+  An OCI container can be used as an action. You may specify a container action with `uses: docker://[host]/[container]:[tag]`.
+
+  For example, the YAML
+
+  ```yaml
+  uses: docker://code.forgejo.org/actions/some-action:latest
+  ```
+
+  would get the `latest` version of the `some-action` container by user `actions` from `code.forgejo.org`.
 
 - **Local actions**  
   An action that begins with a `./` will be loaded from a directory
@@ -573,7 +603,7 @@ Specifies the repository from which the `Action` will be cloned or a directory w
   directory is otherwise the same as if it was located in a remote
   repository.
 
-  > **NOTE:** the most common mistake when using an action included in the repository under test is to forget to checkout the repository with `uses: actions/checkout@v3`.
+  > **NOTE:** the most common mistake when using an action included in the repository under test is to forget to checkout the repository with `uses: actions/checkout@v4`.
 
   [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-local-action/).
 
@@ -596,7 +626,7 @@ jobs:
 
 ### `jobs.<job_id>.steps[*].with.args`
 
-For actions that are implemented with a `Dockerfile`, the `args` key is used as command line arguments when the container is run.
+For actions that are implemented with a `Dockerfile`, the `args` key is used to override the `CMD` passed to the `ENTRYPOINT` of the container. If not specified the `CMD` from the `Dockerfile` will be used.
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-docker-action/.forgejo/workflows/test.yml)
 
@@ -612,7 +642,7 @@ Set environment variables like it's [top-level variant `env`](#env-2), but only 
 
 ### `jobs.<job_id>.steps[*].continue-on-error`
 
-If it is set to `true` for a step the following steps continue to run independent of its failure or success. Also, the job has successful state.
+It set to `true` on a step, the step won't cause the job to fail if it fails. Following steps will still run, and if they succeed the job will be marked successful.
 
 ```yaml
 steps:
@@ -620,6 +650,8 @@ steps:
     continue-on-error: true
   - run: echo "this step runs and job is successful"
 ```
+
+When a step with `continue-on-error` fails, its `steps.<step_id>.outcome` will be `failure`, but its `steps.<step_id>.conclusion` will be `success`.
 
 ## Contexts
 
@@ -784,17 +816,28 @@ Values that contain newlines can be set as follows:
 ### inputs
 
 The `inputs` context maps keys (strings) to values (also strings) when running an action. They are provided as `jobs.<job_id>.step[*].with`
-in a step where `jobs.<job_id>.step[*].uses` specifies an action. For instance:
+in a step where `jobs.<job_id>.step[*].uses` specifies an action.
+
+For example, an action defined with the following `action.yaml`:
 
 ```yaml
 inputs:
-  input-one:
-    description: 'description one'
+  message-input:
+    description: 'The message to print'
 
 runs:
   using: 'composite'
   steps:
-    - run: echo ${{ inputs.input-one }}
+    - run: echo ${{ inputs.message-input }}
+```
+
+would have an input `input-one` which could be used by a `workflow.yaml` like this:
+
+```yaml
+steps:
+  - uses: my-action
+    with:
+      message-input: 'message to print'
 ```
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-local-action/.forgejo/workflows/test.yml)

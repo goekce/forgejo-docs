@@ -89,13 +89,23 @@ You may use these functions in `if:` conditionals on jobs and steps.
 
 You may use these functions in expressions:
 
-- `contains( search, item )`. Returns `true` if `search` contains `item`. If `search` is an array, this function returns `true` if the `item` is an element in the array. If `search` is a string, this function returns `true` if the `item` is a substring of `search`. This function is not case sensitive. Casts values to a string.
+- `contains( search, item )`. Returns `true` if `search` contains `item`. If `search` is an array, this function returns `true` if the `item` is an element in the array. If `search` is a string, this function returns `true` if the `item` is a substring of `search`. This function is not case sensitive. Casts values to a string when comparing.
 - `startsWith( searchString, searchValue )`. Returns `true` when `searchString` starts with `searchValue`. This function is not case sensitive. Casts values to a string.
 - `endsWith( searchString, searchValue )`. Returns `true` if `searchString` ends with `searchValue`. This function is not case sensitive. Casts values to a string.
 - `format( string, replaceValue0, replaceValue1, ..., replaceValueN)`. Replaces values in the `string`, with the variable `replaceValueN`. Variables in the `string` are specified using the `{N}` syntax, where `N` is an integer. You must specify at least one `replaceValue` and `string`. Escape curly braces using double braces.
 - `join( array, optionalSeparator )`. The value for `array` can be an array or a string. All values in `array` are concatenated into a string. If you provide `optionalSeparator`, it is inserted between the concatenated values. Otherwise, the default separator `,` is used. Casts values to a string.
 - `toJSON(value)`. Returns a pretty-print JSON representation of `value`.
 - `fromJSON(value)`. Returns a JSON object or JSON data type for `value`. You can use this function to provide a JSON object as an evaluated expression or to convert environment variables from a string.
+
+Some of these functions cast values to strings in order to compare them. The following conversions are used:
+
+| Input type | Output result                                 |
+| ---------- | --------------------------------------------- |
+| `null`     | `''` (empty string)                           |
+| booleans   | `'true'` or `'false'`                         |
+| numbers    | decimal format, exponential for large numbers |
+| arrays     | arrays are never converted to strings         |
+| objects    | objects are never converted to strings        |
 
 ## Secrets
 
@@ -169,7 +179,7 @@ To use an action, specify the `uses:` key in a step like this:
 
 ```yaml
 - name: Checkout the repository
-  uses: actions/checkout
+  uses: actions/checkout@v4
   with:
     ref: 'main'
 ```
@@ -186,3 +196,5 @@ An action is a repository that contains the equivalent of a function in any prog
 - **Dockerfile:** if no `action.yml` file is found, it is used to create an image with `docker build` and run a container from it to carry out the action. See [this example](https://code.forgejo.org/forgejo/test-setup-forgejo-docker) and [the workflow that uses it](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-docker-action). Note that files written outside of the **workspace** will be lost when the **step** using such an action terminates.
 
 Just as any other program or function, an action has pre-requisites to successfully be installed and run. When looking at re-using an existing action, this is an important consideration. For instance [setup-go](https://code.forgejo.org/actions/setup-go) depends on NodeJS during installation.
+
+To read more about creating your own actions, see the [actions guide](../actions.md#creating-your-own-actions).
