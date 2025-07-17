@@ -3,6 +3,7 @@ name: Links
 on:
   schedule:
     - cron: '0 18 * * *'
+  workflow_dispatch:
 jobs:
   linkChecker:
     runs-on: docker
