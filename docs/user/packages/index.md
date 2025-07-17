@@ -12,6 +12,7 @@ The following package managers are currently supported:
 | ------------------------- | ---------- | -------------------------- |
 | [Alpine](./alpine/)       | -          | `apk`                      |
 | [Alt-Linux](./alt/)       | -          | `apt-rpm`                  |
+| [Ansible](./ansible/)     | -          | `ansible-galaxy`           |
 | [Arch](./arch/)           | -          | `pacman`                   |
 | [Cargo](./cargo/)         | Rust       | `cargo`                    |
 | [Chef](./chef/)           | -          | `knife`                    |
