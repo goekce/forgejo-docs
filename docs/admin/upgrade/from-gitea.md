@@ -10,6 +10,8 @@ Upgrades are supported [up to Gitea v1.22 included](https://forgejo.org/2024-12-
 - Upgrade from any Gitea version up to and including v1.22.x to Forgejo v10.0.x.
 - Upgrade from Forgejo v10.0.x to any Forgejo version greater than v10.
 
+In case you want to migrate from a Gitea version newer than 1.22, be very careful, make a backup and have look in this [guide](from-newer-gitea)
+
 Here's what to expect, and some helpful tips:
 
 - First of all, ensure you have good backups. Ideally, shut down Gitea and do a backup of your database and files (Git repositories, attachments etc), or ideally of the whole server. This will make it a lot more relaxed to fiddle with the setup.
