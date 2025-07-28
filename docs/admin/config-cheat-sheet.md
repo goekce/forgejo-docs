@@ -1089,6 +1089,12 @@ The defaults of the console change if Forgejo detects that stdout and/or stderr 
 - `SCHEDULE`: **@annually**: Cron syntax to set how often to check.
 - `OLDER_THAN`: **168h**: Only delete inactive accounts older than this.
 
+#### Cron - Remove resolved reports (`cron.remove_resolved_reports`)
+
+- `ENABLED`: **false**: Enable service.
+- `KEEP_RESOLVED_REPORTS_FOR`: **0**: Default value is one week.
+- `SCHEDULE`: **@every 24h**: Cron syntax to set how often to check.
+
 ## Git (`git`)
 
 - `PATH`: **""**: The path of the Git executable. If empty, Forgejo searches through the PATH environment variable.
