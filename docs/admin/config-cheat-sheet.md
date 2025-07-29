@@ -1092,7 +1092,7 @@ The defaults of the console change if Forgejo detects that stdout and/or stderr 
 #### Cron - Remove resolved reports (`cron.remove_resolved_reports`)
 
 - `ENABLED`: **false**: Enable service.
-- `KEEP_RESOLVED_REPORTS_FOR`: **0**: Default value is one week.
+- `KEEP_RESOLVED_REPORTS_FOR`: How long to keep resolved abuse reports. Default value is one week.
 - `SCHEDULE`: **@every 24h**: Cron syntax to set how often to check.
 
 ## Git (`git`)
