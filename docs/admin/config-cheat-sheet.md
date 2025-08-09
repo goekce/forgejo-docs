@@ -534,6 +534,12 @@ And the following unique queues:
   - `manage_gpg_keys`: User cannot configure GPG keys.
 - `SEND_NOTIFICATION_EMAIL_ON_NEW_USER`: **false**: Enable email notifications to instance admins on new user sign-up. It requires `ENABLE_NOTIFY_MAIL` to be true.
 
+### Moderation - Remove resolved reports (`moderation.remove_resolved_reports`)
+
+- `ENABLED`: **false**: Enable service.
+- `KEEP_RESOLVED_REPORTS_FOR`: **168h**: How long to keep resolved abuse reports for. Default value is 7 days.
+- `SCHEDULE`: **@every 24h**: Cron syntax to set how often to check.
+
 ## Security (`security`)
 
 - `INSTALL_LOCK`: **false**: Controls access to the installation page. When set to "true", the installation page is not accessible.
@@ -1088,12 +1094,6 @@ The defaults of the console change if Forgejo detects that stdout and/or stderr 
 - `NOTICE_ON_SUCCESS`: **false**: Set to true to switch on success notices.
 - `SCHEDULE`: **@annually**: Cron syntax to set how often to check.
 - `OLDER_THAN`: **168h**: Only delete inactive accounts older than this.
-
-#### Cron - Remove resolved reports (`cron.remove_resolved_reports`)
-
-- `ENABLED`: **false**: Enable service.
-- `KEEP_RESOLVED_REPORTS_FOR`: **168h**: How long to keep resolved abuse reports for. Default value is 7 days.
-- `SCHEDULE`: **@every 24h**: Cron syntax to set how often to check.
 
 ## Git (`git`)
 
