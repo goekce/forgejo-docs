@@ -536,9 +536,7 @@ And the following unique queues:
 
 ### Moderation - Remove resolved reports (`moderation.remove_resolved_reports`)
 
-- `ENABLED`: **false**: Enable service.
 - `KEEP_RESOLVED_REPORTS_FOR`: **168h**: How long to keep resolved abuse reports for. Default value is 7 days.
-- `SCHEDULE`: **@every 24h**: Cron syntax to set how often to check.
 
 ## Security (`security`)
 
@@ -1094,6 +1092,11 @@ The defaults of the console change if Forgejo detects that stdout and/or stderr 
 - `NOTICE_ON_SUCCESS`: **false**: Set to true to switch on success notices.
 - `SCHEDULE`: **@annually**: Cron syntax to set how often to check.
 - `OLDER_THAN`: **168h**: Only delete inactive accounts older than this.
+
+#### Cron - Remove resolved reports (`cron.remove_resolved_reports`)
+
+- `ENABLED`: **false**: Enable service.
+- `SCHEDULE`: **@every 24h**: Cron syntax to set how often to check.
 
 ## Git (`git`)
 
