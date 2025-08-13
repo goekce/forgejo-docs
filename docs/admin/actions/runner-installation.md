@@ -387,69 +387,43 @@ uid=1000 gid=1000 groups=1000
 One way to run the Docker image is via Docker Compose. To do so, as root, first prepare a `data` directory with non-root permissions (in this case, we pick `1001:1001`):
 
 ```shell
-#!/usr/bin/env bash
-
-set -e
-
-mkdir -p data
-touch data/.runner
-mkdir -p data/.cache
-
-chown -R 1001:1001 data/.runner
-chown -R 1001:1001 data/.cache
-chmod 775 data/.runner
-chmod 775 data/.cache
-chmod g+s data/.runner
-chmod g+s data/.cache
+mkdir data
+chown -R 1001:1001 data/
 ```
 
-After running this script with `bash setup.sh`, define the following `docker-compose.yml`:
+After creating the data directory, define the following `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   docker-in-docker:
-    image: docker:dind
-    container_name: 'docker_dind'
-    privileged: 'true'
-    command: ['dockerd', '-H', 'tcp://0.0.0.0:2375', '--tls=false']
-    restart: 'unless-stopped'
+    image: docker:28-dind
+    hostname: docker
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+      DOCKER_HOST: docker-in-docker
+    volumes:
+      - ./certs:/certs
 
-  forgejo:
-    image: 'data.forgejo.org/forgejo/runner:9'
-    links:
-      - docker-in-docker
+  runner:
+    image: code.forgejo.org/forgejo/runner:9.0.3
+    environment:
+      DOCKER_HOST: tcp://docker:2376
+      DOCKER_CERT_PATH: /certs/client
+      DOCKER_TLS_VERIFY: "1"
     depends_on:
       docker-in-docker:
         condition: service_started
-    container_name: 'runner'
-    environment:
-      DOCKER_HOST: tcp://docker-in-docker:2375
-    # User without root privileges, but with access to `./data`.
-    user: 1001:1001
     volumes:
       - ./data:/data
-    restart: 'unless-stopped'
-
-    command: '/bin/sh -c "while : ; do sleep 1 ; done ;"'
+      - ./certs:/certs
+    user: 1001:1001
+    command: forgejo-runner daemon
 ```
 
-Here, we're not running the `forgejo-runner daemon` yet because we need to register it first. Please note that in a recent install of docker `docker-compose` is not a separate command but should be run as `docker compose`.
+To execute the `forgejo-runner` command in the `runner` container, you have to run `docker compose run -u 1001 --rm -it runner forgejo-runner`. Use this command now to [register](#standard-registration) your runner.
 
-Follow the [registration instructions](#standard-registration) below by starting the `runner` service with `docker-compose up -d` and entering it via:
-
-```shell
-docker exec -it runner /bin/sh
-```
-
-In this shell, run the `forgejo-runner register` command as described below. After that is done, take the service down again with `docker-compose down` and modify the `command` to:
-
-```yaml
-command: '/bin/sh -c "sleep 5; forgejo-runner daemon"'
-```
-
-Here, the sleep allows the `docker-in-docker` service to start up before the `forgejo-runner daemon` is started.
+After registering your runner, you can start the runner with `docker compose up -d` and verify that the runner is connected to `forgejo` by going to `<your forgejo instance>/admin/actions/runners` and seeing whether your runner is marked as idle. 
 
 More [docker compose](https://docs.docker.com/compose/) examples [are provided](https://code.forgejo.org/forgejo/runner/src/branch/main/examples/docker-compose) to demonstrate how to install the OCI image to successfully run a workflow.
 
