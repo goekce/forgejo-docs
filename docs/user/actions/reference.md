@@ -384,6 +384,41 @@ jobs:
       - run: echo only run after linting
 ```
 
+[Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-needs/.forgejo/workflows/test.yml).
+
+### `jobs.<job_id>.outputs`
+
+The `jobs.<job_id>.outputs` object is a key/value map of the output of the
+corresponding job, defined by writing to `$FORGEJO_OUTPUT`. For instance:
+
+```yaml
+on: [push]
+jobs:
+  job1:
+    runs-on: docker
+    outputs:
+      job1output: ${{ steps.step1.outputs.value }}
+    steps:
+      - id: step1
+        run: |
+          set -x
+          echo "value=value1" >> $FORGEJO_OUTPUT
+```
+
+This output can then be used in jobs that run after it completes (i.e. that need it in the sense of [`jobs.<job_id>.needs`](#jobsjob_idneeds)). For instance:
+
+```yaml
+job2:
+  needs: [job1]
+  runs-on: docker
+  steps:
+    - run: |
+        set -x
+        test "${{ needs.job1.outputs.job1output }}" = "value1"
+```
+
+[Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-needs/.forgejo/workflows/test.yml).
+
 ### `jobs.<job_id>.uses`
 
 Specifies the reusable workflow to call with a `workflow_call` event. See [`on.workflow_call`](#onworkflow_call) for more information.
@@ -391,6 +426,19 @@ Specifies the reusable workflow to call with a `workflow_call` event. See [`on.w
 ### `jobs.<job_id>.with`
 
 A dictionary mapping the inputs of the `workflow_call` event to concrete values. See [`on.workflow_call`](#onworkflow_call) for more information.
+
+### `jobs.<job_id>.name`
+
+The name of the job. If not set, the name of the job defaults to `<job_id>`.
+The expressions it contains will be interpolated. For instance if the variable `SOME` is set to `THING`, in the following:
+
+```yaml
+jobs:
+  test:
+    name: jobname-${{ vars.SOME }}
+```
+
+The name of the job will be `jobname-THING`.
 
 ### `jobs.<job_id>.strategy.matrix`
 
@@ -425,6 +473,8 @@ They each run independently and can use the `matrix` context to access these val
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/commit/b6591e2f71196b12f6e0851774f0bd6e2148ec18/.forgejo/workflows/actions.yml#L22-L37).
 
 The following values are the same as [service container syntax](../advanced-features/#services).
+
+> **NOTE:** if `jobs.<job_id>.mame` is set, care must be taken that it evaluates to a unique name for each job created from the matrix, e.g. `name-${{ matrix.variant }}-${{ matrix.node}}` in the above example.
 
 ### `jobs.<job_id>.container.image`
 
@@ -757,6 +807,17 @@ steps:
 
 When a step with `continue-on-error` fails, its `steps.<step_id>.outcome` will be `failure`, but its `steps.<step_id>.conclusion` will be `success`.
 
+### `jobs.<job_id>.steps[*].timeout-minutes`
+
+Set the number of minutes this step can be performed before it is canceled.
+
+```yaml
+steps:
+  - run: sleep 301
+    timeout-minutes: 5
+  - run: echo "this will not get run"
+```
+
 ## Contexts
 
 A context is an object that contains information relevant to a `workflow` run. For instance the `secrets` context contains the secrets defined in the repository. Each of the following context is defined as a top-level variable when evaluating expressions. For instance `${{ secrets.MYSECRET }}` will be replaced by the value of `MYSECRET`.
@@ -769,6 +830,7 @@ A context is an object that contains information relevant to a `workflow` run. F
 | forge        | information about the workflow being run        |
 | matrix       | information about the current row of the matrix |
 | steps        | information about the steps that have been run  |
+| needs        | information about the jobs that have been run   |
 | inputs       | the input parameters given to an action         |
 
 To help with re-using actions and workflows originally developed for GitHub Actions, the `github` context is defined to be the same as the `forge` context.
@@ -926,6 +988,13 @@ Values that contain newlines can be set as follows:
 ```
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-expression/.forgejo/workflows/test.yml).
+
+### needs
+
+The `needs` context contains information about the `jobs` in the current workflow that have
+already run before the current job (i.e. that need it in the sense of [`jobs.<job_id>.needs`](#jobsjob_idneeds)).
+
+[Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-needs/.forgejo/workflows/test.yml).
 
 ### inputs
 
