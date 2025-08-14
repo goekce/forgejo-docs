@@ -534,10 +534,6 @@ And the following unique queues:
   - `manage_gpg_keys`: User cannot configure GPG keys.
 - `SEND_NOTIFICATION_EMAIL_ON_NEW_USER`: **false**: Enable email notifications to instance admins on new user sign-up. It requires `ENABLE_NOTIFY_MAIL` to be true.
 
-### Moderation - Remove resolved reports (`moderation.remove_resolved_reports`)
-
-- `KEEP_RESOLVED_REPORTS_FOR`: **168h**: How long to keep resolved abuse reports for. Default value is 7 days.
-
 ## Security (`security`)
 
 - `INSTALL_LOCK`: **false**: Controls access to the installation page. When set to "true", the installation page is not accessible.
@@ -1396,6 +1392,10 @@ Note that you may need to set the `[migrations].ALLOW_LOCALNETWORKS` option to `
 - `LOG_COMPRESSION`: **zstd**: Log compression type, `none` for no compression, `zstd` for zstd compression. Other compression types like `gzip` are NOT supported, since seekable stream is required for log view. It is always recommended to use compression when using local disk as log storage if CPU or memory is not a bottleneck. For S3 compatible object storage services, which may be billed per requests, it will cause two times more requests for each log view. But if network bandwidth is all billed on volume, it may still cut down the costs.
 - `LIMIT_DISPATCH_INPUTS`: **10**: Limit on the number of inputs allowed when using for manual / `workflow_dispatch` triggers.
 - `LOG_RETENTION_DAYS`: **365**: Logs retention time in days. Old logs will be deleted after this period.
+
+## Moderation (`moderation`)
+
+- `KEEP_RESOLVED_REPORTS_FOR`: **168h**: How long to keep resolved abuse reports for. Default value is 7 days.
 
 ## Other (`other`)
 
