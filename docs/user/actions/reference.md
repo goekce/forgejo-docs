@@ -962,7 +962,8 @@ In addition the following variables are defined by default:
 | FORGEJO_REF_NAME          | The short git reference name of the branch or tag associated with the workflow, if any (e.g. `main`).                                                            |
 | FORGEJO_REPOSITORY        | The owner and repository name (e.g. forgejo/docs).                                                                                                               |
 | FORGEJO_REPOSITORY_OWNER  | The repository owner's name (e.g. forgejo)                                                                                                                       |
-| FORGEJO_RUN_NUMBER        | A unique id for the current workflow run in the Forgejo instance.                                                                                                |
+| FORGEJO_RUN_NUMBER        | A unique number for the current workflow run relative to the repository.                                                                                         |
+| FORGEJO_RUN_ID            | A unique number for the current workflow run relative to the repository.                                                                                         |
 | FORGEJO_SERVER_URL        | The URL of the Forgejo instance running the workflow (e.g. https://code.forgejo.org)                                                                             |
 | FORGEJO_SHA               | The commit SHA that triggered the workflow. The value of this commit SHA depends on the event that triggered the workflow.                                       |
 | FORGEJO_STEP_SUMMARY      | The path on the runner to the file that contains job summaries from workflow commands. This file is unique to the current step.                                  |
@@ -1004,7 +1005,8 @@ The following are identical to the matching environment variable
 | ref_name          | The short git reference name of the branch or tag associated with the workflow, if any (e.g. `main`).                                                            |
 | repository        | The owner and repository name (e.g. forgejo/docs).                                                                                                               |
 | repository_owner  | The repository owner's name (e.g. forgejo)                                                                                                                       |
-| run_number        | A unique id for the current workflow run in the Forgejo instance.                                                                                                |
+| run_number        | A unique number for the current workflow run relative to the repository.                                                                                         |
+| run_id            | A unique number for the current workflow run relative to the repository.                                                                                         |
 | server_url        | The URL of the Forgejo instance running the workflow (e.g. https://code.forgejo.org)                                                                             |
 | sha               | The commit SHA that triggered the workflow. The value of this commit SHA depends on the event that triggered the workflow.                                       |
 | step_summary      | The path on the runner to the file that contains job summaries from workflow commands. This file is unique to the current step.                                  |
