@@ -55,9 +55,9 @@ These types of actions are both explained further below.
 
 > **Tip:** When first developing an action, it is useful to load it as a [local action](#local-actions) for testing.
 
-### `actions.yml`
+### `action.yml`
 
-The `actions.yml` file contains all the metadata for the action. It decides the name, description, inputs, outputs and how to run the action.
+The `action.yml` file contains all the metadata for the action. It decides the name, description, inputs, outputs and how to run the action.
 
 Take a look at this simple example:
 
