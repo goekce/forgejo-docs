@@ -968,7 +968,6 @@ In addition the following variables are defined by default:
 | FORGEJO_STEP_SUMMARY      | The path on the runner to the file that contains job summaries from workflow commands. This file is unique to the current step.                                  |
 | FORGEJO_TOKEN             | The unique authentication token automatically created for duration of the workflow.                                                                              |
 | FORGEJO_WORKSPACE         | The default working directory on the runner for steps, and the default location of the repository when using the checkout action.                                |
-| RUNNER_TOOL_CACHE         | Directory where tools can be installed. Defaults to `/opt/hostedtoolcache`. Despite the name, this directory is not cached across builds anymore but the variable is kept for compatibility reasons.                                |
 
 To help with re-using actions and workflows originally developed for GitHub Actions, each `FORGEJO_*` variable is also available as a `GITHUB_*` variable with the same suffix (e.g. `GITHUB_REPOSITORY` is the same as `FORGEJO_REPOSITORY`).
 
@@ -1111,3 +1110,28 @@ steps:
 ```
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-local-action/.forgejo/workflows/test.yml)
+
+
+## Environment variables
+
+Forgejo defines some environment variables that are available on each step.
+
+**RUNNER_TOOL_CACHE**
+
+This is a directory where tools can be installed. Defaults to `/opt/hostedtoolcache`. Despite the name, this directory is not cached across builds anymore but the variable is kept for compatibility reasons.
+
+If you want to enable the toolcache for actions that supports it, mount a volume to `/opt/hostedtoolcache`.
+
+**RUNNER_TMP**
+
+This is a temporary directory provided by the runner. It's hardcoded to `/tmp`.
+
+**RUNNER_OS**
+
+The operating system of the runner, e.g. `Linux`
+
+**RUNNER_ARCH**
+
+The cpu architecture of the runner
+
+
