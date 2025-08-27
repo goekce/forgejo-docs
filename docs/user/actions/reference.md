@@ -1111,7 +1111,6 @@ steps:
 
 [Check out the example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-local-action/.forgejo/workflows/test.yml)
 
-
 ## Environment variables
 
 Forgejo defines some environment variables that are available on each step.
@@ -1133,5 +1132,3 @@ The operating system of the runner, e.g. `Linux`
 **RUNNER_ARCH**
 
 The cpu architecture of the runner
-
-
