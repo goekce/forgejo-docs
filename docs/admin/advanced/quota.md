@@ -153,13 +153,8 @@ You can configure the mapping of these groups to quota groups in Forgejo, allowi
 
 ```json
 {
-  "dev": {
-    "premium": {},
-    "git-max-50g": {}
-  },
-  "student": {
-    "git-max-5g": {}
-  }
+  "dev": ["premium", "git-max-50g"],
+  "student": ["git-max-5g"]
 }
 ```
 
