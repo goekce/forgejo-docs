@@ -1,0 +1,208 @@
+---
+title: 'Utilizing Docker within Actions'
+license: 'CC-BY-SA-4.0'
+---
+
+Forgejo Runner uses a container environment to run actions, but additional configuration is required to allow actions to access a container environment as well.
+
+For example, a simple Forgejo workflow like this:
+
+```yaml
+name: Docker Build
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: docker
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t my-app .
+```
+
+Will typically fail with an error like this:
+
+```
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+```
+
+As there are a number of different systems being described in this document, these terms will be used consistently to maintain clarity:
+
+- **Host**
+  - The operating system that is running the Forgejo Runner process.
+- **Job container**
+  - When executing a job (example: the `build` section of the above workflow), Forgejo Runner uses a container environment (Docker, Podman, or LXC) to start a job container. Forgejo Runner executes commands from the job in this job container.
+- **Service container**
+  - Some jobs define additional containers that are started at the same time as the job container. For example, it is typical to start a database engine such as MySQL or PostgreSQL in order to support integration testing with a database. Service containers are defined in the [`jobs.<job_id>.services`](../../user/actions/reference/#jobsjob_idservices) section of the workflow file.
+
+# Why doesn't it just work?
+
+When running a specific job, Forgejo uses the `runs-on` label to identify which Forgejo Runner is able to execute the job, and the two systems communicate to fetch the job details. Forgejo Runner uses the [`jobs.<job_id>.container.image`](../../user/actions/reference/#jobsjob_idcontainerimage) (and related properties) to create a container which will be used to execute the job, the **job container**. The individual steps in the workflow are executed within that container.
+
+Without any special configuration, when a command like `docker build` executes within the job container, it will attempt to reach out to a running docker daemon via the default UNIX socket `/var/run/docker.sock`. Accessing this socket will fail because there is no docker daemon available within the job container, even though the job container itself is being run and managed by docker.
+
+![diagram](../../_mermaid/_images/admin/actions/docker-access-1.svg)
+
+# Security Considerations
+
+While evaluating approaches to allow access to docker from within actions, be aware that each approach has different security considerations.
+
+The major threat vector for Forgejo Actions is a malicious user accessing the Forgejo installation, creating new repositories or forks, and running arbitrary code that they provide in a repo's workflows or files. It would not be a complete picture of security risk without addressing every measure that can be used to interrupt this attack vector:
+
+- [`service.DISABLE_REGISTRATION`](../../config-cheat-sheet/#service-service) can be set to `true` which will prevent unexpected users from registering on the Forgejo instance.
+- Under `Admin settings` > `Identity & access` > `User accounts`, an administrator can review existing accounts on the instance and manually ensure that 2FA is enabled for users. This reduce the risk of an authorized user having their account compromised by a password leak.
+- [`repository.MAX_CREATION_LIMIT`](../../config-cheat-sheet/#repository-repository) can be set to `0` in order to prevent users from creating unexpected repositories on the instance.
+- [`repository.ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT`](.././config-cheat-sheet/#repository-repository) can be set to `false`, which will prevent users from forking existing repositories.
+- Ensure that users are aware of the [Actions Security Considerations](../../../user/actions/security#security-considerations), such as performing careful review of pull requests before approving their workflow execution.
+
+If the Forgejo instance is configured to permit external users to join the instance and collaborate through pull requests, and it is required for workflows to access a Docker daemon, the risk that an administrator will want to be cautious of is whether the action can access **other** resources in the same Docker system. For example, assuming that both Forgejo and Forgejo Runner are using the same Docker daemon, granting direct access to that daemon would allow an executed Action to shut down the Forgejo instance (see diagram below). This may be an acceptable risk to the administrator, or it may be access that they would prefer to prevent.
+
+![diagram](../../_mermaid/_images/admin/actions/docker-access-2.svg)
+
+# Solutions
+
+## Docker-in-Docker
+
+Forgejo Runner can be configured to use "Docker in Docker" (abbreviated as DIND) for Actions' access to Docker. This involves running a separate "DIND" container that runs on the host's Docker daemon, and provides its own isolated Docker daemon. When configured in this mode, attempts to access Docker will be redirected to the DIND container and will run there:
+
+![diagram](../../_mermaid/_images/admin/actions/docker-access-3.svg)
+
+This configuration prevents access to the host's Docker resources, as they are not available within the job container:
+
+![diagram](../../_mermaid/_images/admin/actions/docker-access-4.svg)
+
+### Configuration
+
+The first step is to start a Docker-in-Docker container based upon the `docker:dind` image, for example:
+
+```bash
+docker run \
+  --detached \
+  --privileged \
+  --restart always \
+  --name dind_container \
+  docker:dind \
+  dockerd -H tcp://0.0.0.0:2375 --tls=false
+```
+
+This configuration is creating an open and accessible Docker instance on port `2375` with no encryption (`--tls=false`) and no access control. It is only appropriate if you're confident that a host-based firewall will prevent access to this port from other systems on the network.
+
+You can then configure your Forgejo Runner to override the `DOCKER_HOST` when running jobs, replacing the default value that the docker CLI will prefer of `/var/run/docker.sock` with a TCP address pointing to your Docker-in-Docker container. This configuration snippet would be applied in the Forgejo Runner configuration file:
+
+```yaml
+runner:
+  # ... skipping other configuration values you may have ...
+  envs:
+    # By setting a non-default DOCKER_HOST in all jobs, any invocation of the
+    # docker CLI will reach out to the Docker-in-Docker container.
+    DOCKER_HOST: tcp://dind_container:2375
+  # ... skipping ...
+
+container:
+  # ... skipping ...
+  #
+  # Use the Docker-in-Docker host to run any job and service containers as
+  # well.  As opposed to running the job/service containers on the host's
+  # docker, this allows containers started by a job to access other
+  # containers as they'll be on the same network -- for example, having a
+  # `postgresql` service in the job, and then invoking `docker run -e
+  # DB_HOST=postgresql some-app:testing`, the two containers will both be
+  # in the Docker-in-Docker environment and will communicate freely.
+  docker_host: 'tcp://dind_container:2375'
+  # ... skipping ...
+```
+
+### Administrator Notes
+
+The Docker-in-Docker configuration is relatively easy to set up, and provides security by preventing access to other resources on the host's docker system.
+
+However, there are some issues for administrators to be aware of:
+
+- If a Forgejo Runner is configured with `runner.capacity` greater than 1 to allow multiple concurrent tasks, or multiple Forgejo Runners are configured using the same DIND `container.docker_host`, then tasks will be able to view and interact with each other through the docker CLI. This could allow one task to compromise the secrets of another task or interact with its files while it is running.
+- The DIND container will have its own storage, in its own `/var/lib/docker` directory within the container. This means that...
+  - Images available on the host won't be available on the DIND container until pulled within that container,
+  - Extra storage may be used holding duplicate copies of images relative to the host,
+  - The `/var/lib/docker` directory will be wiped every time the DIND container is restarted unless it is volume-mapped to a persistent volume.
+  - If `/var/lib/docker` is volume-mapped to a persistent volume, it will need periodic maintenance such as `docker system prune` to ensure that the images and volumes do not grow indefinitely with out-of-date and irrelevant contents.
+- Resources on the host's internal networks and the host's local area network can still be accessed from jobs running in the DIND container. For example, if self-hosting Forgejo Runner on a home network, jobs would be able to enumerate local network resources and access network ports on other computers and laptops on the network.
+
+## Configure `container.docker_host` to `automount`
+
+Forgejo Runner can be configured to expose the host's Docker daemon to job containers by mounting the host's UNIX socket into `/var/run/docker.sock` within the job containers.
+
+![diagram](../../_mermaid/_images/admin/actions/docker-access-5.svg)
+
+### Configuration
+
+```yaml
+container:
+  # ... skipping ...
+  #
+  # The "automount" option makes Forgejo Runner automatically find the
+  # appropriate docker socket in order to start job containers, and then
+  # also direct new job containers to have that docker socket mounted
+  # into them as `/var/run/docker.sock`.
+  docker_host: 'automount'
+  # ... skipping ...
+```
+
+### Administrator Notes
+
+This configuration is the simplest in order to access Docker from a job container, but provides no security isolation -- job containers will be able to freely access other resources on the Docker cluster.
+
+This configuration is only advisable if strong measures are taken to ensure that [only trusted users are able to access the Forgejo instance](#security-considerations) and modify the code of Forgejo Actions. Risks to be aware of in choosing this approach include:
+
+- Any containers executed in Docker will be accessible to the job containers. For example, if Forgejo or Forgejo Runner are run as containers on the same host, then job containers will be able to execute actions like `docker kill`, `docker inspect`, or `docker exec` on those containers.
+- All storage on the host can be compromised by an Action performing volume mounts to newly created containers. For example, an action step such as `docker run -v /:/host-mount ubuntu` would make the entire host's storage available to the container, including any on-disk secrets.
+- Resources on the host's internal networks and the host's local area network can be accessed from jobs. For example, if self-hosting Forgejo Runner on a home network, jobs would be able to enumerate local network resources and access network ports on other computers and laptops on the network.
+
+## LXC
+
+LXC is a lightweight virtualization method which allows for the creation of Linux containers which are capable of independently running Docker. When Forgejo Runner is configured with a label that runs job containers under LXC, those containers can provide a completely isolated environment for execution of Docker builds without putting host resources at risk.
+
+![diagram](../../_mermaid/_images/admin/actions/docker-access-6.svg)
+
+### Configuration
+
+The Forgejo Runner installation guide contains a section [Setting up the container environment](../runner-installation/#setting-up-the-container-environment) which describes the requirements for configuring LXC access.
+
+Once a Forgejo Runner is configured with a label that uses the LXC container environment (eg. `bookworm-lxc:lxc://debian:bookworm`), the job container will run under LXC. It will be straightforward to install and interact with Docker within an action:
+
+```yaml
+name: Test Action
+
+on:
+  pull_request:
+
+jobs:
+  check-1:
+    runs-on: bookworm-lxc
+    steps:
+      - run: apt update && apt --quiet install --yes -qq docker.io
+      - run: docker ps -a
+      - run: docker run --rm -it ubuntu echo "Hello, world!"
+```
+
+### Administrator Notes
+
+Relative to the [Docker-in-Docker](#docker-in-docker) and [automount](#configure-containerdocker_host-to-automount) options, the LXC configuration provides superior isolation; accessing any Docker resource hosted within the job container is isolated from the runner host and from other job containers.
+
+Using an LXC for job containers does have functional gaps. [Service containers](../../user/actions/reference/#jobsjob_idservices) are not supported in an action when using the LXC hosting model.
+
+No solution can provide a guarantee of zero security risks:
+
+- The LXC container model operates with a shared Linux kernel between multiple lightweight virtual environments. Keeping up-to-date with OS security patches is advised as container escape mechanisms have occasionally been discovered.
+- Resources on the host's internal networks and the host's local area network can be accessed from jobs. For example, if self-hosting Forgejo Runner on a home network, jobs would be able to enumerate local network resources and access network ports on other computers and laptops on the network.
+- No configuration for limitation of resource utilization is presented here, allowing an Action to consume excess CPU, RAM, storage, and network bandwidth. Exceeding capacity in any of these areas can result in a loss of availability of the server.
+
+## Forgejo Runner in a VM
+
+Depending on the criticality and confidentiality of other services and data that are shared on the Forgejo Runner's host, you may wish to completely isolate Forgejo Runner in its own virtual machine. Once isolated, any of the other configurations described here may be applied to the VM in order to allow access to Docker services. As the underlying host OS will not be accessible to the virtual machine, many of the security risks described are no longer in-scope.
+
+Consistent with every other described approach here, you may still want to review:
+
+- Resources on the host's internal networks and the host's local area network may be accessed from jobs, depending on the virtual machine's network configuration. With a VM configuration this access could be controlled by placing the VM on a separate tagged VLAN, and denying cross-VLAN routing at an upstream router.
+- Resource utilization extended to the VM should be considered carefully to control the available CPU, RAM, storage, and network bandwidth available to an Action, as exceeding capacity in any of these areas can result in a loss of availability of the server.
