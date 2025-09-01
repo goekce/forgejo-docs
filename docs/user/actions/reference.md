@@ -128,8 +128,6 @@ Trigger the workflow when an event happens on a pull request, and execute the wo
   - changes to the workflow in the pull request will be ignored
   - the [actions/checkout](https://code.forgejo.org/actions/checkout) action will checkout the default branch instead of the content of the pull request
 
-`on.pull_request_target` is intended for workflow actions that will take advantage of the
-
 It is strongly recommended that workflows using `on.pull_request_target` does not interact with the untrusted code from the pull request, as it can be difficult to anticipate the security risks and side-effects. Although the workflow code itself is executed from the safe source of the target branch, its interactions with the untrusted code could compromise security. An known, non-exhaustive list of risks include:
 
 - All action steps are executed with the `FORGEJO_TOKEN` and `GITHUB_TOKEN` environment variables; interacting with untrusted code in the pull request may leak these tokens.
