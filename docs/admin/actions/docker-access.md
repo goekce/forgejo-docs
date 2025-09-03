@@ -29,22 +29,24 @@ Will typically fail with an error like this:
 Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
 ```
 
+# Why doesn't it just work?
+
+The job container that Forgejo Runner executes doesn't have access to a docker socket.
+
+When the Forgejo Runner receives a job to execute, it will create a container which will be used to execute the job, the **job container**. The configuration of this container is usually defined by the labels on Forgejo Runner, but can also be configured within the job by the [`jobs.<job_id>.container.image`](../../user/actions/reference/#jobsjob_idcontainerimage) (and related properties).
+
+The individual steps in the workflow are executed within that job container. Without any special configuration, when a command like `docker build` executes within the job container it will attempt to reach out to a running docker daemon via the default UNIX socket `/var/run/docker.sock`. Accessing this socket will fail because there is no docker daemon available within the job container, even though the job container itself is being run and managed by docker.
+
+![diagram](../../_mermaid/_images/admin/actions/docker-access-1.svg)
+
 As there are a number of different systems being described in this document, these terms will be used consistently to maintain clarity:
 
 - **Host**
-  - The operating system that is running the Forgejo Runner process.
+  - The machine that is running the Forgejo Runner process.
 - **Job container**
-  - When executing a job (example: the `build` section of the above workflow), Forgejo Runner uses a container environment (Docker, Podman, or LXC) to start a job container. Forgejo Runner executes commands from the job in this job container.
+  - When executing a job (example: the `build` section of the above workflow), Forgejo Runner typically uses a container environment (Docker, Podman, or LXC) to start a job container. Forgejo Runner executes commands from the job in this job container. (Forgejo Runner can also execute commands directly on the host via a label `...:host`; as that configuration is not affected by the problem described it is out-of-scope of this document.)
 - **Service container**
   - Some jobs define additional containers that are started at the same time as the job container. For example, it is typical to start a database engine such as MySQL or PostgreSQL in order to support integration testing with a database. Service containers are defined in the [`jobs.<job_id>.services`](../../user/actions/reference/#jobsjob_idservices) section of the workflow file.
-
-# Why doesn't it just work?
-
-When running a specific job, Forgejo uses the `runs-on` label to identify which Forgejo Runner is able to execute the job, and the two systems communicate to fetch the job details. Forgejo Runner uses the [`jobs.<job_id>.container.image`](../../user/actions/reference/#jobsjob_idcontainerimage) (and related properties) to create a container which will be used to execute the job, the **job container**. The individual steps in the workflow are executed within that container.
-
-Without any special configuration, when a command like `docker build` executes within the job container, it will attempt to reach out to a running docker daemon via the default UNIX socket `/var/run/docker.sock`. Accessing this socket will fail because there is no docker daemon available within the job container, even though the job container itself is being run and managed by docker.
-
-![diagram](../../_mermaid/_images/admin/actions/docker-access-1.svg)
 
 # Security Considerations
 
@@ -58,7 +60,7 @@ The major threat vector for Forgejo Actions is a malicious user accessing the Fo
 - [`repository.ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT`](.././config-cheat-sheet/#repository-repository) can be set to `false`, which will prevent users from forking existing repositories.
 - Ensure that users are aware of the [Actions Security Considerations](../../../user/actions/security#security-considerations), such as performing careful review of pull requests before approving their workflow execution.
 
-If the Forgejo instance is configured to permit external users to join the instance and collaborate through pull requests, and it is required for workflows to access a Docker daemon, the risk that an administrator will want to be cautious of is whether the action can access **other** resources in the same Docker system. For example, assuming that both Forgejo and Forgejo Runner are using the same Docker daemon, granting direct access to that daemon would allow an executed Action to shut down the Forgejo instance (see diagram below). This may be an acceptable risk to the administrator, or it may be access that they would prefer to prevent.
+If the Forgejo instance is configured to permit external users to join the instance and collaborate through pull requests, and it is required for workflows to access a Docker daemon, the risk that an administrator will want to be cautious of is whether the action can access **other** resources in the same Docker system. For example, assuming that both Forgejo and Forgejo Runner are using the same Docker daemon, granting direct access to that daemon would allow an executed Action to shut down the Forgejo instance (see diagram below), or perform far more dangerous actions like creating an administrator account with unlimited access to the instance. This may be an acceptable risk to the administrator, or it may be access that they would prefer to prevent.
 
 ![diagram](../../_mermaid/_images/admin/actions/docker-access-2.svg)
 
@@ -88,7 +90,7 @@ docker run \
   dockerd -H tcp://0.0.0.0:2375 --tls=false
 ```
 
-This configuration is creating an open and accessible Docker instance on port `2375` with no encryption (`--tls=false`) and no access control. It is only appropriate if you're confident that a host-based firewall will prevent access to this port from other systems on the network.
+This configuration is creating a Docker-in-Docker instance on `dind_container:2375` with no encryption (`--tls=false`) and no access control. This instance will be accessible from the host, but not other machines on the local network; this may not be appropriate if there are other untrusted users on the host.
 
 You can then configure your Forgejo Runner to override the `DOCKER_HOST` when running jobs, replacing the default value that the docker CLI will prefer of `/var/run/docker.sock` with a TCP address pointing to your Docker-in-Docker container. This configuration snippet would be applied in the Forgejo Runner configuration file:
 
@@ -121,11 +123,11 @@ The Docker-in-Docker configuration is relatively easy to set up, and provides se
 
 However, there are some issues for administrators to be aware of:
 
-- If a Forgejo Runner is configured with `runner.capacity` greater than 1 to allow multiple concurrent tasks, or multiple Forgejo Runners are configured using the same DIND `container.docker_host`, then tasks will be able to view and interact with each other through the docker CLI. This could allow one task to compromise the secrets of another task or interact with its files while it is running.
+- If a Forgejo Runner is configured with `runner.capacity` greater than 1 to allow multiple concurrent tasks, or multiple Forgejo Runners are configured using the same DIND `container.docker_host`, then job containers will be able to view and interact with each other through the docker CLI. This could allow one to compromise the secrets of another running job container or interact with its files while it is running.
 - The DIND container will have its own storage, in its own `/var/lib/docker` directory within the container. This means that...
   - Images available on the host won't be available on the DIND container until pulled within that container,
   - Extra storage may be used holding duplicate copies of images relative to the host,
-  - The `/var/lib/docker` directory will be wiped every time the DIND container is restarted unless it is volume-mapped to a persistent volume.
+  - The `/var/lib/docker` directory will be wiped if the DIND container is recreated (for example, for software upgrades to the `docker:dind` image) unless it is volume-mapped to a persistent volume.
   - If `/var/lib/docker` is volume-mapped to a persistent volume, it will need periodic maintenance such as `docker system prune` to ensure that the images and volumes do not grow indefinitely with out-of-date and irrelevant contents.
 - Resources on the host's internal networks and the host's local area network can still be accessed from jobs running in the DIND container. For example, if self-hosting Forgejo Runner on a home network, jobs would be able to enumerate local network resources and access network ports on other computers and laptops on the network.
 

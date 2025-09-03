@@ -1,12 +1,12 @@
 ```mermaid
 sequenceDiagram
-    Runner->>Docker: Start ubuntu-25.04
-    create participant Ubuntu
+    Runner->>Docker: Start job container
+    create participant Ubuntu as Job Container
     Docker->>Ubuntu: Create container
-    Docker->>Runner: container `abcdef` started
+    Docker->>Runner: Container `abcdef` started
     Runner->>Docker: Run `docker build` in `abcdef`
     Docker->>Ubuntu: Run `docker build`
-    Note left of Ubuntu: `docker` CLI within the Ubuntu<br/>container will attempt to access a running<br/>docker daemon, by default at <br/>`/var/run/docker.sock`
+    Note left of Ubuntu: `docker` CLI within the container<br/>will attempt to access a running<br/>docker daemon, by default at <br/>`/var/run/docker.sock`
     Ubuntu-xUbuntu: Open /var/run/docker.sock
     rect rgb(255, 225, 225)
     Note left of Ubuntu: As nothing in the container is<br/>listening to `/var/run/docker.sock`,<br/>the command will fail
@@ -20,20 +20,20 @@ sequenceDiagram
     create participant Runner
     create participant Docker
     Note over Docker: Running Forgejo as<br/>containerized service
-    Runner->>Docker: Start ubuntu-25.04
-    create participant Ubuntu
+    Runner->>Docker: Start job container
+    create participant Ubuntu as Job Container
     Docker->>Ubuntu: Create container
     Docker->>Runner: container `abcdef` started
     Runner->>Docker: Run `docker kill forgejo` in `abcdef`
     Docker->>Ubuntu: Run `docker kill forgejo`
-    Note over Docker,Ubuntu: If the `docker` CLI within the Ubuntu<br/>container can access the `Docker` node,<br/>then a workflow's job running here will<br/>be able to run commands like `docker ps`<br/>to view the other containers,<br/>`docker inspect` to access their environment<br/>variables, and `docker exec` to start<br/>commands within those containers.
+    Note over Docker,Ubuntu: If the `docker` CLI within the<br/>container can access the `Docker` node,<br/>then a workflow's job running here will<br/>be able to run commands like `docker ps`<br/>to view the other containers,<br/>`docker inspect` to access their environment<br/>variables, and `docker exec` to start<br/>commands within those containers.
     Ubuntu-xDocker: Open /var/run/docker.sock<br/>and kill forgejo container
 ```
 
 ```mermaid
 sequenceDiagram
-    Runner->>Docker: Start ubuntu-25.04
-    create participant Ubuntu
+    Runner->>Docker: Start job container
+    create participant Ubuntu as Job Container
     Docker->>Ubuntu: Create container
     Docker->>Runner: container `abcdef` started
     Runner->>Docker: Run `docker build`<br/>in `abcdef`
@@ -46,8 +46,8 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    Runner->>Docker: Start ubuntu-25.04
-    create participant Ubuntu
+    Runner->>Docker: Start job container
+    create participant Ubuntu as Job Container
     Docker->>Ubuntu: Create container
     Docker->>Runner: container `abcdef` started
     Runner->>Docker: Run `docker kill forgejo`<br/>in `abcdef`
@@ -61,8 +61,8 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    Runner->>Docker: Start ubuntu-25.04
-    create participant Ubuntu
+    Runner->>Docker: Start job container
+    create participant Ubuntu as Job Container
     Docker->>Ubuntu: Create container<br/>Share /var/run/docker.sock
     Docker->>Runner: container `abcdef` started
     Runner->>Docker: Run `docker build` in `abcdef`
@@ -82,8 +82,8 @@ sequenceDiagram
     participant Runner
     participant LXC
     end
-    Runner->>LXC: Start Debian Bookworm
-    create participant Debian
+    Runner->>LXC: Start job container
+    create participant Debian as Job Container
     LXC->>Debian: Create container
     create participant Docker
     Debian->>Docker: Startup
