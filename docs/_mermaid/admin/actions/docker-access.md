@@ -24,10 +24,10 @@ sequenceDiagram
     create participant Ubuntu as Job Container
     Docker->>Ubuntu: Create container
     Docker->>Runner: container `abcdef` started
-    Runner->>Docker: Run `docker kill forgejo` in `abcdef`
-    Docker->>Ubuntu: Run `docker kill forgejo`
+    Runner->>Docker: Run `docker exec forgejo ...` in `abcdef`
+    Docker->>Ubuntu: Run `docker exec forgejo ...`
     Note over Docker,Ubuntu: If the `docker` CLI within the<br/>container can access the `Docker` node,<br/>then a workflow's job running here will<br/>be able to run commands like `docker ps`<br/>to view the other containers,<br/>`docker inspect` to access their environment<br/>variables, and `docker exec` to start<br/>commands within those containers.
-    Ubuntu-xDocker: Open /var/run/docker.sock<br/>and kill forgejo container
+    Ubuntu-xDocker: Open /var/run/docker.sock<br/>and exec in forgejo container
 ```
 
 ```mermaid

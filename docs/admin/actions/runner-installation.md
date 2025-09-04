@@ -62,7 +62,7 @@ $ usermod -aG docker runner
 
 The `Forgejo runner` relies on application containers (Docker, Podman, etc.) or system containers (LXC) to execute a workflow in an isolated environment. They need to be installed and configured independently.
 
-For some workflows, it is also desirable for workflows to interact with a container environment. This is an optional configuration that is described in detail in [Utilizing Docker within Actions](../docker-access/).
+It is common for workflows to also require interaction with a container environment, for example to execute `docker build` commands. This is distinct from how Forgejo Runner itself executes jobs, and is an optional configuration that is described in detail in [Utilizing Docker within Actions](../docker-access/).
 
 - **Docker:**
   See the [Docker installation](https://docs.docker.com/engine/install/) documentation for more information.
