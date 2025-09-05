@@ -5,37 +5,9 @@ on:
   schedule:
     - cron: '0 18 * * *'
 jobs:
-  linkChecker:
+  test:
     runs-on: docker
+    container:
+      image: 'data.forgejo.org/oci/node:22-bookworm'
     steps:
-      - name: Checkout next
-        uses: actions/checkout@v4
-        with:
-          ref: next
-          path: next
-
-      - name: Checkout v11.0
-        uses: actions/checkout@v4
-        with:
-          ref: v11.0
-          path: v11.0
-
-      - name: Install lychee
-        run: |
-          curl -sL -o lychee.tar.gz "https://github.com/lycheeverse/lychee/releases/download/lychee-v0.20.1/lychee-x86_64-unknown-linux-gnu.tar.gz"
-          echo 82d3811fee8be38b06bcf644c36c3e79 lychee.tar.gz | md5sum -c && tar -xvzf lychee.tar.gz
-
-      - name: Check links
-        id: lychee
-        run: ./lychee --config next/.lychee.toml next/docs v11.0/docs
-        continue-on-error: true
-
-      - name: Postprocess
-        run: sed -E "s+(### Errors in )(.*)+\1[\2](https://codeberg.org/forgejo/docs/src/branch/\2)+" -i ./report.md
-
-      - name: Update issue
-        uses: https://data.forgejo.org/peter-evans/create-issue-from-file@v5.0.0
-        with:
-          title: Dead links report
-          issue-number: 583
-          content-filepath: ./report.md
+      - uses: https://data.forgejo.org/peter-evans/create-issue-from-file@v5.0.0
