@@ -397,8 +397,7 @@ mkdir -p data
 touch data/.runner
 mkdir -p data/.cache
 
-chown -R 1001:1001 data/.runner
-chown -R 1001:1001 data/.cache
+chown -R 1001:1001 data
 chmod 775 data/.runner
 chmod 775 data/.cache
 chmod g+s data/.runner
@@ -427,6 +426,7 @@ services:
         condition: service_started
     container_name: 'runner'
     environment:
+      HOME: "/data"
       DOCKER_HOST: tcp://docker-in-docker:2375
     # User without root privileges, but with access to `./data`.
     user: 1001:1001
@@ -443,6 +443,7 @@ Follow the [registration instructions](#standard-registration) below by starting
 
 ```shell
 docker exec -it runner /bin/sh
+cd ~
 ```
 
 In this shell, run the `forgejo-runner register` command as described below. After that is done, take the service down again with `docker-compose down` and modify the `command` to:
