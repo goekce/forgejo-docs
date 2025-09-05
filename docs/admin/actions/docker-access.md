@@ -109,6 +109,8 @@ container:
   # ... skipping ...
 ```
 
+If you're using the [OCI image installation](../runner-installation/#setting-up-the-container-environment) configuration described in the Forgejo Runner installation guide, then you can modify this configuration by setting `runner.envs.DOCKER_HOST` to the same `docker-in-docker` container is already present in that guide. A detailed [example docker-compose.yml](https://code.forgejo.org/forgejo/runner/src/branch/main/examples/docker-compose/compose-forgejo-and-runner.yml) is available which writes an appropriate configuration file and updates the forgejo-runner daemon to use that configuration.
+
 ### Administrator Notes
 
 The Docker-in-Docker configuration is relatively easy to set up, and provides security by preventing access to other resources on the host's docker system.
@@ -122,8 +124,7 @@ However, there are some issues for administrators to be aware of:
   - The `/var/lib/docker` directory will be wiped if the DIND container is recreated (for example, for software upgrades to the `docker:dind` image) unless it is volume-mapped to a persistent volume, potentially impacting the performance of future workflow runs if image caching is relied upon.
   - If `/var/lib/docker` is volume-mapped to a persistent volume, it will need periodic maintenance such as `docker system prune` to ensure that the images and volumes do not grow indefinitely with out-of-date and irrelevant contents.
 - Artifacts that workflows create, such as new images created by `docker build` or containers created by `docker run`, will be left in the DIND container. Any future workflow execution on the same runner will be able to inspect these artifacts and could extract confidential information from them.
-
-There is some overlap between this configuration and the [OCI image installation](../runner-installation/#setting-up-the-container-environment) configuration described in the Forgejo Runner installation guide. If using that configuration and attempting to grant workflows to access Docker, you can either add a second Docker-in-Docker container as described here, or you could just change the `runner.envs.DOCKER_HOST` configuration parameter to point to the existing Docker-in-Docker container defined in the `docker-compose.yml`. However, sharing access to the same Docker daemon which hosts the Forgejo Runner introduces a new security risk: the runner's secret token could be extracted by a malicious workflow, allowing an attacker to create a malicious impersonating runner.
+- [Resource Constraints](../security/#resource-constraints-via-containeroptions) configured on Forgejo Runner won't have any impact on containers created from workflow actions. However, resources will be constrained to those configured on the created DIND container.
 
 ## Configure `container.docker_host` to `automount`
 
@@ -145,15 +146,33 @@ container:
   # ... skipping ...
 ```
 
+The valid values for this configuration, and how they relate to accessing Docker from within actions, are:
+
+- `docker_host: "-"`
+  - This is the default value.
+  - Forgejo Runner will attempt to use the environment variable `DOCKER_HOST` to connect to docker, and if that variable is not available it will use the UNIX socket `/var/run/docker.sock`.
+  - Forgejo Runner **will not** share the socket with the containers.
+  - This prevents access to docker, but it is the default so that no unexpected security risks are present without the administrator knowingly choosing a different value.
+- `docker_host: "automount"`
+  - Forgejo Runner will attempt to use the environment variable `DOCKER_HOST` to connect to docker, and fallback to the UNIX socket `/var/run/docker.sock`.
+  - Forgejo Runner **will** share the socket with job/service/step containers by mounting it to `/var/run/docker.sock`, if the socket is a UNIX socket. If `DOCKER_HOST` is a `tcp://...` socket, then it cannot be shared in this manner and `"automount"` will have no impact.
+    - In the [OCI image installation](../runner-installation/#setting-up-the-container-environment) installation method, `"automount"` will not work because `DOCKER_HOST` is a `tcp://...` address. This option is incompatible with this approach to share the Docker socket.
+  - This allows containers access to docker; please review the [Administrator Notes](#administrator-notes-1) below for security details.
+- `docker_host: "unix://..."` or `docker_host: "tcp://..."`
+  - Another URL can be used to provide a specific docker daemon.
+  - Forgejo Runner **will not** share the socket with the containers.
+
 ### Administrator Notes
 
 This configuration is the simplest in order to access Docker from a job container, but provides no security isolation. The docker daemon that Forgejo Runner discovers through its autodiscovery, which is typically the host's Docker daemon at `/var/run/docker.sock`, will be exposed to action workflows, and all services hosted on that Docker daemon can be inspected and mutated. This configuration is only advisable if measures are taken to ensure that [only trusted users](../security/#forgejo-access) are able to access the Forgejo instance.
 
 Risks to be aware of in choosing this approach include:
 
-- Any containers executed in Docker will be accessible to the job containers. For example, if Forgejo or Forgejo Runner are run as containers on the same host, then job containers will be able to execute actions like `docker kill`, `docker inspect`, or `docker exec` on those containers.
+- Any containers executed in Docker will be accessible to the job, service, and step containers. For example, if Forgejo or Forgejo Runner are run as containers on the same host, then job containers will be able to execute actions like `docker kill`, `docker inspect`, or `docker exec` on those containers.
 - All storage on the host can be compromised by an Action performing volume mounts to newly created containers. For example, an action step such as `docker run -v /:/host-mount ubuntu` would make the entire host's storage available to the container, including any on-disk secrets.
 - Artifacts that workflows create, such as new images created by `docker build` or containers created by `docker run`, will be left in the host's docker daemon. Any future workflow execution on the same runner will be able to inspect these artifacts and could extract confidential information from them.
+- [Resource Constraints](../security/#resource-constraints-via-containeroptions) configured on Forgejo Runner won't have any impact on containers created from workflow actions.
+- Specific network configuration via Forgejo Runner's `container.network` setting will not be applied to any containers created from workflows. Workflows would be able to define settings like `--network=host` to access the host operating system's native network. This creates new security risks by exposing [Local Network Resources](../security/#local-network-resources) to these containers.
 
 ## LXC
 
