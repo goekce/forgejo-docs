@@ -74,7 +74,8 @@ The first step is to start a Docker-in-Docker container based upon the `docker:d
 
 ```bash
 docker run \
-  --detached \
+  -p 127.0.0.1:2376:2375 \
+  --detach \
   --privileged \
   --restart always \
   --name dind_container \
@@ -92,7 +93,7 @@ runner:
   envs:
     # By setting a non-default DOCKER_HOST in all jobs, any invocation of the
     # docker CLI will reach out to the Docker-in-Docker container.
-    DOCKER_HOST: tcp://dind_container:2375
+    DOCKER_HOST: tcp://dind_container.docker.internal:2375
   # ... skipping ...
 
 container:
@@ -105,7 +106,11 @@ container:
   # `postgresql` service in the job, and then invoking `docker run -e
   # DB_HOST=postgresql some-app:testing`, the two containers will both be
   # in the Docker-in-Docker environment and will communicate freely.
-  docker_host: 'tcp://dind_container:2375'
+  docker_host: 'tcp://127.0.0.1:2376'
+  #
+  # Resolve dind_container in the context of the container's host (the
+  # DIND container) to allow docker CLI operations to find it.
+  options: '--add-host=dind_container.docker.internal:host-gateway'
   # ... skipping ...
 ```
 
