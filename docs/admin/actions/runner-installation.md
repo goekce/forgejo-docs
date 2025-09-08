@@ -377,14 +377,14 @@ The [OCI images](https://code.forgejo.org/forgejo/-/packages/container/runner/)
 are built from the Dockerfile which is [found in the source directory](https://code.forgejo.org/forgejo/runner/src/branch/main/Dockerfile). It contains the `forgejo-runner` binary.
 
 ```shell
-$ docker run --rm data.forgejo.org/forgejo/runner:9 forgejo-runner --version
-forgejo-runner version v9.0.3
+$ docker run --rm data.forgejo.org/forgejo/runner:11 forgejo-runner --version
+forgejo-runner version v11.0.0
 ```
 
 It does not run as root:
 
 ```shell
-$ docker run --rm data.forgejo.org/forgejo/runner:9 id
+$ docker run --rm data.forgejo.org/forgejo/runner:11 id
 uid=1000 gid=1000 groups=1000
 ```
 
@@ -421,7 +421,7 @@ services:
     restart: 'unless-stopped'
 
   forgejo:
-    image: 'data.forgejo.org/forgejo/runner:9'
+    image: 'data.forgejo.org/forgejo/runner:11'
     links:
       - docker-in-docker
     depends_on:
