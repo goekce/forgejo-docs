@@ -160,7 +160,7 @@ The valid values for this configuration, and how they relate to accessing Docker
   - This prevents access to docker, but it is the default so that no unexpected security risks are present without the administrator knowingly choosing a different value.
 - `docker_host: "automount"`
   - Forgejo Runner will attempt to use the environment variable `DOCKER_HOST` to connect to docker, and fallback to the UNIX socket `/var/run/docker.sock`.
-  - Forgejo Runner **will** share the socket with job/service/step containers by mounting it to `/var/run/docker.sock`, if the socket is a UNIX socket. If `DOCKER_HOST` is a `tcp://...` socket, then it cannot be shared in this manner and `"automount"` will have no impact.
+  - Forgejo Runner **will** share the socket with job/service/step containers by mounting it to `/var/run/docker.sock`, if the socket is a UNIX socket. If `DOCKER_HOST` is a `tcp://...` socket, then it cannot be shared in this manner and `"automount"` will act the same as `"-"`.
     - In the [OCI image installation](../runner-installation/#setting-up-the-container-environment) installation method, `"automount"` will not work because `DOCKER_HOST` is a `tcp://...` address. This option is incompatible with this approach to share the Docker socket.
   - This allows containers access to docker; please review the [Administrator Notes](#administrator-notes-1) below for security details.
 - `docker_host: "unix://..."` or `docker_host: "tcp://..."`
