@@ -70,7 +70,15 @@ This configuration prevents access to the host's Docker resources, as they are n
 
 ### Configuration
 
-The first step is to start a Docker-in-Docker container based upon the `docker:dind` image, for example:
+For this configuration, there are three steps:
+
+1. Run a Docker-in-Docker container
+2. Configure Forgejo Runner to access the Docker-in-Docker container when it starts job, service, and step containers.
+3. Provide a `DOCKER_HOST` environment variable to the job, service, and step containers that also allows access to the Docker-in-Docker container.
+
+Below is a configuration example, but applying each step may vary depending on your Forgejo Runner installation and configuration.
+
+For the first step, starting a Docker-in-Docker container, we'll use `docker run` to create a new container based upon the `docker:dind` image, and expose access to it on a local network port `2376`:
 
 ```bash
 docker run \
@@ -83,33 +91,39 @@ docker run \
   dockerd -H tcp://0.0.0.0:2375 --tls=false
 ```
 
-This configuration is creating a Docker-in-Docker instance on `dind_container:2375` with no encryption (`--tls=false`) and no access control. This instance will be accessible from the host, but not other machines on the local network; this may not be appropriate if there are other untrusted users on the host.
+This configuration is creating a Docker-in-Docker instance on `dind_container:2375` and `127.0.0.1:2376` with no encryption (`--tls=false`) and no access control. This instance will be accessible from the host, but not other machines on the local network; this may not be appropriate if there are other untrusted users on the host.
 
-You can then configure your Forgejo Runner to override the `DOCKER_HOST` when running jobs, replacing the default value that the docker CLI will prefer of `/var/run/docker.sock` with a TCP address pointing to your Docker-in-Docker container. This configuration snippet would be applied in the Forgejo Runner configuration file:
+For step two and step three, we'll tweak the Forgejo Runner configuration file; see the inline comments for more details:
 
 ```yaml
 runner:
   # ... skipping other configuration values you may have ...
   envs:
-    # By setting a non-default DOCKER_HOST in all jobs, any invocation of the
-    # docker CLI will reach out to the Docker-in-Docker container.
+    # Step 3 (Part 1):
+    # This DOCKER_HOST environment variable will be setup in each
+    # created container. When you run the docker CLI or related
+    # commands, they'll find this variable and reach out to the DIND
+    # container to perform work there.
     DOCKER_HOST: tcp://dind_container.docker.internal:2375
   # ... skipping ...
 
 container:
   # ... skipping ...
-  #
-  # Use the Docker-in-Docker host to run any job and service containers as
-  # well.  As opposed to running the job/service containers on the host's
-  # docker, this allows containers started by a job to access other
-  # containers as they'll be on the same network -- for example, having a
+
+  # Step 2:
+  # Use the Docker-in-Docker host to run any job, service, and step
+  # containers. You can get a pretty functional step if you skip this
+  # step, as containers will still be able to access docker through
+  # the `runner.envs.DOCKER_HOST` setting -- but containers created
+  # by a job won't be able to access services. For example, having a
   # `postgresql` service in the job, and then invoking `docker run -e
-  # DB_HOST=postgresql some-app:testing`, the two containers will both be
-  # in the Docker-in-Docker environment and will communicate freely.
+  # DB_HOST=postgresql some-app:testing`, the two containers will both
+  # be in the Docker-in-Docker environment and will communicate freely.
   docker_host: 'tcp://127.0.0.1:2376'
   #
-  # Resolve dind_container in the context of the container's host (the
-  # DIND container) to allow docker CLI operations to find it.
+  # Step 3 (Part 2):
+  # DNS resolve `dind_container` in the context of the container's
+  # host (the DIND container) to allow tcp://... to find it.
   options: '--add-host=dind_container.docker.internal:host-gateway'
   # ... skipping ...
 ```
