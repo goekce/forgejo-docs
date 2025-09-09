@@ -7,4 +7,4 @@ license: 'CC-BY-SA-4.0'
 
 ## Basic Pathway From Downloader to Uploader
 
-![diagram](../../_mermaid/_images/developer/repo-migration-issue-index-1.svg)
+![diagram](../_mermaid/_images/developer/repo-migration-issue-index-1.svg)
