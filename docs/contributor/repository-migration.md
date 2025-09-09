@@ -1,5 +1,5 @@
 ---
-title: Repository Migration Issues
+title: Repository Migration
 license: 'CC-BY-SA-4.0'
 ---
 
