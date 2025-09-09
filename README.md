@@ -51,7 +51,7 @@ pnpm install
 
 Every time you `pull` the repo or `checkout` a different branch, you should run `pnpm install` again to update the dependencies.
 
-##### Possible Steps for Ubuntu and derivatives
+##### Possible steps for Ubuntu and derivatives
 
 The mermaid image generation process requires puppeteer which in installs a stable version of chrome to run.
 On modern (>= 24) Ubuntu versions app-armor restricts chrome and thus puppeteer will fail to run. You can follow this workaround:
