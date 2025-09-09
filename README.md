@@ -53,8 +53,8 @@ Every time you `pull` the repo or `checkout` a different branch, you should run 
 
 ##### Possible steps for Ubuntu and derivatives
 
-The mermaid image generation process requires puppeteer which in installs a stable version of chrome to run.
-On modern (>= 24) Ubuntu versions app-armor restricts chrome and thus puppeteer will fail to run. You can follow this workaround:
+The mermaid image generation process requires puppeteer which automatically installs a stable version of chrome to run.
+On modern (>= 24) Ubuntu versions, app-armor restricts chrome and thus puppeteer will fail to run. You can follow this workaround:
 
 - Install a version of chrome
   - For example: `npx @puppeteer/browsers install chrome@stable` in $HOME
