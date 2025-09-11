@@ -365,7 +365,7 @@ INFO[2024-09-14T19:19:14+02:00] Starting runner daemon
 
 ### Running as a systemd service
 
-To automatically start the runner when the system starts, copy [this file](https://code.forgejo.org/forgejo/runner/src/branch/main/contrib/forgejo-runner.service) to `/etc/systemd/system/forgejo-runner.service`.
+To automatically start the runner when the system starts, copy [this file](https://code.forgejo.org/forgejo/runner/src/branch/main/contrib/forgejo-runner.service) to `/etc/systemd/system/forgejo-runner.service`. Please do not forget to add `-c config.yml` to the 'ExecStart line' if you have customized config.yml.
 
 Then run `systemctl daemon-reload` to reload the unit files. Run `systemctl start forgejo-runner.service` to test the new service. If everything works, run `systemctl enable forgejo-runner.service` to enable auto-starting the service on boot.
 
