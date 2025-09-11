@@ -7,7 +7,7 @@ sequenceDiagram
     migrations/migrate.go->>migrations/migrate.go: migrateRepository(..., downloader, uploader, ...)
     migrations/migrate.go->>github.go: downloader.SupportGetRepoComments()
     github.go-->>migrations/migrate.go: 'true'
-    alt opts.Issues - simillar for opts.PullRequests
+    alt opts.Issues - similar for opts.PullRequests
         migrations/migrate.go->>github.go: downloader.GetIssues()
         migrations/migrate.go->>gitea_uploader.go: uploader.CreateIssues()
     end
