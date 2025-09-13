@@ -13,7 +13,7 @@ The user in these examples is `knut`, the polar bear, and its repository is `foo
 
 ## Activation and Permissions
 
-To enable the wiki for a repository, visit the `Settings` page and activate `Enable Repository Wiki` in the `Advanced Section`. It will default to the built-in wiki which is described here, but you can add a URI to an external site the "Wiki" tab should link to.
+To enable the wiki for a repository, visit the `Settings` page and activate `Enable Repository Wiki` in the `Wiki` section under `Units`. It will default to the built-in wiki which is described here, but you can add a URI to an external site the "Wiki" tab should link to.
 
 > **Warning**
 > Be aware that the wiki, once enabled, is accessible to _everyone_ who has `read` access to your repository - on public repositories even unauthenticated guests can access the wiki.
