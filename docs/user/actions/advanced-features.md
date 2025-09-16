@@ -112,3 +112,50 @@ The username to authenticate with the registry where the image is located.
 #### services.<service_name>.credentials.password
 
 The password or access token to authenticate with the registry where the image is located.
+
+## Running workflows locally
+
+The `forgejo-runner exec` command can be used to run workflows locally
+for debug purposes. It has limited capabilities and if the features it
+provides are not enough, it is possible to run a local Forgejo
+instance, register a runner and debug locally with a fully functional
+environment.
+
+```sh
+Run workflow locally.
+
+Usage:
+  forgejo-runner exec [flags]
+
+Flags:
+  -d, --debug                            enable debug log.
+      --default-actions-url string       Defines the default base url of the action. (default "https://data.forgejo.org")
+  -C, --directory string                 working directory. (default ".")
+      --env stringArray                  env to make available to actions with optional value (e.g. --env myenv=foo or --env myenv).
+      --env-file string                  environment file to read and use as env in the containers. (default ".env")
+  -E, --event string                     run a event name (e.g push, pull_request, ...).
+  -h, --help                             help for exec
+  -i, --image string                     Docker image to use. (default "node:20-bookworm")
+  -j, --job string                       run a specific job ID.
+  -s, --secret stringArray               secret to make available to actions with optional value (e.g. -s mysecret=foo or -s mysecret).
+      --var stringArray                  variable to make available to actions with optional value (e.g. --var myvar=foo or --var myvar).
+  -W, --workflows string                 path to workflow file (e.g. mytestworkflow.yml) or directory containing workflows with a `yml` or `yaml` extension. (default "./.forgejo/workflows/")
+
+Global Flags:
+  -c, --config string   Config file path
+```
+
+> **NOTE:** the options that are available but not documented here are not supported and should not be used.
+
+The contexts that are normally available when a workflow is run from a
+Forgejo instance will only be partially populated (e.g. most notably
+the event payload).
+
+When running from within the checkout of a repository, an effort is
+made to populate some variables. For instance:
+
+- `FORGEJO_REPOSITORY` and `FORGEJO_REPOSITORY_OWNER` are populated by
+  parsing the `origin` remote. Note however that it will fail to be set correctly
+  unless the scheme is http or https.
+- `FORGEJO_SHA` is set from the SHA of the HEAD.
+- `FORGEJO_REF` is set to the currently checkout branch (e.g. `refs/heads/my-branch`)
