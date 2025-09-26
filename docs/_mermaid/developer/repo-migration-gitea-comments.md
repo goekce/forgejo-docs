@@ -15,7 +15,8 @@ sequenceDiagram
         alt opts.Comments && !supportAllComments
             loop
                 migrations/migrate.go->>gitea_downloader.go: downloader.GetComments(issue)
-                gitea_downloader.go->>code.gitea.io/sdk/gitea: g.getClient().ListIssueComments(...)
+                gitea_downloader.go->>gitea_downloader.go: downloader.getIssueComments(foreignIndex, page)
+                gitea_downloader.go->>code.gitea.io/sdk/gitea: g.client.ListIssueComments(...)
             end
             migrations/migrate.go->>gitea_uploader.go: uploader.CreateComments(allComments...)
         end
