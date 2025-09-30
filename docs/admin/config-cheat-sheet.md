@@ -223,6 +223,7 @@ The following configuration sets the `Content-Type: application/vnd.android.pack
   By default, we support Forgejo (:forgejo:); to add more, copy them to public/assets/img/emoji/emoji_name.png and
   add them to this config.
 - `DEFAULT_SHOW_FULL_NAME`: **false**: Whether the full name of users should be shown where possible. If the full name isn't set, the username will be used.
+- `DEFAULT_FILE_ONLY_COMMIT_VIEW`: **false**: adds file only parameter to all commit page links. Improves page load time for large commits. May show incomplete stats for files and lines changed.
 - `SEARCH_REPO_DESCRIPTION`: **true**: Whether to search within descriptions during repository searches on the explore page.
 - `ONLY_SHOW_RELEVANT_REPOS`: **false**: Whether to only show relevant repos on the explore page when no keyword is specified, and the default sorting is used.
   A **repository** is considered irrelevant if it's a fork or if it has no metadata (no description, no icon, no topic).
