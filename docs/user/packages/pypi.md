@@ -16,26 +16,28 @@ To register the package registry you need to edit your local `~/.pypirc` file. A
 
 ```ini
 [distutils]
-index-servers = forgejo
+  index-servers =
+    {server}
 
-[forgejo]
+[{server}]
 repository = https://forgejo.example.com/api/packages/{owner}/pypi
 username = {username}
-password = {password}
+password = {access_token}
 ```
 
-| Placeholder | Description                                                                                                                                  |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `owner`     | The owner of the package.                                                                                                                    |
-| `username`  | Your Forgejo username.                                                                                                                       |
-| `password`  | Your Forgejo password. If you are using 2FA or OAuth use a [personal access token](../../api-usage/#authentication) instead of the password. |
+| Placeholder    | Description                                                    |
+| -------------- | -------------------------------------------------------------- |
+| `server`       | Freely chosen name of the index server, e.g., `forgejo`.       |
+| `owner`        | The owner of the package.                                      |
+| `username`     | Your Forgejo username.                                         |
+| `access_token` | Your [personal access token](../../api-usage/#authentication). |
 
 ## Publish a package
 
 Publish a package by running the following command:
 
 ```shell
-python3 -m twine upload --repository forgejo /path/to/files/*
+python -m twine upload --skip-existing --repository {server} /path/to/dist/*
 ```
 
 The package files have the extensions `.tar.gz` and `.whl`.
@@ -44,18 +46,32 @@ You cannot publish a package if a package of the same name and version already e
 
 ## Install a package
 
-To install a PyPI package from the package registry, execute the following command:
+To install a public PyPI package from the package registry without dependencies, execute the following command:
 
 ```shell
-pip install --index-url https://{username}:{password}@forgejo.example.com/api/packages/{owner}/pypi/simple --no-deps {package_name}
+pip install --index-url https://forgejo.example.com/api/packages/{owner}/pypi/simple --no-deps {package_name}
 ```
 
-| Parameter      | Description                                       |
-| -------------- | ------------------------------------------------- |
-| `username`     | Your Forgejo username.                            |
-| `password`     | Your Forgejo password or a personal access token. |
-| `owner`        | The owner of the package.                         |
-| `package_name` | The package name.                                 |
+If the package has dependencies on the official PyPI repository, use:
+
+```sh
+pip install --index-url https://forgejo.example.com/api/packages/{owner}/pypi/simple --extra-index-url https://pypi.org/simple {package_name}
+```
+
+This will look for the package and its dependencies first in the owner’s PyPI repository and then, if not found, in the official PyPI repository.
+
+A private PyPI package can be installed with:
+
+```shell
+pip install --index-url https://{username}:{access_token}@forgejo.example.com/api/packages/{owner}/pypi/simple --no-deps {package_name}
+```
+
+| Parameter      | Description                                                    |
+| -------------- | -------------------------------------------------------------- |
+| `username`     | Your Forgejo username.                                         |
+| `access_token` | Your [personal access token](../../api-usage/#authentication). |
+| `owner`        | The owner of the package.                                      |
+| `package_name` | The package name.                                              |
 
 For example:
 
@@ -63,11 +79,4 @@ For example:
 pip install --index-url https://testuser:password123@forgejo.example.com/api/packages/testuser/pypi/simple --no-deps test_package
 ```
 
-You can use `--extra-index-url` instead of `--index-url` but that makes you vulnerable to dependency confusion attacks because `pip` checks the official PyPi repository for the package before it checks the specified custom repository. Read the `pip` docs for more information.
-
-## Supported commands
-
-```
-pip install
-twine upload
-```
+You can use `--extra-index-url` instead of `--index-url` but that makes you vulnerable to dependency confusion attacks because `pip` checks the official PyPI repository for the package before it checks the specified custom repository. Read the `pip` docs for more information.
