@@ -43,10 +43,10 @@ index = "sparse+https://forgejo.example.com/api/packages/{owner}/cargo/" # Spars
 # git-fetch-with-cli = true
 ```
 
-| Parameter       | Description                                        |
-| ---------       | -------------------------------------------------- |
-| `owner`         | The owner of the package.                          |
-| `registry_name` | The name used to refer to the registry in commands |
+| Parameter       | Description                                         |
+| --------------- | --------------------------------------------------- |
+| `owner`         | The owner of the package.                           |
+| `registry_name` | The name used to refer to the registry in commands. |
 
 ## Credentials
 
@@ -63,7 +63,7 @@ token = "Bearer {token}"
 ```
 
 | Parameter       | Description                                                   |
-| ---------       | ------------------------------------------------------------- |
+| --------------- | ------------------------------------------------------------- |
 | `token`         | Your [personal access token](../../api-usage/#authentication) |
 | `registry_name` | The name used to refer to the registry in commands.           |
 
