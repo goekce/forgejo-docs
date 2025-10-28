@@ -947,18 +947,21 @@ The defaults of the console change if Forgejo detects that stdout and/or stderr 
 
 #### Cron - Update Mirrors (`cron.update_mirrors`)
 
+- `ENABLED`: **true**: Enable service.
 - `SCHEDULE`: **@every 10m**: Cron syntax for scheduling update mirrors, e.g., `@every 3h`.
 - `PULL_LIMIT`: **50**: Limit the number of mirrors added to the queue to this number (negative values mean no limit; 0 will result in no mirrors being queued, effectively disabling pull mirror updating).
 - `PUSH_LIMIT`: **50**: Limit the number of mirrors added to the queue to this number (negative values mean no limit; 0 will result in no mirrors being queued, effectively disabling push mirror updating).
 
 #### Cron - Repository Health Check (`cron.repo_health_check`)
 
+- `ENABLED`: **true**: Enable service.
 - `SCHEDULE`: **@midnight**: Cron syntax for scheduling repository health check.
 - `TIMEOUT`: **60s**: Time duration syntax for health check execution timeout.
 - `ARGS`: **\<empty\>**: Arguments for the command `git fsck`, e.g., `--unreachable --tags`. See more on http://git-scm.com/docs/git-fsck
 
 #### Cron - Repository Statistics Check (`cron.check_repo_stats`)
 
+- `ENABLED`: **true**: Enable service.
 - `RUN_AT_START`: **true**: Run repository statistics check at start time.
 - `SCHEDULE`: **@midnight**: Cron syntax for scheduling repository statistics check.
 
@@ -981,10 +984,12 @@ The defaults of the console change if Forgejo detects that stdout and/or stderr 
 
 #### Cron - Update Migration Poster ID (`cron.update_migration_poster_id`)
 
+- `ENABLED`: **true**: Enable service.
 - `SCHEDULE`: **@midnight**: Interval as a duration between each synchronization; it will always attempt synchronization when the instance starts.
 
 #### Cron - Sync External Users (`cron.sync_external_users`)
 
+- `ENABLED`: **true**: Enable service.
 - `SCHEDULE`: **@midnight**: Interval as a duration between each synchronization; it will always attempt synchronization when the instance starts.
 - `UPDATE_EXISTING`: **true**: Create new users, update existing user data, and disable users that are not in the external source anymore (default), or only create new users if `UPDATE_EXISTING` is set to false.
 
