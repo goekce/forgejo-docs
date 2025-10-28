@@ -42,12 +42,25 @@ a Payload URL:
 ```
 X-Forgejo-Delivery: f6266f16-1bf3-46a5-9ea4-602e06ead473
 X-Forgejo-Event: push
+X-Forgejo-Event-Type: push
+X-Forgejo-Signature: d57c68ca6f92289e6987922ff26938930f6e66a2d161ef06abdf1859230aa23c
+X-Forgejo-Hook-Installation-Target-Type: repository
 X-GitHub-Delivery: f6266f16-1bf3-46a5-9ea4-602e06ead473
 X-GitHub-Event: push
+X-GitHub-Event-Type: push
+X-Hub-Signature: sha1=7d38cdd689735b008b3c702edd92eea23791c5f6
+X-Hub-Signature-256: sha256=d57c68ca6f92289e6987922ff26938930f6e66a2d161ef06abdf1859230aa23c
+X-GitHub-Hook-Installation-Target-Type: repository
 X-Gogs-Delivery: f6266f16-1bf3-46a5-9ea4-602e06ead473
 X-Gogs-Event: push
+X-Gogs-Event-Type: push
+X-Gogs-Signature: d57c68ca6f92289e6987922ff26938930f6e66a2d161ef06abdf1859230aa23c
+X-Gogs-Hook-Installation-Target-Type: repository
 X-Gitea-Delivery: f6266f16-1bf3-46a5-9ea4-602e06ead473
 X-Gitea-Event: push
+X-Gitea-Event-Type: push
+X-Gitea-Signature: d57c68ca6f92289e6987922ff26938930f6e66a2d161ef06abdf1859230aa23c
+X-Gitea-Hook-Installation-Target-Type: repository
 ```
 
 ```json
