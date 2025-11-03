@@ -356,7 +356,7 @@ If the machine on which the `Forgejo runner` is running has a slow
 disk and plenty of CPU and bandwidth, it may be better to not activate
 the cache as it can slow down the execution time.
 
-If the Forgejo runner and the job steps (such as those executed with buildx) are both running as containers within the same Docker network, they must be able to communicate with each other for features like gha caching to work. In this setup, buildx needs to be configured to use the same Docker network as the runner, so that it can access the cache server (or service container) by on the specified cache host of the runner. For example, when enabling gha caching in buildx (which itself runs as a container), you should specify the network with the `network` option so that the build step has connectivity to any required cache services running alongside it.
+If the `Forgejo runner` and the job steps (such as those executed with buildx) are both running as containers within the same Docker network, they must be able to communicate with each other for features like gha caching to work. In this setup, buildx needs to be configured to use the same Docker network as the runner, so that it can access the cache proxy server of the runner. For example, when enabling gha caching in buildx (which itself runs as a container), you should specify the network with the `network` option so that the build step has connectivity to the `Forgejo runner`.
 
 ```yaml
 - name: Set up Docker Buildx
