@@ -356,6 +356,18 @@ If the machine on which the `Forgejo runner` is running has a slow
 disk and plenty of CPU and bandwidth, it may be better to not activate
 the cache as it can slow down the execution time.
 
+If the `Forgejo runner` is running in a docker network with the tasks having
+access to a container specified network. `buildx` needs to be configured with
+that network to be able to access the cache server to use `gha` caching.
+
+```yaml
+- name: Set up Docker Buildx
+  uses: docker/setup-buildx-action@v3
+  with:
+    driver-opts: |
+      network=<contiainer-network>
+```
+
 For more information see the `cache` section of
 the [runner configuration file](#configuration).
 
