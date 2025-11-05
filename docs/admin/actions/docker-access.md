@@ -261,9 +261,9 @@ jobs:
 - To use the [GHA cache backend](https://docs.docker.com/build/cache/backends/gha/), you may need to configure the builder instance to use the host Docker network—especially if the host is running in a container accessible via an attachable network.
 
 ```yaml
-      - name: Setup Buildx
-        uses: https://github.com/docker/setup-buildx-action@v3
-        with:
-          driver-opts: |
-            network=<the network specified in your config's `container.network`>
+- name: Setup Buildx
+  uses: https://github.com/docker/setup-buildx-action@v3
+  with:
+    driver-opts: |
+      network=<the network specified in your config's `container.network`>
 ```
