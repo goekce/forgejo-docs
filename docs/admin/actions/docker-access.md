@@ -233,3 +233,38 @@ No solution can provide a guarantee of zero security risks. The LXC container mo
 ## Forgejo Runner in a VM
 
 Depending on the criticality and confidentiality of other services and data that are shared on the Forgejo Runner's host, you may wish to completely isolate Forgejo Runner in its own virtual machine. Once isolated, any of the other configurations described here may be applied to the VM in order to allow access to Docker services. As the underlying host OS will not be accessible to the virtual machine, many of the security risks described are no longer in-scope.
+
+## Buildx
+
+Buildx is a docker extension that provides advanced features like mulitarch build. It works in a build image, which has a number of similarities to containers.
+
+### Configuration
+
+A new build instance can be setup with `docker buildx create` or with the [official action](https://github.com/marketplace/actions/docker-setup-buildx).
+
+```yaml
+  
+name: Test Action
+
+on:
+  pull_request:
+
+jobs:
+  check-1:
+    runs-on: docker
+    steps:
+      - name: Setup Buildx
+        uses: https://github.com/docker/setup-buildx-action:v3
+```
+
+### Administrator Notes
+
+- To be able to use [gha cache](https://docs.docker.com/build/cache/backends/gha/) it might be neccesary to configure the builder instance with the host docker network if the host itself is a container which is accessible through an attachable network.
+
+```
+      - name: Setup Buildx
+        uses: https://github.com/docker/setup-buildx-action:v3
+        with:
+          driver-opts: |
+            network=<the network used in the config `container.network`>
+```
