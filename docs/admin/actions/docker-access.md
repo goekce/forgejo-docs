@@ -236,14 +236,13 @@ Depending on the criticality and confidentiality of other services and data that
 
 ## Buildx
 
-Buildx is a docker extension that provides advanced features like mulitarch build. It works in a build image, which has a number of similarities to containers.
+Buildx is a Docker extension that enables advanced features, such as multi-architecture builds. It operates within a build image, which shares similarities with regular containers.
 
 ### Configuration
 
-A new build instance can be setup with `docker buildx create` or with the [official action](https://github.com/marketplace/actions/docker-setup-buildx).
+You can create a new Buildx instance using the `docker buildx create` command or by using the [official Buildx setup action](https://github.com/marketplace/actions/docker-setup-buildx) in your workflow.
 
 ```yaml
-  
 name: Test Action
 
 on:
@@ -254,17 +253,17 @@ jobs:
     runs-on: docker
     steps:
       - name: Setup Buildx
-        uses: https://github.com/docker/setup-buildx-action:v3
+        uses: https://github.com/docker/setup-buildx-action@v3
 ```
 
 ### Administrator Notes
 
-- To be able to use [gha cache](https://docs.docker.com/build/cache/backends/gha/) it might be neccesary to configure the builder instance with the host docker network if the host itself is a container which is accessible through an attachable network.
+- To use the [GHA cache backend](https://docs.docker.com/build/cache/backends/gha/), you may need to configure the builder instance to use the host Docker network—especially if the host is running in a container accessible via an attachable network.
 
-```
+```yaml
       - name: Setup Buildx
-        uses: https://github.com/docker/setup-buildx-action:v3
+        uses: https://github.com/docker/setup-buildx-action@v3
         with:
           driver-opts: |
-            network=<the network used in the config `container.network`>
+            network=<the network specified in your config's `container.network`>
 ```
