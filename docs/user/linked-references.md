@@ -132,6 +132,7 @@ The default _keywords_ are:
 
 - **Closing**: close, closes, closed, fix, fixes, fixed, resolve, resolves, resolved
 - **Reopening**: reopen, reopens, reopened
+- **Merging:** merge, merges
 
 ## Time Tracking in Pull Requests and Commit Messages
 
