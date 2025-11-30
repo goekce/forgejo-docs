@@ -52,11 +52,11 @@ involved in running it on their machines.
 - Git CLI
   - [AGit Workflow Usage](./git-cli/agit-support/)
   - [Push to create](./git-cli/push-to-create/)
+- Authentication
+  - [Generating an Access Token](https://docs.codeberg.org/advanced/access-token/)
+  - [Access Token scope](./authentication/token-scope/)
+  - [OAuth2, Client Types](./authentication/oauth2-provider/)
 - Advanced Usage
-  - Authentication
-    - [Generating an Access Token](https://docs.codeberg.org/advanced/access-token/)
-    - [Access Token scope](./token-scope/)
-    - [OAuth2, Client Types](./oauth2-provider/)
   - [Comment on issues and pull requests via email](./incoming/)
   - [Migrating Repositories](https://docs.codeberg.org/advanced/migrating-repos/)
   - [Repository Mirrors](./repo-mirror/)

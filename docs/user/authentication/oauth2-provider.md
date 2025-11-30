@@ -67,7 +67,7 @@ to authenticate on https://code.forgejo.org:
   ```
 - `git clone https://code.forgejo.org/earl-warren/test`
 - `git push` will open a new page on the default browser, looking like this:
-  ![git-credential-oauth OAuth2 grant page](../_images/user/oauth2-provider/oauth-git-credential-client.png)
+  ![git-credential-oauth OAuth2 grant page](../../_images/user/oauth2-provider/oauth-git-credential-client.png)
 - subsequent `git push` will reuse the token obtained from OAuth2 as long as it remains in the [git credential-cache](https://git-scm.com/docs/git-credential-cache) (i.e., 2h / 7200s)
 
 > **NOTE:** Scopes are not implemented for OAuth2 tokens and they can be used to execute any actions on behalf of the user, not just Git-related actions. Scoped application tokens or SSH keys limited to interactions with the repository should be preferred in environments where security is a concern.
@@ -80,7 +80,7 @@ It is possible for any user to manually register a new OAuth2 application on the
 
 In this example, `https://forgejo.example.com` will be configured to add the option to delegate user registration to https://codeberg.org.
 
-![Login page with Codeberg authentication source](../_images/user/oauth2-provider/authsource-intro-login-page.png)
+![Login page with Codeberg authentication source](../../_images/user/oauth2-provider/authsource-intro-login-page.png)
 
 > **NOTE:** In OAuth2 jargon, `https://forgejo.example.com` is the OAuth2 client and Codeberg is the OAuth2 provider.
 
@@ -88,9 +88,9 @@ In this example, `https://forgejo.example.com` will be configured to add the opt
 - Choose an existing Codeberg user to create the OAuth2 application. It does not need to be a user with elevated privileges (e.g., **user-for-oauth-application**).
 - On https://codeberg.org, log in as **user-for-oauth-application**.
   - Visit https://codeberg.org/user/settings/applications and create a new OAuth2 application. There needs to be only one redirect URI, composed with the arbitrary name that was chosen above: `https://forgejo.example.com/user/oauth2/Codeberg/callback`.
-    ![Create a new OAuth2 application](../_images/user/oauth2-provider/authsource-provider-create.png)
+    ![Create a new OAuth2 application](../../_images/user/oauth2-provider/authsource-provider-create.png)
   - When created, the OAuth2 application is given a **Client ID** and a **Client secret** that `https://forgejo.example.com` will need to let https://codeberg.org know it is an authorized OAuth2 client.
-    ![Client ID and secret of a new OAuth2 application](../_images/user/oauth2-provider/authsource-provider-show.png)
+    ![Client ID and secret of a new OAuth2 application](../../_images/user/oauth2-provider/authsource-provider-show.png)
 - On `https://forgejo.example.com`, log in as a user with admin privileges.
   - Create a new authentication source on `https://forgejo.example.com`, the Forgejo instance that is going to act as the OAuth2 client, allowing its users to register using the account they have on https://codeberg.org.
     - Visit `https://forgejo.example.com/admin/auths/new` to create the authentication source with:
@@ -102,18 +102,18 @@ In this example, `https://forgejo.example.com` will be configured to add the opt
       - **Icon URL:** https://design.codeberg.org/logo-kit/icon.svg
       - **OpenID Connect Auto Discovery URL:** https://codeberg.org/.well-known/openid-configuration
       - Leave all other fields at their default values.
-        ![Create a new OAuth2 authentication source](../_images/user/oauth2-provider/authsource-client-create.png)
+        ![Create a new OAuth2 authentication source](../../_images/user/oauth2-provider/authsource-client-create.png)
     - It will show in the list of authentication sources at `https://forgejo.example.com/admin/auths`.
-      ![List of OAuth2 authentication source](../_images/user/oauth2-provider/authsource-client-list.png)
+      ![List of OAuth2 authentication source](../../_images/user/oauth2-provider/authsource-client-list.png)
 - On `https://forgejo.example.com`, not logged in.
   - Visit `https://forgejo.example.com/user/login`.
-    ![Login page with Codeberg authentication source](../_images/user/oauth2-provider/authsource-intro-login-page.png)
+    ![Login page with Codeberg authentication source](../../_images/user/oauth2-provider/authsource-intro-login-page.png)
   - Click on **Sign in with Codeberg** to be redirected to Codeberg and authorize `https://forgejo.example.com` to obtain the details of your account (user name, email, etc.). If you are not already logged in to Codeberg, you will need to before this authorization request is presented to you.
-    ![Authorizing forgejo.example.com](../_images/user/oauth2-provider/authsource-intro-login-confirm.png)
+    ![Authorizing forgejo.example.com](../../_images/user/oauth2-provider/authsource-intro-login-confirm.png)
   - Review the pre-filled information that will be used to create your account on `https://forgejo.example.com`.
-    ![Filling account information](../_images/user/oauth2-provider/authsource-intro-login-create.png)
+    ![Filling account information](../../_images/user/oauth2-provider/authsource-intro-login-create.png)
   - You are redirected to the home page of the newly created account.
-    ![User home page](../_images/user/oauth2-provider/authsource-intro-login-home.png)
+    ![User home page](../../_images/user/oauth2-provider/authsource-intro-login-home.png)
 
 ### Confidential client
 
