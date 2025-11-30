@@ -23,10 +23,10 @@ involved in running it on their machines.
   - [Automatically Linked References](./collaboration/linked-references/)
   - [Blocking users](./collaboration/blocking-user/)
   - [Profile customization](./collaboration/profile/)
-- Working with Git Repositories
+- Working with repositories
   - [Clone & Commit via Web](https://docs.codeberg.org/git/clone-commit-via-web/)
-  - [Tags and Releases](./releases/)
-  - [Branch and tag protection](./protection/)
+  - [Tags and Releases](./repository/releases/)
+  - [Branch and tag protection](./repository/protection/)
   - Actions CI
     - [Overview](./actions/overview/)
     - [Quick start guide](./actions/quick-start/)
@@ -36,14 +36,14 @@ involved in running it on their machines.
     - [Security](./actions/security/)
     - [GitHub Actions differences](./actions/github-actions/)
     - [References](./actions/reference/)
-  - [Git blame](./blame/)
-  - [README badges](./readme-badges/)
+  - [Git blame](./repository/blame/)
+  - [README badges](./repository/readme-badges/)
+  - [Issue and Pull Request Templates](./repository/issue-pull-request-templates/)
+  - [Merge Message templates](./repository/merge-message-templates/)
+  - [Webhooks](./repository/webhooks/)
+  - [Programming language detection](./repository/language-detection/)
 - Advanced Usage
-  - [Issue and Pull Request Templates](./issue-pull-request-templates/)
   - [Comment on issues and pull requests via email](./incoming/)
-  - [Merge Message templates](./merge-message-templates/)
-  - [Webhooks](./webhooks/)
-  - [Programming language detection](./language-detection/)
   - [Code Search](./code-search/)
   - [Issue Search](./issue-search/)
   - Authentication

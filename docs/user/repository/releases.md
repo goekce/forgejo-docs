@@ -66,21 +66,21 @@ git push <remote target, probably "origin"> <tag name, e.g., "v1.2.3">
 To create a release in the web interface, first go to the `Releases` tab of your
 repository `(1)`, and click on `New Release (2)`:
 
-![](../_images/user/releases/1.png)
+![](../../_images/user/releases/1.png)
 
 Here, you need to enter a version number for your new release `(1)`, select the
 branch that contains the code you want to release `(2)`, and add a title `(3)`.
 Optionally, you can also add a description `(4)` or add assets to the release in
 the form of attaching files `(5)` or adding external links `(6)`:
 
-![](../_images/user/releases/2.png)
+![](../../_images/user/releases/2.png)
 
 You can now either save it as a draft, or publish the release outright.
 
 You are then redirected to the `Releases` tab of your repository. The newly
 created release is now listed there:
 
-![](../_images/user/releases/3.png)
+![](../../_images/user/releases/3.png)
 
 Here, you can edit the release if needed `(1)`. You will also see options to
 download the source code of the repository at the commit the release was created

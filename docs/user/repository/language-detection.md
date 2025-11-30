@@ -5,7 +5,7 @@ license: 'CC-BY-SA-4.0'
 
 Forgejo tries to detect the languages used in a repository, for each file, to use this information in a number of different ways. The most prominent use is for the display of the language statistics line at the top of the repository's home view, but the same information is also used to exclude generated and vendored files from diffs.
 
-![Repository language statistics](../_images/user/language-detection/repo-languages.png)
+![Repository language statistics](../../_images/user/language-detection/repo-languages.png)
 
 This comes with sensible defaults that should work for most cases, but it is not without faults or compromises, and there are scenarios where the detection needs a little guidance. Further below, we will explain how it can be influenced, but let's look at the defaults first!
 

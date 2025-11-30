@@ -7,7 +7,7 @@ origin_url: 'https://github.com/go-gitea/gitea/blob/e865de1e9d65dc09797d165a51c8
 Forgejo supports viewing the line-by-line revision history for a file, also known as blame view.
 You can also use [`git blame`](https://git-scm.com/docs/git-blame) on the command line to view the revision history of lines within a file.
 
-![Blame view of a file](../_images/user/blame/view.png)
+![Blame view of a file](../../_images/user/blame/view.png)
 
 1. Navigate to and open the file whose line history you want to view.
 2. Click the `Blame` button in the file header bar.
