@@ -42,22 +42,24 @@ involved in running it on their machines.
   - [Merge Message templates](./repository/merge-message-templates/)
   - [Webhooks](./repository/webhooks/)
   - [Programming language detection](./repository/language-detection/)
+- Search
+  - [Code Search](./search/code-search/)
+  - [Issue Search](./search/issue-search/)
+- API
+  - [Usage](./api/usage/)
+  - [Forgejo versions](./api/versions/)
+  - [Reference](https://codeberg.org/api/swagger)
+- Git CLI
+  - [AGit Workflow Usage](./git-cli/agit-support/)
+  - [Push to create](./git-cli/push-to-create/)
 - Advanced Usage
-  - [Comment on issues and pull requests via email](./incoming/)
-  - [Code Search](./code-search/)
-  - [Issue Search](./issue-search/)
   - Authentication
     - [Generating an Access Token](https://docs.codeberg.org/advanced/access-token/)
     - [Access Token scope](./token-scope/)
     - [OAuth2, Client Types](./oauth2-provider/)
-  - API
-    - [Usage](./api/usage/)
-    - [Forgejo versions](./api/versions/)
-    - [Reference](https://codeberg.org/api/swagger)
+  - [Comment on issues and pull requests via email](./incoming/)
   - [Migrating Repositories](https://docs.codeberg.org/advanced/migrating-repos/)
   - [Repository Mirrors](./repo-mirror/)
-  - [Push to create](./push-to-create/)
-  - [AGit Workflow Usage](./agit-support/)
   - [Packages](./packages/)
   - [Forgejo Next](./forgejo-next/)
 - See also
