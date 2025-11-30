@@ -9,25 +9,25 @@ Blocking another user is desirable if they are acting maliciously or are spammin
 
 In order to block another user, go to their profile page and click on the button with three dots. The menu that is shown has a "Block" action, click on it.
 
-![Profile card where block button is shown](../_images/user/block/profile.webp)
+![Profile card where block button is shown](../../_images/user/block/profile.webp)
 
 A popup will show; please read carefully what blocking another user implies, and if you accept the implications, click on Yes.
 
-![Popup where implications of the block action is listed](../_images/user/block/popup.png)
+![Popup where implications of the block action is listed](../../_images/user/block/popup.png)
 
 ### List of blocked Users and Unblocking
 
 If you would like to see the list of users you've blocked, navigate to your user profile in the top-right corner and click on the settings item.
 
-![Dropdown that shows up after clicking on the profile in the navigation bar](../_images/user/block/profile_dropdown.png)
+![Dropdown that shows up after clicking on the profile in the navigation bar](../../_images/user/block/profile_dropdown.png)
 
 Select the Blocked Users item in the menu. This navigates you to the page where the users you've blocked are listed.
 
-![Blocked Users page being selected in the settings menu](../_images/user/block/user_settings.png)
+![Blocked Users page being selected in the settings menu](../../_images/user/block/user_settings.png)
 
 To unblock someone, click on the unblock button next to their name.
 
-![List of people that are currently blocked by the user](../_images/user/block/user_list_blocks.png)
+![List of people that are currently blocked by the user](../../_images/user/block/user_list_blocks.png)
 
 ## How to block Someone as an organization
 
@@ -35,19 +35,19 @@ It is possible to block a user from an organization; this has the same implicati
 
 Navigate to your organization's settings and select the Blocked Users page.
 
-![Blocked Users page being selected in the settings menu](../_images/user/block/org_page.png)
+![Blocked Users page being selected in the settings menu](../../_images/user/block/org_page.png)
 
 Find the person you want to block in the search bar, select the user, and click block.
 
-![Search results being shown to the search query in the search bar](../_images/user/block/org_search.png)
+![Search results being shown to the search query in the search bar](../../_images/user/block/org_search.png)
 
 You will now see the blocked users in the list, along with the date they were blocked.
 
-![Blocked person being shown in the blocked users list](../_images/user/block/org_successful.png)
+![Blocked person being shown in the blocked users list](../../_images/user/block/org_successful.png)
 
 To unblock that person, you can click the unblock button next to their name.
 
-![Blocked person being shown in the blocked users list](../_images/user/block/org_unblock.png)
+![Blocked person being shown in the blocked users list](../../_images/user/block/org_unblock.png)
 
 ## Implications of blocking a User
 

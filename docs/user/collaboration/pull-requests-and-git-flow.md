@@ -21,7 +21,7 @@ Let's say you would like to contribute to our "examples" project [knut/examples]
 
 First, fork the project you would like to work on by clicking the `Fork` button in the top-right corner of the project page:
 
-![Fork a project](../_images/user/pull-request/fork-button.png)
+![Fork a project](../../_images/user/pull-request/fork-button.png)
 
 Then, clone it onto your local machine. We assume that [you have set up your SSH keys](https://docs.codeberg.org/security/ssh-key). This has to be done only once:
 
@@ -47,7 +47,7 @@ git push
 
 Now you can create a pull request by visiting the main repository page and clicking on the `New Pull Request` button.
 
-![Create a pull request](../_images/user/pull-request/pull-request-button.png)
+![Create a pull request](../../_images/user/pull-request/pull-request-button.png)
 
 This button is automatically shown if:
 
@@ -59,21 +59,21 @@ This button is automatically shown if:
 
 On the pull request page, the `Files Changed` tab shows a `Review` button that can be used to approve the pull request or request changes.
 
-![Review a pull request](../_images/user/pull-request/pull-request-review-global.png)
+![Review a pull request](../../_images/user/pull-request/pull-request-review-global.png)
 
 Next to each changed line, a `plus` button allows you to add a comment on that specific line, for instance, to suggest a modification.
 
-![Review comment on a line](../_images/user/pull-request/pull-request-review-line.png)
+![Review comment on a line](../../_images/user/pull-request/pull-request-review-line.png)
 
 When a pull request contains multiple commits, the button to the left of the `Review` button can be used to only review a single commit.
 
-![Review a single commit](../_images/user/pull-request/pull-request-review-commit.png)
+![Review a single commit](../../_images/user/pull-request/pull-request-review-commit.png)
 
 ## Review requests and code owners
 
 On the right-hand sidebar of the pull request page there is a `Reviewers` section. Clicking its title will open a dropdown menu using which you may request a review from one or more repository collaborators.
 
-![Reviewers panel](../_images/user/pull-request/pull-request-reviewers.png)
+![Reviewers panel](../../_images/user/pull-request/pull-request-reviewers.png)
 
 Review requests may additionally be automated by adding a `CODEOWNERS` file either to the root of the repository, or the `docs` or `.forgejo` directories.
 

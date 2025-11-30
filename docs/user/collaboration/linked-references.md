@@ -50,7 +50,7 @@ Example:
 
 It is possible to reference any portion of a file in a repository by using the permalink feature inside the file viewer:
 
-![Permalinking of a line range](../_images/user/linked-references/permalink-coderange.png)
+![Permalinking of a line range](../../_images/user/linked-references/permalink-coderange.png)
 
 If used inside an issue or pull request, this is automatically rendered into an inline preview of the portion of that file.
 
@@ -60,7 +60,7 @@ Example:
 
 > See the code here: https://next.forgejo.org/Mai-Lapyst/test/src/commit/66719555bd242b9ad7c3fb9eef2b388826d87872/hook.go#L191-L200 It sets all of the options for this.
 
-![Rendered result of a permalink code reference](../_images/user/linked-references/rendered-permalink.png)
+![Rendered result of a permalink code reference](../../_images/user/linked-references/rendered-permalink.png)
 
 There are some restrictions in place:
 

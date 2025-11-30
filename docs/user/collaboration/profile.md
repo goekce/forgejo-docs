@@ -10,12 +10,12 @@ shows to the left, under their avatar. It can now be fully
 personalized with a markdown file that is displayed instead of the
 list of repositories.
 
-![Profile page](../_images/user/profile/profile-step1.png)
+![Profile page](../../_images/user/profile/profile-step1.png)
 
 It uses the `README.md` file from the `.profile` repository of the
 user (or organization), if it exists.
 
-![Profile README.md](../_images/user/profile/profile-step2.png)
+![Profile README.md](../../_images/user/profile/profile-step2.png)
 
 Making the `.profile` repository private will hide the Profile README.
 

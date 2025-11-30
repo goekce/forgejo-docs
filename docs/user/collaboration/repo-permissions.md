@@ -20,7 +20,7 @@ The visibility of your repositories will depend on the visibility of your profil
 
 The visibility of your profile can be changed in the `Privacy settings`. Be careful when you set your profile's visibility to "Limited"; Even if a repository is public, users that are _not logged in_ will get a [404 error](https://en.wikipedia.org/wiki/HTTP_404) if they try to access your repository — it will seem as if it does not exist at all!
 
-![screenshot showing the updated README](../_images/user/repo-permissions/user-settings-privacy-limited.webp)
+![screenshot showing the updated README](../../_images/user/repo-permissions/user-settings-privacy-limited.webp)
 
 ## Collaborators
 
@@ -66,8 +66,8 @@ Currently, the following units that can be configured:
 - Releases: track the project versions and downloads.
 - Wiki: access and write documentation.
 - Projects: access and manage issues and pull requests in project boards.
-- Packages: access and manage [packages](../packages).
-- Actions: access and manage [Forgejo Actions](../actions/overview).
+- Packages: access and manage [packages](../../packages).
+- Actions: access and manage [Forgejo Actions](../../actions/overview).
 
 There are also two units which can be toggled:
 

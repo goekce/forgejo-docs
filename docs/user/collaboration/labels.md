@@ -8,17 +8,17 @@ You can use labels to classify issues and pull requests and to improve your over
 
 Labels can be created by going to the `Issues` page of a repository and clicking on `Labels` to show the labels management page.
 
-![repository labels management](../_images/user/labels/repository-labels-management.png)
+![repository labels management](../../_images/user/labels/repository-labels-management.png)
 
 For organizations, you can define organization-wide labels that are shared with all organization repositories, including both already-existing repositories as well as newly created ones. Organization-wide labels can be created in the organization `Settings`.
 
-![organization labels management](../_images/user/labels/organization-labels-management.png)
+![organization labels management](../../_images/user/labels/organization-labels-management.png)
 
 ## Creating Labels
 
 From the labels management page, click on the `New Label` button.
 
-![create a label](../_images/user/labels/label-new.png)
+![create a label](../../_images/user/labels/label-new.png)
 
 Labels have a mandatory name, a mandatory color, an optional description, and must either be exclusive or not (see [Scoped Labels](#scoped-labels) below).
 
@@ -34,13 +34,13 @@ it is still associated with existing pull requests or issues, it can be archived
 
 To archive a label, edit the label and click the `Archive` checkbox.
 
-![archive a label](../_images/user/labels/label-archive.png)
+![archive a label](../../_images/user/labels/label-archive.png)
 
 ## Scoped Labels
 
 Scoped labels are used to ensure at most a single label with the same scope is assigned to an issue or pull request. For example, if labels `kind/bug` and `kind/enhancement` have the Exclusive option set, an issue can only be classified as a bug or an enhancement.
 
-![list of labels](../_images/user/labels/label-list.png)
+![list of labels](../../_images/user/labels/label-list.png)
 
 A scoped label must contain `/` in its name (not at either end of the name). The scope of a label is determined based on the **last** `/`, so for example the scope of label `scope/subscope/item` is `scope/subscope`.
 
@@ -48,7 +48,7 @@ A scoped label must contain `/` in its name (not at either end of the name). The
 
 Labels can be applied to issues or pull requests on their pages by clicking on `Labels`. In the dropdown menu, labels can be added or removed. Of a set of scoped labels with the same scope, only one can be selected. Archived labels are disabled for addition.
 
-![apply labels](../_images/user/labels/label-apply.png)
+![apply labels](../../_images/user/labels/label-apply.png)
 
 ## Filtering by Label
 
