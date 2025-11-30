@@ -36,7 +36,7 @@ After you have enabled the wiki, you are prompted to create the initial page `Ho
 
 The web UI in your browser is currently limited to adding, updating, and deleting pages; you can't manage assets like images this way.
 
-![Wiki home page with edit buttons](../_images/user/wiki/wiki_pageview.png)
+![Wiki home page with edit buttons](../../_images/user/wiki/wiki_pageview.png)
 
 Clicking on the "Insert Image" button will make the following text appear in your text editor: `![](https://)`
 
@@ -125,7 +125,7 @@ $ \frac{1}{2} = 0.5 $
 
 This will then result in the following properly rendered equation:
 
-![The $\frac{1}{2} = 0.5$ equation properly rendered by KaTeX](../_images/user/wiki/katex_example.png)
+![The $\frac{1}{2} = 0.5$ equation properly rendered by KaTeX](../../_images/user/wiki/katex_example.png)
 
 It is also possible to have LaTeX render in display mode, using `$$` or `\[` with `\]`:
 

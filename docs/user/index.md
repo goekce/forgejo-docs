@@ -6,24 +6,23 @@ These documents are targeted to people who are using Forgejo but are not
 involved in running it on their machines.
 
 - Getting started
-  - [Your First Repository](./first-repository/)
-  - [The Basics of Issue Tracking](./issue-tracking-basics/)
-  - [Integrated Wiki](./wiki/)
-  - [Email Settings](./email-settings/)
-  - [Forgejo Next](./forgejo-next/)
+  - [Your First Repository](./getting-started/first-repository/)
+  - [The Basics of Issue Tracking](./getting-started/issue-tracking-basics/)
+  - [Integrated Wiki](./getting-started/wiki/)
+  - [Email Settings](./getting-started/email-settings/)
 - Collaborating with Others
-  - [Repository Activity](./repository-activity/)
-  - [Pull requests and Git flow](./pull-requests-and-git-flow/)
+  - [Repository Activity](./collaboration/repository-activity/)
+  - [Pull requests and Git flow](./collaboration/pull-requests-and-git-flow/)
   - [Invite Collaborators](https://docs.codeberg.org/collaborating/invite-collaborators/)
-  - [Labels](./labels/)
+  - [Labels](./collaboration/labels/)
   - [Create and Manage an Organization](https://docs.codeberg.org/collaborating/create-organization/)
-  - [Repository Permissions](./repo-permissions/)
+  - [Repository Permissions](./collaboration/repo-permissions/)
   - [Resolve Conflicts](https://docs.codeberg.org/collaborating/resolve-conflicts/)
-  - [Projects / Kanban boards](./project/)
+  - [Projects / Kanban boards](./collaboration/project/)
   - [Citable Code](https://docs.codeberg.org/collaborating/citable-code/)
-  - [Automatically Linked References](./linked-references/)
-  - [Blocking users](./blocking-user/)
-  - [Profile customization](./profile/)
+  - [Automatically Linked References](./collaboration/linked-references/)
+  - [Blocking users](./collaboration/blocking-user/)
+  - [Profile customization](./collaboration/profile/)
 - Working with Git Repositories
   - [Clone & Commit via Web](https://docs.codeberg.org/git/clone-commit-via-web/)
   - [Tags and Releases](./releases/)
@@ -50,7 +49,6 @@ involved in running it on their machines.
   - Authentication
     - [Generating an Access Token](https://docs.codeberg.org/advanced/access-token/)
     - [Access Token scope](./token-scope/)
-    - [LDAP, PAM, FreeIPA](./authentication/)
     - [OAuth2, Client Types](./oauth2-provider/)
   - API
     - [Usage](./api-usage/)
@@ -61,6 +59,7 @@ involved in running it on their machines.
   - [Push to create](./push-to-create/)
   - [AGit Workflow Usage](./agit-support/)
   - [Packages](./packages/)
+  - [Forgejo Next](./forgejo-next/)
 - See also
   - [Codeberg guide on Git](https://docs.codeberg.org/git/)
   - [Codeberg guide on Markdown](https://docs.codeberg.org/markdown/)
