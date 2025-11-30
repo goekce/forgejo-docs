@@ -28,7 +28,7 @@ password = {password}
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `owner`     | The owner of the package.                                                                                                                    |
 | `username`  | Your Forgejo username.                                                                                                                       |
-| `password`  | Your Forgejo password. If you are using 2FA or OAuth use a [personal access token](../../api-usage/#authentication) instead of the password. |
+| `password`  | Your Forgejo password. If you are using 2FA or OAuth use a [personal access token](../../api/usage/#authentication) instead of the password. |
 
 ## Publish a package
 

@@ -29,7 +29,7 @@ npm config set -- '//forgejo.example.com/api/packages/{owner}/npm/:_authToken' "
 | --------- | --------------------------------------------------------------------- |
 | `scope`   | The scope of the packages.                                            |
 | `owner`   | The owner of the package.                                             |
-| `token`   | The owner's [personal access token](../../api-usage/#authentication). |
+| `token`   | The owner's [personal access token](../../api/usage/#authentication). |
 
 For example:
 

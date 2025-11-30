@@ -25,7 +25,7 @@ swift package-registry login https://forgejo.example.com/api/packages/{owner}/sw
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `owner`     | The owner of the package.                                                                                                                    |
 | `username`  | Your Forgejo username.                                                                                                                       |
-| `password`  | Your Forgejo password. If you are using 2FA or OAuth use a [personal access token](../../api-usage/#authentication) instead of the password. |
+| `password`  | Your Forgejo password. If you are using 2FA or OAuth use a [personal access token](../../api/usage/#authentication) instead of the password. |
 
 The login is optional and only needed if the package registry is private.
 
@@ -50,7 +50,7 @@ curl -X PUT --user {username}:{password} \
 | Placeholder | Description                                                                                                                                  |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `username`  | Your Forgejo username.                                                                                                                       |
-| `password`  | Your Forgejo password. If you are using 2FA or OAuth use a [personal access token](../../api-usage/#authentication) instead of the password. |
+| `password`  | Your Forgejo password. If you are using 2FA or OAuth use a [personal access token](../../api/usage/#authentication) instead of the password. |
 | `owner`     | The owner of the package.                                                                                                                    |
 | `scope`     | The package scope.                                                                                                                           |
 | `name`      | The package name.                                                                                                                            |

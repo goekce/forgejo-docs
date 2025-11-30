@@ -64,7 +64,7 @@ token = "Bearer {token}"
 
 | Parameter       | Description                                                   |
 | --------------- | ------------------------------------------------------------- |
-| `token`         | Your [personal access token](../../api-usage/#authentication) |
+| `token`         | Your [personal access token](../../api/usage/#authentication) |
 | `registry_name` | The name used to refer to the registry in commands.           |
 
 ## Git vs Sparse

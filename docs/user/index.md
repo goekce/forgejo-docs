@@ -51,8 +51,8 @@ involved in running it on their machines.
     - [Access Token scope](./token-scope/)
     - [OAuth2, Client Types](./oauth2-provider/)
   - API
-    - [Usage](./api-usage/)
-    - [Forgejo versions](./versions/)
+    - [Usage](./api/usage/)
+    - [Forgejo versions](./api/versions/)
     - [Reference](https://codeberg.org/api/swagger)
   - [Migrating Repositories](https://docs.codeberg.org/advanced/migrating-repos/)
   - [Repository Mirrors](./repo-mirror/)

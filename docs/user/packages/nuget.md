@@ -24,7 +24,7 @@ dotnet nuget add source --name {source_name} --username {username} --password {p
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `source_name` | The desired source name.                                                                                                                     |
 | `username`    | Your Forgejo username.                                                                                                                       |
-| `password`    | Your Forgejo password. If you are using 2FA or OAuth use a [personal access token](../../api-usage/#authentication) instead of the password. |
+| `password`    | Your Forgejo password. If you are using 2FA or OAuth use a [personal access token](../../api/usage/#authentication) instead of the password. |
 | `owner`       | The owner of the package.                                                                                                                    |
 
 For example:
@@ -33,7 +33,7 @@ For example:
 dotnet nuget add source --name forgejo --username testuser --password password123 https://forgejo.example.com/api/packages/testuser/nuget/index.json
 ```
 
-You can add the source without credentials and use the [`--api-key`](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-push) parameter when publishing packages. In this case you need to provide a [personal access token](../../api-usage/#authentication).
+You can add the source without credentials and use the [`--api-key`](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-push) parameter when publishing packages. In this case you need to provide a [personal access token](../../api/usage/#authentication).
 
 ## Publish a package
 

@@ -22,7 +22,7 @@ https://forgejo.example.com/api/packages/{owner}/rubygems: Bearer {token}
 | Parameter | Description                                                    |
 | --------- | -------------------------------------------------------------- |
 | `owner`   | The owner of the package.                                      |
-| `token`   | Your [personal access token](../../api-usage/#authentication). |
+| `token`   | Your [personal access token](../../api/usage/#authentication). |
 
 For example:
 
