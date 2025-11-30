@@ -14,6 +14,7 @@ These documents are targeted to people who run Forgejo on their machines.
   - [Reverse Proxy](./setup/reverse-proxy/)
   - [Storage](./setup/storage/)
   - [Recommended Settings and Tips](./setup/recommendations/)
+  - [LDAP, PAM, FreeIPA](./setup/authentication/)
 - Advanced configuration
   - [Adopt existing git directories](./advanced/adopt/)
   - [Interface customization](./advanced/customization/)
