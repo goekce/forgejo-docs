@@ -21,47 +21,48 @@ If Forgejo cannot find the file in the repository, it will search the _`CustomPa
 
 ## Title/Body separation
 
-This first line of a merge message is usually treated separately as the title the other lines are the body of the message. Without a template the default texts are:
+The first line of the template creates the title, the rest makes the body of the message. Without a template, the default texts are:
 
 - **Title** : `Merge pull request '[PR title]' ([PR reference]) from [head branch] into [base branch]`.
 - **Body** : `Reviewed-on: [PR url]`.
 
-You can customize the title and body of the default message following the following rules:
+You can customize the title and body of the default message following these rules:
 
 - To replace each of those sections the first line of the template is used to replace the title and other lines the body.
-- Each section (title and body) trailing spaces are removed (title's leading spaces too).
+- For the title, leading and trailing whitespace is trimmed
+- For the body, trailing whitespace is trimmed from each line
 - If only the title is meant to be changed a single-line template can be used.
 - To keep the default title but change the default body the template needs to start with a newline `\n` character.
 - To remove the default title (make it empty) any white-space character can be inserted in the first line of the template, as trailing white spaces are trimmed.
 
-For example:
+### Examples
+
+Replace the default title and keep the default body:
 
 ```
 Merge Title
 ```
 
-Will replace the default title and keep the default body.
+Replace the default title and make the default body empty.
 
 ```
-Merge Title
-
-```
-
-Will replace the default title and make the default body empty.
+Merge Title\n
 
 ```
 
+Keep the default title and replace the default body.
+
+```
+\n
 Merge Body
 ```
 
-Will keep the default title and replace the default body.
+The space in the first line makes the default title empty and replace the default body:
 
 ```
-
+ \n
 Merge body
 ```
-
-The space in the first line will make the default title empty and replace the default body.
 
 ## Variables
 
