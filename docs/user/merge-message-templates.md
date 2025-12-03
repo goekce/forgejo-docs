@@ -43,14 +43,14 @@ Replace the default title and keep the default body:
 Merge Title
 ```
 
-Replace the default title and make the default body empty.
+Replace the default title and make the default body empty:
 
 ```
 Merge Title\n
 
 ```
 
-Keep the default title and replace the default body.
+Keep the default title and replace the default body:
 
 ```
 \n
