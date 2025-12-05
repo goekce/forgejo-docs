@@ -184,8 +184,8 @@ Fonts can be customized using CSS variables:
 
 ```css
 :root {
-  --fonts-proportional:  /* custom proportional fonts * !important;
-  --fonts-monospace:  /* custom monospace fonts * !important;
-  --fonts-emoji:  /* custom emoji fonts * !important;
+  --fonts-proportional:  /* custom proportional fonts */ !important;
+  --fonts-monospace:  /* custom monospace fonts */ !important;
+  --fonts-emoji:  /* custom emoji fonts */ !important;
 }
 ```
