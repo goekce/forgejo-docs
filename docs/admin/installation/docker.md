@@ -267,7 +267,7 @@ services:
     volumes:
 -      - ./forgejo:/data
 +      - ./forgejo:/var/lib/gitea
-+      - ./conf:/etc/gitea
++      - ./conf:/var/lib/gitea/custom/conf
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
@@ -342,8 +342,8 @@ services:
     volumes:
 -      - ./forgejo:/var/lib/gitea
 +      - forgejo-data:/var/lib/gitea
--      - ./conf:/etc/gitea
-+      - forgejo-config:/etc/gitea
+-      - ./conf:/var/lib/gitea/custom/conf
++      - forgejo-config:/var/lib/gitea/custom/conf
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
@@ -442,7 +442,7 @@ services:
     volumes:
 -      - ./forgejo:/data
 +      - /mnt/repositories/data:/var/lib/gitea
-+      - /mnt/repositories/conf:/etc/gitea
++      - /mnt/repositories/conf:/var/lib/gitea/custom/conf
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
