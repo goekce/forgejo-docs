@@ -33,7 +33,7 @@ You can customize the title and body of the default message following these rule
 - For the body (as a whole), trailing whitespaces are trimmed
 - If only the title is meant to be changed a single-line template can be used.
 - To keep the default title but change the default body the template needs to start with a newline `\n` character.
-- To remove the default title (make it empty) any white-space character can be inserted in the first line of the template, as trailing white spaces are trimmed.
+- To remove the default title (make it empty) any white-space character can be inserted in the first line of the template, as white spaces are trimmed.
 
 ### Examples
 
