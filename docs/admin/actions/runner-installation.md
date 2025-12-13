@@ -393,36 +393,30 @@ The [OCI images](https://code.forgejo.org/forgejo/-/packages/container/runner/)
 are built from the Dockerfile which is [found in the source directory](https://code.forgejo.org/forgejo/runner/src/branch/main/Dockerfile). It contains the `forgejo-runner` binary.
 
 ```shell
-$ docker run --rm data.forgejo.org/forgejo/runner:11 forgejo-runner --version
-forgejo-runner version v11.0.0
+$ docker run --rm data.forgejo.org/forgejo/runner:12 forgejo-runner --version
+forgejo-runner version v12.0.0
 ```
 
-It does not run as root:
+It does not run as root, but runs with the current user's ID, for instance:
 
 ```shell
-$ docker run --rm data.forgejo.org/forgejo/runner:11 id
+$ docker run --rm data.forgejo.org/forgejo/runner:12 id
 uid=1000 gid=1000 groups=1000
 ```
 
-One way to run the Docker image is via Docker Compose. To do so, as root, first prepare a `data` directory with non-root permissions (in this case, we pick `1001:1001`):
+One way to run the Docker image is via Docker Compose. To do so, as root, first prepare a `data` directory with non-root permissions. We pick `1001:1001` - which might incidentally match the first user added on a new system with `useradd`, otherwise adjust as needed:
 
 ```shell
-#!/usr/bin/env bash
+$ mkdir -p data/.cache
 
-set -e
-
-mkdir -p data/.cache
-
-chown -R 1001:1001 data
-chmod 775 data/.cache
-chmod g+s data/.cache
+$ chown -R 1001:1001 data
+$ chmod 775 data/.cache
+$ chmod g+s data/.cache
 ```
 
-After running this script with `bash setup.sh`, define the following `docker-compose.yml`:
+After running the above commands, add the following `docker-compose.yml` in the same directory as `data/` was created:
 
 ```yaml
-version: '3.8'
-
 services:
   docker-in-docker:
     image: docker:dind
@@ -431,14 +425,13 @@ services:
     command: ['dockerd', '-H', 'tcp://0.0.0.0:2375', '--tls=false']
     restart: 'unless-stopped'
 
-  runner:
-    image: 'data.forgejo.org/forgejo/runner:11'
+  runner:  &runner
+    image: 'data.forgejo.org/forgejo/runner:12'
     links:
       - docker-in-docker
     depends_on:
       docker-in-docker:
         condition: service_started
-    container_name: 'runner'
     environment:
       DOCKER_HOST: tcp://docker-in-docker:2375
     # User without root privileges, but with access to `./data`.
@@ -446,27 +439,31 @@ services:
     volumes:
       - ./data:/data
     restart: 'unless-stopped'
+    # The sleep allows the `docker-in-docker` service to start up before 
+    # the `forgejo-runner daemon` is started.
+    command: '/bin/sh -c "sleep 5; forgejo-runner daemon"'
 
-    command: '/bin/sh -c "while : ; do sleep 1 ; done ;"'
+  runner-register:
+    <<: *runner
+    depends_on: []
+    environment: []
+    restart: 'no'
+    command: 'forgejo-runner register'
+    profiles:
+      - neverstarted
 ```
 
-Here, we're not running the `forgejo-runner daemon` yet because we need to register it first. Please note that in a recent install of docker `docker-compose` is not a separate command but should be run as `docker compose`.
-
-Follow the [registration instructions](#standard-registration) below by starting the `runner` service with `docker-compose up -d` and entering it via:
-
-```shell
-docker exec -it runner /bin/sh
-```
-
-In this shell, run the `forgejo-runner register` command as described below. After that is done, take the service down again with `docker-compose down` and modify the `command` to:
-
-```yaml
-command: '/bin/sh -c "sleep 5; forgejo-runner daemon"'
-```
-
-Here, the sleep allows the `docker-in-docker` service to start up before the `forgejo-runner daemon` is started.
+Follow the [registration instructions](#standard-registration) below by starting the service `runner-register` service with `docker compose run runner-register`.
 
 More [docker compose](https://docs.docker.com/compose/) examples [are provided](https://code.forgejo.org/forgejo/runner/src/branch/main/examples/docker-compose) to demonstrate how to install the OCI image to successfully run a workflow.
+
+### Firewall considerations
+
+If the runner is attached to a local network, consider adding a firewall rule to block Docker containers from accessing other resources on the network.
+
+This can be done with `iptables -I DOCKER-USER -d <net>/16 -j DROP`, where `<net>` is the address of your LAN, for instance `192.168.1.1`. You can verify that the rule works by running `docker compose run runner /bin/bash` and attempting to access something on your network.
+
+If the rule works, you need to define it permanently in your firewall. If you're using UFW, add the following in your `/etc/ufw/after.rules`, before the `COMMIT` statement: `-A DOCKER-USER -d <net>/16 -j DROP`
 
 ## Standard registration
 
