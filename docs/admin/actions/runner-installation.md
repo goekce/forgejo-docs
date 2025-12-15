@@ -420,8 +420,6 @@ sudo chmod g+s data/.cache
 After running the above commands, add the following `docker-compose.yml` in the same directory as `data/` was created:
 
 ```yaml
-# Last tested on Docker Compose v2.40
-
 services:
   docker-in-docker:
     image: docker:dind
