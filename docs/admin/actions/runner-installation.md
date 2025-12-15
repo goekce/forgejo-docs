@@ -409,10 +409,10 @@ We need to observe that the user ID has creditials for the Docker volume that we
 One way to run the Docker image is via Docker Compose. To do so, as root, first prepare a `data` directory with non-root permissions. We pick `1001:1001` as the user/group ID:
 
 ```shell
-$ sudo mkdir -p data/.cache && \
-  sudo chown -R 1001:1001 data && \
-  sudo chmod 775 data/.cache && \
-  sudo chmod g+s data/.cache
+sudo mkdir -p data/.cache
+sudo chown -R 1001:1001 data
+sudo chmod 775 data/.cache
+sudo chmod g+s data/.cache
 ```
 
 After running the above commands, add the following `docker-compose.yml` in the same directory as `data/` was created:
