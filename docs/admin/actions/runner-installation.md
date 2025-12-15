@@ -406,7 +406,7 @@ uid=1000 gid=1000 groups=1000
 
 We need to observe that the user ID has creditials for the Docker volume that we mount for storing data.
 
-One way to run the Docker image is via Docker Compose. To do so, as root, first prepare a `data` directory with non-root permissions. We pick `1001:1001` - which might incidentally match the second user added on a new system with `useradd`, otherwise adjust as needed:
+One way to run the Docker image is via Docker Compose. To do so, as root, first prepare a `data` directory with non-root permissions. We pick `1001:1001`:
 
 ```shell
 $ sudo mkdir -p data/.cache && \
@@ -414,6 +414,8 @@ $ sudo mkdir -p data/.cache && \
   sudo chmod 775 data/.cache && \
   sudo chmod g+s data/.cache
 ```
+
+The idea is avoid unintentionally matching your default user's ID (1000). Instead, we pick an unused ID *or* an ID that matches a user account that you have designated to the runner. We configure the following `docker-compose.yml` to user the same ID.
 
 After running the above commands, add the following `docker-compose.yml` in the same directory as `data/` was created:
 
