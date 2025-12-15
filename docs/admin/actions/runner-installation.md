@@ -458,7 +458,17 @@ services:
       - neverstarted
 ```
 
-Follow the [registration instructions](#standard-registration) below by starting the service `runner-register` service with `docker compose run runner-register`.
+Follow the [registration instructions](#standard-registration) below by starting the service `runner-register` service with:
+
+```shell
+$ docker compose run runner-register
+```
+
+After the registration is done, you can finally run the forgejo-runner daemon and the "docker-in-docker" service with the following command:
+
+```shell
+$ docker compose up -d
+```
 
 More [docker compose](https://docs.docker.com/compose/) examples [are provided](https://code.forgejo.org/forgejo/runner/src/branch/main/examples/docker-compose) to demonstrate how to install the OCI image to successfully run a workflow.
 
