@@ -426,7 +426,7 @@ services:
     command: ['dockerd', '-H', 'tcp://0.0.0.0:2375', '--tls=false']
     restart: 'unless-stopped'
 
-  runner:  &runner
+  runner: &runner
     image: 'data.forgejo.org/forgejo/runner:12'
     links:
       - docker-in-docker
@@ -440,7 +440,7 @@ services:
     volumes:
       - ./data:/data
     restart: 'unless-stopped'
-    # The sleep allows the `docker-in-docker` service to start up before 
+    # The sleep allows the `docker-in-docker` service to start up before
     # the `forgejo-runner daemon` is started.
     command: '/bin/sh -c "sleep 5; forgejo-runner daemon"'
 
