@@ -397,21 +397,22 @@ $ docker run --rm data.forgejo.org/forgejo/runner:12 forgejo-runner --version
 forgejo-runner version v12.0.0
 ```
 
-It does not run as root, but runs with the current user's ID, for instance:
+It does not run as root, but runs with user ID 1000, for instance:
 
 ```shell
 $ docker run --rm data.forgejo.org/forgejo/runner:12 id
 uid=1000 gid=1000 groups=1000
 ```
 
-One way to run the Docker image is via Docker Compose. To do so, as root, first prepare a `data` directory with non-root permissions. We pick `1001:1001` - which might incidentally match the first user added on a new system with `useradd`, otherwise adjust as needed:
+We need to observe that the user ID has creditials for the Docker volume that we mount for storing data.
+
+One way to run the Docker image is via Docker Compose. To do so, as root, first prepare a `data` directory with non-root permissions. We pick `1001:1001` - which might incidentally match the second user added on a new system with `useradd`, otherwise adjust as needed:
 
 ```shell
-$ mkdir -p data/.cache
-
-$ chown -R 1001:1001 data
-$ chmod 775 data/.cache
-$ chmod g+s data/.cache
+$ sudo mkdir -p data/.cache && \
+  sudo chown -R 1001:1001 data && \
+  sudo chmod 775 data/.cache && \
+  sudo chmod g+s data/.cache
 ```
 
 After running the above commands, add the following `docker-compose.yml` in the same directory as `data/` was created:
@@ -445,10 +446,12 @@ services:
 
   runner-register:
     <<: *runner
+    # We don't need to inherit these
     depends_on: []
     environment: []
     restart: 'no'
     command: 'forgejo-runner register'
+    # Set a non-default profile to avoid running this on "docker compose up"
     profiles:
       - neverstarted
 ```
