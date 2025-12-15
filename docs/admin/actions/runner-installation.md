@@ -392,21 +392,23 @@ Use `journalctl -u forgejo-runner.service` to read the runner logs.
 The [OCI images](https://code.forgejo.org/forgejo/-/packages/container/runner/)
 are built from the Dockerfile which is [found in the source directory](https://code.forgejo.org/forgejo/runner/src/branch/main/Dockerfile). It contains the `forgejo-runner` binary.
 
+In this guide, we will use Docker Compose to configure our Docker runtime.
+
+To quickly test out the image, run:
+
 ```shell
 $ docker run --rm data.forgejo.org/forgejo/runner:12 forgejo-runner --version
 forgejo-runner version v12.0.0
 ```
 
-It does not run as root, but runs with user ID 1000, for instance:
+The default image does not run as root, but runs with user ID 1000, for instance:
 
 ```shell
 $ docker run --rm data.forgejo.org/forgejo/runner:12 id
 uid=1000 gid=1000 groups=1000
 ```
 
-We need to observe that the user ID has creditials for the Docker volume that we mount for storing data.
-
-One way to run the Docker image is via Docker Compose. To do so, as root, first prepare a `data` directory with non-root permissions. We pick `1001:1001` as the user/group ID:
+Firstly, we need to observe that the user ID has creditials for the host system's `data/` directory that we bind mount into our Docker services. To do so, as root, first prepare a `data/` directory with non-root permissions. We pick `1001:1001` as the user/group ID:
 
 ```shell
 sudo mkdir -p data/.cache
