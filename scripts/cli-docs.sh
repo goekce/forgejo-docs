@@ -107,6 +107,8 @@ function generate() {
 	section "###" "admin auth update-ldap"
 	section "###" "admin auth add-ldap-simple"
 	section "###" "admin auth update-ldap-simple"
+	section "###" "admin auth add-pam"
+	section "###" "admin auth update-pam"
 	section "###" "admin auth add-smtp"
 	section "###" "admin auth update-smtp"
 	section "###" "admin auth list"
