@@ -56,8 +56,16 @@ Upgrades to Forgejo are transparently supported [up to Gitea v1.22 included](htt
 - Manually analyze (reading the patches to the sources of the template directory) and update the customized CSS / content.
 - Do not use `forgejo help` to figure out the location of `CustomPath`, look at the configuration tab of the `Site administration` panel when logged in as an admin.
 - `forgejo manager flush-queues`. If it times out, run it again with a more generous `--timeout` argument. It is important because the queues contain serialized data that is not guaranteed to be backward compatible between versions.
+- **Database consistency repair**: Forgejo is adding foreign keys to the database with new releases. Occasionally instances will have data inconsistencies that must be repaired in order to allow the migration to proceed. There are two supported mechanisms for this:
+  - The Forgejo CLI has a [`doctor check`](../command-line/#doctor-check) command which can be used.
+    - `forgejo doctor check --run check-db-consistency` will check for consistency.
+    - `forgejo doctor check --run check-db-consistency --fix` will delete any records violating consistency checks.
+  - If running a SQL script against your database is more convenient for you, consistency check scripts are provided for each major release.
+    - `v14`:
+      - Check: [SQLite](./v14/sqlite-check.sql), [MySQL / MariaDB](./v14/mysql-check.sql), [PostgreSQL](./v14/postgresql-check.sql) -- if any records are returned from these queries, inconsistencies exist that will prevent upgrade.
+      - Fix: [SQLite](./v14/sqlite-cleanup.sql), [MySQL / MariaDB](./v14/mysql-cleanup.sql), [PostgreSQL](./v14/postgresql-cleanup.sql)
 
-Note: Forgejo installations using Docker requires [docker >= 20.10.6](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine_3.14.0) otherwise mysterious problems will happen (mysterious in the sense that the problem will be about something unrelated to the Docker version").
+Note: Forgejo installations using Docker requires [docker >= 20.10.6](https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine_3.14.0) otherwise mysterious problems will happen (mysterious in the sense that the problem will be about something unrelated to the Docker version).
 
 ## Performing the upgrade
 
@@ -95,6 +103,30 @@ The database version is stored in the database and used to prevent an accidental
 - All versions
   - Symptom: [blank / 500 page after login when running SQLite](https://github.com/go-gitea/gitea/issues/18650)
   - Workaround: upgrade to [Forgejo 1.19.3-0 or greater](https://codeberg.org/forgejo/forgejo/commit/443675d18072d2a345bc4644d3f52dee42f58b44) and run `gitea doctor check --all --fix`
+
+### FOREIGN KEY constraint failed
+
+Beginning with Forgejo 14, foreign key constraints are being added to the Forgejo database. Before performing an upgrade to a version that adds foreign keys, it is necessary to perform a database consistency repair as documneted in [Preparing the Forgejo upgrade](#preparing-the-forgejo-upgrade). Failure to do so could result in a migration error indicating a foreign key constraint violation, such as:
+
+```
+...igrations/migrate.go:207:Migrate() [I]
+Migration[v14a_add-foreign-keys-forgejo_auth_token]: add foreign keys to table
+forgejo_auth_token
+
+.../xorm@v1.3.9/sync.go:41:SyncWithOptions() [E] [Error SQL Query] INSERT INTO
+__alter_forgejo_auth_token (`id`, `uid`, `lookup_key`, `hashed_validator`,
+`expiry`, `purpose`) SELECT `id`, `uid`, `lookup_key`, `hashed_validator`,
+`expiry`, `purpose` FROM forgejo_auth_token [] - FOREIGN KEY constraint failed
+
+...foreign_key_utils.go:22:syncDoctorForeignKey() [E] Foreign key creation on
+table forgejo_auth_token failed. Run `forgejo doctor check --all` to identify
+the orphaned records preventing this foreign key from being created. Error
+was: foreign key constraint violation: FOREIGN KEY constraint failed
+cmd/migrate.go:49:runMigrate() [F] Failed to initialize ORM engine: migrate:
+migration[v14a_add-foreign-keys-forgejo_auth_token]: add foreign keys to table
+forgejo_auth_token failed: foreign key constraint violation: FOREIGN KEY
+constraint failed
+```
 
 ## When upgrading from ... (known problematic versions or upgrade paths)
 
