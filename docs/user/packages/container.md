@@ -48,6 +48,8 @@ For example, these are all valid image names for the owner `testuser`:
 
 Additionally, if `{image}` corresponds to any (lowercased) repository owned by `{owner}`,
 the image is automatically linked to that repository, provided that the pushing user has write access to it.
+This auto-linking is only performed at package creation, meaning that unlinking a package and pushing another 
+tag to the same image does not result in the package getting linked again.
 
 **NOTE:** The registry only supports case-insensitive tag names. So `image:tag` and `image:Tag` get treated as the same image and tag.
 
