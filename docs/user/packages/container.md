@@ -46,6 +46,9 @@ For example, these are all valid image names for the owner `testuser`:
 
 `forgejo.example.com/testuser/my/image`
 
+Additionally, if `{image}` corresponds to any (lowercased) repository owned by `{owner}`,
+the image is automatically linked to that repository, provided that the pushing user has write access to it.
+
 **NOTE:** The registry only supports case-insensitive tag names. So `image:tag` and `image:Tag` get treated as the same image and tag.
 
 ## Push an image
