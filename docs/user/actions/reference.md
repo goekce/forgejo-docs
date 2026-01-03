@@ -339,6 +339,24 @@ If a workflow run is not associated with a user (e.g. a run scheduled every day)
 
 > **NOTE:** This setting has no effect on the actions webhooks.
 
+### `enable-openid-connect`
+
+Allow all jobs in the workflow to generate OIDC compliant ID tokens.
+
+```yaml
+enable-openid-connect: true
+```
+
+Enabling this setting adds `ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` which can be used to generate an ID token.
+
+For example:
+
+```shell
+curl -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=exampleCustomAudience"
+```
+
+will generate a token with an `aud` claim of `exampleCustomAudience`.
+
 ### `env`
 
 Set environment variables that are available in the workflow in the `env` context and as regular environment variables.
@@ -608,6 +626,25 @@ jobs:
 ```
 
 The name of the job will be `jobname-THING`.
+
+### `jobs.<job_id>.enable-openid-connect`
+
+Allow this job to generate OIDC compliant ID tokens.
+
+```yaml
+on:
+  push:
+
+jobs:
+  caller:
+    runs-on: docker
+    uses: ./.forgejo/workflows/reusable.yml
+    enable-openid-connect: true
+```
+
+See also [enable-openid-connect](#enable-openid-connect).
+
+> **NOTE:** This setting takes precedence over the workflow level setting.
 
 ### `jobs.<job_id>.strategy.matrix`
 
