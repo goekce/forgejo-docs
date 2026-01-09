@@ -1267,9 +1267,14 @@ If the rule is defined above the renderer ini section or the name does not match
 WARNING: Changing the settings below can break federation.
 
 - `SIGNATURE_ALGORITHMS`: **rsa-sha256, rsa-sha512, ed25519**: HTTP signature algorithms.
+- `SIGNATURE_ALGORITHMS_RFC9421`: **rsa-v1_5-sha256, rsa-pss-sha512, ed25519**: HTTP signature algorithms (RFC 9421).
 - `DIGEST_ALGORITHM`: **SHA-256**: HTTP signature digest algorithm.
+- `DIGEST_ALGORITHMS`:` **sha-256, sha-512**: HTTP signature digest algorithms.
 - `GET_HEADERS`: **(request-target), Date**: GET headers for federation requests.
+- `GET_HEADERS_RFC9421`: **@method, @target-uri, Content-Digest, Created**: GET headers (RFC 9421) for federation requests.
 - `POST_HEADERS`: **(request-target), Date, Digest**: POST headers for federation requests.
+- `POST_HEADERS_RFC9421`: **@method, @target-uri, Content-Digest, Created**: POST headers (RFC 9421) for federation requests.
+- `USE_RFC9421`: **false**: Use RFC 9421 for HTTP message signatures.
 
 ## Packages (`packages`)
 
