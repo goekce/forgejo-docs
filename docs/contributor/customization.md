@@ -195,8 +195,8 @@ Fonts can be customized using CSS variables:
 
 Forgejo provides an [Web application manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest), retrieveable from the `/manifest.json` route. It is also included in every HTML response's `<head>` element.
 
-By default, this manifest is configured very minimal, only setting the absolute required properties of `name`, `shortname`, `start_url` and two entries for `icons`.
+By default, this manifest is configured to be very minimal, only setting the absolute required properties of `name`, `shortname`, `start_url` and two entries for `icons`.
 
 The `display` property is omitted by default but can be set to `"standalone"` via the setting `STANDALONE` in the `[pwa]` section of `app.ini`.
 
-If this is not enough for your usecase, forgejo additionally looks for an `manifest.json` file in your custom public files to serve instead. (See [Serving custom public files](#serving-custom-public-files)).
+If this is not enough for your usecase, Forgejo additionally looks for an `manifest.json` file in your custom public files to serve instead. (See [Serving custom public files](#serving-custom-public-files)).
