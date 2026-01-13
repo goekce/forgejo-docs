@@ -121,6 +121,7 @@ function generate() {
     section "###" "doctor check"
     section "###" "doctor recreate-table"
     section "###" "doctor convert"
+    section "###" "doctor cleanup-commit-status"
 
     section "##" "manager"
     section "###" "manager shutdown"

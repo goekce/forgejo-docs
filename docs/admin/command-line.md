@@ -914,10 +914,11 @@ DESCRIPTION:
    A command to diagnose problems with the current Forgejo instance according to the given configuration. Some problems can optionally be fixed by modifying the database or data storage.
 
 COMMANDS:
-   check           Diagnose and optionally fix problems
-   recreate-table  Recreate tables from XORM definitions and copy the data.
-   convert         Convert the database
-   help, h         Shows a list of commands or help for one command
+   check                  Diagnose and optionally fix problems
+   recreate-table         Recreate tables from XORM definitions and copy the data.
+   convert                Convert the database
+   cleanup-commit-status  Cleanup extra records in commit_status table
+   help, h                Shows a list of commands or help for one command
 
 OPTIONS:
    --help, -h                     show help
@@ -1002,6 +1003,46 @@ OPTIONS:
    --custom-path value, -C value  Set custom path (defaults to '{WorkPath}/custom')
    --config value, -c value       Set custom config file (defaults to '{WorkPath}/custom/conf/app.ini')
    --work-path value, -w value    Set Forgejo's working path (defaults to the directory of the Forgejo binary)
+```
+
+### doctor cleanup-commit-status
+
+```
+NAME:
+   forgejo doctor cleanup-commit-status - Cleanup extra records in commit_status table
+
+USAGE:
+   forgejo doctor cleanup-commit-status [command options]
+
+DESCRIPTION:
+   Forgejo suffered from a bug which caused the creation of more entries in the
+   "commit_status" table than necessary. This operation removes the redundant
+   data caused by the bug. Removing this data is almost always safe.
+   These redundant records can be accessed by users through the API, making it
+   possible, but unlikely, that removing it could have an impact to
+   integrating services (API: /repos/{owner}/{repo}/commits/{ref}/statuses).
+
+   It is safe to run while Forgejo is online.
+
+   On very large Forgejo instances, the performance of operation will improve
+   if the buffer-size option is used with large values. Approximately 130 MB of
+   memory is required for every 100,000 records in the buffer.
+
+   Bug reference: https://codeberg.org/forgejo/forgejo/issues/10671
+
+
+COMMANDS:
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --help, -h                     show help
+   --custom-path value, -C value  Set custom path (defaults to '{WorkPath}/custom')
+   --config value, -c value       Set custom config file (defaults to '{WorkPath}/custom/conf/app.ini')
+   --work-path value, -w value    Set Forgejo's working path (defaults to the directory of the Forgejo binary)
+   --verbose, -V                  Show process details (default: false)
+   --dry-run                      Report statistics from the operation but do not modify the database (default: false)
+   --buffer-size value            Record count per query while iterating records; larger values are typically faster but use more memory (default: 100000)
+   --delete-chunk-size value      Number of records to delete per DELETE query (default: 1000)
 ```
 
 ## manager
