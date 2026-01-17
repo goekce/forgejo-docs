@@ -15,11 +15,11 @@ Forgejo stable releases are published on a fixed schedule, every quarter. The mo
 | 10.0        | 25 December 2024  | 16 January 2025  | 16 April 2025    |
 | 11.0 (LTS)  | 26 March 2025     | 16 April 2025    | **16 July 2026** |
 | 12.0        | 25 June 2025      | 17 July 2025     | 16 October 2025  |
-| 13.0        | 25 September 2025 | 16 October 2025  | 15 January 2026  |
-| 14.0        | 18 December 2025  | 15 January 2026  | 16 April 2026    |
+| 13.0        | 25 September 2025 | 16 October 2025  | 17 January 2026  |
+| 14.0        | 18 December 2025  | 15 January 2026  | 26 April 2026    |
 | 15.0 (LTS)  | 26 March 2026     | 16 April 2026    | **15 July 2027** |
-| 16.0        | 25 June 2026      | 16 July 2026     | 15 October 2026  |
-| 17.0        | 24 September 2026 | 15 October 2026  | 14 January 2027  |
-| 18.0        | 17 December 2026  | 14 January 2027  | 15 April 2027    |
+| 16.0        | 25 June 2026      | 16 July 2026     | 25 October 2026  |
+| 17.0        | 24 September 2026 | 15 October 2026  | 24 January 2027  |
+| 18.0        | 17 December 2026  | 14 January 2027  | 25 April 2027    |
 | 19.0 (LTS)  | 25 March 2027     | 15 April 2027    | **13 July 2028** |
 | 20.0        | 24 June 2027      | 15 July 2027     | 14 October 2027  |
