@@ -264,7 +264,6 @@ services:
     volumes:
 -      - ./forgejo:/data
 +      - ./forgejo:/var/lib/gitea
-+      - ./conf:/etc/gitea
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
