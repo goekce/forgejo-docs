@@ -17,13 +17,13 @@ These trust relationships can be configured in platforms such as AWS, GCP, and A
 
 ![diagram](../../_mermaid/_images/user/actions/open-id-connect-flow-1.svg)
 
-1. An action run makes a request to Forgejo to generate an ID token.
-2. Forgejo generates and returns an ID token that contains metadata about the run, repo, actor, and other information.
-3. The returned ID token can be exchanged with external platforms for short-lived credentials in these systems.
+1. A workflow run makes a request to Forgejo to generate an OIDC (OpenID Connect) ID token.
+2. Forgejo generates and returns an OIDC ID token that contains metadata about the run, repo, actor, and other information.
+3. The returned OIDC ID token can be exchanged with external platforms for short-lived credentials in these systems.
 4. The external platform will make a request to Forgejo for required metadata and keys to validate the received token.
-5. Forgejo responds to these requests with OpenID connect metadata, including where to find signing keys.
+5. Forgejo responds to these requests with OIDC metadata, including where to find signing keys.
 6. The external platform uses this metadata, the keys, and a configured trust relationship to validate access and provide short-lived credentials if these validations pass.
-7. The action run receives these short-lived credentials, and can now use them to access the external platform.
+7. The workflow run receives these short-lived credentials, and can now use them to access the external platform.
 
 ### Prerequisites
 
@@ -70,7 +70,7 @@ Examples of what the decoded sections look like follow below.
   "event_name": "push",
   "exp": 1767217099,
   "iat": 1767213499,
-  "iss": "https://forgejo.instance.url/api/actions",
+  "iss": "https://example.com/api/actions",
   "nbf": 1767213499,
   "ref": "refs/heads/master",
   "ref_protected": "false",
@@ -107,7 +107,7 @@ where the `audience` is an optional query param can be customized to match the v
 
 When unspecified, the `aud` value will default to the Forgejo instance's URL with the repository owner as a suffix.
 
-For example, `https://forgejo.instance.url/user1`.
+For example, `https://example.com/user1`.
 
 #### Subject format
 
@@ -134,7 +134,7 @@ The Forgejo ID token contains a number of well-known standard (also known as reg
 | Claim | Summary    | Description                                                                                                                                                                        |
 | ----- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `aud` | Audience   | The intended audience of the ID token. This can be configured using the `audience` URL param when requesting a token, and defaults to `[forgejo instance URL]/[repository owner]`. |
-| `iss` | Issuer     | The issuer of the ID token. This will be in the format: `[forgejo instance URL]/api/actions`.                                                                                      |
+| `iss` | Issuer     | The issuer of the ID token. This will be in the format: `[forgejo instance URL]/api/actions`. For example, `https://example.com/api/actions`.                                      |
 | `sub` | Subject    | The subject claim for the token. See [subject format](#subject-format) for more details.                                                                                           |
 | `iat` | Issued at  | The time that the token was issued.                                                                                                                                                |
 | `exp` | Expires at | The expiry time of the token.                                                                                                                                                      |
