@@ -233,8 +233,6 @@ Also, the correct permissions must be set for bound folders, here, we will keep 
 ```bash
 mkdir -p ./forgejo
 sudo chown -R 1000:1000 ./forgejo
-mkdir -p ./conf
-sudo chown -R 1000:1000 ./conf
 ```
 
 Here is an example of a `docker-compose.yaml` adapted from the previous PostgreSQL:
@@ -305,12 +303,6 @@ networks:
 +      type: none
 +      o: bind
 +      device: ./forgejo
-+  forgejo-config:
-+    driver: local
-+    driver_opts:
-+      type: none
-+      o: bind
-+      device: ./conf
 +  postgres-data:
 +    driver: local
 +    driver_opts:
@@ -337,8 +329,6 @@ services:
     volumes:
 -      - ./forgejo:/var/lib/gitea
 +      - forgejo-data:/var/lib/gitea
--      - ./conf:/etc/gitea
-+      - forgejo-config:/etc/gitea
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
@@ -402,10 +392,9 @@ We now mount this folder on the `client` which will host Forgejo to a folder `/m
 sudo mount -o hard,timeo=10,retry=10,vers=4.1 server:/repositories /mnt/repositories/
 ```
 
-... and create two folders
+... and create a folder
 
 ```shell
-mkdir conf
 mkdir data
 ```
 
@@ -436,7 +425,6 @@ services:
     volumes:
 -      - ./forgejo:/data
 +      - /mnt/repositories/data:/var/lib/gitea
-+      - /mnt/repositories/conf:/etc/gitea
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
@@ -444,7 +432,7 @@ services:
 +      - "222:2222"
 ```
 
-This will write the configuration into our created `conf` folder and all other data into the `data` folder.
+This will write the configuration and all other data into the `data` folder.
 Make sure that `1024` and `100` match the `anonuid` and `anongid` setting
 in the NFS server setting here such that the Forgejo user sees files and folders with the same UID and GID
 in the respective folders and thus identifies itself as the sole owner of the folder structure.
