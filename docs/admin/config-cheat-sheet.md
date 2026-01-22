@@ -1275,6 +1275,7 @@ WARNING: Changing the settings below can break federation.
 - `DIGEST_ALGORITHM`: **SHA-256**: HTTP signature digest algorithm.
 - `GET_HEADERS`: **(request-target), Date**: GET headers for federation requests.
 - `POST_HEADERS`: **(request-target), Date, Digest**: POST headers for federation requests.
+- `USE_INSECURE_HTTP`: **false**: **WARNING**: _do not_ enable this setting in production, this is intended for testing only. Allows outgoing federation on non-https connections.
 
 ## Packages (`packages`)
 
