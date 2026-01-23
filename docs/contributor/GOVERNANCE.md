@@ -5,7 +5,10 @@ license: 'CC-BY-SA-4.0'
 
 ## Codeberg e.V. custodian of the domains
 
-The Forgejo [domains](https://codeberg.org/forgejo/meta/issues/41) are owned by the democratic non-profit dedicated to Free Software [Codeberg e.V.](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md). Forgejo is therefore ultimately under the control of Codeberg e.V. and its governance. However, although Codeberg e.V. is committed to use and host Forgejo, it is expected that Forgejo defines its own governance, in a way that is compatible with the Codeberg e.V. governance.
+The Forgejo [domains](https://codeberg.org/forgejo/meta/issues/41) are owned by the democratic non-profit dedicated to Free Software [Codeberg e.V.](https://codeberg.org/Codeberg/org/src/branch/main/en/bylaws.md).
+This serves as a protective shield against an individual contributor forcefully taking control of the domains.
+Thanks to Codeberg e.V. for agreeing to do this and for the financial support by paying for the domains.
+Despite this, Forgejo defines its own independent governance and is **not** under the control of Codeberg e.V. or its governance.
 
 ## Forgejo Governance
 
