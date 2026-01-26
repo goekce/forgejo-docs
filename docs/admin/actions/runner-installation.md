@@ -89,7 +89,16 @@ It is common for workflows to also require interaction with a container environm
   ```
 
 - **LXC:**
-  For jobs to run in LXC containers, the `Forgejo runner` needs passwordless sudo access for all `lxc-*` commands on a Debian GNU/Linux `bookworm` system where [LXC](https://linuxcontainers.org/lxc/) is installed. The [LXC helpers](https://code.forgejo.org/forgejo/lxc-helpers/) can be used as follows to create a suitable container:
+  For jobs to run in LXC containers, the `Forgejo runner` needs passwordless sudo access for all `lxc-*` commands on a Debian GNU/Linux `bookworm` system where [LXC](https://linuxcontainers.org/lxc/) is installed. For example, a sudoers file could be created for the `runner` user:
+
+  ```shell
+  $ sudo visudo -f /etc/sudoers.d/runner
+  runner ALL=(ALL) NOPASSWD:ALL
+  ```
+
+  > **Warning:** the sudoers file above grants too many permissions to the `runner` user and a more restrictive configuration with explicit specification of the `lxc-*` commands would be preferred. See the sudo documentation for more information.
+
+  Alternatively, the [LXC helpers](https://code.forgejo.org/forgejo/lxc-helpers/) can be used as follows to create a suitable container and install the runner in it:
 
   ```shell
   $ git clone https://code.forgejo.org/forgejo/lxc-helpers
@@ -101,7 +110,7 @@ It is common for workflows to also require interaction with a container environm
 
   > **NOTE:** Multiarch [Go](https://go.dev/) builds and [binfmt](https://github.com/tonistiigi/binfmt) need `bookworm` to produce and test binaries on a single machine for people who do not have access to dedicated hardware.
 
-  The `Forgejo runner` can then be installed and run within the `myrunner` container.
+  The `Forgejo runner` can then be installed and run within the `myrunner` container as described in [Binary Installation](#binary-installation) above:
 
   ```shell
   $ lxc-helpers.sh lxc_container_run forgejo-runners -- sudo --user debian bash
