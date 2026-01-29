@@ -264,7 +264,6 @@ services:
     volumes:
 -      - ./forgejo:/data
 +      - ./forgejo:/var/lib/gitea
-+      - ./conf:/etc/gitea
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
@@ -339,7 +338,6 @@ services:
 -      - ./forgejo:/var/lib/gitea
 +      - forgejo-data:/var/lib/gitea
 -      - ./conf:/etc/gitea
-+      - forgejo-config:/etc/gitea
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
@@ -437,7 +435,6 @@ services:
     volumes:
 -      - ./forgejo:/data
 +      - /mnt/repositories/data:/var/lib/gitea
-+      - /mnt/repositories/conf:/etc/gitea
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
