@@ -41,11 +41,15 @@ on:
 
 ### `on.push`
 
-Trigger the workflow when a commit or a tag is pushed.
+Trigger the workflow when a commit or a tag is pushed. Without conditions, every push triggers the workflow. If there are any conditions, the workflow triggers only if the conditions match according to the following rules.
 
 If the `branches` event parameter is present, it will only be triggered if the commit is pushed to one of the branches in the list.
 
-If the `paths` event parameter is present, it will only be triggered if the pushed commit modifies one of the path in the list.
+If the `branches-ignore` event parameter is present, it will only be triggered if the commit is pushed to a branch that is **not** in the list.
+
+If the `paths` event parameter is present, it will only be triggered if the pushed commit modifies one of the paths in the list.
+
+If the `paths-ignore` event parameter is present, it will only be triggered if the pushed commit does **not** modify any of the paths in the list.
 
 If both `branches` and `paths` are present, the workflow will only be triggered if both match.
 
@@ -58,9 +62,24 @@ on:
       - '**/test.yml'
 ```
 
+The ignore variants work the same way. The following example triggers when a commit is pushed to any branch except `main` and does not only modify files in the `docs/` directory:
+
+```yaml
+on:
+  push:
+    branches-ignore:
+      - main
+    paths-ignore:
+      - 'docs/**'
+```
+
 [Check out the push branches example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-push/.forgejo/workflows/test.yml).
 
-If the `tags` event parameter is present, it will only be triggered if the the pushed tag matches one of the tags in the list.
+`Paths` (and `paths-ignore`) only apply to branch commits. For tag pushes, all path conditions are ignored. This means that a workflow with only a `paths` filter will also trigger on **every** tag push.
+
+If the `tags` event parameter is present, it will be triggered if a tag is pushed that matches one of the tags in the list.
+
+If the `tags-ignore` event parameter is present, it will be triggered if a tag is pushed that does **not** match any of the tags in the list.
 
 ```yaml
 on:
@@ -71,7 +90,21 @@ on:
 
 [Check out the push tags example](https://code.forgejo.org/forgejo/end-to-end/src/branch/main/actions/example-tag/.forgejo/workflows/test.yml).
 
-> **NOTE:** combining `tags` with `paths` or `branches` is not intended.
+> **NOTE:** When combining `branches` (or `branches-ignore`) with `tags` (or `tags-ignore`), the workflow triggers if **either** condition matches (OR logic). When combining `tags` with `paths`, the `paths` filter is ignored for tag pushes as described above.
+
+The following example will trigger if a commit is pushed to `main` that modifies files in `docs/`, or if a tag matching `v1.*` is pushed (independent of any path):
+
+```yaml
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+    tags:
+      - 'v1.*'
+```
+
 
 ### `on.issues`
 
