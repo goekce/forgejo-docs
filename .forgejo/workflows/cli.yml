@@ -13,7 +13,7 @@ jobs:
 
       - run: ./scripts/cli-docs.sh > docs/admin/command-line.md
 
-      - uses: https://data.forgejo.org/peter-evans/create-pull-request@v5
+      - uses: https://data.forgejo.org/peter-evans/create-pull-request@v8
         with:
           commit-message: 'admin: update CLI docs'
           committer: forgejo-website <forgejo-website@noreply.codeberg.org>
