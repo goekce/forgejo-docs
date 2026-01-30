@@ -155,7 +155,7 @@ A variable found in the settings of the owner of a repository (organization or u
 
 ## Automatic token
 
-At the start of each workflow, a unique authentication token is automatically created and destroyed when it completes. It can be used to read the repositories associated with the workflow, even when they are private. It is available:
+At the start of each workflow, a unique authentication token is automatically created and destroyed when it completes. It can be used to read the repository associated with the workflow, even when it is private. It is available:
 
 - in the environment of each step as `FORGEJO_TOKEN`
 - as `forgejo.token`
