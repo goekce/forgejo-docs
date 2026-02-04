@@ -50,6 +50,6 @@ Creating a personal article is an option to do so.
 Once you do, create a Pull Request on this page and extend the list.
 
 - [Forgejo: Getting Started with Integration Tests & E2E Tests](https://iamyaash.github.io/stashed/posts/forgejo/integration_tests) by Yashwanth Rathakrishnan on 23rd December 2025
-- [Forgejo Action Notification Development](https://chris-besch.com/articles/forgejo_actions_notification) (including exhaustive development and testing setup) by Christopher Besch on 20th November 2025
+- [Forgejo Action Notification Development (including exhaustive development and testing setup)](https://chris-besch.com/articles/forgejo_actions_notification) by Christopher Besch on 20th November 2025
 - [The History of Forgejo's Pub-Sub Pattern](https://chris-besch.com/articles/forgejo_pub_sub_pattern_history) by Christopher Besch on 30th October 2025
 - [Forgejo: Running Playwright Tests On Docker Container](https://iamyaash.github.io/stashed/posts/forgejo/playwright-testing/) by Yashwanth Rathakrishnan on 16th September 2025
