@@ -69,8 +69,6 @@ To push commits to your pull request without having to specify the Refspec, you 
 ```shell
 # To only set this option for this specific repository
 git config push.default upstream
-# Or run this instead if you want to set this option globally
-git config --global push.default upstream
 ```
 
 Then, run the following command:
