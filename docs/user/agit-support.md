@@ -95,12 +95,12 @@ The following parameters are available:
   - `<branch>`: The target branch that a pull request should be merged against **(required)**
   - `<topic>`: The topic for the remote pull request. **If left empty,** the topic must be supplied using the `-o topic` option.
 - `-o <topic|title|description|force-push>`: Push options
-  - `topic`: Essentially an identifier. **If left empty,** the value of `<topic>`, if present, will be used for the topic. Otherwise, Forgejo will return an error. If you want to push additional commits to a pull request that was created using AGit, you **must** use the same topic.
+  - `topic`: Essentially an identifier. **If left empty,** the value of `<topic>`, if present, will be used for the topic. Otherwise, Forgejo will return an error.
   - `title`: Title of the pull request. **If left empty,** the first line of the first new Git commit will be used instead.
   - `description`: Description of the pull request. **If left empty,** the description of the first new Git commit will be used instead.
   - `force-push`: Necessary when rebasing, amending, or [retroactively modifying](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History) your previous commits. Otherwise, a new pull request will be opened, **even if you use the same topic**. If used, the value of this parameter should be set to `true`.
 
-Forgejo relies on the `topic` parameter and a linear commit history in order to associate new commits with an existing open pull request.
+If you want to push additional commits to a pull request that was created using AGit, you **must** use the same topic. Forgejo relies on the `topic` parameter and a linear commit history in order to associate new commits with an existing open pull request.
 Should you wish to overwrite the contents of an existing pull request, use the `force-push` parameter.
 
 > **Note**: A new pull request will be created if the `topic` was used in a pull request that is merged or closed, independently of the `force-push` parameter.
