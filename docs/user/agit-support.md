@@ -93,7 +93,7 @@ The following parameters are available:
 - `<remote-name>`: The name of the remote repository (e.g., `origin`) **(required)**
 - `<local-ref>`: The local reference being pushed (e.g., `HEAD`, `my-branch`, a commit hash) **(required)**
 - `refs/<for|draft|for-review>/<branch>/<session>`: Refspec **(required)**
-  - `for`/`draft`/`for-review`: This parameter describes the pull request type. **for** opens a normal pull request. **draft** and **for-review** are currently silently ignored.
+  - `for`, `draft`, `for-review`: This parameter describes the pull request type. **for** opens a normal pull request. **draft** and **for-review** are currently silently ignored.
   - `<branch>`: The target branch that a pull request should be merged against **(required)**
   - `<session>`: The session identifier or topic for the remote pull request. **If left empty,** the topic must be supplied using the `-o topic` option.
 - `-o <topic|title|description|force-push>`: Push options
