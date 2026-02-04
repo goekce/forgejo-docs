@@ -28,12 +28,12 @@ Note that `HEAD:refs/for/main` is the [Refspec](https://git-scm.com/book/en/v2/G
 
 The topic will be visible in the pull request and it will be used to associate further commits with the same pull request.
 
-#### Setting a topic using the session parameter.
+#### Setting a topic using the 'topic' parameter.
 
-Topics can also be defined using the `<session>` parameter in the **Refspec**. The following example does the same as the example above: Create a new pull request using the currently checked out reference (`HEAD`) with target branch `main` and topic `agit-typo-fixes`.
+Topics can also be defined using the `<topic>` parameter in the **Refspec**. The following example does the same as the example above: Create a new pull request using the currently checked out reference (`HEAD`) with target branch `main` and topic `agit-typo-fixes`.
 
 ```shell
-# `agit-typo-fixes` is the session parameter and the topic
+# `agit-typo-fixes` is the topic parameter
 git push origin HEAD:refs/for/main/agit-typo-fixes
 ```
 
@@ -83,19 +83,19 @@ This will also allow you to pull, fetch, rebase, etc., from the AGit pull reques
 ### Parameters
 
 ```sh
-git push <remote-name> <local-ref>:refs/<for|draft|for-review>/<branch>/<session> [-o <topic|title|description|force-push>]
+git push <remote-name> <local-ref>:refs/<for|draft|for-review>/<branch>/<topic> [-o <topic|title|description|force-push>]
 ```
 
 The following parameters are available:
 
 - `<remote-name>`: The name of the remote repository (e.g., `origin`) **(required)**
 - `<local-ref>`: The local reference being pushed (e.g., `HEAD`, `my-branch`, a commit hash) **(required)**
-- `refs/<for|draft|for-review>/<branch>/<session>`: Refspec **(required)**
+- `refs/<for|draft|for-review>/<branch>/<topic>`: Refspec **(required)**
   - `for`, `draft`, `for-review`: This parameter describes the pull request type. **for** opens a normal pull request. **draft** and **for-review** are currently silently ignored.
   - `<branch>`: The target branch that a pull request should be merged against **(required)**
-  - `<session>`: The session identifier or topic for the remote pull request. **If left empty,** the topic must be supplied using the `-o topic` option.
+  - `<topic>`: The topic for the remote pull request. **If left empty,** the topic must be supplied using the `-o topic` option.
 - `-o <topic|title|description|force-push>`: Push options
-  - `topic`: Essentially an identifier. **If left empty,** the value of `<session>`, if present, will be used for the topic. Otherwise, Forgejo will return an error. If you want to push additional commits to a pull request that was created using AGit, you **must** use the same topic.
+  - `topic`: Essentially an identifier. **If left empty,** the value of `<topic>`, if present, will be used for the topic. Otherwise, Forgejo will return an error. If you want to push additional commits to a pull request that was created using AGit, you **must** use the same topic.
   - `title`: Title of the pull request. **If left empty,** the first line of the first new Git commit will be used instead.
   - `description`: Description of the pull request. **If left empty,** the description of the first new Git commit will be used instead.
   - `force-push`: Necessary when rebasing, amending, or [retroactively modifying](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History) your previous commits. Otherwise, a new pull request will be opened, **even if you use the same topic**. If used, the value of this parameter should be set to `true`.
