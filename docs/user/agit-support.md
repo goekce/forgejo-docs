@@ -24,26 +24,26 @@ Suppose that you cloned a repository and created a new commit on top of the `mai
 git push origin HEAD:refs/for/main -o topic="agit-typo-fixes"
 ```
 
-Note that `HEAD:refs/for/main` is the [Refspec](https://git-scm.com/book/en/v2/Git-Internals-The-Refspec). `HEAD` refers to the [checked out reference](https://git-scm.com/book/en/v2/Git-Internals-Git-References), but can be replaced with any ["local ref"](https://git-scm.com/docs/git-push). `refs/for/main` refers to the destination (**"remote ref"**), with `main` being the **"target branch"**, as in the branch that your submitted change should be applied to.
+Note that `HEAD:refs/for/main` is the [Refspec](https://git-scm.com/book/en/v2/Git-Internals-The-Refspec). `HEAD` refers to the [checked out reference](https://git-scm.com/book/en/v2/Git-Internals-Git-References), but can be replaced with any ["local ref"](https://git-scm.com/docs/git-push) (e.g. branch). `refs/for/main` refers to the destination (**"remote ref"**), with `main` being the **"target branch"**, as in the branch that your submitted change should be applied to.
 
 The topic will be visible in the pull request and it will be used to associate further commits with the same pull request.
 
 #### Setting a topic using the session parameter.
 
-Topics can also be defined using the `<session>` parameter in the **Refspec**. In the following example, we create a new pull request using the currently checked out reference (`HEAD`). The target branch will be `main`. The topic will be `topic-branch`.
+Topics can also be defined using the `<session>` parameter in the **Refspec**. The following example does the same as the example above: Create a new pull request using the currently checked out reference (`HEAD`) with target branch `main` and topic `agit-typo-fixes`.
 
 ```shell
-# topic-branch is the session parameter and the topic
-git push origin HEAD:refs/for/main/topic-branch
+# `agit-typo-fixes` is the session parameter and the topic
+git push origin HEAD:refs/for/main/agit-typo-fixes
 ```
 
 #### Pushing a non-checked-out reference (non-HEAD)
 
-Suppose you would like to submit a pull request meant for a remote branch called `remote-branch` using topic `topic`.
-However, the changes that you want to submit reside in a local branch called `local-branch` that you have not checked out. In order to submit the changes residing in the `local-branch` branch **without** checking it out, you can supply the name of the local branch (`local-branch`) as follows:
+Suppose you would like to submit a pull request meant for a remote branch called `new-feature` using topic `implement-part12`.
+However, the changes that you want to submit reside in a local branch called `my-new-feature` that you have not checked out. In order to submit the changes residing in the `my-new-feature` branch **without** checking it out, you can supply the name of the local branch (`my-new-feature`) as follows:
 
 ```shell
-git push origin local-branch:refs/for/remote-branch/topic
+git push origin my-new-feature:refs/for/new-feature/implement-part12
 ```
 
 #### Setting a title and a description in AGit
@@ -51,7 +51,7 @@ git push origin local-branch:refs/for/remote-branch/topic
 It is also possible to use some additional push options, such as `title` and `description`. Here's another example targeting the `main` branch:
 
 ```shell
-git push origin HEAD:refs/for/main -o topic="topic-branch" \
+git push origin HEAD:refs/for/main -o topic="implement-part12" \
   -o title="Title of the PR" \
   -o description="This can be **any** markdown content."
 ```
@@ -76,7 +76,7 @@ git config --global push.default upstream
 Then, run the following command:
 
 ```shell
-git config branch.local-branch.merge refs/for/main/topic-branch
+git config branch.my-new-feature.merge refs/for/main/implement-part12
 ```
 
 After doing so, you can now simply run `git push` to push commits to your pull request, without having to specify the refspec.
