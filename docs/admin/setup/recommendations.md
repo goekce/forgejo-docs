@@ -3,7 +3,7 @@ title: Recommended Settings and Tips
 license: 'CC-BY-SA-4.0'
 ---
 
-Although the default settings are appropriate for a generic Forgejo instance, not every instance has the same purpose and user size. This document lists settings suggested for various situations, the results of such configuration changes, and their use cases.
+The default settings are applicable to a broad range of Forgejo instances. Nevertheless, not every instance has the same purpose and number of users. This document lists settings suggested for various situations, the results of such configuration changes, and their use cases.
 
 ## Recommended Settings
 

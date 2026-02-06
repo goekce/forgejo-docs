@@ -18,7 +18,7 @@ Configuration of logging facilities in Forgejo happens in the `[log]` section an
 
 The top level section `[log]` has the following properties:
 
-- `ROOT_PATH`: (Default: **_[AppWorkPath](https:                                                                                                    //forgejo.org/docs/latest/admin/config-cheat-sheet/#default-configuration-non-appini-configuration)_/log**): Base path for log files.
+- `ROOT_PATH`: (Default: **_[AppWorkPath](../../config-cheat-sheet/#default-configuration-non-appini-configuration)_/log**): Base path for log files.
 - `MODE`: (Default: **console**): List of log outputs to use for the Default logger.
 - `LEVEL`: (Default: **Info**): Least severe log events to persist, case-insensitive. Possible values, sorted by increasing severity, are: `Trace`, `Debug`, `Info`, `Warn`, `Error`, `Fatal`.
 - `STACKTRACE_LEVEL`: (Default: **None**): Least severe events to print stacktrace for. Possible values are the same as for the `LEVEL` option.
