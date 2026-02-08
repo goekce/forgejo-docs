@@ -22,6 +22,21 @@ Values containing `#` or `;` must be quoted using `` ` `` or `"""`.
 
 **Note:** A full restart is required for Forgejo configuration changes to take effect.
 
+## Repeating configuration key patterns
+
+### JWT signing key configuration
+
+Several modules use common key names with different prefixes for JSON Web Token (JWT) signing key configuration. These are:
+
+- `[pfx]SIGNING_ALGORITHM`: Algorithm used to sign tokens. Valid values: \[`HS256`, `HS384`, `HS512`, `RS256`, `RS384`, `RS512`, `EdDSA`, `ES256`, `ES384`, `ES512`\].
+- `[pfx]SECRET`: Secret to be used if `[pfx]SIGNING_ALGORITHM` is set to `HS256`, `HS384`, or `HS512`. If set, this must be a unique base64-encoded 32-byte value. A new value can be generated with `forgejo generate secret [pfx]SECRET`.
+- `[pfx]SECRET_URI`: Instead of defining `[pfx]SECRET` in the configuration, this option can be used to give Forgejo a URL to a file that contains the secret (example value: `file:/etc/forgejo/oauth2_jwt_secret`). Only `file:` scheme URLs are supported. If the path is not absolute (e.g. `file:my/secret`), it is taken relative to `APP_DATA_PATH`.
+- `[pfx]SIGNING_PRIVATE_KEY_FILE`: Private key file path used to sign tokens if `[pfx]SIGNING_ALGORITHM` is set to `RS256`, `RS384`, `RS512`, `EdDSA`, `ES256`, `ES384`, or `ES512`. If the path is not absolute (e.g. `my/secret`), it is taken relative to `APP_DATA_PATH`. The file must contain an RSA or ECDSA private key in the PKCS8 format. **If the key file does not exist,** a key will be created under the configured path corresponding to the configured algorithm.
+
+Some modules support only asymmetric algorithms. In this case,
+`[pfx]SIGNING_ALGORITHM` can only be one of \[`RS256`, `RS384`, `RS512`, `EdDSA`, `ES256`, `ES384`, `ES5
+12`\] and neither `[pfx]SECRET` nor `[pfx]SECRET_URI` must be used.
+
 ## Default Configuration (non-`app.ini` configuration)
 
 These values are environment-dependent but form the basis of many values. They will be
@@ -366,8 +381,10 @@ The following configuration sets the `Content-Type: application/vnd.android.pack
 - `LANDING_PAGE`: **home**: Landing page for unauthenticated users \[home, explore, organizations, login, **custom**\]. Where custom would instead be any URL such as "/org/repo" or even `https://anotherwebsite.com`.
 - `LFS_START_SERVER`: **false**: Enables Git LFS support.
 - `LFS_CONTENT_PATH`: **%(APP_DATA_PATH)s/lfs**: Default LFS content path. (if it is on local storage.) **DEPRECATED** use settings in `[lfs]`.
-- `LFS_JWT_SECRET`: **\<empty\>**: LFS authentication secret; change this to a unique base64-encoded 32-byte value. A new value can be generated with `forgejo generate secret LFS_JWT_SECRET`.
-- `LFS_JWT_SECRET_URI`: **\<empty\>**: Instead of defining `LFS_JWT_SECRET` in the configuration, this option can be used to give Forgejo a path to a file that contains the secret (example value: `file:/etc/forgejo/lfs_jwt_secret`).
+- `LFS_JWT_SIGNING_ALGORITHM`: **HS256**: See [JWT signing key configuration](#jwt-signing-key-configuration)
+- `LFS_JWT_SECRET`: **\<empty\>**: See [JWT signing key configuration](#jwt-signing-key-configuration)
+- `LFS_JWT_SECRET_URI`: **\<empty\>**: See [JWT signing key configuration](#jwt-signing-key-configuration)
+- `LFS_JWT_SIGNING_PRIVATE_KEY_FILE`: **`lfs/private.pem`**: See [JWT signing key configuration](#jwt-signing-key-configuration)
 - `LFS_HTTP_AUTH_EXPIRY`: **24h**: LFS authentication validity period in `time.Duration`; pushes taking longer than this may fail.
 - `LFS_MAX_FILE_SIZE`: **0**: Maximum allowed LFS file size in bytes (Set to 0 for no limit).
 - `LFS_LOCKS_PAGING_NUM`: **50**: Maximum number of LFS Locks returned per page.
@@ -1171,10 +1188,10 @@ This section only performs "set" config; a removed config key from this section 
 - `ACCESS_TOKEN_EXPIRATION_TIME`: **3600**: Lifetime of an OAuth2 access token in seconds.
 - `REFRESH_TOKEN_EXPIRATION_TIME`: **730**: Lifetime of an OAuth2 refresh token in hours.
 - `INVALIDATE_REFRESH_TOKENS`: **true**: Check if a refresh token has already been used.
-- `JWT_SIGNING_ALGORITHM`: **RS256**: Algorithm used to sign OAuth2 tokens. Valid values: \[`HS256`, `HS384`, `HS512`, `RS256`, `RS384`, `RS512`, `ES256`, `ES384`, `ES512`\].
-- `JWT_SECRET`: **\<empty\>**: OAuth2 authentication secret for access and refresh tokens; change this to a unique base64-encoded 32-byte value. A new value can be generated with `forgejo generate secret JWT_SECRET`. This setting is only needed if `JWT_SIGNING_ALGORITHM` is set to `HS256`, `HS384`, or `HS512`.
-- `JWT_SECRET_URI`: **\<empty\>**: Instead of defining `JWT_SECRET` in the configuration, this option can be used to give Forgejo a path to a file that contains the secret (example value: `file:/etc/forgejo/oauth2_jwt_secret`).
-- `JWT_SIGNING_PRIVATE_KEY_FILE`: **jwt/private.pem**: Private key file path used to sign OAuth2 tokens. The path is relative to **the** `APP_DATA_PATH`. This setting is only needed if `JWT_SIGNING_ALGORITHM` is set to `RS256`, `RS384`, `RS512`, `ES256`, `ES384`, or `ES512`. The file must contain an RSA or ECDSA private key in the PKCS8 format. **If no key exists, a 4096-bit** key will be created for you.
+- `JWT_SIGNING_ALGORITHM`: **RS256**: See [JWT signing key configuration](#jwt-signing-key-configuration)
+- `JWT_SECRET`: **\<empty\>**: See [JWT signing key configuration](#jwt-signing-key-configuration). Note that even if not used for OAuth2, this signing secret is still needed for other modules and hence always generated.
+- `JWT_SECRET_URI`: **\<empty\>**: See [JWT signing key configuration](#jwt-signing-key-configuration)
+- `JWT_SIGNING_PRIVATE_KEY_FILE`: **`jwt/private.pem`**: See [JWT signing key configuration](#jwt-signing-key-configuration)
 - `MAX_TOKEN_LENGTH`: **32767**: Maximum length of token/cookie to accept from the OAuth2 provider.
 - `DEFAULT_APPLICATIONS`: **git-credential-oauth, git-credential-manager**: Pre-register OAuth applications for some services on startup.
 
@@ -1413,8 +1430,8 @@ Note that you may need to set the `[migrations].ALLOW_LOCALNETWORKS` option to `
 - `LOG_COMPRESSION`: **zstd**: Log compression type, `none` for no compression, `zstd` for zstd compression. Other compression types like `gzip` are NOT supported, since seekable stream is required for log view. It is always recommended to use compression when using local disk as log storage if CPU or memory is not a bottleneck. For S3 compatible object storage services, which may be billed per requests, it will cause two times more requests for each log view. But if network bandwidth is all billed on volume, it may still cut down the costs.
 - `LIMIT_DISPATCH_INPUTS`: **10**: Limit on the number of inputs allowed when using for manual / `workflow_dispatch` triggers.
 - `LOG_RETENTION_DAYS`: **365**: Logs retention time in days. Old logs will be deleted after this period.
-- `ID_TOKEN_SIGNING_ALGORITHM`: **RS256**: Algorithm used to sign OIDC ID tokens that are generated by the actions `/idtoken` endpoint. Valid values: \[`RS256`, `RS384`, `RS512`, `ES256`, `ES384`, `ES512`, `EdDSA`\]. `RS256` will ensure compatibility with all relying parties. If a different algorithm is chosen, verify that relying parties of interest support the signing algorithm.
-- `ID_TOKEN_SIGNING_PRIVATE_KEY_FILE`: **actions_id_token/private.pem**: Private key file path used to sign OIDC ID tokens that are generated by the actions `/idtoken` endpoint. The path is relative to **the** `APP_DATA_PATH`. The file must contain an RSA or ECDSA private key in the PKCS8 format. If no key exists, a key will be created for you.
+- `ID_TOKEN_SIGNING_ALGORITHM`: **RS256**: See [JWT signing key configuration](#jwt-signing-key-configuration), only asymmetric algorithms may be used.
+- `ID_TOKEN_SIGNING_PRIVATE_KEY_FILE`: **`actions_id_token/private.pem`**: See [JWT signing key configuration](#jwt-signing-key-configuration)
 - `ID_TOKEN_EXPIRATION_TIME`: **3600**: Lifetime of OIDC ID tokens generated by the actions `/idtoken` endpoint in seconds.
 
 ## Moderation (`moderation`)
