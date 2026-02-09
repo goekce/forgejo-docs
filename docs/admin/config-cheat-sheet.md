@@ -685,6 +685,7 @@ And the following unique queues:
 - `USER_LOCATION_MAP_URL`: **""**: A map service URL to show a user's location on a map. The location will be appended to the URL as an escaped query parameter. In Forgejo, [OpenStreetMap](https://openstreetmap.org) is used by default.
 - `ALLOW_CROSS_REPOSITORY_DEPENDENCIES` : **true** Enable this to allow dependencies on issues from any repository where the user is granted access.
 - `ENABLE_USER_HEATMAP`: **true**: Enable this to display the heatmap on users' profiles.
+- `USER_HEATMAP_WEEK_START`: **monday**: First day of week for the user heatmap. Valid values: **monday** through **sunday**.
 - `ENABLE_TIMETRACKING`: **true**: Enable the Timetracking feature.
 - `DEFAULT_ENABLE_TIMETRACKING`: **true**: Allow repositories to use timetracking by default.
 - `DEFAULT_ALLOW_ONLY_CONTRIBUTORS_TO_TRACK_TIME`: **true**: Only allow users with write permissions to track time.
