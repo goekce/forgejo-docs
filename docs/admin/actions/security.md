@@ -44,7 +44,7 @@ When using ephemeral Runners, Forgejo only assigns at most one task to a runner,
 
 This prevents abuse of hijacked runner tokens, as the token will be invalidated by Forgejo and the runner will be removed. This allows you to clean up your runner environment, especially if you're running on Kubernetes.
 
-This differs from the `one-job` command. A `one-job` runner executes a task once and terminates afterwards, while `ephemeral` runners additionally get removed from Forgejo and their runner token is invalidated. You can also use `one-job` in combination with `--ephemeral` in the registration.
+This differs from the `one-job` command. A `one-job` runner executes a task once and terminates afterwards, while `ephemeral` runners additionally get removed from Forgejo and their runner token is invalidated. You can also use `one-job` in combination with `--ephemeral` during the registration.
 
 |                   | Terminates after one task | Removed after one task | Token invalidated |
 | ----------------- | :-----------------------: | :--------------------: | :---------------: |
@@ -55,7 +55,8 @@ This differs from the `one-job` command. A `one-job` runner executes a task once
 
 # One-Job Runner
 
-Runners can be executed in one-job mode by using `forgejo-runner one-job`, which will terminate after executing one task. This will not lead to runner token invalidation, so the runner can be restarted at any time. If you want token invalidation, please refer to [Ephemeral Runner](#ephemeral-runner).
+Runners can be executed in one-job mode by using `forgejo-runner one-job`, which will terminate after executing at most one task. In case you want to wait for a task to be processed before exiting, use the `--wait` flag. 
+This will not lead to runner token invalidation, so the runner can be restarted at any time. If you look for post run token invalidation, please refer to [Ephemeral Runner](#ephemeral-runner).
 
 # Preventing Arbitrary Workflow Execution
 
