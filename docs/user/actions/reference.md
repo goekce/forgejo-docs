@@ -1390,11 +1390,11 @@ Example: `${{ runner.os }}`
 
 In addition, the variables are also available as environment variables that are available on each step. Note that those environment variables, just like the ones mentioned for the [env context](#env-1), are not included in `env`.
 
-| Name                | Environment Variable | Description |
-| ------------------- | -------------------- | ----------- |
-| `runner.os`         | `RUNNER_OS`          | The operating system of the runner, e.g. `Linux` |
-| `runner.arch`       | `RUNNER_ARCH`        | The CPU architecture of the runner. Common values are `X86`, `X64`, `ARM`, and `ARM64`. |
-| `runner.temp`       | `RUNNER_TMP`         | This is a temporary directory provided by the runner. |
+| Name                | Environment Variable | Description                                                                                                                                                                                                                                                                                                                |
+| ------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `runner.os`         | `RUNNER_OS`          | The operating system of the runner, e.g. `Linux`                                                                                                                                                                                                                                                                           |
+| `runner.arch`       | `RUNNER_ARCH`        | The CPU architecture of the runner. Common values are `X86`, `X64`, `ARM`, and `ARM64`.                                                                                                                                                                                                                                    |
+| `runner.temp`       | `RUNNER_TMP`         | This is a temporary directory provided by the runner.                                                                                                                                                                                                                                                                      |
 | `runner.tool_cache` | `RUNNER_TOOL_CACHE`  | This is a directory where tools can be installed. Defaults to `/opt/hostedtoolcache`. Despite the name, this directory is not cached across builds anymore but the variable is kept for compatibility reasons. If you want to enable the toolcache for actions that supports it, mount a volume to `/opt/hostedtoolcache`. |
 
 ## Environment variables
