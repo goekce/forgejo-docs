@@ -56,7 +56,7 @@ At the same time, a new 'Moderation reports' section will be available within th
 Below the right side counters from the overview page there are also some buttons that can be used to:
 
 - mark a report as Handled or as Ignored (without performing any action on the reported content);
-- mark a user account as suspended (prohibited from signing in and existing sessions won't work any more);
+- mark a user account as suspended (prohibited from signing in and existing sessions won't work any more, but please note that SSH access could still be allowed);
 - delete (and purge) a user / organization and mark the linked reports as Handled;
 - delete a repository and mark the linked reports as Handled;
 - delete an issue / pull request and mark the linked reports as Handled;
