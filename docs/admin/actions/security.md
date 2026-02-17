@@ -41,8 +41,7 @@ Forgejo Runner instances can be registered with Forgejo at four different levels
 # Ephemeral Runner
 
 When using ephemeral Runners, Forgejo only assigns at most one task to a runner, and invalidates the runner token afterwards. This feature is activated by adding the `--ephemeral` flag to the **runner registration**. Adding this flag will lead to runner termination after the assigned task has been executed.
-
-This prevents abuse of hijacked runner tokens, as the token will be invalidated by Forgejo and the runner will be removed. This allows you to clean up your runner environment, especially if you're running on Kubernetes.
+This prevents abuse of hijacked runner tokens, as the token will be invalidated by Forgejo and the runner will be removed.
 
 This differs from the `one-job` command. A `one-job` runner executes a task once and terminates afterwards, while `ephemeral` runners additionally get removed from Forgejo and their runner token is invalidated. You can also use `one-job` in combination with `--ephemeral` during the registration.
 
