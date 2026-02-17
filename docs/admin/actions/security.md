@@ -48,13 +48,13 @@ This differs from the `one-job` command. A `one-job` runner executes a task once
 |                   | Terminates after one task | Removed after one task | Token invalidated |
 | ----------------- | :-----------------------: | :--------------------: | :---------------: |
 | daemon            |             ✕             |           ✕            |         ✕         |
-| one-job           |            ✔             |           ✕            |         ✕         |
-| ephemeral daemon  |            ✔             |           ✔           |        ✔         |
-| ephemeral one-job |            ✔             |           ✔           |        ✔         |
+| one-job           |             ✔             |           ✕            |         ✕         |
+| ephemeral daemon  |             ✔             |           ✔            |         ✔         |
+| ephemeral one-job |             ✔             |           ✔            |         ✔         |
 
 # One-Job Runner
 
-Runners can be executed in one-job mode by using `forgejo-runner one-job`, which will terminate after executing at most one task. In case you want to wait for a task to be processed before exiting, use the `--wait` flag. 
+Runners can be executed in one-job mode by using `forgejo-runner one-job`, which will terminate after executing at most one task. In case you want to wait for a task to be processed before exiting, use the `--wait` flag.
 This will not lead to runner token invalidation, so the runner can be restarted at any time. If you look for post run token invalidation, please refer to [Ephemeral Runner](#ephemeral-runner).
 
 # Preventing Arbitrary Workflow Execution
