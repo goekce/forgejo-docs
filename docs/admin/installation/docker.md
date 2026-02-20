@@ -129,6 +129,26 @@ ENABLE_PUSH_CREATE_USER = true
 
 > **NOTE:** in case you are in a SELinux environment check the audit logs if you are having issues with containers.
 
+### HTTPS
+
+Forgejo can can handle HTTPS, including certificate generation via ACME client.
+See `[server].ENABLE_ACME` and related settings.
+
+To avoid certificate regeneration at every container restart,
+eventually hitting
+[Let's Encrypt rate limits](https://letsencrypt.org/docs/rate-limits/#new-certificates-per-exact-set-of-identifiers),
+better persist them.
+Either add them to the already persisted data by setting `[server].ACME_DIRECTORY` to a folder within `/data` (in the container)
+or persist generated certificates away from the data.
+
+For example change the docker compose file to include an additional bind mount for https key material:
+```yaml
+        volumes:
+        ...
+            - ./https/:/app/gitea/https/
+        ...
+```
+
 ## Databases
 
 In the following each database is shown as part of a `docker-compose` example file, with a diff-like presentation that highlights additions to the example above.
