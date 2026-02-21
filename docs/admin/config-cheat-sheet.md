@@ -760,7 +760,7 @@ Define allowed algorithms and their minimum key length (use -1 to disable a type
 - `CLIENT_KEY_FILE`: **custom/mailer/key.pem**: Client key file.
 - `FORCE_TRUST_SERVER_CERT`: **false**: If set to `true`, completely ignores server certificate validation errors. This option is unsafe. Consider adding the certificate to the system trust store instead.
 - `USER`: **\<empty\>**: Username of the mailing user (usually the sender's e-mail address).
-- `PASSWD`: **\<empty\>**: Password of the mailing user. Use \`your password\` for quoting if you use special characters in the password.
+- `PASSWD`: **\<empty\>**: Password of the mailing user. Use single backticks, e.g. \`your password\`, for quoting if you use special characters in the password.
   - Please note: authentication is only supported when the SMTP server communication is encrypted with TLS (this can be via `STARTTLS`) or the SMTP host is localhost.
 - `PASSWD_URI`: **\<empty\>**: Instead of defining `PASSWD` in the configuration, this option can be used to give Forgejo a path to a file that contains the secret (example value: `file:/etc/forgejo/mailer_passwd`).
 - `ENABLE_HELO`: **true**: Enable HELO operation.
