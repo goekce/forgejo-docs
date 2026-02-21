@@ -533,7 +533,7 @@ And the following unique queues:
   - `manage_ssh_keys`: User cannot configure SSH keys.
   - `manage_gpg_keys`: User cannot configure GPG keys.
   - `manage_password`: User cannot configure their password.
-- `SEND_NOTIFICATION_EMAIL_ON_NEW_USER`: **false**: Enable email notifications to instance admins on new user sign-up. It requires `ENABLE_NOTIFY_MAIL` to be true.
+- `SEND_NOTIFICATION_EMAIL_ON_NEW_USER`: **false**: Enable email notifications to instance admins on new user sign-up. It also requires _[service]_ `ENABLE_NOTIFY_MAIL` to be true.
 
 ## Security (`security`)
 
