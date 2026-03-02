@@ -305,12 +305,6 @@ networks:
 +      type: none
 +      o: bind
 +      device: ./forgejo
-+  forgejo-config:
-+    driver: local
-+    driver_opts:
-+      type: none
-+      o: bind
-+      device: ./conf
 +  postgres-data:
 +    driver: local
 +    driver_opts:
