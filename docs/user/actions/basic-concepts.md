@@ -179,6 +179,18 @@ A workflow triggered by a `pull_request` or `pull_request_target` event from a f
 
 > **NOTE:** In the case of a `pull_request_target` the risk is mitigated and the automatic token may be given write permissions in future versions of Forgejo.
 
+To trigger another workflow from within a workflow, use the API to dispatch a `workflow_dispatch` event. The target workflow must have `workflow_dispatch` configured as a trigger:
+
+```yaml
+- name: Trigger another workflow
+  run: |
+    curl -X POST \
+      -H "Authorization: token ${FORGEJO_TOKEN}" \
+      -H "Content-Type: application/json" \
+      "${FORGEJO_SERVER_URL}/api/v1/repos/${FORGEJO_REPOSITORY}/actions/workflows/target-workflow.yaml/dispatches" \
+      -d '{"ref": "${{ forgejo.ref_name }}"}'
+```
+
 ## Actions
 
 An `action` is a reusable procedure for accomplishing something in your CI workflow.
