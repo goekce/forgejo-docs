@@ -124,7 +124,6 @@ In addition, there is _`StaticRootPath`_, which can be set as a built-in at buil
 - `DEFAULT_MERGE_MESSAGE_OFFICIAL_APPROVERS_ONLY`: **true**: In default merge messages, only include approvers who are officially allowed to review.
 - `DEFAULT_UPDATE_STYLE`: **merge**: Set default PR branch update style for repository creation; valid options: `merge`, `rebase`.
 - `POPULATE_SQUASH_COMMENT_WITH_COMMIT_MESSAGES`: **false**: In default squash-merge messages, include the commit message of all commits comprising the pull request.
-- `ADD_CO_COMMITTER_TRAILERS`: **true**: Add `Co-authored-by` and `Co-committed-by` trailers to merge commit messages if the committer does not match the author.
 - `RETARGET_CHILDREN_ON_MERGE`: **true**: Retarget child pull requests to the parent pull request branch target on merge of the parent pull request. It only works on merged PRs where the head and base branch target the same repo.
 
 ### Repository - Issue (`repository.issue`)
@@ -280,10 +279,10 @@ The following configuration sets the `Content-Type: application/vnd.android.pack
 - `APP_DATA_PATH`: **_`AppWorkPath`_/data**: This is the default root path for storing data.
 - `PROTOCOL`: **http**: \[http, https, fcgi, http+unix, fcgi+unix\]
   - Note: Value must be lowercase.
-- `USE_PROXY_PROTOCOL`: **false**: Expect PROXY protocol headers on connections. Warning: this feature is [not working](https://codeberg.org/forgejo/forgejo/issues/633).
+- `USE_PROXY_PROTOCOL`: **false**: Expect PROXY protocol headers on connections.
 - `PROXY_PROTOCOL_TLS_BRIDGING`: **false**: When the protocol is https, expect PROXY protocol headers after TLS negotiation.
-- `PROXY_PROTOCOL_HEADER_TIMEOUT`: **5s**: Timeout to wait for PROXY protocol header (set to 0 to have no timeout).
-- `PROXY_PROTOCOL_ACCEPT_UNKNOWN`: **false**: Accept PROXY protocol headers with Unknown type.
+- `PROXY_PROTOCOL_HEADER_TIMEOUT`: **5s**: Timeout to wait for PROXY protocol header after a connection from the proxy has been opened (set to 0 to have no timeout).
+- `PROXY_PROTOCOL_ACCEPT_UNKNOWN`: **false**: Accept PROXY protocol headers with Unknown protocol type.
 - `DOMAIN`: **localhost**: Domain name of this server.
 - `ROOT_URL`: **%(PROTOCOL)s://%(DOMAIN)s:%(HTTP_PORT)s/**:
   Overwrite the automatically generated public URL.
@@ -453,8 +452,8 @@ The following configuration sets the `Content-Type: application/vnd.android.pack
     - `require`: Enable TLS without any verifications.
     - `verify-ca`: Enable TLS with verification of the database server certificate against its root certificate.
     - `verify-full`: Enable TLS and verify the database server name matches the given certificate in either the `Common Name` or `Subject Alternative Name` fields.
-- `SQLITE_TIMEOUT`: **500**: Query timeout for SQLite3 only.
-- `SQLITE_JOURNAL_MODE`: **""**: Change journal mode for SQlite3. Can be used to enable [WAL mode](https://www.sqlite.org/wal.html) when high load causes write congestion. See [SQlite3 docs](https://www.sqlite.org/pragma.html#pragma_journal_mode) for possible values. Defaults to the default for the database file, often DELETE.
+- `SQLITE_TIMEOUT`: **60000**: Query timeout for SQLite3 only.
+- `SQLITE_JOURNAL_MODE`: **WAL**: Change the SQLite journal mode. Forgejo configures SQLite to use `WAL` which improves concurrency by allowing concurrent reads during writes while mitigating database locks. `WAL` creates additional files besides forgejo.db; forgejo.db-shm and forgejo.db-wal. This setting can be overridden if required and defaults to WAL. See the [SQLite3 docs](https://www.sqlite.org/pragma.html#pragma_journal_mode) for supported values (`DELETE`, `WAL`, `TRUNCATE`, `PERSIST`, `MEMORY`, `OFF`).
 - `ITERATE_BUFFER_SIZE`: **50**: Internal buffer size for iterating.
 - `PATH`: **data/forgejo.db**: For SQLite3 only, the database file path.
 - `LOG_SQL`: **false**: Log the executed SQL.
@@ -654,7 +653,7 @@ And the following unique queues:
   BASIC and the user's password. Please note if you disable this, you will not be able to access the
   tokens API endpoints using a password. Furthermore, this only disables BASIC authentication using the
   password - not tokens or OAuth Basic.
-- `ENABLE_INTERNAL_SIGNIN`: **true**: Enables the built-in authentication flow. Disable this to force users to log in through external authentication sources.
+- `ENABLE_INTERNAL_SIGNIN`: **true**: Enables the built-in authentication flow. Disable this to force users to log in through external authentication sources. Note: to also disable password authentication, see `ENABLE_BASIC_AUTHENTICATION`.
 - `ENABLE_REVERSE_PROXY_AUTHENTICATION`: **false**: Enable this to allow reverse proxy authentication for web requests.
 - `ENABLE_REVERSE_PROXY_AUTHENTICATION_API`: **false**: Enable this to allow reverse proxy authentication for API requests; the reverse proxy is responsible for ensuring that no CSRF is possible.
 - `ENABLE_REVERSE_PROXY_AUTO_REGISTRATION`: **false**: Enable this to allow auto-registration
@@ -1420,6 +1419,7 @@ Note that you may need to set the `[migrations].ALLOW_LOCALNETWORKS` option to `
 
 ## Moderation (`moderation`)
 
+- `ENABLED`: **false**: Whether moderation features (abusive content reporting) are enabled or not (disabled by default).
 - `KEEP_RESOLVED_REPORTS_FOR`: **168h**: How long to keep resolved abuse reports for. Default value is 7 days.
 
 ## Other (`other`)

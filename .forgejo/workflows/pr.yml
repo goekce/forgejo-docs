@@ -9,7 +9,7 @@ jobs:
     container:
       image: data.forgejo.org/oci/ci:1
     steps:
-      - uses: https://data.forgejo.org/actions/checkout@v3
+      - uses: https://data.forgejo.org/actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
       - name: lint
@@ -24,7 +24,7 @@ jobs:
           pnpm run format:prettier
           git diff --exit-code
       - name: run typos
-        uses: https://data.forgejo.org/crate-ci/typos@v1.42.2
+        uses: https://data.forgejo.org/crate-ci/typos@v1.44.0
         with:
           write_changes: true
       - name: check typos result

@@ -2,6 +2,7 @@
 
 set -e
 
+# shellcheck disable=SC2223
 : ${FORGEJO:=/tmp/forgejo-binary}
 
 function dependencies() {
@@ -19,21 +20,24 @@ function latest() {
 	else
 		select="$major"
 	fi
-	curl -sS https://codeberg.org/api/v1/repos/forgejo-integration/forgejo/releases | jq -r '.[] | .tag_name | select(startswith("'$select'"))' | sort --reverse --version-sort | head -1
+	echo "Fetching latest Forgejo ${select}" >&2
+	curl --retry 5 --fail -sS https://codeberg.org/api/v1/repos/forgejo-integration/forgejo/releases | jq -r '.[] | .tag_name | select(startswith("'"$select"'"))' | sort --reverse --version-sort | head -1
 }
 
 function download() {
 	local major="$1"
 
-	if test -f $FORGEJO; then
+	if test -f "$FORGEJO"; then
 		return
 	fi
-	local version=$(latest $major)
-	curl -sS "https://codeberg.org/forgejo-integration/forgejo/releases/download/${version}/forgejo-${version#v}-linux-amd64" >${FORGEJO}
-	chmod +x ${FORGEJO}
+	local version=$(latest "$major")
+	echo "Downloading Forgejo version ${version}" >&2
+	curl --retry 5 --fail  -sS "https://codeberg.org/forgejo-integration/forgejo/releases/download/${version}/forgejo-${version#v}-linux-amd64" >"${FORGEJO}"
+	chmod +x "${FORGEJO}"
 }
 
 function front() {
+	echo "Generating frontmatter" >&2
 	# Add the frontmatter and a note at the top of the file
 	cat <<'EOF'
 ---
@@ -55,16 +59,19 @@ function section() {
 	local depth="$1"
 	local cmd="$2"
 	local title="${3:-$cmd}"
+	echo "Generating section ${cmd:-help}" >&2
 
 	echo
 	echo "${depth} ${title}"
 	echo
 	echo '```'
+	# shellcheck disable=SC2086 # Empty cmd should be dropped
 	${FORGEJO} $cmd --help
 	echo '```'
 }
 
 function section_help() {
+	# shellcheck disable=SC2016
 	section "##" "" 'forgejo `--help`' | sed -e '/^VERSION:/d' -e '/built with GNU Make/d'
 }
 
@@ -170,7 +177,7 @@ function run() {
 	local version="$1"
 
 	dependencies >&/dev/null
-	download $version
+	download "$version"
 	generate | cleanup
 }
 
