@@ -39,7 +39,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
     ports:
       - '3000:3000'
-      - '222:22'
+      - '2222:2222'
 ```
 
 Note that the volume should be owned by the user/group with the UID/GID specified in the config file.
@@ -52,7 +52,7 @@ Currently tested on the following specifications:
 - Podman v5.2.1
 - Fedora 40, Alma Linux 9.4, Rocky Linux 9
 
-Save the following files in `/etc/containers/systemd`, as port 222 requires elevated privileges:
+Save the following files in `/etc/containers/systemd`, as port 2222 requires elevated privileges:
 
 ```
 # forgejo.container
@@ -63,7 +63,7 @@ Environment=USER_GID=1000
 Image=codeberg.org/forgejo/forgejo:14
 Network=forgejo.network
 PublishPort=3000:3000
-PublishPort=222:22
+PublishPort=2222:2222
 Volume=forgejo-data:/data
 
 [Service]
@@ -94,10 +94,10 @@ sudo systemctl start forgejo
 
 On a browser, go to `http://localhost:3000` to initialize Onboarding
 
-Note: SSH will be accessible to the container via port 222 on `localhost`. Once SSH keys have been verified on Forgejo, to confirm functionality, run:
+Note: SSH will be accessible to the container via port 2222 on `localhost`. Once SSH keys have been verified on Forgejo, to confirm functionality, run:
 
 ```bash
-ssh -F /dev/null git@<address> -p 222
+ssh -F /dev/null git@<address> -p 2222
 ```
 
 ## Configuration
@@ -162,7 +162,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
-      - "222:22"
+      - "2222:2222"
 +    depends_on:
 +      - db
 +
@@ -207,7 +207,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
-      - "222:22"
+      - "2222:2222"
 +    depends_on:
 +      - db
 +
@@ -267,8 +267,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
--      - "222:22"
-+      - "222:2222"
+      - "2222:2222"
     depends_on:
       - db
 
@@ -335,7 +334,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
-      - "222:2222"
+      - "2222:2222"
     depends_on:
       - db
 
@@ -432,8 +431,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
     ports:
       - "3000:3000"
--      - "222"22"
-+      - "222:2222"
+      - "2222:2222"
 ```
 
 This will write the configuration into our created `conf` folder and all other data into the `data` folder.
