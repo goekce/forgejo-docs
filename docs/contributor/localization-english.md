@@ -36,6 +36,7 @@ When a new string is added, it must be double-checked that it's key is unique an
 ```
 
 Changes to non-base files (translations) are should only be done on Weblate and not via individual pull requests to
+
 - prevent merge conflicts with Weblate
 - not bypass of reviews on Weblate, where translation reviers know better than code reviewers
 - avoid wasting CI time and cluttering PR review queue
@@ -57,6 +58,7 @@ String placeholders cannot be changed as is.
 ```
 
 If there's an intention to preserve existing translations, a migration can be prepared in coordination with the Localization team:
+
 - preform the change in all locales - likely to conflict with Weblate, making it a rather complicated way
 - prepare replacement that can be executed in Weblate UI if the change is possible to automate by text replacement
 
