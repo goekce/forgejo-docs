@@ -42,7 +42,7 @@ Changes to non-base files (translations) are should only be done on Weblate and 
 
 When a UI change renders some string unused, it must be deleted.
 
-Unused strings should only be deleted in base language. The string will disappear from all translations automatically after the PR is merged. Removal of invisible obsolete translated strings is either done by Weblate for JSON and manually for INI components.
+Unused strings should only be deleted in base language. They will disappear from Weblate automatically after the PR is merged. Removal of orphaned translations from the files is done by Weblate for JSON and manually by the Localization team for INI components.
 
 ### Incompatible edits
 
@@ -56,7 +56,7 @@ String placeholders cannot be changed as is.
 "initial-key": "Изтриване на изпълнител?",
 ```
 
-If there's an intention to preserve existing translations, a migration can be prepared:
+If there's an intention to preserve existing translations, a migration can be prepared in coordination with the Localization team:
 - preform the change in all locales - likely to conflict with Weblate, making it a rather complicated way
 - prepare replacement that can be executed in Weblate UI if the change is possible to automate by text replacement
 
