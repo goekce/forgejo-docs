@@ -1076,7 +1076,7 @@ To help with reusing actions and workflows originally developed for GitHub Actio
 Some contexts like `secrets` can only be accessed in certain places. Likewise, functions can be restricted to certain workflow keys. The following table lists which contexts and functions are available where.
 
 | Workflow key                                       | Accessible contexts                                                                                    | Accessible functions                                     |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+|----------------------------------------------------|--------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
 | `run-name`                                         | `forgejo`, `inputs`, `vars`                                                                            | -                                                        |
 | `concurrency`                                      | `forgejo`, `inputs`, `vars`                                                                            | -                                                        |
 | `env`                                              | `env`, `forgejo`, `inputs`, `secrets`, `vars`                                                          | -                                                        |
