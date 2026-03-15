@@ -1166,7 +1166,7 @@ In addition, the variables listed in the following table are injected into the e
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CI                        | Always set to true.                                                                                                                                              |
 | FORGEJO_ACTION            | The numerical id of the current step.                                                                                                                            |
-| FORGEJO_ACTION_PATH       | When evaluated while running a `composite` action (i.e. `using: "composite"`), the path where an action files are located.                                        |
+| FORGEJO_ACTION_PATH       | When evaluated while running a `composite` action (i.e. `using: "composite"`), the path where an action files are located.                                       |
 | FORGEJO_ACTION_REPOSITORY | For a step executing an action, this is the owner and repository name of the action (e.g. `actions/checkout`).                                                   |
 | FORGEJO_ACTIONS           | Always set to true when the Forgejo runner is running the workflow.                                                                                              |
 | FORGEJO_ACTOR             | The name of the user that triggered the `workflow`.                                                                                                              |
