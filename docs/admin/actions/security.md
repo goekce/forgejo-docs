@@ -47,10 +47,10 @@ This differs from the `one-job` command. A `one-job` runner executes a task once
 
 |                   | Terminates after one task | Removed after one task | Token invalidated |
 | ----------------- | :-----------------------: | :--------------------: | :---------------: |
-| daemon            |             ✕             |           ✕            |         ✕         |
-| one-job           |             ✔             |           ✕            |         ✕         |
-| ephemeral daemon  |             ✔             |           ✔            |         ✔         |
-| ephemeral one-job |             ✔             |           ✔            |         ✔         |
+| daemon            |             ❌             |           ❌            |         ❌         |
+| one-job           |             ✅             |           ❌            |         ❌         |
+| ephemeral daemon  |             ✅             |           ✅            |         ✅         |
+| ephemeral one-job |             ✅             |           ✅            |         ✅         |
 
 # One-Job Runner
 
