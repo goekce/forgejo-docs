@@ -38,6 +38,11 @@ Forgejo Runner instances can be registered with Forgejo at four different levels
 - **Organization** & **User** - A runner registered with an organization or user will only run actions defined in a repository owned by that organization or user.
 - **Global** - A runner registered in Forgejo's site administration can run a job in any repository.
 
+# One-Job Runner
+
+Runners can be executed in one-job mode by using `forgejo-runner one-job`, which will terminate after executing at most one task. In case you want to wait for a task to be processed before exiting, use the `--wait` flag.
+This will not lead to runner token invalidation, so the runner can be restarted at any time. If you look for post run token invalidation, please refer to [Ephemeral Runner](#ephemeral-runner).
+
 # Ephemeral Runner
 
 When using ephemeral Runners, Forgejo only assigns at most one task to a runner, and invalidates the runner token afterwards. This feature is activated by adding the `--ephemeral` flag to the **runner registration**. Adding this flag will lead to runner termination after the assigned task has been executed.
@@ -51,11 +56,6 @@ This differs from the `one-job` command. A `one-job` runner executes a task once
 | one-job           |             ✅             |           ❌            |         ❌         |
 | ephemeral daemon  |             ✅             |           ✅            |         ✅         |
 | ephemeral one-job |             ✅             |           ✅            |         ✅         |
-
-# One-Job Runner
-
-Runners can be executed in one-job mode by using `forgejo-runner one-job`, which will terminate after executing at most one task. In case you want to wait for a task to be processed before exiting, use the `--wait` flag.
-This will not lead to runner token invalidation, so the runner can be restarted at any time. If you look for post run token invalidation, please refer to [Ephemeral Runner](#ephemeral-runner).
 
 # Preventing Arbitrary Workflow Execution
 
