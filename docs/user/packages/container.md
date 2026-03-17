@@ -5,7 +5,7 @@ origin_url: 'https://github.com/go-gitea/gitea/blob/e865de1e9d65dc09797d165a51c8
 ---
 
 Publish [Open Container Initiative](https://opencontainers.org/) compliant images for your user or organization.
-The container registry follows the OCI specs and supports all compatible images like [Docker](https://www.docker.com/) and [Helm Charts](https://helm.sh/).
+The container registry follows the OCI specs and supports all compatible images like [Docker](https://www.docker.com/), [Helm Charts](https://helm.sh/) and [Flatpak](https://flatpak.org).
 
 ## Requirements
 
