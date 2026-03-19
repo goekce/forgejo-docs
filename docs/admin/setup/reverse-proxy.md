@@ -78,9 +78,7 @@ server {
     merge_slashes off; # Required to handle URL-encoded slashes
 
     location /code/ { # Replace /code here with your subpath
-        rewrite ^ $request_uri;
-        rewrite ^/code(/.*) $1 break;
-        proxy_pass http://127.0.0.1:3000$request_uri;
+        proxy_pass http://127.0.0.1:3000/;
 
         proxy_set_header Connection $http_connection;
         proxy_set_header Upgrade $http_upgrade;
